@@ -1,0 +1,16 @@
+{
+ "guncellendi": "2026-12-11T12:04:46.392263+00:00",
+ "kaynak": 296,
+ "biten_kaynak": 288,
+ "kalan_gorev": 4664,
+ "toplanan_haber": 4096919,
+ "yontemler": {
+  "harita": 109,
+  "cdx": 145,
+  "wp": 38,
+  "telegram": 2,
+  "yok": 2
+ },
+ "tahmini_bitis": null,
+ "baslangic": "2026-11-08T07:21:54.147527+00:00"
+}
