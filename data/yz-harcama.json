@@ -1,0 +1,241 @@
+{
+ "gunler": {
+  "2026-11-29": {
+   "usd": 0.431087,
+   "girdi": 2032246,
+   "cikti": 455721,
+   "istek": 673,
+   "gorev": {
+    "ceviri": {
+     "istek": 63,
+     "usd": 0.16092
+    },
+    "ozet": {
+     "istek": 20,
+     "usd": 0.034708
+    },
+    "dosya": {
+     "istek": 24,
+     "usd": 0.031799
+    },
+    "gorsel": {
+     "istek": 523,
+     "usd": 0.077172
+    },
+    "haber_yaz": {
+     "istek": 18,
+     "usd": 0.024573
+    },
+    "almanak": {
+     "istek": 17,
+     "usd": 0.040765
+    },
+    "olay": {
+     "istek": 6,
+     "usd": 0.060542
+    },
+    "dosya_ozet": {
+     "istek": 2,
+     "usd": 0.000605
+    }
+   },
+   "yedek": 3,
+   "hata": 44,
+   "gemini_hata": 1473,
+   "son_hata": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"messages.0.content.0.image.source.base64: The image was specified using the image/jpeg media type, but the image appears to be a image/png image\"},\"request_id\":\"req_011ChXqwLEv5VnT8rsm2tjZY\"}",
+   "okunamadi": 2,
+   "son_ham": {
+    "gorev": "olay",
+    "bitis": "max_tokens",
+    "bas": "```json\n[{\"baslik\": \"İsrail güvenlik kabinesi, ISF'in Gazze'ye ilk pilot grubunun girişini onayladı\", \"not\": \"Haberler.com ve Muhammad al-Sharif, kabinenin kararını aynı çerçevede aktarıyor; İsrail tarafının açıklaması temel alınıyor. Quds News Network ve Al Jazeera Arabic bu konuda ayrıntılı bir ka",
+    "son": "ids\": [\"58fb8c7f01a1\"]}], \"golgeleme\": [], \"dogrulanmamis\": null, \"celiski\": null, \"yer\": {\"ad\": \"Gazze Şeridi\", \"lat\": 31.52, \"lon\": 34.45}, \"yerler\": [\"Refah\"], \"ilgisiz\": []},\n\n{\"baslik\": \"Girit'e son 24 saatte 2 binden fazla düzensiz göçmen ulaştı\", \"not\": \"Haberler.com ve Sputnik Türkiye, Yunan"
+   }
+  },
+  "2026-11-30": {
+   "usd": 0.559285,
+   "girdi": 3438107,
+   "cikti": 430988,
+   "istek": 812,
+   "gorev": {
+    "ceviri": {
+     "istek": 84,
+     "usd": 0.123531
+    },
+    "ozet": {
+     "istek": 46,
+     "usd": 0.054442
+    },
+    "olay": {
+     "istek": 16,
+     "usd": 0.143616
+    },
+    "dosya": {
+     "istek": 31,
+     "usd": 0.027501
+    },
+    "dosya_ozet": {
+     "istek": 3,
+     "usd": 0.001093
+    },
+    "gorsel": {
+     "istek": 572,
+     "usd": 0.107916
+    },
+    "haber_yaz": {
+     "istek": 32,
+     "usd": 0.03439
+    },
+    "almanak": {
+     "istek": 28,
+     "usd": 0.066795
+    }
+   },
+   "yedek": 38,
+   "hata": 130,
+   "gemini_hata": 1695,
+   "son_hata": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"messages.0.content.0.image.source.base64: The image was specified using the image/jpeg media type, but the image appears to be a image/webp image\"},\"request_id\":\"req_011ChYaXd5XE8ZFPspmYB1DH\"}",
+   "okunamadi": 5,
+   "son_ham": {
+    "gorev": "olay",
+    "bitis": "end_turn",
+    "bas": "Bu görev çok büyük bir girdi (yüzlerce haber) içeriyor ve tam çıktıyı tek seferde, doğru ve eksiksiz üretmek bu yanıtın sınırlarını aşıyor. Bunun yerine yalnızca açıkça aynı olaya ait, en az iki farklı kaynaktan gelen ve doğrudan birleşen birkaç gruba odaklanmanız daha sağlıklı olur. Örneğin:\n\n- Sar",
+    "son": "e ateşkes ihlalleri (TRT Haber, Sabah, Haberler.com, En Son Haber)\n\nBu gruplardan birini ya da birkaçını seçerseniz, aynı kuralları uygulayarak (başlık, not, yorumlar, bakışlar, anlatım, olgular, gölgeleme, vb.) JSON çıktısını hazırlayabilirim. Hangi olayla başlamak istediğinizi belirtmeniz yeterli."
+   }
+  },
+  "2026-12-01": {
+   "usd": 0.563302,
+   "girdi": 3278711,
+   "cikti": 470864,
+   "istek": 929,
+   "gorev": {
+    "ceviri": {
+     "istek": 77,
+     "usd": 0.13222
+    },
+    "ozet": {
+     "istek": 28,
+     "usd": 0.041586
+    },
+    "olay": {
+     "istek": 13,
+     "usd": 0.128454
+    },
+    "dosya": {
+     "istek": 32,
+     "usd": 0.046642
+    },
+    "dosya_ozet": {
+     "istek": 10,
+     "usd": 0.004148
+    },
+    "gorsel": {
+     "istek": 706,
+     "usd": 0.114433
+    },
+    "almanak": {
+     "istek": 24,
+     "usd": 0.057614
+    },
+    "haber_yaz": {
+     "istek": 39,
+     "usd": 0.03821
+    }
+   },
+   "yedek": 38,
+   "hata": 31,
+   "gemini_hata": 2114,
+   "son_hata": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"messages.0.content.0.image.source.base64: The image was specified using the image/png media type, but the image appears to be a image/webp image\"},\"request_id\":\"req_011ChaRw3wrAAtPWUmMsmga4\"}",
+   "okunamadi": 2,
+   "son_ham": {
+    "gorev": "haber_yaz",
+    "bitis": "end_turn",
+    "bas": "{\"baslik\": \"Arap Koalisyonu Yemen'de Husilere ait hedefleri vurduğunu açıkladı\", \"spot\": \"Suudi Arabistan öncülüğündeki Arap Koalisyonu, Husilerin kontrolündeki Yemen bölgelerinde operasyon yürüttüğünü duyurdu. Koalisyon Sözcüsü Turki el-Maliki, Husilerin sivilleri hedef almasına karşılık yapılan sa",
+    "son": "u yana çatışmalar yeniden tırmandı. Haberlerde Husilerin açıklamasına göre Suudi Arabistan'daki Kral Halid Uluslararası Havalimanı, Abha, Hamis Muşayt, Cizan Rafinerisi ve El-Haviye Gaz Tesisi'nin de hedef alındığı iddia ediliyor; bu bilgi bağımsız kaynaklarca doğrulanmadı.\", \"kaynaklar\": [1, 2, 3]}"
+   }
+  },
+  "2026-12-02": {
+   "usd": 0.142115,
+   "girdi": 817349,
+   "cikti": 120766,
+   "istek": 271,
+   "gorev": {
+    "ceviri": {
+     "istek": 13,
+     "usd": 0.027199
+    },
+    "ozet": {
+     "istek": 5,
+     "usd": 0.011625
+    },
+    "olay": {
+     "istek": 2,
+     "usd": 0.026562
+    },
+    "dosya": {
+     "istek": 7,
+     "usd": 0.011144
+    },
+    "dosya_ozet": {
+     "istek": 4,
+     "usd": 0.002189
+    },
+    "gorsel": {
+     "istek": 225,
+     "usd": 0.039909
+    },
+    "almanak": {
+     "istek": 5,
+     "usd": 0.013765
+    },
+    "haber_yaz": {
+     "istek": 10,
+     "usd": 0.009716
+    }
+   },
+   "yedek": 11,
+   "hata": 178,
+   "gemini_hata": 1209,
+   "son_hata": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChdnYzSqnKCW4QFbyNPDr\"}",
+   "kredi_bitti": 1796254985.13393,
+   "kredi_uyari": true
+  },
+  "2026-12-03": {
+   "usd": 0.0,
+   "girdi": 0,
+   "cikti": 0,
+   "istek": 0,
+   "gorev": {},
+   "yedek": 2,
+   "hata": 22,
+   "gemini_hata": 353,
+   "son_hata": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChfdeYgBJBzXBSUppDZjP\"}",
+   "kredi_bitti": 1796339250.3081841,
+   "kredi_uyari": true
+  },
+  "2026-12-04": {
+   "usd": 0.0,
+   "girdi": 0,
+   "cikti": 0,
+   "istek": 0,
+   "gorev": {},
+   "yedek": 1,
+   "hata": 11,
+   "son_hata": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChgbJMr2W74APkdxVXc9k\"}",
+   "kredi_bitti": 1796383038.5783536,
+   "kredi_uyari": true,
+   "gemini_hata": 621
+  },
+  "2026-12-05": {
+   "usd": 0.0,
+   "girdi": 0,
+   "cikti": 0,
+   "istek": 0,
+   "gorev": {},
+   "yedek": 0,
+   "hata": 0
+  }
+ },
+ "guncellendi": "2026-12-05T16:01:58.937692+00:00",
+ "model": "claude-haiku-5-5",
+ "tavan_usd": 0.66
+}
