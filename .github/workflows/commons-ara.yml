@@ -1,31 +1,21 @@
-# Tek seferlik aday görsel araması (raporlar girişi): sonuç yz-durum dalına yazılır, siteye bir şey yazmaz.
+# Dosya kapakları için Commons aday araması (elle). Sonuç "commons-aday" dalına yazılır.
 name: commons-ara
 on:
   workflow_dispatch:
-    inputs:
-      kategoriler:
-        description: "Boşlukla ayrılmış Commons kategorileri (Category: olmadan) ya da arama:<sözcükler>"
-        required: false
-      onizle:
-        description: "'|' ile ayrılmış Commons dosya adları: küçük önizlemeleri yz-durum dalına iner"
-        required: false
-  push:
-    paths: [".github/workflows/commons-ara.yml", "toplayici/commons_ara.py"]
 permissions:
   contents: write
 jobs:
   ara:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: python toplayici/commons_ara.py ${{ inputs.kategoriler }}
-      - if: ${{ inputs.onizle != '' }}
-        env:
-          ONIZLE: ${{ inputs.onizle }}
-        run: python toplayici/commons_onizle.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pillow
+      - run: python toplayici/commons_ara.py cikti toplayici/commons_sorgu.json
       - run: |
-          git init -q d && cd d && git checkout -q -b yz-durum && cp ../commons.json . && git add commons.json
-          if [ -d ../onizleme ]; then cp -r ../onizleme . && git add onizleme; fi
-          git -c user.name=yz -c user.email=yz@users.noreply.github.com commit -qm "commons"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" yz-durum
+          cd cikti && git init -q -b commons-aday && git add -A
+          git -c user.name="zbs-gorsel" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Commons adayları"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:commons-aday
