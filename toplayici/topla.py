@@ -1695,8 +1695,9 @@ def main():
                 return 0, None
             gunluk_istek(durum, 1)
             return ekler.gemini_cagir(anahtar, ig_model, metin, zaman=90)
-        instagram.hazirla(KOK, durum, olay_veri.get("olaylar", []), {h["id"]: h for h in tut}, kaynaklar, SIMDI,
-                          gemini=ig_gemini, log=log)
+        if not instagram.DURAKLAT:
+            instagram.hazirla(KOK, durum, olay_veri.get("olaylar", []), {h["id"]: h for h in tut}, kaynaklar, SIMDI,
+                              gemini=ig_gemini, log=log)
     except Exception as e:
         log(f"Instagram hatası: {e}")
     try:

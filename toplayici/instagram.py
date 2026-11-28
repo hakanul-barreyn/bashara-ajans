@@ -50,8 +50,9 @@ IG_SIMDI = os.environ.get("IG_SIMDI", "").lower() == "true"
 # Onaylanan gönderi saat aralığını beklemeden bir sonraki çalıştırmada çıkar (günlük sınır geçerli).
 ONAY_MODU = True
 IG_OGE = os.environ.get("IG_OGE", "").strip()
-# Gönderimi tamamen durdurmak için True yap (kartlar yine hazırlanır).
-DURAKLAT = False
+# Gönderimi tamamen durdurmak için True yap. Duraklatılınca Meta'ya hiç istek gitmez, yeni kart da hazırlanmaz.
+# 29 Kasım 2026: Meta hesaba "kurallara uymayan otomasyon" gerekçesiyle kısıtlama getirdi; itiraz sonuçlanana kadar duraklatıldı.
+DURAKLAT = True
 IG_ARA = 150                      # dakika
 IG_REELS_HER = int(os.environ.get("IG_REELS_HER") or 2)   # her kaçıncı gönderi Reels videosu olarak gitsin (0: hiç)
 SURUM = "v23.0"
