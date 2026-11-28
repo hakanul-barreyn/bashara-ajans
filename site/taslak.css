@@ -194,3 +194,28 @@
   .tk-tarihce .tk-resim{aspect-ratio:16/10}
   .tk-hekim-sayi b{font-size:3.6rem}
 }
+
+/* üst kısım: üç kuşak ikiye iner. Konu menüsü ve "son haberler" şeridi aynı koyu kuşakta yan yana durur. */
+header.ust{display:grid;grid-template-columns:auto minmax(0,1fr);background:#faf8f4}
+header.ust .ust-ic{grid-column:1 / -1;width:100%}
+header.ust .ust-bolgeler-kus{grid-column:1;grid-row:2;background:#141816;padding-left:max(0px,calc((100vw - 1240px) / 2))}
+header.ust .ust-bolgeler{max-width:none;margin:0;padding-right:18px}
+header.ust .ust-bolgeler button{padding:11px 0}
+header.ust #serit{grid-column:2;grid-row:2;background:#141816;border:0;min-height:44px;color:#e9ecea;padding-right:max(0px,calc((100vw - 1240px) / 2))}
+header.ust #serit .serit-etiket{background:transparent;color:#ff7a84;padding:0 12px 0 18px;border-left:1px solid #2c3330;font:600 .74rem "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:.02em;text-transform:none}
+header.ust #serit .serit-etiket .nabiz{background:#ff7a84}
+header.ust #serit .serit-ic{min-height:44px}
+header.ust #serit .serit-oge{color:#e9ecea;padding:4px 14px;font-size:.86rem}
+header.ust #serit .serit-kim{border-right-color:#2c3330;max-width:130px}
+header.ust #serit .serit-kim time{color:#8f9893}
+header.ust #serit .serit-cumle{-webkit-line-clamp:1}
+header.ust #serit .serit-dugmeler{border-left-color:#2c3330}
+header.ust #serit .serit-dugmeler button{background:transparent;color:#c9cfcc;border-color:#3a413e}
+header.ust #serit .serit-dugmeler button:hover{background:#fff;color:#141816}
+header.ust #serit .serit-sira{color:#8f9893}
+@media (max-width:1100px){header.ust #serit .serit-sira{display:none}}
+@media (max-width:700px){header.ust #serit{grid-column:1 / -1;padding-right:0}header.ust #serit .serit-etiket{border-left:0}}
+header.ust .ust-bolgeler{gap:18px}
+header.ust #serit .serit-kim{max-width:120px;justify-content:center}
+header.ust #serit .serit-kim time,header.ust #serit .serit-sira{display:none}
+@media (max-width:700px){header.ust #serit .serit-kim{display:none}header.ust #serit .serit-etiket{padding-left:16px}}
