@@ -1,8 +1,29 @@
 {
- "gazze-ateskesi-sari-hat": ["Gaza Strip 2025", "Gaza City 2025", "Gaza ruins 2024", "Khan Yunis 2025", "Gaza destruction buildings", "Deir al-Balah 2025", "Gaza aerial 2025"],
- "bati-seria-yerlesimci": ["Israeli settlement West Bank 2025", "settlement outpost West Bank", "Masafer Yatta", "Jordan Valley West Bank 2024", "Huwara", "West Bank village 2025", "separation wall West Bank 2024"],
- "guney-lubnanin-isgali": ["Nabatieh 2024", "South Lebanon 2024", "South Lebanon 2025", "Khiam 2025", "Tyre Lebanon 2024", "Bint Jbeil", "Dahieh 2024"],
- "suudi-yemen-savasi": ["Sanaa 2024", "Sanaa 2025", "Hodeidah", "Yemen 2024", "Sanaa old city", "Aden 2024"],
- "israilde-secim-sonrasi": ["Knesset 2025", "Knesset 2024", "Knesset building", "Knesset plenum 2025", "Israeli election ballot"],
- "iran-abd-savasi": ["Tehran 2025", "Tehran 2024", "Tehran skyline", "Isfahan 2025", "Tehran Milad tower 2024"]
+ "guney-lubnanin-isgali": [
+  "Nabatieh destruction",
+  "Israeli airstrike Lebanon 2024 building",
+  "south Lebanon village destroyed",
+  "Khiam Lebanon",
+  "Bint Jbeil",
+  "Tyre Lebanon airstrike",
+  "Marjayoun",
+  "Nabatieh"
+ ],
+ "suudi-yemen-savasi": [
+  "Sanaa old city",
+  "Sana'a skyline",
+  "Sanaa street",
+  "Hodeidah port",
+  "Yemen war damage Sanaa",
+  "Old City of Sana'a",
+  "Sanaa houses"
+ ],
+ "iran-abd-savasi": [
+  "Tehran skyline",
+  "Tehran Azadi Tower",
+  "Tehran city view 2025",
+  "Tehran Milad Tower",
+  "Tehran Enghelab Square",
+  "Tehran street 2024"
+ ]
 }

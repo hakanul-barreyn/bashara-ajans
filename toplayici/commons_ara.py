@@ -30,13 +30,13 @@ for dosya, sorgular in SORGU.items():
             tarih = g("DateTimeOriginal") or g("DateTime"); yil = re.search(r"(20\d\d)", tarih)
             yazar, lis, kred, acik = g("Artist"), g("LicenseShortName"), g("Credit"), g("ImageDescription")[:300]
             neden = []
-            if not yil or int(yil.group(1)) < 2023: neden.append("eski")
+            if not yil or int(yil.group(1)) < int(os.environ.get("EN_ESKI", "2023")): neden.append("eski")
             if not LISANS.search(lis or ""): neden.append("lisans")
             if YASAK.search(" ".join([yazar, kred, acik, t])): neden.append("kaynak")
             if ii.get("width", 0) < 1200 or ii.get("width", 0) < ii.get("height", 1) * 1.15: neden.append("boyut")
             if neden: continue
             L.append({"t": t, "tarih": tarih[:10], "yazar": yazar[:80], "lisans": lis, "kredi": kred[:80], "aciklama": acik, "thumb": ii.get("thumburl"), "w": ii.get("width"), "h": ii.get("height")})
-    L.sort(key=lambda x: x["tarih"], reverse=True); L = L[:24]
+    L = L[:24]   # arama alaka sırası korunur
     sonuc[dosya] = L
     # pafta: 4 sütun, numaralı
     W, H = 360, 220; sut = 4; sat = max(1, (len(L) + sut - 1) // sut)

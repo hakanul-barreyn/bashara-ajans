@@ -15,6 +15,8 @@ jobs:
           python-version: "3.12"
       - run: pip install -q pillow
       - run: python toplayici/commons_ara.py cikti toplayici/commons_sorgu.json
+        env:
+          EN_ESKI: "2021"
       - run: |
           cd cikti && git init -q -b commons-aday && git add -A
           git -c user.name="zbs-gorsel" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Commons adayları"
