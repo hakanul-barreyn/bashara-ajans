@@ -107,6 +107,10 @@ import re as _re
 import urllib.parse as _up
 
 
+# WAFA'nın Commons'a izinle yüklediği güncel kareler öne alınır (yine görsel denetiminden geçer)
+WAFA = _re.compile(r"\bWafa\b|Palestinian News (?:&|and) Info(?:rmation)? Agency|WikiPalestine|وفا", _re.I)
+
+
 def _commons(params):
     q = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1400, **params}
     istek = urllib.request.Request(COMMONS + "?" + _up.urlencode(q), headers={"User-Agent": UA})
@@ -128,7 +132,8 @@ def _commons(params):
         # sıralama puanı: topluluğun "kaliteli / öne çıkan" dediği, 2023 sonrası çekilmiş, yatay fotoğraflar önce
         puan = (3 if _re.search(r"Quality images|Featured pictures|Valued images", kat) else 0) \
             + (2 if yil and int(yil.group(0)) >= 2023 else 1 if yil and int(yil.group(0)) >= 2015 else 0) \
-            + (1 if w / h >= 1.3 else -2 if w / h < 1 else 0)
+            + (1 if w / h >= 1.3 else -2 if w / h < 1 else 0) \
+            + (2 if WAFA.search(sanatci + " " + _html.unescape((md.get("Credit") or {}).get("value", "")) + " " + _html.unescape((md.get("Attribution") or {}).get("value", ""))) else 0)
         c = {"url": ii.get("thumburl") or ii.get("url"), "sayfa": ii.get("descriptionurl"), "atif": f"{sanatci} · {lis} · Wikimedia Commons",
              "puan": puan, "yil": int(yil.group(0)) if yil else None}
         if _israil_resmi(c, kat + " " + _html.unescape((md.get("Credit") or {}).get("value", ""))):
@@ -177,6 +182,7 @@ def openverse_ara(sorgular, en_cok=12):
     return a
 
 
+YEDEK_ARA = ['"Palestinian News & Information Agency" Gaza']
 YEDEK = ["Gaza City", "Gaza Strip", "Khan Yunis", "Rafah", "Deir al-Balah", "Jabalia", "Gaza beach", "Gaza port", "Nablus", "Jerusalem Old City"]
 
 
@@ -210,6 +216,11 @@ def commons_ara(konum, yer_ad, sorgular=None):
         except Exception:
             pass
     if len(a) < 6:
+        for q in YEDEK_ARA:
+            try:
+                ekle(_commons({"generator": "search", "gsrsearch": "filetype:bitmap " + q, "gsrnamespace": 6, "gsrlimit": 15}))
+            except Exception:
+                pass
         for q in ([yer_ad] if yer_ad else []) + YEDEK[:4]:
             try:
                 ekle(_commons({"generator": "categorymembers", "gcmtitle": "Category:" + q, "gcmtype": "file", "gcmlimit": 20}))

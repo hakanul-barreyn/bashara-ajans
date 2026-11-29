@@ -25,7 +25,9 @@ UA = GD.UA
 GAZZE_BBOX = [34.20, 31.21, 34.58, 31.60]   # batı, güney, doğu, kuzey (WGS84)
 
 FOTO_SORGU = ["Gaza destruction 2024", "Gaza Strip destroyed buildings", "Gaza City destruction", "Khan Yunis destruction",
-              "Rafah destruction", "Jabalia destruction", "Beit Hanoun destruction", "Gaza rubble 2025", "Gaza ruins"]
+              "Rafah destruction", "Jabalia destruction", "Beit Hanoun destruction", "Gaza rubble 2025", "Gaza ruins",
+              # WAFA (Filistin Haber Ajansı) izinli yüklemeleri, CC BY-SA; künyede "Palestinian News & Information Agency (Wafa)"
+              '"Palestinian News & Information Agency" Gaza', '"Palestinian News & Information Agency" Gaza 2025', "WikiPalestine Gaza"]
 FOTO_KATEGORI = ["Destruction in the Gaza Strip", "Damage in the Gaza Strip during the Gaza war", "Gaza war (2023–present)"]
 # İsrail ordusu, hükümet basın ofisi ve silahlı grupların resmî görselleri alınmaz
 YASAK_KAYNAK = re.compile(r"\bIDF\b|Israel Defense Forces|IDF Spokesperson|צה\"?ל|דובר|Government Press Office|\bGPO\b|Kobi Gideon|"
