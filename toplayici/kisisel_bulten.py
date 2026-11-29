@@ -343,48 +343,58 @@ def _tg(token, sohbet, metin):
         return False, f"{getattr(e, 'code', type(e).__name__)} {aciklama}".strip()
 
 
+def sistem_notlari(simdi, saat=13):
+    """Toplayıcının biriktirdiği sistem uyarıları (data/durum.json → _bildirim): son `saat` saatte yazılanlar.
+    Uyarılar artık ayrı mesaj olarak gitmez; sabah ve akşam brifinginin sonuna eklenir."""
+    d = _oku(os.path.join(KOK, "data", "durum.json"), {})
+    sinir = (simdi - dt.timedelta(hours=saat)).isoformat()
+    gor, L = set(), []
+    for b in d.get("_bildirim", []):
+        if b.get("t", "") >= sinir and b.get("metin") not in gor:
+            gor.add(b.get("metin")); L.append(b["metin"])
+    return L[-8:]
+
+
 def telegram_iletileri(gunun, yok, dsy, simdi, anl=()):
-    """Her madde ayrı ileti (Telegram'ın 4096 karakter sınırı); en başta kısa bir içindekiler."""
+    """Bütün brifing tek ileti (Telegram sınırı 4096): her maddede başlık, kısa özet, bir tweet taslağı ve kaynak.
+    Sığmayan maddeler sonda yalnızca başlıkla listelenir. Sistem uyarıları en sona eklenir."""
     E = lambda t: html.escape(str(t or ""), quote=False)
-    bas = [f"<b>{E(_ad(simdi))} · {E(_gun(simdi))}</b>"]
-    for ad, liste in (("Günün olayları", gunun), ("Türkçe yayınlarda yok", yok), ("Dosyalar", dsy), ("Arka plan: burada aslında ne oluyor?", anl)):
-        if liste:
-            bas.append(f"\n<b>{ad}</b>")
-            bas += [f"• {E(m['baslik'])}" for m in liste]
-    bas.append("\n<i>Taslağa dokununca kopyalanır; “X’te aç” taslağı X’e doldurur. Atmadan önce kaynaktan doğrula.</i>")
-    iletiler = ["\n".join(bas)]
-    etiket = {"gunun": "GÜNÜN OLAYI", "yok": "TÜRKÇE YAYINLARDA YOK", "dosya": "DOSYA", "analiz": "ARKA PLAN · ANALİZ"}
-    for m in list(gunun) + list(yok) + list(dsy) + list(anl):
-        p = [f"<b>{etiket[m['tur']]}</b>" + (f" · {m['yeniden']} gün sonra yeniden gündemde" if m.get("yeniden") else ""),
-             f"<b>{E(m['baslik'])}</b>", E(m.get("ozet") or m.get("not") or "")]
-        if m.get("fark"):
-            p.append(f"<i>Kim nasıl yazdı:</i> {E(m['fark'])}")
-        for t, metin in (m.get("tweetler") or {}).items():
-            kay = m.get("kaynak")
-            p.append(f"\n<b>{TON.get(t, t)}</b> · {len(metin)} karakter\n<code>{E(metin)}</code>\n<a href=\"{html.escape(_x(metin))}\">X’te aç →</a>"
-                     + (f" · <a href=\"{html.escape(_x(metin, kay['url']))}\">kaynakla aç ({E(kay['yayin'])}) →</a>" if kay else ""))
-        if m.get("kaynak"):
-            p.append(f"\n<b>Kaynak</b> (tweete ekle): {E(m['kaynak']['yayin'])} {E(m['kaynak']['url'])}")
-        if m.get("post"):
-            p.append(f"\n<b>Post (Instagram / Facebook / LinkedIn)</b> · {len(m['post'])} karakter\n<code>{E(m['post'])}</code>")
-        if m.get("flood"):
-            p.append("\n<b>Flood</b>")
-            for i, x in enumerate(m["flood"], 1):
-                p.append(f"{i}/{len(m['flood'])} <code>{E(x)}</code>")
-        bag = [h for h in m.get("yayinlar", []) if h.get("url") and (h.get("ulke") != "Türkiye" or h.get("dusunce"))][:5]
+    SINIR = 3950
+    import re
+    gorunen = lambda x: len(html.unescape(re.sub(r"<[^>]+>", "", x)))   # Telegram sınırı etiketler ayıklandıktan sonraki metne uygulanır
+    etiket = {"gunun": "", "yok": "Türkçede yok · ", "dosya": "Dosya · ", "analiz": "Arka plan · "}
+    bas = f"<b>{E(_ad(simdi))} · {E(_gun(simdi))}</b>\n<i>Taslağa dokununca kopyalanır. Atmadan önce kaynaktan doğrula.</i>"
+    govde, artan = [], []
+    maddeler = (list(gunun) + list(yok) + list(dsy) + list(anl))[:9]
+    for n, m in enumerate(maddeler, 1):
+        p = [f"\n<b>{n}. {etiket.get(m['tur'], '')}{E(m['baslik'])}</b>"]
+        oz = (m.get("ozet") or m.get("not") or "").strip()
+        if oz:
+            p.append(E(oz if len(oz) <= 240 else oz[:237].rsplit(" ", 1)[0] + "…"))
+        tw = next(iter((m.get("tweetler") or {}).values()), None)
+        kay = m.get("kaynak")
+        if tw:
+            p.append(f"<code>{E(tw)}</code>")
+        bag = [f'<a href="{html.escape(_x(tw))}">X’te aç</a>'] if tw else []
+        if kay and kay.get("url"):
+            bag.append(f'<a href="{html.escape(kay["url"])}">{E(kay.get("yayin") or "kaynak")}</a>')
         if bag:
-            p.append("\n<b>Orijinal haberler</b> (tweette ilk yanıta, postta ilk yoruma koy):\n" + "\n".join(f'• <a href="{html.escape(h["url"])}">{E(h["yayin"])}</a>: {E((h.get("baslik") or "")[:90])}' for h in bag))
-        # Telegram sınırı 4096: madde uzunsa (post + bağlantılar) parçalara böl; HTML etiketi asla ortadan kesilmesin
-        parca = ""
-        for x in (x for x in p if x):
-            x = x[:3800]
-            if parca and len(parca) + len(x) + 1 > 3900:
-                iletiler.append(parca)
-                parca = ""
-            parca = (parca + "\n" + x) if parca else x
-        if parca:
-            iletiler.append(parca)
-    return iletiler
+            p.append(" · ".join(bag))
+        parca = "\n".join(p)
+        if gorunen(bas) + sum(gorunen(x) for x in govde) + gorunen(parca) + 400 > SINIR:
+            artan.append(m)
+            continue
+        govde.append(parca)
+    metin = bas + "".join(govde)
+    if artan:
+        metin += "\n\n<b>Sığmayanlar</b>\n" + "\n".join(f"• {E(m['baslik'][:90])}" for m in artan)
+    notlar = sistem_notlari(simdi - dt.timedelta(hours=3))
+    if notlar:
+        ek = "\n\n<b>Sistem</b>\n" + "\n".join(f"• {E(x[:220])}" for x in notlar)
+        if gorunen(metin) + gorunen(ek) <= 4000:
+            metin += ek
+    metin += "\n\n<i>Doğrulama önerileri için /oneriler yaz.</i>"
+    return [metin]
 
 
 def telegram_gonder(iletiler):

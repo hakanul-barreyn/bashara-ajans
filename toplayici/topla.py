@@ -1031,12 +1031,18 @@ def oku(yol, varsayilan):
         return varsayilan
 
 
+def not_ekle(durum, metin):
+    """Yöneticiye gidecek uyarıyı ayrı Telegram mesajı yerine biriktirir; sabah ve akşam brifinginin sonuna eklenir
+    (kisisel_bulten.sistem_notlari). İki günden eski notlar silinir."""
+    L = durum.setdefault("_bildirim", [])
+    L.append({"t": SIMDI.isoformat(), "metin": str(metin)[:600]})
+    sinir = (SIMDI - dt.timedelta(days=2)).isoformat()
+    durum["_bildirim"] = [b for b in L if b.get("t", "") >= sinir][-30:]
+
+
 def cevirisiz_bildir(durum, olaylar, hidx, kaynaklar, log=print):
     """Önemli (en az üç yayının yazdığı) bir olayın haberi 2 saattir çevrilemediyse yöneticiye Telegram'dan haber verir; olay başına bir kez.
     Sitede çevrilmemiş haber 2 saat akışa girmez, sonra "çevrilmedi" etiketiyle görünür (site/uygulama.js)."""
-    tok, yon = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_YONETICI")
-    if not (tok and yon):
-        return
     km = {k["id"]: k for k in kaynaklar}
     gitti = durum.setdefault("_cevirisiz_bildirim", {})
     sinir = (SIMDI - dt.timedelta(hours=2)).isoformat()
@@ -1052,10 +1058,7 @@ def cevirisiz_bildir(durum, olaylar, hidx, kaynaklar, log=print):
         if not bek:
             continue
         satir = "\n".join(f"• {(km.get(h.get('kaynak')) or {}).get('ad', '?')}: {h.get('baslik_orj', '')[:140]}" for h in bek[:5])
-        metin = f"Alboroto: önemli bir olayda {len(bek)} haber 2 saattir çevrilemedi.\nOlay: {o.get('baslik') or ''}\n{satir}"
-        istek = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage",
-                                       data=json.dumps({"chat_id": yon, "text": metin[:3900]}).encode(), headers={"Content-Type": "application/json"})
-        urllib.request.urlopen(istek, timeout=20).read()
+        not_ekle(durum, f"Önemli bir olayda {len(bek)} haber 2 saattir çevrilemedi: {o.get('baslik') or ''}")
         gitti[o["id"]] = SIMDI.isoformat()
         log(f"Çevrilmemiş haber bildirimi: {o.get('baslik')}")
         break   # çalıştırma başına en çok bir bildirim
@@ -1065,21 +1068,16 @@ def cevirisiz_bildir(durum, olaylar, hidx, kaynaklar, log=print):
         gitti.pop(k)
 
 
-def yz_kapanis(log=print):
+def yz_kapanis(durum, log=print):
     """Ara katman defterini yazar; Claude anahtarı reddedilmeye başladıysa yöneticiye günde bir Telegram uyarısı yollar."""
     try:
         g = yz._oku()
         if g.get("usd") or g.get("istek"):
             log(f"Yapay zekâ: bugün {g['istek']} Claude isteği, {g['usd']:.3f} $ (tavan {yz.GUNLUK_USD} $), {g.get('yedek', 0)} kez Gemini'ye düştü")
         if g.get("anahtar_hata") and not g.get("uyari_gitti"):
-            tok, yon = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_YONETICI")
-            if tok and yon:
-                metin = (f"Alboroto: Claude API anahtarı reddedildi (HTTP {g['anahtar_hata']}). İş şimdilik Gemini'ye düşüyor. "
-                         "Anahtarın süresi dolmuş olabilir; console.anthropic.com'dan yenisini alıp GitHub Secrets'ta ANTHROPIC_API_KEY'i güncelleyin.")
-                istek = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage",
-                                               data=json.dumps({"chat_id": yon, "text": metin}).encode(), headers={"Content-Type": "application/json"})
-                urllib.request.urlopen(istek, timeout=20).read()
-                g["uyari_gitti"] = True
+            not_ekle(durum, f"Claude API anahtarı reddedildi (HTTP {g['anahtar_hata']}); iş Gemini'ye düşüyor. "
+                            "console.anthropic.com'dan yeni anahtar alıp GitHub Secrets'ta ANTHROPIC_API_KEY'i güncelle.")
+            g["uyari_gitti"] = True
             log(f"UYARI: Claude anahtarı reddedildi ({g['anahtar_hata']})")
         yz.kaydet()
     except Exception as e:   # noqa: BLE001
@@ -1705,7 +1703,9 @@ def main():
     except Exception as e:
         log(f"Çevrilmemiş haber bildirimi hatası: {e}")
     durum["_son_calisma"] = SIMDI.isoformat()
-    yz_kapanis(log)
+    for x in getattr(instagram, "NOTLAR", []):
+        not_ekle(durum, "Instagram: " + x)
+    yz_kapanis(durum, log)
     yaz(DURUM, durum)
     log(f"{len(tut)} haber kaydedildi; süre {int(time.time() - BASLANGIC)} sn")
 

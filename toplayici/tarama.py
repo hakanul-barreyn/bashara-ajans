@@ -345,6 +345,12 @@ def ilerleme(durum, kaynaklar, simdi):
 
 
 def bildir(metin):
+    """Eskiden yöneticiye Telegram mesajı atardı; günde yalnızca iki brifing gitsin diye artık yalnızca log'a yazar."""
+    print(metin)
+    return
+
+
+def _eski_bildir(metin):
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     m = re.search(r"\d{6,12}:[A-Za-z0-9_-]{30,}", token)
     yonetici = re.sub(r"\D", "", os.environ.get("TELEGRAM_YONETICI", ""))

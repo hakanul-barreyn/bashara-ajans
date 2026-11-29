@@ -203,11 +203,10 @@
     var bas = sira.filter(function (o) { return grupSay(o) >= 3; }).slice(0, 3);
     // iki ülkeli olaylar ancak takipteki bir dosyaya bağlıysa boşluğu doldurur
     if (bas.length < 3) bas = bas.concat(sira.filter(function (o) { return bas.indexOf(o) < 0 && grupSay(o) === 2 && o._d; }).slice(0, 3 - bas.length));
-    // yedek fotoğraf sırayla dağıtılır: ilk olay önce alır, aynı dosya fotoğrafı ikinci kez kullanılmaz
     // dosya fotoğrafı yalnızca olayın metni de dosyanın bölgesini anıyorsa kullanılır (ör. Batum'daki bir maça Gazze yıkımı konmaz)
     bas.forEach(function (o) {
       var k = o._d && FOTO[o._d.id], b = bolgeBul(o.baslik + " " + (o.not || "")), db = o._d && (EN ? o._d.bolge_en || o._d.bolge : o._d.bolge);
-      if (k && b && db && b === db && !KULLANILAN[k.dosya]) { KULLANILAN[k.dosya] = 1; o._yedek = k; }
+      if (k && b && db && b === db) o._yedek = k;   // aynı konudaki olaylar aynı dosya fotoğrafını paylaşabilir
     });
     bas.forEach(function (o, i) {
       var s = el("article", "tk-olay" + (i ? "" : " ilk"));

@@ -745,11 +745,11 @@ def _hatirlat(kay, simdi, log):
         pass
 
 
+NOTLAR = []   # yöneticiye notlar: ayrı mesaj gitmez, topla.py bunları brifinge eklenecek uyarılara taşır
+
+
 def _yoneticiye(metin):
-    tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    yon = re.sub(r"\D", "", os.environ.get("TELEGRAM_YONETICI", ""))
-    if tok and yon:
-        dogrulama._api(tok, "sendMessage", {"chat_id": yon, "text": metin[:3900]})
+    NOTLAR.append(metin[:500])
 
 
 ENGEL_IPUCU = {"5258005": "Meta bu jetonun API erişimini engellemiş (\"API access blocked\"). Kullanıcı adı değişikliği ya da güvenlik "

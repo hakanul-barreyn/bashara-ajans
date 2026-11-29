@@ -210,7 +210,8 @@ def _komut(metin, kim, kok, veri, haberler, kaynaklar, simdi, site):
         return ("Doğrulama komutları:\n/yanlis &lt;haber&gt; &lt;kanıt bağlantısı&gt; &lt;açıklama&gt;\n/celiskili &lt;haber&gt; &lt;açıklama&gt;\n"
                 "/dogrulanmamis &lt;haber&gt; &lt;açıklama&gt;\n/kaldir &lt;haber&gt;\n/liste\n"
                 "&lt;haber&gt;: sitedeki haber bağlantısı ya da 12 haneli kimlik.\n\n"
-                "/brifing: X hesabın için gündem ve tweet taslakları şimdi gelsin\n\n"
+                "/brifing: X hesabın için gündem ve tweet taslakları şimdi gelsin\n"
+                "/oneriler: bekleyen çelişki ve doğrulanmamış iddia önerileri gelsin\n\n"
                 "Kişi fotoğrafları (Gündem görselleri için):\n/foto Ad, diğer yazılış = &lt;Commons dosya bağlantısı&gt;\n"
                 "/fotolar: listeyi göster\n/fotosil Ad: o kişinin bütün fotoğraflarını sil (ya da /fotosil Ad 2: yalnızca ikincisini)")
     if komut in ("/brifing", "/bulten", "/bülten"):
@@ -313,21 +314,24 @@ def calistir(kok, durum, olaylar, haberler, kaynaklar_liste, simdi, log=print):
                 if msg.get("message_id"):
                     _api(token, "editMessageReplyMarkup", {"chat_id": msg["chat"]["id"], "message_id": msg["message_id"],
                                                            "reply_markup": {"inline_keyboard": []}})
-                    _api(token, "sendMessage", {"chat_id": yonetici, "text": sonuc, "reply_to_message_id": msg["message_id"]})
             elif "message" in u:
                 mm = u["message"]
                 if str(mm.get("chat", {}).get("id")) != yonetici or str(mm.get("from", {}).get("id")) != yonetici:
                     continue
                 metin = mm.get("text") or ""
+                if metin.split("@")[0].strip().lower() in ("/oneriler", "/öneriler"):
+                    # doğrulama önerileri artık kendiliğinden gelmez; yalnızca istenince bu çalıştırmada gönderilir
+                    kay["oneri_iste"] = True
+                    continue
                 if metin.startswith("/"):
                     yanit = _komut(metin, yonetici, kok, veri, haberler, kaynaklar, simdi, site)
                     degisti = True
                     _api(token, "sendMessage", {"chat_id": yonetici, "text": yanit, "parse_mode": "HTML",
                                                 "link_preview_options": {"is_disabled": True}})
-        # 2) Yeni çelişki önerileri
-        gonderilen = 0
+        # 2) Yeni çelişki önerileri: yalnızca yönetici /oneriler yazdıysa (günde iki brifing dışında kendiliğinden mesaj gitmez)
+        gonderilen, izin = 0, kay.pop("oneri_iste", False)
         for o, c, tur in [(o, o.get("celiski"), "celiskili") for o in olaylar] + [(o, o.get("dogrulanmamis"), "dogrulanmamis") for o in olaylar]:
-            if not c or gonderilen >= ONERI_SINIRI:
+            if not izin or not c or gonderilen >= ONERI_SINIRI:
                 continue
             sid = hashlib.sha1((tur + ",".join(sorted(c["ids"]))).encode()).hexdigest()[:10]
             if sid in kay["oneriler"]:
@@ -349,6 +353,8 @@ def calistir(kok, durum, olaylar, haberler, kaynaklar_liste, simdi, log=print):
             gonderilen += 1
         if gonderilen:
             log(f"Doğrulama: {gonderilen} çelişki önerisi yöneticiye gönderildi")
+        elif izin:
+            _api(token, "sendMessage", {"chat_id": yonetici, "text": "Şu an bekleyen yeni öneri yok."})
     # Bir haftadan eski önerileri at
     sinir = (simdi - dt.timedelta(days=7)).isoformat()
     kay["oneriler"] = {i: v for i, v in kay["oneriler"].items() if v.get("t", "") >= sinir}
