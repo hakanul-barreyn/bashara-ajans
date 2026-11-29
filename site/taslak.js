@@ -199,13 +199,21 @@
     });
     var sira = OL.filter(function (o) { return o._konu; }).sort(function (a, b) { return b._p - a._p; });
     var kap = $("tkOlaylar"); kap.textContent = "";
-    var bas = sira.filter(function (o) { return (o.basliklar || []).filter(function (x) { return onde(x.k); }).length >= 2; }).slice(0, 3);
+    var grupSay = function (o) { var g = {}; (o.basliklar || []).forEach(function (x) { if (onde(x.k)) g[grupOf(K[x.k]).id] = 1; }); return Object.keys(g).length; };
+    var bas = sira.filter(function (o) { return grupSay(o) >= 3; }).slice(0, 3);
+    // iki ülkeli olaylar ancak takipteki bir dosyaya bağlıysa boşluğu doldurur
+    if (bas.length < 3) bas = bas.concat(sira.filter(function (o) { return bas.indexOf(o) < 0 && grupSay(o) === 2 && o._d; }).slice(0, 3 - bas.length));
     // yedek fotoğraf sırayla dağıtılır: ilk olay önce alır, aynı dosya fotoğrafı ikinci kez kullanılmaz
-    bas.forEach(function (o) { var k = o._d && FOTO[o._d.id]; if (k && !KULLANILAN[k.dosya]) { KULLANILAN[k.dosya] = 1; o._yedek = k; } });
+    // dosya fotoğrafı yalnızca olayın metni de dosyanın bölgesini anıyorsa kullanılır (ör. Batum'daki bir maça Gazze yıkımı konmaz)
+    bas.forEach(function (o) {
+      var k = o._d && FOTO[o._d.id], b = bolgeBul(o.baslik + " " + (o.not || "")), db = o._d && (EN ? o._d.bolge_en || o._d.bolge : o._d.bolge);
+      if (k && b && db && b === db && !KULLANILAN[k.dosya]) { KULLANILAN[k.dosya] = 1; o._yedek = k; }
+    });
     bas.forEach(function (o, i) {
       var s = el("article", "tk-olay" + (i ? "" : " ilk"));
-      var sol = el("div", "tk-olay-sol");
-      sol.appendChild(olayResmi(o, i ? 640 : 900));
+      // üstte fotoğraf ve metin yan yana; başlık kartları altta, tam genişlikte (sütunlar arasında boşluk kalmasın)
+      var ust = el("div", "tk-olay-ust"), sol = el("div", "tk-olay-sol");
+      ust.append(olayResmi(o, i ? 640 : 900), sol);
       sol.appendChild(etiketOf(o));
       var h = el("h3"), a = el("a", null, obas(o)); a.href = o.sayfa || "#"; h.appendChild(a); sol.appendChild(h);
       var not = EN ? o.not_en : o.not; if (not && !i) sol.appendChild(el("p", "tk-not", not));
@@ -218,12 +226,12 @@
       sag.appendChild(el("span", "tk-kucuk-baslik", t("Kim nasıl yazdı", "Who wrote what")));
       var iz = el("div", "tk-bk-izgara");
       (o.basliklar || []).forEach(function (x) {
-        if (!onde(x.k) || n >= 6) return; var gid = grupOf(K[x.k]).id; if (gor[gid]) return; gor[gid] = 1; n++;
+        if (!onde(x.k) || n >= 4) return; var gid = grupOf(K[x.k]).id; if (gor[gid]) return; gor[gid] = 1; n++;
         iz.appendChild(baslikKart(x));
       });
       sag.appendChild(iz);
       var tum = el("a", "tk-ok", t("Bütün başlıklar ve karşılaştırma →", "All headlines and comparison →")); tum.href = o.sayfa || "#"; sag.appendChild(tum);
-      s.append(sol, sag); kap.appendChild(s);
+      iz.style.setProperty("--n", Math.max(n, 2)); s.append(ust, sag); kap.appendChild(s);
     });
     // diğer olaylar: kısa liste
     var dl = $("tkDiger"); dl.textContent = "";
