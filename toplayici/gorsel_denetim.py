@@ -133,7 +133,7 @@ def _commons(params):
         puan = (3 if _re.search(r"Quality images|Featured pictures|Valued images", kat) else 0) \
             + (2 if yil and int(yil.group(0)) >= 2023 else 1 if yil and int(yil.group(0)) >= 2015 else 0) \
             + (1 if w / h >= 1.3 else -2 if w / h < 1 else 0) \
-            + (2 if WAFA.search(sanatci + " " + _html.unescape((md.get("Credit") or {}).get("value", "")) + " " + _html.unescape((md.get("Attribution") or {}).get("value", ""))) else 0)
+            + (2 if yil and int(yil.group(0)) >= 2024 and WAFA.search(sanatci + " " + _html.unescape((md.get("Credit") or {}).get("value", "")) + " " + _html.unescape((md.get("Attribution") or {}).get("value", ""))) else 0)
         c = {"url": ii.get("thumburl") or ii.get("url"), "sayfa": ii.get("descriptionurl"), "atif": f"{sanatci} · {lis} · Wikimedia Commons",
              "puan": puan, "yil": int(yil.group(0)) if yil else None}
         if _israil_resmi(c, kat + " " + _html.unescape((md.get("Credit") or {}).get("value", ""))):
