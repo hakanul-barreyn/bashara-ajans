@@ -115,7 +115,7 @@
   }
   function dosyaAd(x) { return EN ? x.ad_en || x.ad : x.ad; }
   var FOTO = {};   // dosya kimliği → Commons fotoğrafı (data/gorsel/dosya-foto/kapak.json)
-  function kunye(k) { return String(k.yazar || "").replace(/(.+)\1/, "$1").trim() + (k.lisans ? " · " + k.lisans : "") + " · Wikimedia Commons"; }
+  function kunye(k) { return String(k.yazar || "").replace(/^(.+?)\s*\1$/, "$1").trim() + (k.lisans ? " · " + k.lisans : "") + " · Wikimedia Commons"; }
   // kendi sunucumuzdaki büyük fotoğraflar: yayında wsrv.nl ile küçültülür, olmazsa özgün dosya
   function yerel(im, yol, w, hata) {
     var ozgun = new URL(yol, location.href).href;

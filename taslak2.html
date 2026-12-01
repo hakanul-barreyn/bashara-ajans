@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https://zbshaber.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf8f4">
+<meta name="robots" content="noindex">
+<title>Alboroto · tasarım taslağı 2</title>
+<link rel="icon" href="site/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700;8..60,800&display=swap">
+<link rel="stylesheet" href="site/taslak2.css?v=1">
+<script src="site/dil.js?v=202611202300"></script>
+<script src="site/marka.js?v=202611150800"></script>
+</head>
+<body class="t2">
+
+<header class="t2-ust">
+  <div class="t2-ust-ic">
+    <button class="t2-dugme" id="t2Menu" type="button" aria-label="Menü" aria-expanded="false" aria-controls="t2MenuPanel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="t2-marka" href="taslak2.html"><img src="site/logo.svg" alt="" width="30" height="30"><span>Alboroto</span></a>
+    <span class="t2-bosluk"></span>
+    <a class="t2-dil" id="t2Dil" href="?lang=en">EN</a>
+    <a class="t2-dugme" href="arsiv.html" aria-label="Ara" data-tr-aria="Ara" data-en-aria="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    </a>
+  </div>
+  <nav class="t2-menu" id="t2MenuPanel" hidden>
+    <a href="olaylar.html" data-tr="Olaylar" data-en="Events">Olaylar</a>
+    <a href="analizler.html" data-tr="Analizler" data-en="Analysis">Analizler</a>
+    <a href="raporlar.html" data-tr="Raporlar" data-en="Reports">Raporlar</a>
+    <a href="tarihce.html" data-tr="Tarihçe" data-en="History">Tarihçe</a>
+    <a href="kaynaklar.html" data-tr="Kaynaklar" data-en="Sources">Kaynaklar</a>
+    <a href="hakkimizda.html" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
+  </nav>
+  <nav class="t2-bolgeler" id="t2Bolgeler" aria-label="Bölgeler"></nav>
+</header>
+
+<main class="t2-sayfa">
+  <div class="t2-ana">
+    <article class="t2-manset" id="t2Manset" aria-label="Manşet"></article>
+
+    <!-- süren dosyalar: canlı sayfa düzeni, ana sayfanın içinde -->
+    <section class="t2-dosyalar" id="dosyalar" aria-labelledby="t2DosBas">
+      <h2 class="t2-et" id="t2DosBas" data-tr="SÜREN DOSYALAR" data-en="ONGOING STORIES">SÜREN DOSYALAR</h2>
+      <nav class="t2-sekme" id="t2DosSekme" aria-label="Dosyalar"></nav>
+      <div class="t2-canli" id="t2Canli" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <aside class="t2-yan">
+    <section class="t2-son" aria-labelledby="t2SonBas">
+      <h2 class="t2-et kirmizi nabiz" id="t2SonBas" data-tr="GELİŞMELER" data-en="LATEST">GELİŞMELER</h2>
+      <ol class="t2-son-liste" id="t2Son"></ol>
+      <a class="t2-ok" href="index.html" data-tr="Tüm akış →" data-en="Full feed →">Tüm akış →</a>
+    </section>
+    <section class="t2-gundem" aria-labelledby="t2GunBas">
+      <h2 class="t2-et" id="t2GunBas" data-tr="GÜNDEM" data-en="TOP STORIES">GÜNDEM</h2>
+      <ol class="t2-gun-liste" id="t2Gundem"></ol>
+    </section>
+  </aside>
+</main>
+
+<footer class="t2-alt">
+  <p data-tr="Tasarım taslağı. Yayındaki ana sayfa değişmedi." data-en="Design draft. The live homepage is unchanged.">Tasarım taslağı. Yayındaki ana sayfa değişmedi.</p>
+</footer>
+
+<script src="site/hesap-ortak.js?v=202611200700"></script>
+<script src="site/taslak2.js?v=1"></script>
+</body>
+</html>
