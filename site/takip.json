@@ -1,0 +1,610 @@
+{
+ "dosyalar": [
+  {
+   "id": "lubnan-dahr-el-baydar",
+   "takip": true,
+   "bolge": "Lübnan",
+   "bolge_en": "Lebanon",
+   "ad": "Dahr el-Baydar kamyonu ve Lübnan'daki kriz",
+   "ad_en": "The Dahr al-Baidar truck and Lebanon's crisis",
+   "ozet": "5 Ekim'de Beyrut-Bekaa yolundaki Dahr el-Baydar kontrol noktasında yaklaşık yarım ton patlayıcı taşıyan bir kamyona el konuldu; Hizbullah yükün kendisine ait olduğunu ve İsrail'e karşı kullanılacağını açıkladı. Askeri yargı 13 kişi hakkında dava açtı. 1 Aralık'ta kabine davayı itiraz yolu kapalı bir özel mahkeme olan Adli Konsey'e sevk etti, Hizbullah'ın bakanları oturumdan çekildi. Hizbullah destekçileri Beyrut'ta yolları kapattı; havalimanı yolunda araç çarpan bir Lübnan askeri hayatını kaybetti, ordu sürücüyü tutukladı.",
+   "ozet_en": "On 5 October a truck carrying about half a tonne of explosives was seized at the Dahr al-Baidar checkpoint on the Beirut-Bekaa road; Hezbollah said the cargo was its own and meant for use against Israel. Military prosecutors charged 13 people. On 1 December the cabinet referred the case to the Judicial Council, a special court whose verdicts cannot be appealed, and Hezbollah's ministers walked out. Hezbollah supporters blocked roads across Beirut; a Lebanese soldier died after being struck by a vehicle on the airport road, and the army arrested the driver.",
+   "ozet_tarih": "2026-12-02T01:30:00+00:00",
+   "dallar": [
+    {
+     "id": "kamyon",
+     "ad": "Kamyon ve soruşturma",
+     "ad_en": "The truck and the investigation"
+    },
+    {
+     "id": "kabine",
+     "ad": "Kabine ve Adli Konsey",
+     "ad_en": "Cabinet and Judicial Council"
+    },
+    {
+     "id": "sokak",
+     "ad": "Protestolar ve yol kapatmalar",
+     "ad_en": "Protests and road blocks"
+    },
+    {
+     "id": "asker",
+     "ad": "Havalimanı yolunda ölen asker",
+     "ad_en": "Soldier killed on airport road"
+    },
+    {
+     "id": "tepki",
+     "ad": "Tepkiler",
+     "ad_en": "Reactions"
+    }
+   ],
+   "ara": "Bayd|Baid|Beyd|Beid|Bayad|Beyder|Dahr|Dahir|ضهر البيدر|Adli Konsey|Adalet Konsey|Adalet Divan|Yargı Konsey|Judicial Council|المجلس العدلي|Hizbullah destek|Hezbollah supporter|havalimanı yolu|havaalanı yolu|airport road|طريق المطار",
+   "dal_ara": [
+    [
+     "asker",
+     "asker|soldier|ezil|ezme|crush|جندي|دهس"
+    ],
+    [
+     "sokak",
+     "yol|road|protesto|eylem|gösteri|protest|طرق|احتجاج"
+    ],
+    [
+     "kabine",
+     "Konsey|Council|kabine|cabinet|Bakanlar Kurulu|المجلس|الحكومة"
+    ],
+    [
+     "tepki",
+     "."
+    ]
+   ],
+   "gelismeler": [
+    {
+     "id": "g1",
+     "t": "2026-10-05",
+     "dal": "kamyon",
+     "adim": "Kamyona el konuldu",
+     "adim_en": "Truck seized",
+     "b": "Dahr el-Baydar kontrol noktasında patlayıcı yüklü kamyona el konuldu",
+     "be": "Truck carrying explosives seized at the Dahr al-Baidar checkpoint",
+     "m": [
+      "Güvenlik güçleri, Beyrut'u Bekaa Vadisi'ne bağlayan yoldaki Dahr el-Baydar kontrol noktasında bir kamyonu durdurdu.",
+      "Kamyonda yaklaşık yarım ton patlayıcı bulundu. Bir yargı kaynağı AFP'ye 250 kilo TNT ve 250 kilo C4 olduğunu söyledi.",
+      "Kamyondaki iki kişi gözaltına alındı."
+     ],
+     "me": [
+      "Security forces stopped a truck at the Dahr al-Baidar checkpoint on the road linking Beirut to the Bekaa Valley.",
+      "The truck carried about half a tonne of explosives. A judicial source told AFP it was 250 kg of TNT and 250 kg of C4.",
+      "Two people on board were detained."
+     ],
+     "w": [
+      {
+       "ad": "UPI",
+       "u": "https://www.yahoo.com/news/world/articles/lebanon-cabinet-refers-hezbollah-explosives-203413117.html"
+      },
+      {
+       "ad": "The Jerusalem Post",
+       "u": "https://www.jpost.com/middle-east/article-911329"
+      },
+      {
+       "ad": "Al Jazeera Arabic",
+       "u": "https://www.aljazeera.net/politics/2026/12/1/%D8%B4%D8%A7%D8%AD%D9%86%D8%A9-%D9%85%D8%AA%D9%81%D8%AC%D8%B1%D8%A7%D8%AA-%D8%B6%D9%87%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%AF%D8%B1-%D9%83%D9%8A%D9%81-%D8%AA%D8%AD%D9%88%D9%84%D8%AA"
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "t": "2026-10-15",
+     "gun": "Ekim",
+     "gun_en": "October",
+     "dal": "kamyon",
+     "adim": "Hizbullah sahiplendi",
+     "adim_en": "Hezbollah claims it",
+     "b": "Hizbullah kamyonun kendisine ait olduğunu açıkladı",
+     "be": "Hezbollah says the truck belongs to it",
+     "m": [
+      "Hizbullah milletvekili Hasan Fadlallah, el konulan yükün partiye ait olduğunu ve İsrail'e karşı kullanılacağını söyledi.",
+      "Reuters'a konuşan bir Hizbullah yetkilisi ve bir Lübnanlı güvenlik kaynağı, patlayıcıların İsrail askerlerini hedef alacak patlayıcı yüklü İHA'lar için olduğunu söyledi."
+     ],
+     "me": [
+      "Hezbollah MP Hassan Fadlallah said the seized cargo belonged to the party and was meant for use against Israel.",
+      "A Hezbollah official and a Lebanese security source told Reuters the explosives were intended for explosive-laden drones targeting Israeli troops."
+     ],
+     "w": [
+      {
+       "ad": "Al-Ain",
+       "u": "https://al-ain.com/article/hezbollah-explosives-shipment-dahr-el-baidar"
+      },
+      {
+       "ad": "Long War Journal",
+       "u": "https://www.longwarjournal.org/archives/2026/11/lebanese-military-prosecutor-charges-13-over-hezbollah-explosives-shipment.php"
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "t": "2026-10-30",
+     "dal": "kamyon",
+     "adim": "13 kişiye dava",
+     "adim_en": "13 charged",
+     "b": "Askeri savcılık 13 kişi hakkında dava açtı",
+     "be": "Military prosecutor charges 13 people",
+     "m": [
+      "Askeri savcılık, kamyonla yakalanan iki kişinin ötesine geçerek dosyada 13 kişi hakkında dava açtı."
+     ],
+     "me": [
+      "The military prosecutor charged 13 people, widening the case beyond the two men caught with the truck."
+     ],
+     "w": [
+      {
+       "ad": "Long War Journal",
+       "u": "https://www.longwarjournal.org/archives/2026/11/lebanese-military-prosecutor-charges-13-over-hezbollah-explosives-shipment.php"
+      },
+      {
+       "ad": "Al-Ain",
+       "u": "https://al-ain.com/article/hezbollah-explosives-shipment-dahr-el-baidar"
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "t": "2026-11-05",
+     "dal": "kamyon",
+     "adim": "Tutuklama kararı",
+     "adim_en": "Arrest warrants",
+     "b": "Gözaltındaki iki Hizbullah üyesi için tutuklama kararı verildi",
+     "be": "Arrest warrants issued for two detained Hezbollah members",
+     "m": [
+      "Askeri ilk soruşturma hâkimi Gada Ebu Alvan, gözaltındaki Ali el-Kurdi ile Heysem Emhez'i sorguladıktan sonra ikisi hakkında tutuklama kararı verdi."
+     ],
+     "me": [
+      "First military investigating judge Ghada Abu Alwan questioned detainees Ali al-Kurdi and Haytham Amhaz and issued arrest warrants for both."
+     ],
+     "w": [
+      {
+       "ad": "Okaz",
+       "u": "https://www.okaz.com.sa/politics/na/2274115"
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "t": "2026-11-30T14:17:00+00:00",
+     "dal": "kabine",
+     "adim": "Kabine gündeminde",
+     "adim_en": "On the cabinet agenda",
+     "b": "Dosya kabine gündemine geldi; Hizbullah oylamaya karşı çıktı",
+     "be": "Case reaches the cabinet agenda; Hezbollah rejects a vote",
+     "m": [
+      "Hizbullah'ın bakanı, dosyanın kabinede oylanmasını kabul etmediklerini söyledi.",
+      "Kabinenin ertesi gün dosyayı Adli Konsey'e sevk etmeyi görüşeceği bildirildi."
+     ],
+     "me": [
+      "Hezbollah's minister said the party would not accept a cabinet vote on the case.",
+      "The cabinet was reported to be discussing a referral to the Judicial Council the next day."
+     ],
+     "h": [
+      {
+       "k": 131,
+       "b": "Hizbullah bakanı, Dahr al-Baidar dosyasının kabine oylamasına sunulmasını reddetti",
+       "be": "Hezbollah minister rules out cabinet vote on Dahr al-Baidar file",
+       "u": "https://www.naharnet.com/stories/en/324113-hezbollah-minister-rules-out-cabinet-vote-on-dahr-al-baidar-file",
+       "t": "2026-11-30T14:17:20+00:00"
+      },
+      {
+       "k": 29,
+       "b": "Lübnan Bakanlar Kurulu bugün toplanıyor… «Dahr el-Baydar patlayıcıları» Adalet Divanı'na sevk edilecek mi… yoksa ertelenecek mi?",
+       "be": "Session of the Lebanese Cabinet today… Will «Dahr al-Baydar explosives» be referred to the «Justice»… or postponed?",
+       "u": "https://www.alquds.co.uk/%d8%ac%d9%84%d8%b3%d8%a9-%d9%84%d9%85%d8%ac%d9%84%d8%b3-%d8%a7%d9%84%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a-%d8%a7%d9%84%d9%8a%d9%88%d9%85-%d9%87%d9%84/",
+       "t": "2026-11-30T18:01:56+00:00"
+      }
+     ]
+    },
+    {
+     "id": "g6",
+     "t": "2026-12-01T11:13:00+00:00",
+     "dal": "sokak",
+     "adim": "Oturma eylemi",
+     "adim_en": "Sit-in",
+     "b": "Hizbullah, sevke ve gözaltılara karşı oturma eylemine çağırdı",
+     "be": "Hezbollah calls a sit-in against the referral and the detentions",
+     "m": [
+      "Hizbullah, davanın Adli Konsey'e sevk edilmesine ve üyelerinin gözaltında tutulmasına karşı oturma eylemi çağrısı yaptı.",
+      "Beyrut'un güney banliyösü Dahiye'de kalabalık bir oturma eylemi yapıldı."
+     ],
+     "me": [
+      "Hezbollah called a sit-in against referring the case to the Judicial Council and against the detention of its members.",
+      "A large sit-in was held in Dahiyeh, Beirut's southern suburbs."
+     ],
+     "h": [
+      {
+       "k": 131,
+       "b": "Hizbullah, patlayıcılar davasının Adli Konsey'e havale edilmesine karşı oturma eylemi çağrısı yaptı",
+       "be": "Hezbollah calls for sit-in against referring explosives case to Judicial Council",
+       "u": "https://www.naharnet.com/stories/en/324126-hezbollah-calls-for-sit-in-against-referring-explosives-case-to-judicial-council",
+       "t": "2026-12-01T11:13:27+00:00"
+      },
+      {
+       "k": 26,
+       "b": "Acil | Al Jazeera muhabiri: Dahiye'de Hizbullah destekçilerinin, Dahr el-Baydar kamyonu davasının hükümet gündemine alınmasını reddetme eylemi",
+       "be": "Urgent | Al Jazeera correspondent: Hezbollah supporters' sit-in in Dahiyeh rejecting the inclusion of the Dahr al-Baidar truck case on the government agenda",
+       "u": "https://www.aljazeera.net/news/2026/12/1/%d8%b9%d8%a7%d8%ac%d9%84-%d9%85%d8%b1%d8%a7%d8%b3%d9%84-%d8%a7%d9%84%d8%ac%d8%b2%d9%8a%d8%b1%d8%a9-%d8%a7%d8%b9%d8%aa%d8%b5%d8%a7%d9%85-%d9%84%d8%a3%d9%86%d8%b5%d8%a7%d8%b1-%d8%ad%d8%b2%d8%a8",
+       "t": "2026-12-01T12:18:14+00:00"
+      },
+      {
+       "k": 24,
+       "b": "Hizbullah destekçileri, el konulan patlayıcılar davasında gözaltına alınan üyeleri için Beyrut'ta miting düzenledi",
+       "be": "Hezbollah supporters rally in Beirut over detained members in seized-explosives case",
+       "u": "https://www.timesofisrael.com/hezbollah-supporters-rally-in-beirut-over-detained-members-in-seized-explosives-case/",
+       "t": "2026-12-01T15:53:00+00:00"
+      }
+     ]
+    },
+    {
+     "id": "g7",
+     "t": "2026-12-01T14:34:00+00:00",
+     "dal": "sokak",
+     "adim": "Yollar kapanıyor",
+     "adim_en": "Roads blocked",
+     "b": "Havalimanı yolu yanan lastiklerle kapatıldı",
+     "be": "Airport road blocked with burning tyres",
+     "m": [
+      "Hizbullah destekçileri, kabine toplantısı sürerken Beyrut havalimanı yolunu yanan lastiklerle trafiğe kapattı."
+     ],
+     "me": [
+      "Hezbollah supporters blocked Beirut's airport road with burning tyres while the cabinet was in session."
+     ],
+     "h": [
+      {
+       "k": 133,
+       "b": "Zeyad Rahbani Otoyolu - Havalimanı Yolu, \"Hizbullah\" destekçileri tarafından yanan lastiklerle kapatıldı (video)",
+       "be": "Zeyad Rahbani Highway - Airport Road closed with burning tires by supporters of \"Hezbollah\" (video)",
+       "u": "https://www.aljadeed.tv/news/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%84%D8%A8%D9%86%D8%A7%D9%86/597604/%D9%82%D8%B7%D8%B9-%D8%A3%D9%88%D8%AA%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AF-%D8%B2%D9%8A%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%AD%D8%A8%D8%A7%D9%86%D9%8A-%D8%B7%D8%B1%D9%8A%D9%82-%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%B1-%D8%A8%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B4%D8%AA%D8%B9%D9%84%D8%A9-%D9%85%D9%86-%D9%82%D8%A8%D9%84-%D9%85%D9%86%D8%A7%D8%B5/ar",
+       "t": "2026-12-01T14:34:14+00:00"
+      },
+      {
+       "k": 131,
+       "b": "Bakanlar Kurulu patlayıcı dosyasını Yargı Konseyi'ne havale etmeyi değerlendirirken Hizbullah destekçileri gösteri düzenledi, yolları kapattı",
+       "be": "Hezbollah supporters rally, block roads as cabinet mulls referring explosives case to Judicial Council",
+       "u": "https://naharnet.com/stories/en/324126-hezbollah-supporters-rally-block-roads-as-cabinet-mulls-referring-explosives-case-to-judicial-council",
+       "t": "2026-12-01T11:13:27+00:00"
+      }
+     ]
+    },
+    {
+     "id": "g8",
+     "t": "2026-12-01T16:24:00+00:00",
+     "dal": "kabine",
+     "adim": "Adli Konsey'e sevk",
+     "adim_en": "Referred to Judicial Council",
+     "b": "Kabine dosyayı Adli Konsey'e sevk etti; Hizbullah'ın bakanları oturumdan çekildi",
+     "be": "Cabinet refers the case to the Judicial Council; Hezbollah ministers walk out",
+     "m": [
+      "Bakanlar Kurulu, Dahr el-Baydar davasını Adli Konsey'e sevk etti. Al Mayadeen'e göre karar oylamaya sunulmadan alındı.",
+      "Hizbullah'ın iki bakanı Rakan Nasreddin ve Muhammed Haydar karardan önce oturumdan çekildi.",
+      "Adli Konsey, devlet güvenliğine karşı suçlara bakan özel bir mahkeme; kararlarına itiraz edilemiyor. UPI'ye göre Hizbullah'ı hedef alan ilk böyle adım bu.",
+      "Enformasyon Bakanı Paul Morcos, sevkin bir hüküm anlamına gelmediğini, konseyin davayı inceleyeceğini söyledi."
+     ],
+     "me": [
+      "The Council of Ministers referred the Dahr al-Baidar case to the Judicial Council. According to Al Mayadeen, the decision was taken without a vote.",
+      "Hezbollah's two ministers, Rakan Nassereddine and Mohammad Haidar, left the session before the decision.",
+      "The Judicial Council is a special court for crimes against state security; its verdicts cannot be appealed. UPI says it is the first such move targeting Hezbollah.",
+      "Information Minister Paul Morcos said the referral is not a verdict and that the council will examine the case."
+     ],
+     "h": [
+      {
+       "k": 26,
+       "b": "Son Dakika | #ElCezire muhabiri: Lübnan hükümeti, Dahr el-Baydar patlayıcı kamyonu davasını Adalet Konseyi'ne sevk etti",
+       "be": "Breaking | #AlJazeera correspondent: The Lebanese government refers the Dahr al-Baidar explosives truck case to the Judicial Council",
+       "u": "https://t.me/AjaNews/524237",
+       "t": "2026-12-01T16:24:45+00:00"
+      },
+      {
+       "k": 5,
+       "b": "Lübnan: El-Meyadin muhabiri: Lübnan Bakanlar Kurulu, Dahr el-Baydar kamyonu dosyasını oylamaya sunmadan Adalet Konseyi'ne sevk etmeye karar verdi",
+       "be": "Lebanon: Al-Mayadeen correspondent: The Lebanese Cabinet decides to refer the Dahr al-Baidar truck file to the Judicial Council without voting on it",
+       "u": "https://t.me/almayadeen/408680",
+       "t": "2026-12-01T16:30:39+00:00"
+      },
+      {
+       "k": 29,
+       "b": "Lübnan hükümeti Dahr el-Baydar patlayıcıları davasını Adalet Konseyi'ne sevk etti… Ve “Hizbullah” bakanları itiraz olarak çekildi",
+       "be": "The Lebanese government refers the Dahr el-Baydar explosives case to the Judicial Council… And “Hezbollah” ministers withdraw in protest",
+       "u": "https://www.alquds.co.uk/%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a%d8%a9-%d8%aa%d8%ad%d9%8a%d9%84-%d9%82%d8%b6%d9%8a%d8%a9-%d9%85%d8%aa%d9%81%d8%ac%d8%b1%d8%a7%d8%aa-%d8%b6/",
+       "t": "2026-12-01T16:45:03+00:00"
+      },
+      {
+       "k": 26,
+       "b": "Son Dakika | Lübnan Enformasyon Bakanı: Selam, davanın Adalet Konseyi'ne sevk edilmesinin hüküm verileceği anlamına gelmediğini, konseyin davayı inceleyeceğini vurguladı",
+       "be": "Breaking | Lebanese Information Minister: Salam emphasized that referring the case to the Judicial Council does not mean a verdict will be issued, but that the council will review it",
+       "u": "https://t.me/AjaNews/524245",
+       "t": "2026-12-01T17:37:59+00:00"
+      }
+     ],
+     "w": [
+      {
+       "ad": "The Times of Israel",
+       "u": "https://www.timesofisrael.com/hezbollah-supporters-rally-in-beirut-over-detained-members-in-seized-explosives-case/"
+      },
+      {
+       "ad": "UPI",
+       "u": "https://www.yahoo.com/news/world/articles/lebanon-cabinet-refers-hezbollah-explosives-203413117.html"
+      }
+     ]
+    },
+    {
+     "id": "g9",
+     "t": "2026-12-01T16:46:00+00:00",
+     "dal": "sokak",
+     "adim": "Beyrut kapandı",
+     "adim_en": "Beirut paralysed",
+     "b": "Kararın ardından yol kapatmaları Beyrut'un geneline yayıldı",
+     "be": "Road closures spread across Beirut after the decision",
+     "m": [
+      "Havalimanı yolu, Selim Selam yolu ve Ring Köprüsü kapatıldı.",
+      "Protestocularla güvenlik güçleri arasında arbede yaşandığı bildirildi."
+     ],
+     "me": [
+      "The airport road, Salim Salam road and the Ring Bridge were blocked.",
+      "Scuffles between protesters and security forces were reported."
+     ],
+     "h": [
+      {
+       "k": 5,
+       "b": "Lübnan: Dahr el-Baydar kamyonu dosyasının Adalet Konseyi'ne sevk edilmesini protesto etmek için başkent Beyrut'ta bazı yollar kapatıldı",
+       "be": "Lebanon: A number of roads in the Lebanese capital, Beirut, were cut off in protest against the referral of the Dahr al-Baydar truck file to the Judicial Council",
+       "u": "https://t.me/almayadeen/408687",
+       "t": "2026-12-01T16:46:28+00:00"
+      },
+      {
+       "k": 133,
+       "b": "\"Hizbullah\" destekçileri Ring Köprüsü'ndeki yolu kapatıyor (video)",
+       "be": "\"Hezbollah\" supporters close the road on the Ring Bridge (video)",
+       "u": "https://www.aljadeed.tv/news/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%84%D8%A8%D9%86%D8%A7%D9%86/597657/%D9%85%D9%86%D8%A7%D8%B5%D8%B1%D9%88-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%84%D9%87-%D9%8A%D9%82%D9%81%D9%84%D9%88%D9%86-%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82-%D8%B9%D9%84%D9%89-%D8%AC%D8%B3%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D9%86%D8%BA-%D9%81%D9%8A%D8%AF%D9%8A%D9%88/ar",
+       "t": "2026-12-01T17:59:50+00:00"
+      },
+      {
+       "k": 35,
+       "b": "Bakanlar Kurulu'nun patlayıcı davasını Lübnan'ın en üst güvenlik mahkemesine sevk etmesinin ardından Hizbullah Beyrut'ta yolları kapattı",
+       "be": "Hezbollah blocks roads in Beirut after cabinet refers explosives case to Lebanon's top security court",
+       "u": "https://www.thenationalnews.com/news/mena/2026/12/01/hezbollah-blocks-roads-in-beirut-after-cabinet-refers-explosives-case-to-lebanons-top-security-court/",
+       "t": "2026-12-01T17:24:26.968000+00:00"
+      }
+     ],
+     "w": [
+      {
+       "ad": "Anadolu Ajansı",
+       "u": "https://www.aa.com.tr/en/world/lebanese-premier-confirms-death-of-soldier-amid-protests-by-hezbollah-supporters-in-beirut/4144589"
+      },
+      {
+       "ad": "The New Arab",
+       "u": "https://www.newarab.com/news/lebanon-cabinet-faces-protests-over-hezbollah-explosives-case"
+      }
+     ]
+    },
+    {
+     "id": "g10",
+     "t": "2026-12-01T17:45:00+00:00",
+     "dal": "tepki",
+     "adim": "Büyükelçilikler",
+     "adim_en": "Embassies react",
+     "b": "ABD ve İngiltere büyükelçilikleri kararı memnuniyetle karşıladı",
+     "be": "US and UK embassies welcome the decision",
+     "m": [
+      "ABD'nin Beyrut Büyükelçiliği, kabinenin sevk kararını memnuniyetle karşıladığını açıkladı. İngiliz Büyükelçiliği de kararı hukukun üstünlüğü açısından olumlu buldu.",
+      "Dışişleri Bakanı Yusuf Recci, kararın hükümetin şantaja boyun eğmediğini gösterdiğini söyledi.",
+      "Hizbullah milletvekili Ali el-Mikdad sevk kararını eleştirdi."
+     ],
+     "me": [
+      "The US Embassy in Beirut said it welcomed the cabinet's referral. The British Embassy also welcomed it in terms of the rule of law.",
+      "Foreign Minister Youssef Rajji said the decision showed the government does not bow to blackmail.",
+      "Hezbollah MP Ali al-Miqdad criticised the referral."
+     ],
+     "h": [
+      {
+       "k": 133,
+       "b": "Beyrut'taki ABD Büyükelçiliği: ABD, Lübnan hükümetinin Dahr el-Baydar davasını Adalet Konseyi'ne sevk etme kararını memnuniyetle karşılıyor",
+       "be": "US Embassy in Beirut: The United States welcomes the Lebanese government's decision to refer the Dahr al-Baidar case to the Judicial Council",
+       "u": "https://www.aljadeed.tv/news/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%84%D8%A8%D9%86%D8%A7%D9%86/597645/%D8%A7%D9%84%D8%B3%D9%81%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A8%D9%8A%D8%B1%D9%88%D8%AA-%D8%A7%D9%84%D9%88%D9%84%D8%A7%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9-%D8%AA%D8%B1%D8%AD%D8%A8-%D8%A8%D9%82%D8%B1%D8%A7%D8%B1-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D9%84%D8%A8%D9%86%D8%A7%D9%86/ar",
+       "t": "2026-12-01T17:45:00+00:00"
+      },
+      {
+       "k": 5,
+       "b": "Lübnan: Beyrut'taki İngiliz Büyükelçiliği, Dahr el-Baydar davasının Adalet Konseyi'ne sevk edilmesi kararını memnuniyetle karşıladı ve bunu hukukun üstünlüğünü güçlendirme yolunda önemli bir adım olarak değerlendirdi",
+       "be": "Lebanon: The British Embassy in Beirut welcomes the decision to refer the Dahr el-Baydar case to the Judicial Council and considers it an important step towards strengthening the rule of law",
+       "u": "https://t.me/almayadeen/408710",
+       "t": "2026-12-01T20:33:37+00:00"
+      },
+      {
+       "k": 26,
+       "b": "Son Dakika | Lübnan Dışişleri Bakanı: Dahr el-Baydar davasının Adalet Konseyi'ne sevk edilmesi kararı, hükümetin şantaja boyun eğmediğini kanıtladı",
+       "be": "Breaking | Lebanese Foreign Minister: The decision to refer the Dahr al-Baidar case to the Judicial Council proved that the government does not submit to blackmail",
+       "u": "https://t.me/AjaNews/524264",
+       "t": "2026-12-01T18:12:11+00:00"
+      },
+      {
+       "k": 26,
+       "b": "Son Dakika | #Hizbullah Lübnan Parlamentosu Milletvekili Ali el-Mikdad, Al Jazeera'ya konuştu: Dosyanın Adalet Konseyi'ne havale edilmesi yemin metnine aykırıdır",
+       "be": "Breaking | #Hezbollah Lebanese Parliament MP Ali Al-Mikdad to Al Jazeera: Referring the case to the Judicial Council violates the oath speech",
+       "u": "https://t.me/AjaNews/524255",
+       "t": "2026-12-01T17:59:40+00:00"
+      }
+     ]
+    },
+    {
+     "id": "g11",
+     "t": "2026-12-01T18:03:00+00:00",
+     "dal": "asker",
+     "adim": "Asker öldü",
+     "adim_en": "Soldier killed",
+     "b": "Havalimanı yolunda araç çarpan bir Lübnan askeri hayatını kaybetti",
+     "be": "Lebanese soldier dies after being struck by a vehicle on the airport road",
+     "m": [
+      "Lübnan ordusu, havalimanı yolunda güvenlik önlemleri uygulanırken bir askere araç çarptığını açıkladı. Başbakan Nevvaf Selam, Çavuş Vissam Ali'nin hayatını kaybettiğini doğruladı.",
+      "Ordu, sürücünün tutuklandığını ve yargı gözetiminde soruşturma başlatıldığını duyurdu.",
+      "Bir askeri kaynak Al Jazeera'ye sürücünün protestolara katılanlardan olmadığını söyledi.",
+      "Selam olayı “suç eylemi” olarak kınadı ve failin cezalandırılacağını söyledi. Olayın nasıl gerçekleştiği soruşturmayla netleşecek; Al-Akhbar “Havalimanı yolunda askeri kim öldürdü?” başlığıyla soruyu açık bıraktı."
+     ],
+     "me": [
+      "The Lebanese army said a vehicle struck a soldier on the airport road while security measures were being enforced. Prime Minister Nawaf Salam confirmed that Sgt. Wissam Ali had died.",
+      "The army said the driver was arrested and an investigation opened under judicial supervision.",
+      "A military source told Al Jazeera the driver was not among the protesters.",
+      "Salam condemned a “criminal act” and promised the perpetrator would be punished. How it happened awaits the investigation; Al-Akhbar left the question open with the headline “Who killed the soldier on the airport road?”"
+     ],
+     "h": [
+      {
+       "k": 133,
+       "b": "Havalimanı yolunun kapatılması sırasında maruz kaldığı ezilme olayı sonrası bir Lübnan ordusu askeri hayatını kaybetti",
+       "be": "Death of a Lebanese Army soldier after the run-over operation he was subjected to while closing the airport road",
+       "u": "https://www.aljadeed.tv/news/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%84%D8%A8%D9%86%D8%A7%D9%86/597652/%D9%88%D9%81%D8%A7%D8%A9-%D8%AC%D9%86%D8%AF%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D8%A7%D9%84%D9%84%D8%A8%D9%86%D8%A7%D9%86%D9%8A-%D8%A8%D8%B9%D8%AF-%D8%B9%D9%85%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%87%D8%B3-%D8%A7%D9%84%D8%B0%D9%8A-%D8%AA%D8%B9%D8%B1%D8%B6-%D9%84%D9%87%D8%A7-%D8%A3%D8%AB%D9%86%D8%A7%D8%A1-%D8%A7%D9%82%D9%81%D8%A7%D9%84/ar",
+       "t": "2026-12-01T18:03:38+00:00"
+      },
+      {
+       "k": 26,
+       "b": "Son dakika | Lübnan ordusu: Askeri ezen sürücüyü tutukladık ve yetkili yargı gözetiminde soruşturma başlatıldı",
+       "be": "Breaking | Lebanese Army: We arrested the driver who ran over the soldier and an investigation has been initiated under the supervision of the competent judiciary",
+       "u": "https://t.me/AjaNews/524282",
+       "t": "2026-12-01T19:16:45+00:00"
+      },
+      {
+       "k": 26,
+       "b": "Son dakika | Lübnanlı askeri kaynak Al Jazeera'ye: Havaalanı yolunda bir askeri ezen sürücü protestolara katılanlardan değildi",
+       "be": "Breaking | A Lebanese military source to Al Jazeera: The driver who ran over a soldier on the airport road was not among the participants in the protests",
+       "u": "https://t.me/AjaNews/524300",
+       "t": "2026-12-01T21:09:11+00:00"
+      },
+      {
+       "k": 26,
+       "b": "Son Dakika | Lübnan Başbakanı: Vatandaşları korurken şehit düşen ordu askerini kınıyorum ve failin cezasını alacağına söz veriyorum",
+       "be": "Breaking | Lebanese Prime Minister: I condemn the martyrdom of an army soldier while protecting citizens and pledge that the perpetrator will receive punishment",
+       "u": "https://t.me/AjaNews/524280",
+       "t": "2026-12-01T18:57:13+00:00"
+      },
+      {
+       "k": 1,
+       "b": "Havalimanı yolunda askeri kim öldürdü?",
+       "be": "Who killed the soldier on the airport road?",
+       "u": "https://www.al-akhbar.com/news/lebanon/912157/من-قتل-العسكري-على-طريق-المطار",
+       "t": "2026-12-01T20:10:39+00:00"
+      }
+     ],
+     "w": [
+      {
+       "ad": "Anadolu Ajansı",
+       "u": "https://www.aa.com.tr/en/world/lebanese-premier-confirms-death-of-soldier-amid-protests-by-hezbollah-supporters-in-beirut/4144589"
+      }
+     ]
+    },
+    {
+     "id": "g12",
+     "t": "2026-12-01T20:43:00+00:00",
+     "dal": "tepki",
+     "adim": "Hizbullah: “fitne”",
+     "adim_en": "Hezbollah: “sedition”",
+     "b": "Hizbullah sevk kararını “fitne kararı” olarak niteledi",
+     "be": "Hezbollah calls the referral a “decision of sedition”",
+     "m": [
+      "Hizbullah yazılı açıklamasında sevk kararını “fitne kararı” ve “hedefleri ve sonuçları bakımından Amerikan-İsrail kararı” olarak niteledi.",
+      "Açıklamada yönetimin “dış diktalara boyun eğdiği” söylendi ve sonuçlardan yetkililer sorumlu tutuldu."
+     ],
+     "me": [
+      "In a written statement Hezbollah called the referral a “decision of sedition” and “an American-Israeli decision in its aims and consequences”.",
+      "The statement said the authorities had “bowed to foreign dictates” and held them responsible for the consequences."
+     ],
+     "h": [
+      {
+       "k": 26,
+       "b": "Son Dakika | Hizbullah: Otorite, Dahr el-Beydar patlayıcıları dosyasını Adalet Konseyi'ne havale ederek dış diktalara boyun eğen bir otorite olduğunu kabul etti",
+       "be": "Breaking | Hezbollah: By referring the Dahr el-Beydar explosives file to the Judicial Council, the authority admitted that it is an authority subject to external dictates",
+       "u": "https://t.me/AjaNews/524295",
+       "t": "2026-12-01T20:43:45+00:00"
+      },
+      {
+       "k": 14,
+       "b": "Hizbullah: Dahr el-Beydar patlayıcıları dosyasının Adalet Konseyi'ne havale edilmesi, hedefleri ve yansımaları açısından Amerikan-İsrail kararıdır. Tüm detaylar",
+       "be": "Hezbollah: Referring the Dahr el-Beydar explosives file to the Judicial Council is an American-Israeli decision in its goals and repercussions. Full details",
+       "u": "https://t.me/arab48official/187371",
+       "t": "2026-12-01T20:45:52+00:00"
+      },
+      {
+       "k": 32,
+       "b": "Hizbullah, Lübnan hükümetinin patlayıcı davasıyla ilgili kararının 'vatana ihanet' anlamına geldiğini söylüyor",
+       "be": "Hezbollah says Lebanese government decision on explosives case amounts to 'high treason'",
+       "u": "https://www.middleeasteye.net/live-blog/live-blog-update/hezbollah-says-lebanese-government-decision-explosives-case-amounts-high",
+       "t": "2026-12-01T21:54:23+00:00"
+      }
+     ],
+     "w": [
+      {
+       "ad": "Al-Araby Al-Jadeed",
+       "u": "https://www.alaraby.com/news/%D9%82%D8%B6%D9%8A%D8%A9-%D9%85%D8%AA%D9%81%D8%AC%D8%B1%D8%A7%D8%AA-%D8%B6%D9%87%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%AF%D8%B1-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%84%D9%87-%D8%A7%D9%84%D8%A5%D8%AD%D8%A7%D9%84%D8%A9-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%B9%D8%AF%D9%84%D9%8A-%D9%82%D8%B1%D8%A7%D8%B1-%D9%81%D8%AA%D9%86%D8%A9"
+      }
+     ]
+    }
+   ],
+   "olcum": {
+    "tarih": "2026-12-01T23:29:01+00:00",
+    "baslik": 152,
+    "kaynaklar": [
+     1,
+     2,
+     5,
+     6,
+     7,
+     14,
+     16,
+     20,
+     21,
+     24,
+     25,
+     26,
+     27,
+     29,
+     32,
+     51,
+     66,
+     71,
+     76,
+     130,
+     131,
+     133,
+     134,
+     145,
+     153,
+     169,
+     184,
+     192,
+     199,
+     222,
+     234,
+     235,
+     242
+    ],
+    "patlayici": [
+     "Al Jadeed",
+     "Al Jazeera Arabic",
+     "Al Mayadeen",
+     "Al Mayadeen English",
+     "Al-Akhbar",
+     "Al-Quds Al-Arabi",
+     "Arab48",
+     "Asharq Al-Awsat",
+     "BBC Arabic",
+     "Haberler.com",
+     "Middle East Eye",
+     "Muhammad al-Sharif",
+     "Naharnet",
+     "Press TV",
+     "Syria TV",
+     "TRT Arabi",
+     "The Cradle",
+     "The Times of Israel",
+     "Ynetnews"
+    ],
+    "direnis": [
+     "Al Mayadeen",
+     "Al-Akhbar English",
+     "The Cradle"
+    ]
+   }
+  }
+ ]
+}
