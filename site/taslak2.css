@@ -305,3 +305,24 @@ a.t2-kume-ana:hover h3{text-decoration:underline;text-decoration-thickness:1px;t
   .t2-yan .t2-kart{padding:16px 16px 14px}
   .t2-yan .t2-cizgi>li{padding-left:24px}
 }
+
+/* süren dosyalar alt alta: kısa kart, ağacın tamamı kartın içinde açılır */
+.t2-canli{gap:0}
+.t2-dos{border-top:1px solid var(--cizgi);padding:16px 0}
+.t2-dos:first-child{border-top:0;padding-top:10px}
+.t2-dos:last-child{padding-bottom:0}
+.t2-dos-ozet{display:flex;flex-direction:column;gap:8px}
+.t2-dos-ozet .t2-et{font-size:.68rem}
+.t2-dos-ozet h3{margin:0}
+.t2-dos-ad{all:unset;cursor:pointer;font:700 1.16rem/1.28 var(--serif);text-wrap:balance}
+.t2-dos-ad:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.t2-dos-ad:focus-visible,.t2-dos-ac:focus-visible{outline:2px solid var(--yesil);outline-offset:2px}
+.t2-dos-son{list-style:none;margin:2px 0 0;padding:0 0 0 14px;border-left:2px solid #f0d9d7;display:flex;flex-direction:column;gap:8px}
+.t2-dos-son li{display:flex;flex-direction:column;gap:1px}
+.t2-dos-son time{font:600 .72rem var(--sans);color:var(--kirmizi);font-variant-numeric:tabular-nums}
+.t2-dos-son span{font-size:.88rem;line-height:1.38;color:var(--ikincil)}
+.t2-dos-ac{align-self:flex-start;margin-top:2px;padding:7px 14px;border:1px solid var(--cizgi);border-radius:999px;background:var(--zemin);color:var(--murekkep);font:700 .8rem var(--sans);cursor:pointer}
+.t2-dos-ac:hover{border-color:var(--murekkep)}
+.t2-dos-tam{display:flex;flex-direction:column}
+.t2-dos-tam>.t2-dos-ac{margin:16px 0 0}
+.t2-dos.acik .t2-canli-bas{padding-top:4px}

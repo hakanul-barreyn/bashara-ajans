@@ -93,7 +93,7 @@
         nav.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
         kumelerCiz();
         var d2 = s[0] && DOS_L.filter(function (x) { return x.bolge === s[0]; })[0];
-        if (d2) dosyaSec(d2.id, false);
+        if (d2 && !ACIK[d2.id]) dosyaAc(d2.id, false);
       };
       nav.appendChild(b);
     });
@@ -229,7 +229,7 @@
     });
   }
   var LISTE = [], GOSTERILEN = 0;
-  function listeKur(L) { LISTE = L.filter(function (h) { return uygunH(h) && !GELISME[h.id]; }); GOSTERILEN = 0; $("t2Liste").textContent = ""; listeDevam(); }
+  function listeKur(L) { LISTE = L.filter(function (h) { return uygunH(h) && !GELISME[h.id]; }); GOSTERILEN = 0; var ol = $("t2Liste"); ol.textContent = ""; ol.dataset.gun = ""; listeDevam(); esitle(); }
   function listeDevam() {
     var ol = $("t2Liste"), son = ol.dataset.gun || "";
     LISTE.slice(GOSTERILEN, GOSTERILEN + 20).forEach(function (h) {
@@ -294,34 +294,76 @@
     z.append(i, tm); li.appendChild(z);
   }
 
-  function dosyaSekmeCiz() {
-    var nav = $("t2DosSekme"); nav.textContent = "";
-    DOS_L.forEach(function (x) {
-      var b = el("button"); b.type = "button"; b.dataset.id = x.id; b.setAttribute("aria-pressed", String(x.id === secDos));
-      if (x.sicak || x.takip) b.appendChild(el("i", "t2-sicak")).setAttribute("aria-hidden", "true");
-      b.appendChild(document.createTextNode(dosAd(x)));
-      b.onclick = function () { dosyaSec(x.id, true); };
-      nav.appendChild(b);
-    });
+  // süren dosyalar dar sütunda alt alta: her biri kısa kart (son iki gelişme), ağacın tamamı kartın içinde açılır
+  var ACIK = {};
+  function dosSonlar(x) {   // kart için en son iki gelişme: [zaman, başlık, yalnızca gün mü]
+    if (x.takip) {
+      var oto = Object.keys(HABER).length ? yeniBasliklar(x) : [];
+      var L = oto.map(function (o) { return [o.hs[0].tarih, t("Yeni başlıklar: ", "New headlines: ") + temiz(EN ? o.hs[0].baslik_en : o.hs[0].baslik_tr), false]; })
+        .concat(x.gelismeler.slice().sort(function (p, q) { return q.t.localeCompare(p.t); }).map(function (g) { return [g.t, EN ? g.be : g.b, g.t.length <= 10]; }));
+      return L.slice(0, 2);
+    }
+    var E = [];
+    x.dallar.forEach(function (d) { (d.olaylar || []).forEach(function (e) { var a = AYRINTI[e.a] || {}; E.push([a.son || e.g, temiz(EN ? a.baslik_en || e.be || e.b : a.baslik || e.b), !a.son]); }); });
+    var gor = {};   // aynı olay iki kolda olabilir
+    return E.sort(function (p, q) { return String(q[0]).localeCompare(String(p[0])); }).filter(function (z) { if (gor[z[1]]) return false; gor[z[1]] = 1; return true; }).slice(0, 2);
   }
-  function dosyaSec(id, kaydir) {
-    if (!DOS[id]) return; secDos = id;
-    $("t2DosSekme").querySelectorAll("button").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.dataset.id === id));
-      if (b.dataset.id === id && b.scrollIntoView) b.parentNode.scrollTo({ left: b.offsetLeft - 16, behavior: "smooth" });
+  function dosyalarCiz() {
+    var kok = $("t2Canli"); kok.textContent = "";
+    DOS_L.forEach(function (x) {
+      var art = el("article", "t2-dos"); art.id = "d-" + x.id;
+      var oz = el("div", "t2-dos-ozet");
+      oz.appendChild(el("p", "t2-et " + (x.takip || x.sicak ? "kirmizi nabiz" : ""), x.takip || x.sicak ? t("CANLI", "LIVE") : t("SÜRÜYOR", "ONGOING")));
+      var hb = el("button", "t2-dos-ad", dosAd(x)); hb.type = "button"; hb.setAttribute("aria-expanded", "false"); hb.onclick = function () { dosyaAc(x.id, true); };
+      oz.appendChild(el("h3")).appendChild(hb);
+      var ul = el("ul", "t2-dos-son");
+      dosSonlar(x).forEach(function (z) {
+        var li = el("li"); li.append(el("time", null, z[2] ? gunAd(String(z[0]).slice(0, 10) + "T09:00:00Z") : saat(z[0]) + " · " + gunAd(z[0])), el("span", null, z[1])); ul.appendChild(li);
+      });
+      oz.appendChild(ul);
+      var ab = el("button", "t2-dos-ac", t("Ağacın tamamı ↓", "Full story tree ↓")); ab.type = "button"; ab.onclick = hb.onclick;
+      oz.appendChild(ab);
+      var tam = el("div", "t2-dos-tam"); tam.hidden = true;
+      art.append(oz, tam); kok.appendChild(art);
+      if (ACIK[x.id]) dosyaAc(x.id, false);
     });
-    try { history.replaceState(null, "", "#d-" + id); } catch (e) { /* önizleme */ }
-    var x = DOS[id], gunler = {};
-    if (!x.takip) x.dallar.forEach(function (d) { (d.olaylar || []).forEach(function (e) { if (e.g) gunler[e.g] = 1; }); });
-    canliCiz(x);   // önce eldeki bilgiyle, arşiv gelince ayrıntılı
-    Promise.all(Object.keys(gunler).map(arsivAl)).then(function () { if (secDos === id) canliCiz(x); });
-    if (kaydir) $("dosyalar").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    esitle();
+  }
+  function dosyaKapat(id) {
+    var art = $("d-" + id); if (!art) return; delete ACIK[id];
+    art.querySelector(".t2-dos-ozet").hidden = false; var tam = art.querySelector(".t2-dos-tam"); tam.hidden = true; tam.textContent = "";
+    art.classList.remove("acik"); art.querySelector(".t2-dos-ad").setAttribute("aria-expanded", "false");
+    esitle();
+  }
+  function dosyaAc(id, kaydir) {
+    var x = DOS[id], art = $("d-" + id); if (!x || !art) return; ACIK[id] = 1;
+    var tam = art.querySelector(".t2-dos-tam"), oz = art.querySelector(".t2-dos-ozet");
+    var ciz = function () {
+      canliCiz(x, tam);
+      var kb = el("button", "t2-dos-ac", t("Kapat ↑", "Close ↑")); kb.type = "button"; kb.onclick = function () { dosyaKapat(id); art.scrollIntoView({ block: "nearest" }); };
+      tam.appendChild(kb); esitle();
+    };
+    oz.hidden = true; tam.hidden = false; art.classList.add("acik"); art.querySelector(".t2-dos-ad").setAttribute("aria-expanded", "true");
+    ciz();
+    if (!x.takip) {
+      var gunler = {}; x.dallar.forEach(function (d) { (d.olaylar || []).forEach(function (e) { if (e.g) gunler[e.g] = 1; }); });
+      Promise.all(Object.keys(gunler).map(arsivAl)).then(function () { if (ACIK[id]) ciz(); });
+    }
+    if (kaydir) art.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+  // geniş ekranda soldaki akan liste sağ sütunla aynı boya uzar
+  function esitle() {
+    requestAnimationFrame(function () {
+      if (!matchMedia("(min-width: 1000px)").matches || !LISTE.length) return;
+      var ana = document.querySelector(".t2-ana"), yan = document.querySelector(".t2-yan"), n = 0;
+      while (GOSTERILEN < LISTE.length && ana.getBoundingClientRect().bottom < yan.getBoundingClientRect().bottom - 40 && n++ < 20) listeDevam();
+    });
   }
 
   var GOSTER = 3;
-  function canliCiz(x) {
-    if (x.takip) return takipCiz(x);
-    var kok = $("t2Canli"); kok.textContent = "";
+  function canliCiz(x, kok) {
+    if (x.takip) return takipCiz(x, kok);
+    kok.textContent = "";
     // başlık
     var bas = el("header", "t2-canli-bas");
     bas.appendChild(el("p", "t2-et kirmizi nabiz", t("CANLI DOSYA", "LIVE STORY")));
@@ -428,8 +470,8 @@
     }
     kart.appendChild(ks);
   }
-  function takipCiz(x) {
-    var kok = $("t2Canli"); kok.textContent = "";
+  function takipCiz(x, kok) {
+    kok.textContent = "";
     var G = x.gelismeler.slice().sort(function (a, b) { return a.t.localeCompare(b.t); });
     var oto = yeniBasliklar(x);
     var bas = el("header", "t2-canli-bas");
@@ -520,14 +562,15 @@
       Object.keys((D && D.haber) || {}).forEach(function (h) { FEED_DOS[h] = D.haber[h][0]; });
       kumelerCiz();
       var h = (location.hash.match(/^#d-(.+)$/) || [])[1];
-      secDos = DOS[h] ? h : (DOS_L[0] || {}).id;
-      if (!secDos) { $("dosyalar").remove(); return; }
-      dosyaSekmeCiz(); dosyaSec(secDos, !!DOS[h]);
+      if (!DOS_L.length) { $("dosyalar").remove(); return; }
+      ACIK[DOS[h] ? h : DOS_L[0].id] = 1;   // bağlantıdaki ya da en üstteki (en sıcak) dosya açık gelir
+      dosyalarCiz();
+      if (DOS[h]) $("d-" + h).scrollIntoView({ block: "start" });
       al("data/haberler-ilk.json").then(function (d) {
         var L = ((d && d.haberler) || []).sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
         L.forEach(function (x) { HABER[x.id] = x; });
         sonCiz(L); listeKur(L); kumelerCiz();
-        if (DOS[secDos] && DOS[secDos].takip) canliCiz(DOS[secDos]);   // yeni başlıklar artık eşlenebilir
+        dosyalarCiz();   // takip dosyasının yeni başlıkları artık eşlenebilir
       });
     });
   });
