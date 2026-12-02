@@ -135,7 +135,7 @@
     var mil = d.toLocaleDateString(EN ? "en-GB" : "tr-TR", Object.assign({ weekday: "long", day: "numeric", month: "long", year: "numeric" }, tz));
     var hic = ""; try { hic = new Intl.DateTimeFormat((EN ? "en" : "tr") + "-u-ca-islamic", Object.assign({ day: "numeric", month: "long", year: "numeric" }, tz)).format(d); } catch (e) { /* takvim yok */ }
     var p = $("t4Tarih"); p.textContent = "";
-    p.append(el("b", null, mil)); if (hic) p.append(document.createTextNode(" · " + hic.replace(/\s*(AH|Hicri|BH)$/i, "") + t(" (hicri)", " AH")));
+    p.append(el("b", null, mil)); if (hic) p.append(document.createTextNode(" · " + hic.replace(/^\s*(Hicri|AH)\s+|\s+(AH|Hicri|BH)\s*$/gi, "") + t(" (hicri)", " AH")));
     p.append(document.createTextNode(" · " + saat(d.toISOString()) + " " + t("TSİ", "UTC+3")));
     document.querySelectorAll("[data-tr]").forEach(function (e) { e.textContent = EN ? e.dataset.en : e.dataset.tr; });
     document.documentElement.lang = EN ? "en" : "tr";
