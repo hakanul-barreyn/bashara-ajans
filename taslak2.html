@@ -11,7 +11,7 @@
 <link rel="icon" href="site/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700;8..60,800&display=swap">
-<link rel="stylesheet" href="site/taslak2.css?v=4">
+<link rel="stylesheet" href="site/taslak2.css?v=5">
 <script src="site/dil.js?v=202611202300"></script>
 <script src="site/marka.js?v=202611150800"></script>
 </head>
@@ -43,25 +43,64 @@
 <div class="t2-gun"><b data-tr="Günün özeti" data-en="Your briefing">Günün özeti</b><span id="t2Tarih"></span></div>
 <main class="t2-sayfa">
   <div class="t2-ana">
-    <article class="t2-manset" id="t2Manset" aria-label="Manşet"></article>
+    <!-- 1. küme: manşet ve çevresi -->
+    <article class="t2-kume t2-kume-bas" id="t2Kume1" aria-label="Manşet"></article>
 
-    <!-- süren dosyalar: canlı sayfa düzeni, ana sayfanın içinde -->
+    <!-- ara bant: sayaç ve almanak -->
+    <div class="t2-ara t2-ara-1">
+      <a class="t2-bant t2-hekim" href="ebu-safiye.html">
+        <span class="t2-ust-et" data-tr="Tutuklu hekim" data-en="Detained doctor">Tutuklu hekim</span>
+        <p class="t2-hekim-sayi"><b data-sayac="gun">—</b> <span data-tr="gündür tutuklu" data-en="days in detention">gündür tutuklu</span></p>
+        <h3>Dr. Hüsam Ebu Safiye</h3>
+        <p data-tr="Kemal Advan Hastanesi'nin başhekimi. 27 Aralık 2024'te hastanesinden alındı; iddianame yok, yargılama yok." data-en="Director of Kamal Adwan Hospital. Taken from his hospital on 27 December 2024; no indictment, no trial.">Kemal Advan Hastanesi'nin başhekimi. 27 Aralık 2024'te hastanesinden alındı; iddianame yok, yargılama yok.</p>
+        <span class="t2-ok" data-tr="Dosyanın tamamı →" data-en="The full file →">Dosyanın tamamı →</span>
+      </a>
+      <a class="t2-bant t2-almanak" href="almanak.html">
+        <span class="t2-ust-et" data-tr="Almanak · her hafta yeni bölüm" data-en="Almanac · a new chapter every week">Almanak · her hafta yeni bölüm</span>
+        <h3 data-tr="7 Ekim'den bu yana basın neyi yazdı, neyi görmedi?" data-en="Since 7 October: what did the press write, and what did it miss?">7 Ekim'den bu yana basın neyi yazdı, neyi görmedi?</h3>
+        <p data-tr="Haftalık bölümlerle büyüyen, baskıya hazır bir kitap." data-en="A print-ready book that grows chapter by chapter.">Haftalık bölümlerle büyüyen, baskıya hazır bir kitap.</p>
+        <span class="t2-ok" data-tr="Almanak'ı aç →" data-en="Open the almanac →">Almanak'ı aç →</span>
+      </a>
+    </div>
+
+    <!-- 2. ve 3. kümeler -->
+    <div class="t2-kumeler" id="t2KumeA"></div>
+
+    <!-- ara bant: tarihçe -->
+    <a class="t2-bant t2-tarihce" href="tarihce.html">
+      <figure id="t2TarihceFoto"></figure>
+      <div>
+        <span class="t2-ust-et" data-tr="Tarihçe · 1882'den bugüne" data-en="History · 1882 to today">Tarihçe · 1882'den bugüne</span>
+        <h3 data-tr="Bu topraklarda ne oldu?" data-en="What happened on this land?">Bu topraklarda ne oldu?</h3>
+        <p data-tr="Haritalar, hava fotoğrafları, gazete sayfaları ve kaynaklarla." data-en="With maps, aerial photos, newspaper pages and sources.">Haritalar, hava fotoğrafları, gazete sayfaları ve kaynaklarla.</p>
+        <span class="t2-ok" data-tr="Tarihçeyi aç →" data-en="Open the history →">Tarihçeyi aç →</span>
+      </div>
+    </a>
+
+    <!-- sonraki kümeler ve diğer olaylar -->
+    <div class="t2-kumeler" id="t2KumeB"></div>
+
+    <!-- aşağı doğru akan liste -->
+    <section class="t2-akis" aria-labelledby="t2AkisBas">
+      <h2 class="t2-et" id="t2AkisBas" data-tr="SON HABERLER" data-en="LATEST NEWS">SON HABERLER</h2>
+      <ol class="t2-liste" id="t2Liste"></ol>
+      <div class="t2-akis-alt">
+        <button class="t2-daha" id="t2ListeDaha" type="button" data-tr="Daha fazla göster" data-en="Show more">Daha fazla göster</button>
+        <a class="t2-ok" href="arsiv.html" data-tr="Arşiv →" data-en="Archive →">Arşiv →</a>
+      </div>
+    </section>
+  </div>
+
+  <aside class="t2-yan">
+    <!-- süren dosyalar: olay ağaçları dar sütunda -->
     <section class="t2-dosyalar" id="dosyalar" aria-labelledby="t2DosBas">
       <h2 class="t2-et" id="t2DosBas" data-tr="SÜREN DOSYALAR" data-en="ONGOING STORIES">SÜREN DOSYALAR</h2>
       <nav class="t2-sekme" id="t2DosSekme" aria-label="Dosyalar"></nav>
       <div class="t2-canli" id="t2Canli" aria-live="polite"></div>
     </section>
-  </div>
-
-  <aside class="t2-yan">
     <section class="t2-son" aria-labelledby="t2SonBas">
       <h2 class="t2-et kirmizi nabiz" id="t2SonBas" data-tr="GELİŞMELER" data-en="LATEST">GELİŞMELER</h2>
       <ol class="t2-son-liste" id="t2Son"></ol>
-      <a class="t2-ok" href="index.html" data-tr="Tüm akış →" data-en="Full feed →">Tüm akış →</a>
-    </section>
-    <section class="t2-gundem" aria-labelledby="t2GunBas">
-      <h2 class="t2-et" id="t2GunBas" data-tr="GÜNDEM" data-en="TOP STORIES">GÜNDEM</h2>
-      <ol class="t2-gun-liste" id="t2Gundem"></ol>
     </section>
   </aside>
 </main>
@@ -70,7 +109,8 @@
   <p data-tr="Tasarım taslağı. Yayındaki ana sayfa değişmedi." data-en="Design draft. The live homepage is unchanged.">Tasarım taslağı. Yayındaki ana sayfa değişmedi.</p>
 </footer>
 
+<script src="site/sayac.js?v=202611112340"></script>
 <script src="site/hesap-ortak.js?v=202611200700"></script>
-<script src="site/taslak2.js?v=4"></script>
+<script src="site/taslak2.js?v=7"></script>
 </body>
 </html>

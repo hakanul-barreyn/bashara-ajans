@@ -8,7 +8,7 @@
    7. Bağlantı çağrısı: yeşil, kalın, ok işaretiyle ("Haberin tamamı →").
    8. Meta satırı soluk: "11 yayın · Arap dünyası 7 · Diğer 1".
    9. İnce çizgiler (1px), 3px köşe, gölge yok. "Haberin haberi" kutusu açık yeşil zemin (#e9f2ec) üzerinde koyu yazı.
-   11. Zemin grimsi (#eff0ed); her bölüm beyaz, 20px yuvarlak köşeli bir kutu. Üst çubuk beyaz.
+   11. Zemin açık, hafif sıcak gri (#f6f6f2); her bölüm beyaz, 20px yuvarlak köşeli bir kutu. Üst çubuk beyaz.
    10. Fotoğrafın künyesi her zaman görünür. */
 .t2{--zemin:#faf8f4;--murekkep:#141816;--ikincil:#333a36;--soluk:#5d6560;--cizgi:#e3dfd6;--kart:#fff;--yesil:#1f6e4b;--kirmizi:#b3261e;
   --hardal:#8a5a12;--koyu:#0b0d0c;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -228,3 +228,80 @@
 .t2-hh-m{color:var(--ikincil)}
 .t2-hh-a{color:var(--yesil)}
 a.t2-hh:hover .t2-hh-a{text-decoration:underline}
+
+/* ---- Al Jazeera düzeni: geniş sütunda haber kümeleri ve liste, dar sütunda olay ağaçları */
+.t2{--zemin:#f6f6f2;--cizgi:#e6e6e1}
+.t2-kume,.t2-akis,.t2-bant{--kanat:0px;--kanat-s:0px;background:var(--kart);border-radius:20px;padding:18px 16px;display:block}
+.t2-kume-bas{display:flex;flex-direction:column;gap:18px}
+.t2-kumeler{display:flex;flex-direction:column;gap:12px}
+.t2-ara{display:grid;gap:12px}
+/* telefon sırası */
+.t2-kume-bas{order:1}.t2-son{order:2}.t2-dosyalar{order:3}.t2-ara-1{order:4}#t2KumeA{order:5}.t2-tarihce{order:6}#t2KumeB{order:7}.t2-akis{order:8}
+.t2-gorsel figcaption{position:static;background:none;color:var(--soluk);padding:6px 0 0;font-size:.72rem;max-width:none}
+.t2-gorsel{aspect-ratio:auto;background:none;overflow:visible}
+.t2-gorsel img{aspect-ratio:16/10;height:auto;border-radius:12px;background:#e2ddd2}
+.t2-gorsel .t2-yer{bottom:auto;top:12px}
+.t2-kume-ana{display:flex;flex-direction:column;gap:8px;min-width:0}
+.t2-kume-ana h3{margin:4px 0 0;font:700 1.32rem/1.25 var(--serif);text-wrap:balance}
+a.t2-kume-ana:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.t2-kume-not{margin:2px 0 0;font-size:.9rem;line-height:1.5;color:var(--ikincil);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.t2-kume>.t2-et{margin-bottom:12px}
+.t2-kume-ic{display:flex;flex-direction:column;gap:14px}
+.t2-cevre{display:flex;flex-direction:column;min-width:0}
+.t2-cevre>.t2-et{margin-bottom:4px}
+.t2-cevre-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.t2-cevre-l li a{display:flex;flex-direction:column;gap:5px;padding:12px 0;border-top:1px solid var(--cizgi)}
+.t2-cevre-l li:first-child a{border-top:0}
+.t2-cevre-b{font:700 1.02rem/1.3 var(--serif)}
+.t2-cevre-h{font-size:.92rem;line-height:1.42}
+.t2-cevre-l a:hover .t2-cevre-b,.t2-cevre-l a:hover .t2-cevre-h{text-decoration:underline;text-decoration-color:var(--cizgi)}
+.t2-bos{margin:0;color:var(--soluk)}
+/* ara bantlar */
+.t2-bant{display:flex;flex-direction:column;gap:8px}
+.t2-bant h3{margin:0;font:700 1.2rem/1.3 var(--serif);text-wrap:balance}
+.t2-bant p{margin:0;font-size:.9rem;line-height:1.5;color:var(--ikincil)}
+.t2-bant:hover .t2-ok{text-decoration:underline}
+.t2-hekim{background:#fbf6ea}
+.t2-hekim-sayi{display:flex;align-items:baseline;gap:8px;margin:2px 0 0!important}
+.t2-hekim-sayi b{font:800 2.6rem/1 var(--serif);color:var(--hardal)}
+.t2-almanak{background:#eef4f0}
+.t2-tarihce figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.t2-tarihce img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;background:#e2ddd2}
+.t2-tarihce figcaption{font-size:.72rem;color:var(--soluk)}
+.t2-tarihce>div{display:flex;flex-direction:column;gap:8px}
+/* liste */
+.t2-akis>.t2-et{margin-bottom:6px}
+.t2-liste{list-style:none;margin:0;padding:0}
+.t2-liste a{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--cizgi)}
+.t2-liste time{font:500 .8rem var(--sans);color:var(--soluk);padding-top:2px;font-variant-numeric:tabular-nums}
+.t2-liste span{font-size:.94rem;line-height:1.42}
+.t2-liste a:hover span{text-decoration:underline;text-decoration-color:var(--cizgi)}
+.t2-liste-gun{padding:16px 0 6px;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--hardal)}
+.t2-akis-alt{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px}
+.t2-akis-alt .t2-daha{margin:0}
+/* dar sütundaki canlı dosya */
+.t2-yan .t2-canli-bas h3{font-size:1.45rem}
+.t2-yan .t2-orgu li{flex-basis:118px}
+.t2-yan .t2-kart h4{font-size:1.06rem}
+.t2-yan .t2-madde li{font-size:.9rem}
+.t2-yan .t2-kaynaklar a{font-size:.84rem}
+.t2-yan .t2-cizgi>li{padding-left:24px}
+.t2-yan .t2-daha,.t2-yan .t2-dos-git{margin-left:24px}
+@media (min-width:760px){
+  .t2-ara{grid-template-columns:1fr 1fr}
+  .t2-kume-ic{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}
+  .t2-tarihce{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+  .t2-cevre-l.iki{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+  .t2-cevre-l.iki li:nth-child(2) a{border-top:0}
+}
+@media (min-width:1000px){
+  .t2-sayfa{grid-template-columns:minmax(0,1fr) 380px}
+  .t2-kume,.t2-akis,.t2-bant{padding:24px 28px}
+  .t2-kume-bas{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:start}
+  .t2-kume-bas .t2-cevre{border-left:1px solid var(--cizgi);padding-left:24px}
+  .t2-kumeler{gap:24px}.t2-ara{gap:24px}
+  .t2-yan .t2-dosyalar,.t2-yan .t2-son{padding:20px 20px}
+  .t2-yan .t2-sekme{margin:0 -20px;padding:12px 20px 2px}
+  .t2-yan .t2-kart{padding:16px 16px 14px}
+  .t2-yan .t2-cizgi>li{padding-left:24px}
+}

@@ -65,7 +65,7 @@
     ["Batı Şeria", "West Bank", /Batı Şeria|Cenin|Nablus|Ramallah|El-Halil|Tulkerim|Tubas|yerleşimci|West Bank|Jenin|Hebron|settler/i],
     ["Lübnan", "Lebanon", /Lübnan|Hizbullah|Beyrut|Lebanon|Hezbollah|Beirut/i],
     ["Yemen", "Yemen", /Yemen|Husi|Ensarullah|Hudeyde|Houthi|Hodeidah|Suudi/i],
-    ["İran", "Iran", /İran|Tahran|Hürmüz|Devrim Muhafızları|Iran|Tehran|Hormuz/i],
+    ["İran", "Iran", /(?<![a-zçğıöşü])[İI]ran|Tahran|Hürmüz|Devrim Muhafızları|Tehran|Hormuz/i],
     ["Suriye", "Syria", /Suriye|Şam|Halep|Syria|Damascus|Aleppo/i],
     ["Irak", "Iraq", /Irak|Bağdat|Iraq|Baghdad/i],
     ["İsrail", "Israel", /Netanyahu|Eizenkot|Eisenkot|Knesset|Tel Aviv|İsrail|Israel/i]];
@@ -91,8 +91,7 @@
       b.onclick = function () {
         secBolge = s[0];
         nav.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        $("t2GunBas").textContent = s[0] ? (EN ? s[2] : s[1]).toLocaleUpperCase(EN ? "en" : "tr") : t("GÜNDEM", "TOP STORIES");
-        gundemCiz();
+        kumelerCiz();
         var d2 = s[0] && DOS_L.filter(function (x) { return x.bolge === s[0]; })[0];
         if (d2) dosyaSec(d2.id, false);
       };
@@ -100,7 +99,7 @@
     });
   })();
 
-  // ---- manşet ve gündem
+  // ---- haber kümeleri (Al Jazeera düzeni): her kümede bir ana olay ve çevresi (aynı bölge ya da aynı dosyadaki olaylar)
   var OL = [], MANSET = null, HABER = {};
   function olayGorsel(o) { return o.gorsel && o.gorsel_atif ? o.gorsel : null; }
   function obas(o) { return temiz(EN ? o.baslik_en || o.baslik : o.baslik); }
@@ -108,29 +107,101 @@
     var b = bolgeO(o), n = kampSay(o.kaynaklar).n, yas = (Date.now() - new Date(o.son)) / 36e5;
     return n + (b && ["Gazze", "Batı Şeria", "Kudüs"].indexOf(b[0]) >= 0 ? 5 : 0) + (olayGorsel(o) ? 3 : 0) - Math.min(yas / 4, 10);
   }
-  function mansetCiz() {
-    var kok = $("t2Manset"); kok.textContent = "";
-    var o = MANSET; if (!o) { kok.remove(); return; }
-    var b = bolgeO(o);
-    if (olayGorsel(o)) {
-      var f = el("figure", "t2-gorsel"), im = el("img"); im.alt = ""; im.referrerPolicy = "no-referrer"; im.decoding = "async";
-      var kun = el("p", "t2-kunye", t("Fotoğraf: ", "Photo: ") + o.gorsel_atif);
-      im.src = vekil(olayGorsel(o), 1200); if (o.odak) im.style.objectPosition = o.odak;
-      im.onerror = function () { f.remove(); kun.remove(); if (b) kok.insertBefore(el("span", "t2-ust-et", EN ? b[1] : b[0]), kok.firstChild); };
-      f.appendChild(im);
-      if (b) f.appendChild(el("span", "t2-yer", (EN ? b[1] : b[0]).toLocaleUpperCase(EN ? "en" : "tr")));
-      kok.append(f, kun);
-    } else if (b) kok.appendChild(el("span", "t2-ust-et", EN ? b[1] : b[0]));
+  function olayDosya(o) {
+    var say = {}; (o.haberler || []).forEach(function (h) { var d = FEED_DOS[h]; if (d) say[d] = (say[d] || 0) + 1; });
+    var en = null; Object.keys(say).forEach(function (k) { if (!en || say[k] > say[en]) en = k; }); return en;
+  }
+  function anahtar(o) { var b = bolgeO(o); return b ? b[0] : (olayDosya(o) || "diger"); }
+  function bolgeAdi(k) { for (var i = 0; i < BOLGE.length; i++) if (BOLGE[i][0] === k) return EN ? BOLGE[i][1] : BOLGE[i][0]; return t("Diğer", "Other"); }
+  function resimKutu(o, w, cls) {
+    var f = el("figure", cls), im = el("img"); im.alt = ""; im.referrerPolicy = "no-referrer"; im.decoding = "async"; im.loading = "lazy";
+    im.src = vekil(olayGorsel(o), w); if (o.odak) im.style.objectPosition = o.odak;
+    var cap = el("figcaption", null, t("Fotoğraf: ", "Photo: ") + o.gorsel_atif);
+    im.onerror = function () { f.remove(); }; f.append(im, cap); return f;
+  }
+  function hhKutu(o) {
+    var hh = el("a", "t2-hh"); hh.href = o.sayfa || "#";
+    hh.append(el("span", "t2-hh-et", t("Haberin haberi", "The news about the news")), serit(o.kaynaklar), el("span", "t2-hh-m", temiz(EN ? o.not_en || o.not : o.not)),
+      el("span", "t2-hh-a", t("Kim nasıl yazdı →", "Who wrote what →")));
+    return hh;
+  }
+  function cevreListe(ana, cevre, bolgeK) {   // çevredeki olaylar; azsa aynı bölgeden son başlıklar
+    var ul = el("ul", "t2-cevre-l");
+    cevre.forEach(function (o) {
+      var li = el("li"), a = el("a"); a.href = o.sayfa || "#";
+      a.append(el("span", "t2-cevre-b", obas(o)), el("span", "t2-meta", metaSatir(o.kaynaklar) + " · " + once(o.son)));
+      li.appendChild(a); ul.appendChild(li);
+    });
+    if (cevre.length < 3) {
+      var rx = null; BOLGE.forEach(function (x) { if (x[0] === bolgeK) rx = x[2]; });
+      var ic = {}; (ana.haberler || []).forEach(function (h) { ic[h] = 1; });
+      var gor = {}, n = 0;
+      if (rx) Object.keys(HABER).map(function (i) { return HABER[i]; }).sort(function (p, q) { return String(q.tarih).localeCompare(String(p.tarih)); }).some(function (h) {
+        var bas = temiz(EN ? h.baslik_en : h.baslik_tr);
+        if (!bas || ic[h.id] || gor[h.kaynak] || !onde(h.kaynak) || !rx.test(bas) || (bolgeOf(bas) || [])[0] !== bolgeK) return false;
+        gor[h.kaynak] = 1;
+        var li = el("li", "baslik"), a2 = dis(el("a")); a2.href = h.url;
+        var sp = el("span", "t2-cevre-h"); sp.append(el("b", null, (K[h.kaynak] || {}).ad + ": "), document.createTextNode(bas));
+        a2.append(sp, el("span", "t2-meta", saat(h.tarih))); li.appendChild(a2); ul.appendChild(li);
+        return ++n >= 3 - cevre.length + 1;
+      });
+    }
+    return ul;
+  }
+  function anaKume(k) {   // en üstteki küme: büyük görsel, başlık, spot, haberin haberi; yanda çevresi
+    var kok = $("t2Kume1"); kok.textContent = "";
+    var o = k.ana; MANSET = o;
+    var sol = el("div", "t2-kume-ana"), b = bolgeO(o);
+    if (olayGorsel(o)) { var f = resimKutu(o, 1200, "t2-gorsel"); if (b) f.insertBefore(el("span", "t2-yer", (EN ? b[1] : b[0]).toLocaleUpperCase(EN ? "en" : "tr")), f.lastChild); sol.appendChild(f); }
+    else if (b) sol.appendChild(el("span", "t2-ust-et", EN ? b[1] : b[0]));
     var a = el("a", "t2-manset-a"); a.href = o.sayfa || "#";
     a.appendChild(el("h1", null, obas(o)));
     var sp = el("p", "t2-spot"); sp.hidden = true; a.appendChild(sp);
     a.appendChild(el("p", "t2-meta", "Alboroto · " + metaSatir(o.kaynaklar) + " · " + once(o.son)));
-    kok.appendChild(a);
-    if (o.not) {
-      var hh = el("a", "t2-hh"); hh.href = o.sayfa || "#";
-      hh.append(el("span", "t2-hh-et", t("Haberin haberi", "The news about the news")), serit(o.kaynaklar), el("span", "t2-hh-m", temiz(EN ? o.not_en || o.not : o.not)),
-        el("span", "t2-hh-a", t("Kim nasıl yazdı →", "Who wrote what →")));
-      kok.appendChild(hh);
+    sol.appendChild(a);
+    if (o.not) sol.appendChild(hhKutu(o));
+    var sag = el("div", "t2-cevre");
+    sag.append(el("h2", "t2-et", t("Aynı konuda", "Related")), cevreListe(o, k.cevre, k.k));
+    kok.append(sol, sag);
+    mansetSpot();
+  }
+  function kumeKart(k) {   // ara küme: bölge etiketi, görselli ana olay, yanında çevresi
+    var sec = el("section", "t2-kume"), o = k.ana;
+    sec.appendChild(el("h2", "t2-et", bolgeAdi(k.k).toLocaleUpperCase(EN ? "en" : "tr")));
+    var ic = el("div", "t2-kume-ic"), sol = el("a", "t2-kume-ana"); sol.href = o.sayfa || "#";
+    if (olayGorsel(o)) sol.appendChild(resimKutu(o, 800, "t2-gorsel orta"));
+    sol.append(el("h3", null, obas(o)), el("p", "t2-meta", metaSatir(o.kaynaklar) + " · " + once(o.son)));
+    if (o.not) sol.appendChild(el("p", "t2-kume-not", temiz(EN ? o.not_en || o.not : o.not)));
+    ic.append(sol, cevreListe(o, k.cevre, k.k)); sec.appendChild(ic);
+    return sec;
+  }
+  function kumelerCiz() {
+    var L = OL.filter(function (o) { return anahtar(o) !== "diger"; });   // bölgeye ya da dosyaya bağlanmayan olay (konu dışı) gösterilmez
+    if (secBolge) L = L.filter(function (o) { return anahtar(o) === secBolge; });
+    var kul = {}, K2 = [];
+    while (K2.length < 5) {
+      var ana = L.filter(function (o) { return !kul[o.id]; })[0]; if (!ana) break;
+      kul[ana.id] = 1; var k = anahtar(ana), d = olayDosya(ana);
+      var cevre = L.filter(function (o) { return !kul[o.id] && (anahtar(o) === k || (d && olayDosya(o) === d)); }).slice(0, K2.length ? 3 : 4);
+      cevre.forEach(function (o) { kul[o.id] = 1; });
+      K2.push({ ana: ana, cevre: cevre, k: k });
+    }
+    var kalan = L.filter(function (o) { return !kul[o.id]; });
+    var A = $("t2KumeA"), B = $("t2KumeB"); A.textContent = ""; B.textContent = "";
+    if (!K2.length) { $("t2Kume1").textContent = ""; $("t2Kume1").appendChild(el("p", "t2-bos", t("Bu bölgede bugün öne çıkan olay yok.", "No major story from this region today."))); return; }
+    anaKume(K2[0]);
+    K2.slice(1, 3).forEach(function (k) { A.appendChild(kumeKart(k)); });
+    K2.slice(3).forEach(function (k) { B.appendChild(kumeKart(k)); });
+    if (kalan.length) {
+      var sec = el("section", "t2-kume"); sec.appendChild(el("h2", "t2-et", t("DİĞER OLAYLAR", "MORE STORIES")));
+      var ul = el("ul", "t2-cevre-l iki");
+      kalan.slice(0, 8).forEach(function (o) {
+        var li = el("li"), a = el("a"); a.href = o.sayfa || "#"; var b = bolgeO(o);
+        if (b) a.appendChild(el("span", "t2-ust-et", EN ? b[1] : b[0]));
+        a.append(el("span", "t2-cevre-b", obas(o)), el("span", "t2-meta", metaSatir(o.kaynaklar)));
+        li.appendChild(a); ul.appendChild(li);
+      });
+      sec.appendChild(ul); B.appendChild(sec);
     }
   }
   function mansetSpot() {   // manşetin spotu: olayı yazan Filistin ya da Arap yayınlarının özetinden ilk iki cümle
@@ -141,40 +212,45 @@
     if (!xs[0]) return;
     sp.textContent = cumleler(temiz(EN ? xs[0].ozet_en : xs[0].ozet_tr)).slice(0, 2).join(" "); sp.hidden = false;
   }
-  function gundemCiz() {
-    var ol = $("t2Gundem"); ol.textContent = "";
-    var L = OL.filter(function (o) { return o !== MANSET; });
-    if (secBolge) L = OL.filter(function (o) { var b = bolgeO(o); return b && b[0] === secBolge; });
-    if (!L.length) { ol.appendChild(el("li", "t2-bos", t("Bu bölgede bugün öne çıkan olay yok.", "No major story from this region today."))); return; }
-    L.slice(0, 10).forEach(function (o) {
-      var li = el("li", "t2-oge"), a = el("a"); a.href = o.sayfa || "#";
-      var m = el("span", "t2-oge-m"), b = bolgeO(o);
-      if (b) m.appendChild(el("span", "t2-ust-et", EN ? b[1] : b[0]));
-      m.append(el("span", "t2-oge-b", obas(o)), el("span", "t2-meta", metaSatir(o.kaynaklar)));
-      a.appendChild(m);
-      if (olayGorsel(o)) {
-        var f = el("span", "t2-kucuk"), im = el("img"); im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer";
-        im.src = vekil(olayGorsel(o), 280); im.onerror = function () { f.remove(); li.classList.add("gorselsiz"); };
-        f.append(im, el("small", null, o.gorsel_atif)); a.appendChild(f);
-      } else li.classList.add("gorselsiz");
-      li.appendChild(a); ol.appendChild(li);
-    });
-  }
 
-  // ---- gelişmeler: her yayından en son başlık
+  // ---- gelişmeler (dar sütun: her yayından en son başlık) ve aşağı doğru akan liste (arşiv gibi)
   var KONU = /filist|gazze|gaza|batı şeria|west bank|kudüs|jerusalem|israil|israel|siyon|zion|hamas|hizbullah|hezbollah|lübnan|leban|suriye|syria|yemen|husi|houthi|iran|irak|iraq|hürmüz|hormuz|kızıldeniz|red sea|unrwa|aksa|cenin|jenin|refah|rafah|suudi|saudi/i;
+  var GELISME = {};
+  function uygunH(h) { var bas = temiz(EN ? h.baslik_en : h.baslik_tr); return bas && onde(h.kaynak) && h.ilgili !== false && h.nitelik !== "analiz" && (FEED_DOS[h.id] || KONU.test(bas)); }
   function sonCiz(L) {
-    var ol = $("t2Son"); ol.textContent = ""; var gor = {}, n = 0;
+    var ol = $("t2Son"); ol.textContent = ""; var gor = {}, n = 0; GELISME = {};
     L.some(function (h) {
-      var bas = temiz(EN ? h.baslik_en : h.baslik_tr);
-      if (!bas || !onde(h.kaynak) || gor[h.kaynak] || h.ilgili === false || h.nitelik === "analiz" || !(FEED_DOS[h.id] || KONU.test(bas))) return false;
-      gor[h.kaynak] = 1;
+      if (!uygunH(h) || gor[h.kaynak]) return false;
+      gor[h.kaynak] = 1; GELISME[h.id] = 1;
       var li = el("li"), a = dis(el("a")); a.href = h.url;
-      var s = el("span"); s.append(el("b", null, (K[h.kaynak] || {}).ad + ": "), document.createTextNode(bas));
+      var s = el("span"); s.append(el("b", null, (K[h.kaynak] || {}).ad + ": "), document.createTextNode(temiz(EN ? h.baslik_en : h.baslik_tr)));
       a.append(el("time", null, saat(h.tarih)), s); li.appendChild(a); ol.appendChild(li);
       return ++n >= 6;
     });
   }
+  var LISTE = [], GOSTERILEN = 0;
+  function listeKur(L) { LISTE = L.filter(function (h) { return uygunH(h) && !GELISME[h.id]; }); GOSTERILEN = 0; $("t2Liste").textContent = ""; listeDevam(); }
+  function listeDevam() {
+    var ol = $("t2Liste"), son = ol.dataset.gun || "";
+    LISTE.slice(GOSTERILEN, GOSTERILEN + 20).forEach(function (h) {
+      var g = gunAd(h.tarih); if (g !== son) { ol.appendChild(el("li", "t2-liste-gun", g)); son = g; }
+      var li = el("li"), a = dis(el("a")); a.href = h.url;
+      var s = el("span"); s.append(el("b", null, (K[h.kaynak] || {}).ad + ": "), document.createTextNode(temiz(EN ? h.baslik_en : h.baslik_tr)));
+      a.append(el("time", null, saat(h.tarih)), s); li.appendChild(a); ol.appendChild(li);
+    });
+    ol.dataset.gun = son; GOSTERILEN += 20;
+    $("t2ListeDaha").hidden = GOSTERILEN >= LISTE.length;
+  }
+  $("t2ListeDaha").onclick = listeDevam;
+
+  // ---- ara bantlar: tarihçe fotoğrafı
+  al("data/gorsel/kapak/kapak.json").then(function (L) {
+    var k = (L || []).filter(function (x) { return x.ad === "hayfa-1948"; })[0] || (L || [])[0], f = $("t2TarihceFoto");
+    if (!k || !f) { if (f) f.remove(); return; }
+    var im = el("img"); im.alt = EN ? k.en : k.tr; im.loading = "lazy"; im.decoding = "async";
+    yerel(im, "data/gorsel/kapak/" + k.dosya, 900, function () { f.remove(); });
+    f.append(im, el("figcaption", null, (EN ? k.en : k.tr) + " · " + String(k.yazar || "").replace(/^(.+?)\s*\1$/, "$1") + (k.lisans ? " · " + k.lisans : "") + " · Wikimedia Commons"));
+  });
 
   // ---- süren dosyalar: canlı sayfa
   var DOS_L = [], DOS = {}, FEED_DOS = {}, FOTO = {}, AYRINTI = {}, ARSIV = {}, secDos = null;
@@ -242,7 +318,7 @@
     if (kaydir) $("dosyalar").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   }
 
-  var GOSTER = 5;
+  var GOSTER = 3;
   function canliCiz(x) {
     if (x.takip) return takipCiz(x);
     var kok = $("t2Canli"); kok.textContent = "";
@@ -397,7 +473,7 @@
     }
     var hepsi = oto.concat(G.slice().reverse());
     hepsi.forEach(function (g) {
-      var li = el("li"); if (n++ >= 6) li.hidden = true;
+      var li = el("li"); if (n++ >= 3) li.hidden = true;
       var kart = el("div", "t2-kart");
       if (g.oto) {
         li.className = "oto"; zaman(li, g.t);
@@ -422,7 +498,7 @@
       li.appendChild(kart); ol.appendChild(li);
     });
     kok.appendChild(ol);
-    var gizli = hepsi.length - 6;
+    var gizli = hepsi.length - 3;
     if (gizli > 0) {
       var b = el("button", "t2-daha", t("Önceki gelişmeler (" + gizli + ")", "Earlier updates (" + gizli + ")")); b.type = "button";
       b.onclick = function () { ol.querySelectorAll("li[hidden]").forEach(function (l) { l.hidden = false; }); b.remove(); };
@@ -438,11 +514,11 @@
       (r[2] || []).forEach(function (x) { FOTO[x.ad] = x; });
       ((g && g.olaylar) || []).forEach(ekle); ((r[3] && r[3].olaylar) || []).forEach(ekle);
       OL = ((g && g.olaylar) || []).filter(function (o) { return kampSay(o.kaynaklar).n >= 2; }).sort(function (a, b) { return puan(b) - puan(a); });
-      MANSET = OL[0] || null; mansetCiz(); gundemCiz();
       DOS_L = ((D && D.dosyalar) || []).slice().sort(function (p, q) { return (q.sicak || 0) - (p.sicak || 0) || String(q.son).localeCompare(String(p.son)); });
       DOS_L = (((r[4] && r[4].dosyalar) || []).filter(function (x) { return x.gelismeler && x.gelismeler.length; })).concat(DOS_L);
       DOS_L.forEach(function (x) { DOS[x.id] = x; });
       Object.keys((D && D.haber) || {}).forEach(function (h) { FEED_DOS[h] = D.haber[h][0]; });
+      kumelerCiz();
       var h = (location.hash.match(/^#d-(.+)$/) || [])[1];
       secDos = DOS[h] ? h : (DOS_L[0] || {}).id;
       if (!secDos) { $("dosyalar").remove(); return; }
@@ -450,7 +526,7 @@
       al("data/haberler-ilk.json").then(function (d) {
         var L = ((d && d.haberler) || []).sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
         L.forEach(function (x) { HABER[x.id] = x; });
-        sonCiz(L); mansetSpot();
+        sonCiz(L); listeKur(L); kumelerCiz();
         if (DOS[secDos] && DOS[secDos].takip) canliCiz(DOS[secDos]);   // yeni başlıklar artık eşlenebilir
       });
     });
