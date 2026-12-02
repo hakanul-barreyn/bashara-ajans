@@ -131,7 +131,8 @@
 
   // ---- amblem: tek renk şekil (site/amblem.svg#a); renkli katmanda bölgeler kırpma yollarıyla boyanır, oyuklar
   // (çekirdek, yarık, dünya gözleri) arkadaki zeminden görünür. Renkli hal: yeşil halka ve dünya, üzerinde beyaz çizgiler
-  // (yarık, orta çubuk, meridyen, paraleller), kırmızı et, koyu çekirdekler. Künyede sabit renkli, alt kuşakta üzerine gelince.
+  // (kırmızıyı ve kafesi çevreleyen tam çember, orta çubuk, meridyen, paraleller), kırmızı et, koyu çekirdekler.
+  // Künyede sabit renkli, alt kuşakta üzerine gelince.
   (function () {
     var Y = "site/amblem.svg#a", YESIL = "#149954", BEYAZ = "#ffffff";
     var ET = "M47.5 7.574A42.5 42.5 0 0 0 47.5 92.426Z";                                   // sol yarı, halkanın içi
@@ -139,9 +140,11 @@
     var ICSAG = "M47.5 7.574A42.5 42.5 0 0 1 47.5 92.426Z";                                 // orta çubuk ve dünya kafesi
     // kabukla et arasındaki beyaz bant renkli halde yarıktan kalın (4,5 birim) ve orta çubuğa kadar kesintisiz: küçük boyda da görünsün
     var defs = '<defs><clipPath id="t4aEt"><path d="' + CEKIRDEK + '"/></clipPath><clipPath id="t4aIcsag"><path d="' + ICSAG + '"/></clipPath></defs>';
-    // tabanda tek yeşil disk (halka ve dünya gözleri; ek izi kalmasın), solda beyaz yarık zemini ve koyu çekirdek zemini
+    // tabanda tek yeşil disk (halka ve dünya gözleri; ek izi kalmasın), üstünde 360 derecelik beyaz yarık zemini,
+    // solda koyu çekirdek zemini; orta çubuk ve kafes beyaz olduğundan çember kesintisiz görünür
+    var CEMBER = "M7.5 50a42.5 42.5 0 1 0 85 0a42.5 42.5 0 1 0-85 0ZM12 50a38 38 0 1 0 76 0a38 38 0 1 0-76 0Z";   // 38-42,5: sol bantla aynı kalınlık
     var renkli = '<g class="renkli"><circle cx="50" cy="50" r="48" fill="' + YESIL + '"/>' +
-      '<path d="' + ET + '" fill="' + BEYAZ + '"/><path d="' + CEKIRDEK + '" fill="#1a1a1a"/>' +
+      '<path d="' + CEMBER + '" fill="' + BEYAZ + '" fill-rule="evenodd"/><path d="' + CEKIRDEK + '" fill="#1a1a1a"/>' +
       '<use href="' + Y + '" clip-path="url(#t4aEt)" style="color:#e4312b"/>' +
       '<use href="' + Y + '" clip-path="url(#t4aIcsag)" style="color:' + BEYAZ + '"/></g>';
     document.querySelectorAll(".t4-amblem").forEach(function (sv, i) {

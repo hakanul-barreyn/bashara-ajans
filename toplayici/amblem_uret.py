@@ -11,32 +11,32 @@ dx, dy = x - 50, y - 50; r = np.hypot(dx, dy); th = (np.degrees(np.arctan2(dy, d
 R, RI = 48.0, 42.5            # dış yarıçap, halkanın iç yarıçapı (halka 5,5)
 BAR = 2.5                     # orta çubuğun yarı genişliği (5)
 solid = r <= R
-# --- sol yarı: karpuz. kabuk ile et arasında kavisli yarık (iki ucu köprülü), çekirdekler oyuk
-YI, YD = 38.6, RI                     # yarığın iç ve dış yarıçapı
-yarik = (r > YI) & (r < YD) & (th > 101) & (th < 259)
-ry_ = (YI + YD) / 2; ya = (YD - YI) / 2  # uçlar yuvarlak (lazerde köşe yanığı olmasın)
-for aci in (101, 259):
-    ex, ey = 50 + ry_ * np.cos(np.radians(aci)), 50 + ry_ * np.sin(np.radians(aci))
-    yarik |= np.hypot(x - ex, y - ey) <= ya
-solid &= ~yarik
-def damla(cx, cy, a, L, aci):          # sivri ucu merkeze bakan çekirdek
-    ux, uy = np.cos(np.radians(aci)), np.sin(np.radians(aci))
-    u = (x - cx) * ux + (y - cy) * uy; v = -(x - cx) * uy + (y - cy) * ux
-    phi = np.arcsin(a / L); tp = -a * np.sin(phi)   # teğet noktasının u'su
-    koni = (u >= -L) & (u <= tp) & (np.abs(v) <= (u + L) * np.tan(phi))
-    return (np.hypot(u, v) <= a) | koni
-TOH = [(30, 122), (30, 152), (30, 182), (30, 212), (30, 242), (18, 166), (18, 200)]
-for rr, aci in TOH:
-    cx, cy = 50 + rr * np.cos(np.radians(aci)), 50 + rr * np.sin(np.radians(aci))
-    solid &= ~damla(cx, cy, 2.35, 6.4, aci)    # aci: dışa doğru; sivri uç merkeze
-# --- sağ yarı: dünya kafesi. çubuklar dolu, gözler oyuk
-sag = (x > 50 + BAR) & (r < RI)
+# --- dünya kafesi çubukları (sağ yarı): meridyen ve paraleller dolu
 w = 2.3
 def elips(rx, ry): return (dx / rx) ** 2 + (dy / ry) ** 2 <= 1
 mer = elips(20.5 + w, RI + w) & ~elips(20.5 - w, RI - w)
 cubuk = mer.copy()
 if SEC in ("A", "C"): cubuk |= np.abs(dy) <= w
 if SEC in ("B", "C"): cubuk |= (np.abs(dy - 17) <= w) | (np.abs(dy + 17) <= w)
+cubuk &= x > 50
+# --- 360 derecelik yarık: kabuk ile içerik arasında tam çember. Orta çubuk (üstte, altta) ve kafes çubukları yarığın
+# üzerinden geçip halkaya bağlanır: lazerde köprü, renkli halde beyaz çizginin parçası (çember kesintisiz görünür)
+YI, YD = 38.6, RI
+yarik = (r > YI) & (r < YD) & ~(np.abs(dx) <= BAR) & ~cubuk
+solid &= ~yarik
+# --- sol yarı: karpuz eti dolu, çekirdekler oyuk (sivri ucu merkeze bakar)
+def damla(cx, cy, a, L, aci):
+    ux, uy = np.cos(np.radians(aci)), np.sin(np.radians(aci))
+    u = (x - cx) * ux + (y - cy) * uy; v = -(x - cx) * uy + (y - cy) * ux
+    phi = np.arcsin(a / L); tp = -a * np.sin(phi)
+    koni = (u >= -L) & (u <= tp) & (np.abs(v) <= (u + L) * np.tan(phi))
+    return (np.hypot(u, v) <= a) | koni
+TOH = [(30, 122), (30, 152), (30, 182), (30, 212), (30, 242), (18, 166), (18, 200)]
+for rr, aci in TOH:
+    cx, cy = 50 + rr * np.cos(np.radians(aci)), 50 + rr * np.sin(np.radians(aci))
+    solid &= ~damla(cx, cy, 2.35, 6.4, aci)
+# --- sağ yarı: kafes gözleri oyuk
+sag = (x > 50 + BAR) & (r < RI)
 solid &= ~(sag & ~cubuk)
 # --- denetim: parça sayısı, delik sayısı, en ince yer
 lab, n = ndimage.label(solid)
@@ -56,7 +56,7 @@ BAS = "<!-- Alboroto amblemi: tek renk, tek parça (lazer kesime uygun). Sol yar
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Alboroto">{BAS}<path id="a" fill="currentColor" fill-rule="evenodd" d="{d}"/></svg>\n'
 open(f"/tmp/amblem/amblem-{SEC}.svg", "w").write(svg)
 lz = (f'<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="100mm" viewBox="0 0 100 100">'
-      f'<!-- Alboroto amblemi, lazer kesim: 100 mm çap (ölçeklenebilir); kırmızı kıl çizgi = kesim; tek parça, en dar köprü 4 mm (100 mm çapta) -->'
+      f'<!-- Alboroto amblemi, lazer kesim: 100 mm çap (ölçeklenebilir); kırmızı kıl çizgi = kesim; tek parça; iç kısım halkaya orta çubuk ve paralellerle bağlı, en dar köprü 4,6 mm (100 mm çapta) -->'
       f'<path fill="none" stroke="#ff0000" stroke-width="0.1" d="{d}"/></svg>\n')
 open(f"/tmp/amblem/amblem-{SEC}-lazer.svg", "w").write(lz)
 print(len(svg), "bayt (site)", len(lz), "bayt (lazer)")
