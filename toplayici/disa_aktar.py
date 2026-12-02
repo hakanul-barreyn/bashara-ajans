@@ -90,8 +90,8 @@ def _logo_ic(kok):
     try:
         s = open(os.path.join(kok, "site", "logo.svg"), encoding="utf-8").read()
         ic = s[s.index(">", s.index("<svg")) + 1:s.rindex("</svg>")]
-        for a in ("sol", "sag", "kure"):
-            ic = ic.replace(f'id="{a}"', f'id="k-{a}"').replace(f"url(#{a})", f"url(#k-{a})")
+        for a in re.findall(r'id="([^"]+)"', ic):   # kimlikler kartın kendi kimlikleriyle çakışmasın
+            ic = ic.replace(f'id="{a}"', f'id="k-{a}"').replace(f"url(#{a})", f"url(#k-{a})").replace(f'href="#{a}"', f'href="#k-{a}"')
         return ic
     except Exception:
         return ""
@@ -106,7 +106,7 @@ def kart_svg(b, kok, site=""):
     parca = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">',
              '<rect width="1080" height="1080" fill="#f3f2ee"/>',
              '<rect x="0" y="0" width="1080" height="14" fill="#2b8a5e"/><rect x="540" y="0" width="540" height="14" fill="#c9544e"/>',
-             f'<g transform="translate(70 62) scale(1.15)">{_logo_ic(kok)}</g>',
+             f'<g transform="translate(70 62) scale(.736)">{_logo_ic(kok)}</g>',   # logo 100 birim: 74 piksel
              f'<text x="160" y="104" font-family="{F}" font-size="38" font-weight="bold" fill="#1d2421">{e(M["ad"])} Almanak</text>',
              f'<text x="160" y="140" font-family="{F}" font-size="24" fill="#6b746f">{e(b["ad"])}{" · taslak" if b.get("taslak") else ""}</text>']
     y = 230

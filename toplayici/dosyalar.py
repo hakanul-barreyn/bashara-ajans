@@ -848,7 +848,7 @@ def sayfalar_yaz(kok, veri, site_adres, surum, d=None, bilgi=None, simdi=None):
 <meta property="og:title" content="{_e(ds["ad"])}">
 <meta property="og:description" content="{_e(aciklama)}">
 <meta property="og:url" content="{_e(adres)}">
-<meta property="og:image" content="{_e(_aktar(son_g["g"], 1200) if son_g else site_adres + "site/paylas-2026.png")}">
+<meta property="og:image" content="{_e(_aktar(son_g["g"], 1200) if son_g else site_adres + "site/paylas-amblem.png")}">
 <link rel="icon" href="../site/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@500;600&display=swap">

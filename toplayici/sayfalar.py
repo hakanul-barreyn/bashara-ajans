@@ -645,11 +645,25 @@ def harita_yaz(kok, olay):
     return ad
 
 
+def _marka_satiri(F):
+    """Paylaşım kartının alt satırı: renkli amblem, harf şekline çevrilmiş ALBOROTO yazısı ve slogan (yazı tipi gerekmez)."""
+    try:
+        import marka_gorsel
+        yz, w = marka_gorsel.yazi_ic("#f6f3ec")
+        cap = 27
+        return (f'<g transform="translate(70 546) scale(.46)">{marka_gorsel.renkli_ic("og")}</g>'
+                f'<g transform="translate(128 553) scale({cap / 100})">{yz}</g>'
+                f'<text x="{128 + w * cap / 100 + 20:.0f}" y="580" font-family="{F}" font-weight="500" font-size="24" fill="#8d9792">Haberin haberi</text>')
+    except Exception:
+        return (f'<text x="70" y="580" font-family="{F}" font-weight="900" font-size="30" fill="#f6f3ec">Alboroto</text>'
+                f'<text x="250" y="580" font-family="{F}" font-weight="500" font-size="24" fill="#8d9792">Haberin haberi</text>')
+
+
 def paylasim_gorseli(kok, olay, kmap):
     """Olay için 1200x630 paylaşım görseli (data/h/og/<olay>.png): başlık, yayın sayısı, bakış dağılımı. Adres ya da boş."""
     import shutil
     import subprocess
-    ad = f"og/{olay['id']}.png"
+    ad = f"og/{olay['id']}-m.png"   # -m: yeni amblemli kart (eski önbellekteki kartlar yeniden üretilsin)
     yol = os.path.join(kok, "data", "h", ad)
     if os.path.isfile(yol):
         return ad
@@ -683,8 +697,7 @@ def paylasim_gorseli(kok, olay, kmap):
            + "".join(f'<text x="70" y="{190 + i * boy * 1.12:.0f}" font-family="{F}" font-weight="900" font-size="{boy}" fill="#f6f3ec">{_e(t)}</text>'
                      for i, t in enumerate(sat))
            + (f'<clipPath id="c"><rect x="70" y="520" width="1060" height="14" rx="7"/></clipPath><g clip-path="url(#c)">{cub}</g>' if cub else "")
-           + f'<text x="70" y="580" font-family="{F}" font-weight="900" font-size="30" fill="#f6f3ec">Alboroto</text>'
-           f'<text x="250" y="580" font-family="{F}" font-weight="500" font-size="24" fill="#8d9792">Haberin haberi</text></svg>')
+           + _marka_satiri(F) + '</svg>')
     os.makedirs(os.path.dirname(yol), exist_ok=True)
     gecici = yol[:-4] + ".svg"
     try:
@@ -935,7 +948,7 @@ def sayfa(h, k, M, site, surum, dg=None, olay=None, kmap=None, sayfa_var=(), fot
     yz_ = _yazi(olay)
     if yz_:
         baslik_ol, aciklama = yz_["baslik"], _kisa(yz_.get("spot") or aciklama, 200)
-    resim = f"{site}h/{og}" if og else f"{site}site/paylas-2026.png"
+    resim = f"{site}h/{og}" if og else f"{site}site/paylas-amblem.png"
     v = f"?v={surum}"
     haric = (olay or {}).get("id")
     # Sıradaki haber: "okumaya devam" listesinde bu olaydan sonraki ilk olay (sonsuz akış için)
@@ -1010,7 +1023,7 @@ def _ld(h, baslik, aciklama, adres, resim, M, site):
     v = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": _kisa(baslik, 110), "description": aciklama,
          "datePublished": h.get("tarih"), "dateModified": h.get("tarih"), "inLanguage": "tr", "mainEntityOfPage": adres, "image": [resim],
          "author": {"@type": "Organization", "name": f'{M["ad"]} masası', "url": site},
-         "publisher": {"@type": "Organization", "name": M["ad"], "logo": {"@type": "ImageObject", "url": f"{site}site/logo.svg"}}}
+         "publisher": {"@type": "Organization", "name": M["ad"], "logo": {"@type": "ImageObject", "url": f"{site}site/simge-512.png", "width": 512, "height": 512}}}
     return json.dumps(v, ensure_ascii=False).replace("</", "<\\/")
 
 
