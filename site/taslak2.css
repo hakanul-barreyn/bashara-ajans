@@ -7,7 +7,7 @@
    6. Akış satırı: soldaki sabit saat sütunu soluk; sağda "Yayın: başlık", yayın adı kalın.
    7. Bağlantı çağrısı: yeşil, kalın, ok işaretiyle ("Haberin tamamı →").
    8. Meta satırı soluk: "11 yayın · Arap dünyası 7 · Diğer 1".
-   9. İnce çizgiler (1px), 3px köşe, gölge yok. Koyu kutu yalnızca "Haberin haberi" için.
+   9. İnce çizgiler (1px), 3px köşe, gölge yok. "Haberin haberi" kutusu açık yeşil zemin (#e9f2ec) üzerinde koyu yazı.
    11. Zemin grimsi (#eff0ed); her bölüm beyaz, 20px yuvarlak köşeli bir kutu. Üst çubuk beyaz.
    10. Fotoğrafın künyesi her zaman görünür. */
 .t2{--zemin:#faf8f4;--murekkep:#141816;--ikincil:#333a36;--soluk:#5d6560;--cizgi:#e3dfd6;--kart:#fff;--yesil:#1f6e4b;--kirmizi:#b3261e;
@@ -221,3 +221,10 @@
   .t2-manset,.t2-son,.t2-dosyalar,.t2-gundem{padding:24px 28px}
   .t2-sekme{margin:0 -28px;padding:12px 28px 2px}
 }
+
+/* haberin haberi: siyah yerine açık yeşil */
+.t2-hh{background:#e9f2ec;color:var(--murekkep);border:1px solid #d3e4d9}
+.t2-hh-et{color:var(--yesil)}
+.t2-hh-m{color:var(--ikincil)}
+.t2-hh-a{color:var(--yesil)}
+a.t2-hh:hover .t2-hh-a{text-decoration:underline}
