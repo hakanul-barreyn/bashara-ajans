@@ -1237,10 +1237,11 @@ def main():
             h["baslik_kaba"] = True
     # Gemini kotası beklemedeyken başlık çevirisi durmasın: Claude ile (model=None → Gemini denenmez, doğrudan Claude).
     # Yoksa akıştaki yeni haberlerin Türkçe başlığı olmaz, site ve brifing boş kalır.
-    if bekle and bekle > SIMDI and yz.etkin() and yz.butce_var("ceviri"):
+    import yz as _yzm   # main() içinde ileride yerel "import yz" var; aynı adı burada kullanmak UnboundLocalError verir
+    if bekle and bekle > SIMDI and _yzm.etkin() and _yzm.butce_var("ceviri"):
         try:
             diller.baslik_cevir(anahtar, [None], eski,
-                                butce_var=lambda: time.time() - BASLANGIC < CALISMA_SURESI and yz.butce_var("ceviri"),
+                                butce_var=lambda: time.time() - BASLANGIC < CALISMA_SURESI and _yzm.butce_var("ceviri"),
                                 sayac=lambda: None, log=log)
         except Exception as e:
             log(f"Başlık çevirisi (Claude) hatası: {e}")
