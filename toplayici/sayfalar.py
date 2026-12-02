@@ -35,6 +35,7 @@ ADLAR_DOSYA = os.path.join("data", "sayfa-adlari.json")
 _TR = str.maketrans({"ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u",
                      "Ç": "c", "Ğ": "g", "I": "i", "İ": "i", "Ö": "o", "Ş": "s", "Ü": "u", "Â": "a", "Î": "i", "Û": "u"})
 _ADLAR = None
+_DIS_ADAY = []   # yaz() doldurur: akıştaki ve olay arşivindeki İsrail/Batı başlıkları
 
 
 def kisa_ad(metin, sinir=72):
@@ -760,7 +761,8 @@ def _makale(h, k, olay, kmap, dil, foto, dg, harita, sayfa_var, tum, sayfa_hedef
     if hs:
         ic = [x["t"] for x in hs if x.get("t") and almanak.kamp(kmap.get(x.get("k"))) in almanak.BOLGE_ICI]
         ds = [x["t"] for x in hs if x.get("t") and almanak.kamp(kmap.get(x.get("k"))) in almanak.DIS]
-        if ic and not ds:
+        izi = (not ds) and almanak.dis_izi((olay or {}).get("baslik"), [x.get("bt") for x in hs], (olay or {}).get("ilk"), (olay or {}).get("son"), _DIS_ADAY)
+        if ic and not ds and not izi:
             gec = "İsrail ve Batı basını bu olayı yazmadı." if dil == "tr" else "Israeli and Western outlets did not report this."
         elif ic and ds:
             sa = (dt.datetime.fromisoformat(min(ds)) - dt.datetime.fromisoformat(min(ic))).total_seconds() / 3600
@@ -770,7 +772,7 @@ def _makale(h, k, olay, kmap, dil, foto, dg, harita, sayfa_var, tum, sayfa_hedef
                 gec = (f"İsrail ve Batı basını {sa:.1f} saat sonra yazdı.".replace(".", ",", 1) if dil == "tr"
                        else f"Israeli and Western outlets reported it {sa:.1f} hours later.")
         ilk = min((x for x in hs if x.get("t") and kmap.get(x.get("k"))), key=lambda x: x["t"], default=None)
-        if ilk:
+        if ilk and not izi:   # kümenin dışında İsrail/Batı haberi varsa "ilk yazan" da kesin değil
             gec += (" İlk yazan: " if dil == "tr" else " First to report: ") + kmap[ilk["k"]]["ad"] + "."
     # Bakış dağılımı
     sayi = {}
@@ -1098,6 +1100,9 @@ def yaz(kok, haberler, kaynaklar, simdi, log=print):
         except Exception:
             pass
     sayfa_var = {h["id"] for h in haberler}
+    global _DIS_ADAY
+    _DIS_ADAY = [(h.get("tarih"), h.get("baslik_tr") or h.get("baslik_orj") or "") for h in haberler
+                 if almanak.kamp(kmap.get(h.get("kaynak"))) in almanak.DIS] + almanak.dis_adaylari(list(tum.values()), kmap)
     # Öteki haberler: en yeni ve en çok yayının yazdığı olaylar (sayfası olan ilk haberine bağlanır)
     digerler = []
     for o in sorted(tum.values(), key=lambda o: (o.get("son") or "", len(o.get("haberler", []))), reverse=True):

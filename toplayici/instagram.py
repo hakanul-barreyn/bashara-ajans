@@ -151,6 +151,7 @@ def adaylar(kay, olaylar, haberler, kaynaklar, simdi):
     """Instagram'a uygun olaylar. Türler: sessiz (İsrail/Batı yazmadı), karsilastirma (iki taraf da yazdı), rakam (yalnızca bölge)."""
     cikti = []
     gonderilmis = [set(g) for _, g in kay.get("olay", [])]
+    dis_aday = [(h.get("tarih"), h.get("baslik_tr") or "") for h in haberler.values() if almanak.kamp(kaynaklar.get(h.get("kaynak"))) in almanak.DIS]
     for o in olaylar:
         ids = set(o["haberler"])
         if any(len(ids & g) >= 0.5 * min(len(ids), len(g)) for g in gonderilmis):
@@ -168,7 +169,9 @@ def adaylar(kay, olaylar, haberler, kaynaklar, simdi):
         # Notta bir İsrail/Batı yayınının adı geçiyorsa o yayın olayı yazmış olabilir: "0 haber" iddiası riskli, sessizlik kartı yok
         dis_adlar = [k["ad"] for k in kaynaklar.values() if almanak.kamp(k) in almanak.DIS]
         notta_dis = any(ad and ad.lower() in (o.get("not") or "").lower() for ad in dis_adlar)
-        if not tum_dis and not notta_dis and len(bolge) >= 4 and yas >= 6 and sayi["filistin"] >= 2:
+        # kümeye girmemiş İsrail/Batı haberi: olayın özel adlarını taşıyan yakın tarihli başlık varsa sessizlik kartı yok
+        izi = not tum_dis and almanak.dis_izi(o.get("baslik"), [haberler[i].get("baslik_tr") for i in ids if i in haberler], o.get("ilk"), o.get("son"), dis_aday)
+        if not tum_dis and not notta_dis and not izi and len(bolge) >= 4 and yas >= 6 and sayi["filistin"] >= 2:
             # Sessizlik kartında yalnızca bölgenin kendi basını: işbirlikçi çizgideki yayınlar (Iran International gibi) karışmasın
             yalniz = {i: y for i, y in yayinlar.items() if y["cizgi"] != "ik"}
             cikti.append(("sessiz", 3 + len(bolge) / 10, o, (yalniz, sayi)))

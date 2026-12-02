@@ -73,6 +73,59 @@ def kamp(k):
     return (k or {}).get("kamp") or KAMP.get((k or {}).get("bolge"), "Diğer")
 
 
+# ---------------------------------------------------------------- "İsrail ve Batı basını yazmadı" iddiasının denetimi
+# Kümeleme bir olayın bütün haberlerini toplayamayabilir (farklı dil, farklı başlık): İsrail ve Batı yayınlarının haberleri
+# başka bir kümeye ya da hiçbir kümeye düşebilir. "Yazmadı" demeden önce, olay zamanına yakın İsrail/Batı başlıklarında
+# olayın özel adları aranır; iz varsa iddia kurulmaz (yanlış "yazmadı" demektense hiç söylememek).
+_YAYGIN = {"israil", "israel", "israeli", "gazze", "gaza", "filistin", "filistinli", "filistinliler", "palestinian", "lübnan", "lubnan",
+           "lebanon", "batı", "bati", "şeria", "seria", "kudüs", "kudus", "jerusalem", "trump", "netanyahu", "hamas", "hizbullah",
+           "hezbollah", "iran", "ırak", "irak", "suriye", "syria", "yemen", "husi", "husiler", "kızıldeniz", "abd", "son", "dakika",
+           "canlı", "video", "izle", "haber", "haberi", "güncelleme", "rapor", "bakan", "bakanı", "başbakan", "başbakanı", "cumhurbaşkanı",
+           "ordu", "ordusu", "hükümet", "hükümeti", "başkan", "başkanı", "bugün", "yeni", "ocak", "şubat", "mart", "nisan", "mayıs",
+           "haziran", "temmuz", "ağustos", "eylül", "ekim", "kasım", "aralık", "pazartesi", "salı", "çarşamba", "perşembe", "cuma",
+           "cumartesi", "pazar", "breaking", "update", "live", "the", "this", "with", "from", "after", "over", "bbc", "cnn", "reuters"}
+
+
+def ozel_adlar(metin):
+    """Başlıktaki özel adların kökleri (büyük harfle başlayan, en az 4 harfli; ekler atılır; çok yaygın adlar hariç)."""
+    out = set()
+    for w in re.findall(r"[A-ZÇĞİÖŞÜ][\w’'-]{3,}", metin or ""):
+        w = re.split(r"[’']", w)[0].replace("İ", "i").replace("I", "ı").lower()
+        if len(w) >= 4 and w not in _YAYGIN:
+            out.add(w[:6])
+    return out
+
+
+def dis_izi(baslik, basliklar, ilk, son, adaylar, saat_once=24, saat_sonra=36):
+    """adaylar: [(zaman ISO, başlık)] İsrail/Batı haberleri. Olay başlığındaki bir özel ad ya da olayın en az iki
+    haberinde geçen özel adlardan ikisi, olay zamanına yakın bir aday başlıkta geçiyorsa True."""
+    bas = ozel_adlar(baslik)
+    say = {}
+    for b in basliklar or []:
+        for w in ozel_adlar(b):
+            say[w] = say.get(w, 0) + 1
+    ortak = {w for w, n in say.items() if n >= 2} | bas
+    kok = _kokler(baslik)
+    a, z = _zaman(ilk or son), _zaman(son or ilk)
+    if not a or not z:
+        return False
+    a, z = a - dt.timedelta(hours=saat_once), z + dt.timedelta(hours=saat_sonra)
+    for t, b in adaylar:
+        zt = _zaman(t)
+        if not zt or not (a <= zt <= z):
+            continue
+        ad = ozel_adlar(b)
+        if ad & bas or len(ad & ortak) >= 2 or len(kok & _kokler(b)) >= 3:   # özel ad ya da başlıkla en az üç ortak kelime kökü
+            return True
+    return False
+
+
+def dis_adaylari(olaylar, K):
+    """Olay arşivindeki bütün İsrail/Batı haberleri: [(zaman, başlık)]."""
+    return [(x.get("t"), x.get("bt") or x.get("bo") or "") for o in olaylar for x in o.get("haberler", [])
+            if isinstance(x, dict) and kamp(K.get(x.get("k"))) in DIS and x.get("t")]
+
+
 def _oku(yol, varsayilan):
     try:
         with open(yol, encoding="utf-8") as f:
@@ -260,6 +313,7 @@ def istatistik(kok, bas, bit, kaynaklar):
         r[v] += 1
         r["n"] += 1
 
+    _dis_aday = dis_adaylari(olaylar, K)
     for o in olaylar:
         yayinlar = {}
         for x in o["haberler"]:
@@ -281,7 +335,7 @@ def istatistik(kok, bas, bit, kaynaklar):
         ds = sum(kamplar.get(c, 0) for c in DIS)
         oz = {"baslik": o["baslik"], "tarih": o["ilk"][:10], "kaynak": len(yayinlar), "kamplar": kamplar}
         olay_ozet.append((o, oz))
-        if ic >= 3 and ds == 0:
+        if ic >= 3 and ds == 0 and not dis_izi(o.get("baslik"), [x.get("bt") for x in o["haberler"]], o.get("ilk"), o.get("son"), _dis_aday):
             gormeyen_dis.append(oz)
         if ds >= 2 and ic == 0:
             gormeyen_ic.append(oz)

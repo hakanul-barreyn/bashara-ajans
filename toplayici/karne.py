@@ -27,6 +27,7 @@ def hesapla(kok, kaynaklar, simdi, log=print):
     sinir = (simdi - dt.timedelta(days=30)).isoformat()
     y = {}
     hafta = {}
+    dis_aday = almanak.dis_adaylari(list(olaylar.values()), kmap)
     for o in olaylar.values():
         hs = [x for x in o.get("haberler", []) if kmap.get(x.get("k"))]
         bolge = [x for x in hs if almanak.kamp(kmap[x["k"]]) in almanak.BOLGE_ICI and kmap[x["k"]].get("cizgi") != "ik"]
@@ -37,7 +38,8 @@ def hesapla(kok, kaynaklar, simdi, log=print):
             hk = (t - dt.timedelta(days=t.weekday())).isoformat()
             hw = hafta.setdefault(hk, {"buyuk": 0, "sessiz": 0})
             hw["buyuk"] += 1
-            hw["sessiz"] += 0 if dis else 1
+            # İsrail/Batı haberi başka bir kümeye düşmüş olabilir: izi varsa sessiz sayılmaz
+            hw["sessiz"] += 0 if dis or almanak.dis_izi(o.get("baslik"), [x.get("bt") for x in hs], o.get("ilk"), o.get("son"), dis_aday) else 1
         if (o.get("ilk") or "") < sinir:
             continue
         ilk_bolge = min((x["t"] for x in bolge if x.get("t")), default=None)
