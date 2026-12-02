@@ -142,6 +142,19 @@
     var dl = $("t4Dil"); dl.textContent = EN ? "TR" : "EN"; dl.href = "?lang=" + (EN ? "tr" : "en");
     var m = $("t4Menu"), mp = $("t4MenuPanel");
     mp.innerHTML = ""; document.querySelectorAll(".t4-serit-menu a").forEach(function (a) { mp.appendChild(a.cloneNode(true)); });
+    var dk = dl.cloneNode(true); dk.removeAttribute("id"); dk.className = ""; dk.textContent = EN ? "Türkçe" : "English"; mp.appendChild(dk);
+    // künye: Arapça ve Latin ad aynı genişlikte olsun; yazı tipi geç yüklenir ya da yedeğe düşerse ölçüp Arapçanın boyunu ayarla
+    function genis(e) { var r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width; }
+    function markaEsitle() {
+      document.querySelectorAll(".t4-marka").forEach(function (m) {
+        var l = m.querySelector(".t4-marka-l"), a = m.querySelector(".t4-marka-a"); if (!l || !a) return;
+        a.style.fontSize = ""; var k = genis(l) / genis(a);
+        if (k > 0.7 && k < 1.4) a.style.fontSize = (parseFloat(getComputedStyle(a).fontSize) * k).toFixed(2) + "px";
+      });
+    }
+    markaEsitle();
+    if (document.fonts) { if (document.fonts.ready) document.fonts.ready.then(markaEsitle); if (document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", markaEsitle); }
+    var mz; addEventListener("resize", function () { clearTimeout(mz); mz = setTimeout(markaEsitle, 150); });
     m.onclick = function () { mp.hidden = !mp.hidden; m.setAttribute("aria-expanded", String(!mp.hidden)); };
   })();
 

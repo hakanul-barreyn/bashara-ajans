@@ -550,7 +550,12 @@
     });
     esitle();
     var tb = $("t3TumDos");   // taslak3: sağ sütunda ilk üç dosya, gerisi düğmeyle
-    if (tb) { tb.hidden = DOS_L.length <= 3; tb.onclick = function () { kok.classList.add("hepsi"); tb.hidden = true; }; }
+    if (tb) {
+      // bağlantıyla gelinen (ya da açık) dosya ilk üçün dışındaysa hepsini göster: yoksa dosya gizli kalır
+      if (DOS_L.slice(3).some(function (x) { return ACIK[x.id]; })) kok.classList.add("hepsi");
+      tb.hidden = DOS_L.length <= 3 || kok.classList.contains("hepsi");
+      tb.onclick = function () { kok.classList.add("hepsi"); tb.hidden = true; };
+    }
   }
   function dosyaKapat(id) {
     var art = $("d-" + id); if (!art) return; delete ACIK[id];
