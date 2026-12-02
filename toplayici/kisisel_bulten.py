@@ -327,9 +327,12 @@ def metin_yap(gunun, yok, dsy, simdi, anl=()):
     return "\n".join(s)
 
 
-def _tg(token, sohbet, metin):
+def _tg(token, sohbet, metin, dugmeler=None):
     import urllib.request
-    govde = json.dumps({"chat_id": sohbet, "text": metin, "parse_mode": "HTML", "link_preview_options": {"is_disabled": True}}).encode()
+    v = {"chat_id": sohbet, "text": metin, "parse_mode": "HTML", "link_preview_options": {"is_disabled": True}}
+    if dugmeler:
+        v["reply_markup"] = dugmeler
+    govde = json.dumps(v).encode()
     istek = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=govde, headers={"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(istek, timeout=20) as r:
@@ -393,8 +396,45 @@ def telegram_iletileri(gunun, yok, dsy, simdi, anl=()):
         ek = "\n\n<b>Sistem</b>\n" + "\n".join(f"• {E(x[:220])}" for x in notlar)
         if gorunen(metin) + gorunen(ek) <= 4000:
             metin += ek
+    dugmeler = None
+    try:
+        ek, dg = onay_bolumu(not_adaylari())
+        if ek and gorunen(metin) + gorunen(ek) <= 4000:
+            metin, dugmeler = metin + ek, dg
+    except Exception as e:   # noqa: BLE001
+        print(f"Onay bölümü eklenemedi: {e}")
     metin += "\n\n<i>Doğrulama önerileri için /oneriler yaz.</i>"
-    return [metin]
+    return [(metin, dugmeler)]
+
+
+def not_adaylari(en_cok=3):
+    """Manşete çıkabilecek olayların "Haberin haberi" notları (data/gundem.json): editörün onayına sunulur.
+    Onay data/dogrulama.json → not_onay'a dogrulama.py yazar; site onaysız notu "masa onayı bekliyor" etiketiyle gösterir."""
+    g = _oku(os.path.join(KOK, "data", "gundem.json"), {})
+    d = _oku(os.path.join(KOK, "data", "dogrulama.json"), {})
+    karar = d.get("not_onay") or {}
+    kmap = {k["id"]: k for k in _oku(os.path.join(KOK, "kaynaklar.json"), [])}
+    def puan(o):
+        ks = [kmap.get(i) for i in o.get("kaynaklar", [])]
+        ks = [k for k in ks if k and not k.get("geri") and not k.get("silahli")]
+        return len({(k.get("kamp") or k.get("bolge")) for k in ks}) * 4 + min(len(ks), 10)
+    L = [o for o in (g.get("olaylar") or []) if o.get("not") and o.get("id") and o["id"] not in karar]
+    return sorted(L, key=puan, reverse=True)[:en_cok]
+
+
+def onay_bolumu(adaylar):
+    """Brifingin sonuna eklenecek metin ve düğmeler."""
+    if not adaylar:
+        return "", None
+    E = lambda t: html.escape(str(t or ""), quote=False)
+    satir = ["\n\n<b>Haberin haberi · onay</b>"]
+    dugme = []
+    for n, o in enumerate(adaylar, 1):
+        notu = o["not"] if len(o["not"]) <= 230 else o["not"][:227].rsplit(" ", 1)[0] + "…"
+        satir.append(f"{n}. <b>{E(o['baslik'][:90])}</b>\n<i>{E(notu)}</i>")
+        dugme.append([{"text": f"✅ {n}", "callback_data": f"n:onay:{o['id']}"}, {"text": f"✖ {n}", "callback_data": f"n:red:{o['id']}"}])
+    satir.append("<i>Onaylanmayan not sitede “masa onayı bekliyor” etiketiyle görünür; reddedilen not gösterilmez.</i>")
+    return "\n".join(satir), {"inline_keyboard": dugme}
 
 
 def telegram_gonder(iletiler):
@@ -408,13 +448,14 @@ def telegram_gonder(iletiler):
         return False
     import time
     for i, t in enumerate(iletiler):
-        ok, hata = _tg(token, sohbet, t)
+        t, dg = t if isinstance(t, tuple) else (t, None)
+        ok, hata = _tg(token, sohbet, t, dg)
         for _ in range(4):   # 429: Telegram'ın istediği kadar bekleyip yeniden dene (bot kanal gönderimiyle paylaşılıyor)
             if ok or "429" not in hata:
                 break
             bekle = re.search(r"retry after (\d+)", hata)
             time.sleep(min(60, int(bekle.group(1)) if bekle else 5) + 1)
-            ok, hata = _tg(token, sohbet, t)
+            ok, hata = _tg(token, sohbet, t, dg)
         if not ok:
             ipucu = " → bota bir kez /start yazman gerekiyor" if "chat not found" in hata or "blocked" in hata or "403" in hata else ""
             if ipucu:   # hangi bota yazılacağını ve kimlik numarasının biçimini söyle (numaranın kendisi yazılmaz)

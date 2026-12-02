@@ -326,3 +326,12 @@ a.t2-kume-ana:hover h3{text-decoration:underline;text-decoration-thickness:1px;t
 .t2-dos-tam{display:flex;flex-direction:column}
 .t2-dos-tam>.t2-dos-ac{margin:16px 0 0}
 .t2-dos.acik .t2-canli-bas{padding-top:4px}
+
+/* yayına hazırlık: etiketler, notlar, yükleme */
+.t2-tg{display:inline-block;margin:0 4px 0 2px;padding:0 5px;border-radius:3px;background:#e8eef7;color:#2d4f86;font:700 .62rem/1.6 var(--sans);letter-spacing:.04em;vertical-align:1px}
+.t2-gun-not{flex-basis:100%;font-size:.8rem;color:var(--soluk)}
+.t2-gun-not a{color:var(--yesil);font-weight:600}
+.t2-gun-not a:hover{text-decoration:underline}
+.t2-dogrulama{margin:0;font-size:.76rem;color:var(--soluk)}
+.t2-yukleniyor{margin:0;padding:24px 0;color:var(--soluk);font-size:.9rem}
+.t2-onay{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;background:#fbf0d9;color:var(--hardal);font:700 .62rem/1.6 var(--sans);letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}

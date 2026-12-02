@@ -278,6 +278,19 @@ def calistir(kok, durum, olaylar, haberler, kaynaklar_liste, simdi, log=print):
                 if str(c.get("from", {}).get("id")) != yonetici:
                     continue
                 parca = (c.get("data") or "").split(":")
+                if parca[0] == "n" and len(parca) == 3:
+                    # "Haberin haberi" notu onayı: n:onay:<olay> / n:red:<olay> → data/dogrulama.json not_onay
+                    karar = "onaylandi" if parca[1] == "onay" else "reddedildi"
+                    veri.setdefault("not_onay", {})[parca[2]] = {"durum": karar, "t": simdi.isoformat()}
+                    # eski kararlar birikmesin: son 300
+                    if len(veri["not_onay"]) > 300:
+                        for k in sorted(veri["not_onay"], key=lambda k: veri["not_onay"][k].get("t", ""))[:-300]:
+                            del veri["not_onay"][k]
+                    degisti = True
+                    log(f"Not onayı: {parca[2]} → {karar}")
+                    _api(token, "answerCallbackQuery", {"callback_query_id": c["id"],
+                                                        "text": "✅ Not onaylandı." if karar == "onaylandi" else "Not gösterilmeyecek."})
+                    continue
                 if parca[0] == "i" and len(parca) == 3:
                     # Instagram gönderi onayı: i:yay:<öge> / i:atla:<öge>
                     q = next((x for x in durum.get("_instagram", {}).get("kuyruk", []) if x["id"] == parca[2]), None)

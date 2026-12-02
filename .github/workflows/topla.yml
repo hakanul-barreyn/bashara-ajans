@@ -125,6 +125,9 @@ jobs:
           rm -rf data/gorsel/sayfa
           (git fetch -q --depth 1 origin metin-sayim && git show FETCH_HEAD:metin-ozet.json > data/metin-ozet.json) || true
 
+      - name: Yayına hazırla (sürüm, ön çizim)
+        run: python3 toplayici/yayin_hazirla.py . || true
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
