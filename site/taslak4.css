@@ -39,6 +39,13 @@
 .t4-marka-l{justify-self:start;letter-spacing:.01em}
 /* amblem tek renk (site/amblem.svg, currentColor): künyede mürekkep, koyu kuşakta beyaz; büyük harf yüksekliğini geçmez */
 .t4-marka .t4-amblem{width:.7em;height:.7em;min-width:.7em;align-self:center;fill:currentColor}
+/* üzerine gelince renklenir: tek renkli katman söner, renkli katman belirir */
+.t4-amblem .renkli{opacity:0;transition:opacity .28s ease}
+.t4-amblem .tek{transition:opacity .28s ease}
+.t4-marka:hover .t4-amblem .renkli,.t4-marka:focus-visible .t4-amblem .renkli{opacity:1}
+.t4-marka:hover .t4-amblem .tek,.t4-marka:focus-visible .t4-amblem .tek{opacity:0}
+.t4-marka.acik{--amb-kafes:#f3efe4}
+@media (prefers-reduced-motion:reduce){.t4-amblem .renkli,.t4-amblem .tek{transition:none}}
 /* Arapça ad geometrik Kufi (Reem Kufi 700); keşideler Kufi'nin uzun yatay çizgileri gibi, boyu Latin adın büyük harf yüksekliğine yakın tutar */
 .t4-marka-a{justify-self:end;font-family:"Reem Kufi","Noto Kufi Arabic","Geeza Pro",sans-serif;font-weight:700;font-size:1.3em;font-stretch:normal;line-height:1}
 .t4-tarih{grid-column:1/-1;margin:10px 0 0;text-align:center;font-size:.8rem;color:var(--soluk)}

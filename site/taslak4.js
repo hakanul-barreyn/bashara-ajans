@@ -129,6 +129,26 @@
   }
   function haberFoto(h, w) { return h.gorsel && h.gorsel_ok === true ? kutu(h.gorsel, t("Görsel: ", "Image: ") + ((K[h.kaynak] || {}).ad || ""), w) : null; }
 
+  // ---- amblem: tek renk; üzerine gelince renkli katman belirir (renkler eski logodan). Şekil site/amblem.svg#a'dan,
+  // bölgeler kırpma yollarıyla boyanır; oyuklar (çekirdek, yarık, dünya gözleri) arkadaki renkli zeminden görünür.
+  (function () {
+    var Y = "site/amblem.svg#a";
+    var ET = "M47.5 7.574A42.5 42.5 0 0 0 47.5 92.426Z";                                   // sol yarı, kabuğun içi
+    var KABUK = "M47.5 2.065A48 48 0 0 0 47.5 97.935L47.5 92.426A42.5 42.5 0 0 1 47.5 7.574Z"; // sol dış halka
+    var CEKIRDEK = "M47.5 11.481A38.6 38.6 0 0 0 47.5 88.519Z";                            // yarığın içi
+    var GOZ = "M52.5 7.574A42.5 42.5 0 0 1 52.5 92.426Z";                                   // sağ yarı, halkanın içi
+    var defs = '<defs><clipPath id="t4aEt"><path d="' + ET + '"/></clipPath><clipPath id="t4aKabuk"><path d="' + KABUK + '"/></clipPath>' +
+      '<clipPath id="t4aSag"><rect x="47.5" y="0" width="52.5" height="100"/></clipPath></defs>';
+    var renkli = '<g class="renkli">' +
+      '<path d="' + ET + '" fill="#f3efe4"/><path d="' + CEKIRDEK + '" fill="#1a1a1a"/><path d="' + GOZ + '" fill="#2f8a5a"/>' +
+      '<use href="' + Y + '" clip-path="url(#t4aKabuk)" style="color:#149954"/>' +
+      '<use href="' + Y + '" clip-path="url(#t4aEt)" style="color:#e4312b"/>' +
+      '<use href="' + Y + '" clip-path="url(#t4aSag)" style="color:var(--amb-kafes,#161a18)"/></g>';
+    document.querySelectorAll(".t4-amblem").forEach(function (sv, i) {
+      sv.innerHTML = (i === 0 ? defs : "") + '<g class="tek"><use href="' + Y + '"/></g>' + renkli;
+    });
+  })();
+
   // ---- künye: tarih (miladi ve hicri) ve saat
   (function () {
     var d = new Date(), tz = { timeZone: "Europe/Istanbul" };
