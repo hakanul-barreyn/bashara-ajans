@@ -8,6 +8,7 @@
    7. Bağlantı çağrısı: yeşil, kalın, ok işaretiyle ("Haberin tamamı →").
    8. Meta satırı soluk: "11 yayın · Arap dünyası 7 · Diğer 1".
    9. İnce çizgiler (1px), 3px köşe, gölge yok. Koyu kutu yalnızca "Haberin haberi" için.
+   11. Zemin grimsi (#eff0ed); her bölüm beyaz, 20px yuvarlak köşeli bir kutu. Üst çubuk beyaz.
    10. Fotoğrafın künyesi her zaman görünür. */
 .t2{--zemin:#faf8f4;--murekkep:#141816;--ikincil:#333a36;--soluk:#5d6560;--cizgi:#e3dfd6;--kart:#fff;--yesil:#1f6e4b;--kirmizi:#b3261e;
   --hardal:#8a5a12;--koyu:#0b0d0c;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -191,3 +192,32 @@
 .t2-cizgi>li.oto .t2-kart{border-style:dashed}
 .t2-cizgi>li.vurgu .t2-kart{outline:2px solid var(--kirmizi);outline-offset:2px}
 .t2-cizgi>li{scroll-margin-top:130px}
+
+/* grimsi zemin, önde beyaz kutular (her bölüm bir kutu) */
+.t2{--zemin:#eff0ed;--cizgi:#e4e5e1}
+.t2-ust{background:var(--kart)}
+.t2-gun{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;max-width:1200px;margin:0 auto;padding:22px var(--kanat-s) 4px var(--kanat)}
+.t2-gun b{font:700 clamp(1.5rem,3vw,2rem)/1.2 var(--serif)}
+.t2-gun span{font-size:.92rem;color:var(--soluk)}
+.t2-sayfa{gap:12px;padding:12px max(10px,env(safe-area-inset-right,0px)) 40px max(10px,env(safe-area-inset-left,0px))}
+.t2-manset,.t2-son,.t2-dosyalar,.t2-gundem{--kanat:0px;--kanat-s:0px;margin:0;background:var(--kart);border-radius:20px;padding:18px 16px;border:0}
+.t2-son{border-top:0}
+.t2-manset .t2-gorsel{border-radius:12px}
+.t2-oge:last-child>a{border-bottom:0}
+.t2-son>.t2-ok{border-bottom:0;padding-bottom:0}
+.t2-dosyalar{padding-top:18px}
+.t2-sekme{margin:0 -16px;padding:12px 16px 2px}
+.t2-kart{border-radius:14px}
+.t2-hh{border-radius:14px}
+.t2-dos-foto img{border-radius:12px}
+.t2-sekme button{border-radius:999px;background:var(--zemin);border-color:transparent}
+.t2-sekme button[aria-pressed="true"]{background:var(--murekkep)}
+.t2-daha{border-radius:999px}
+.t2-alt{background:transparent}
+@media (min-width:1000px){
+  .t2-gun{padding-top:30px}
+  .t2-sayfa{gap:24px;padding:16px var(--kanat-s) 56px var(--kanat)}
+  .t2-ana,.t2-yan{gap:24px}
+  .t2-manset,.t2-son,.t2-dosyalar,.t2-gundem{padding:24px 28px}
+  .t2-sekme{margin:0 -28px;padding:12px 28px 2px}
+}

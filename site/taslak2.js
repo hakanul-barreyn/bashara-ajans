@@ -84,6 +84,7 @@
     document.querySelectorAll("[data-tr]").forEach(function (e) { e.textContent = EN ? e.dataset.en : e.dataset.tr; });
     document.querySelectorAll("[data-tr-aria]").forEach(function (e) { e.setAttribute("aria-label", EN ? e.dataset.enAria : e.dataset.trAria); });
     document.documentElement.lang = EN ? "en" : "tr";
+    $("t2Tarih").textContent = new Date().toLocaleDateString(EN ? "en-GB" : "tr-TR", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Istanbul" });
     var nav = $("t2Bolgeler");
     SEKMELER.forEach(function (s) {
       var b = el("button", null, EN ? s[2] : s[1]); b.type = "button"; b.dataset.k = s[0]; b.setAttribute("aria-pressed", String(s[0] === ""));
