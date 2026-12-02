@@ -156,8 +156,8 @@
    ],
    "renk": "#7d4e57",
    "gorsel": "gazze-tren-1935",
-   "tez": "Siyonist hareket Filistin’i 1880’lerde, henüz Osmanlı toprağıyken hedefledi. Rusya’daki pogromlardan kaçan ilk göçmenler tarım kolonileri kurdu; 1897’de Basel’de toplanan kongre Filistin’de “kamu hukukuyla güvence altına alınmış bir yurt” istedi. Theodor Herzl bu toprağı Osmanlı borçlarını ödeme karşılığında padişahtan almaya çalıştı. II. Abdülhamid reddetti, göçe ve toprak satışına kısıtlamalar koydu; ama kapitülasyonlar ve rüşvet bu kısıtlamaları delmeye yetti.",
-   "tez_en": "The Zionist movement set its sights on Palestine in the 1880s, while it was still Ottoman land. The first immigrants, fleeing pogroms in Russia, founded farming colonies; the congress that met in Basel in 1897 demanded “a home in Palestine secured under public law”. Theodor Herzl tried to obtain the land from the sultan in return for paying off the Ottoman debt. Abdülhamid II refused and restricted immigration and land sales; but capitulations and bribery were enough to get around the restrictions.",
+   "tez": "Siyonist hareket Filistin’i 1880’lerde, henüz Osmanlı toprağıyken hedefledi. Rusya’daki pogromlardan kaçan ilk göçmenler tarım kolonileri kurdu; 1897’de Basel’de toplanan kongre Filistin’de “kamu hukukuyla güvence altına alınmış bir yurt” istedi. Theodor Herzl bu toprağı Osmanlı borçlarını düzeltme karşılığında padişahtan almaya çalıştı. II. Abdülhamid reddetti; Filistin’e göçü, ziyaret süresini ve toprak satışını sınırladı. Ama yabancı uyruklu göçmenler kapitülasyonlara ve konsoloslarının korumasına dayandı, yasaklar tam işlemedi.",
+   "tez_en": "The Zionist movement set its sights on Palestine in the 1880s, while it was still Ottoman land. The first immigrants, fleeing pogroms in Russia, founded farming colonies; the congress that met in Basel in 1897 demanded “a home in Palestine secured under public law”. Theodor Herzl tried to obtain the land from the sultan in return for putting the Ottoman debt in order. Abdülhamid II refused and restricted immigration, the length of visits and land sales to Palestine; but immigrants of foreign nationality leaned on the capitulations and their consuls’ protection, and the bans never fully worked.",
    "gecis": "Savaş geldi; Filistin’in kaderini artık İstanbul değil cephe belirleyecekti.",
    "gecis_en": "War came; Palestine’s fate would now be decided at the front, not in Istanbul.",
    "olaylar": [
@@ -166,8 +166,8 @@
      "tarih": "1882",
      "baslik": "İlk göç dalgası ve Osmanlı’nın ilk yasağı",
      "baslik_en": "The first wave of immigration and the first Ottoman ban",
-     "metin": "Rusya’daki 1881 pogromlarından sonra “Siyon Sevenler” (Hovevei Zion) cemiyetlerinden göçmenler Filistin’e gelmeye başladı; Rişon Lesiyon ve Zihron Yaakov gibi ilk tarım kolonileri 1882’de kuruldu, kısa süre sonra Baron Edmond de Rothschild bunları parayla ayakta tuttu. II. Abdülhamid yönetimi aynı yıl tavrını belirledi: Yahudi göçmenler imparatorluğun başka yerlerine yerleşebilirdi, Filistin’e yerleşemezdi. Kısıtlamalar sonraki yıllarda toprak alımını da kapsayacak şekilde genişledi. Ama yabancı uyruklu göçmenler konsoloslarının korumasına sığındı, yerel memurlar rüşvetle göz yumdu; yasak kâğıt üzerinde kaldı.",
-     "metin_en": "After the 1881 pogroms in Russia, immigrants from the “Lovers of Zion” (Hovevei Zion) societies began arriving in Palestine; the first farming colonies, such as Rishon LeZion and Zikhron Ya’akov, were founded in 1882, and Baron Edmond de Rothschild soon kept them afloat with money. Abdülhamid II’s government set its position the same year: Jewish immigrants could settle elsewhere in the empire, but not in Palestine. Over the following years the restrictions were extended to land purchases. But immigrants with foreign nationality sheltered behind their consuls and local officials looked away for bribes; the ban stayed on paper.",
+     "metin": "Rusya’daki 1881 pogromlarından sonra “Siyon Sevenler” (Hovevei Zion) cemiyetlerinden göçmenler Filistin’e gelmeye başladı; Rişon Lesiyon ve Zihron Yaakov gibi ilk tarım kolonileri 1882’de kuruldu, kısa süre sonra Baron Edmond de Rothschild bunları parayla ayakta tuttu. İstanbul’un tavrı yeni değildi: İngiliz Laurence Oliphant’ın Filistin’de toprak alıp Yahudi yerleştirme teklifi 1879’da reddedilmişti. II. Abdülhamid yönetimi 1882’de çizgiyi koydu: zulümden kaçan Yahudiler imparatorluğun başka yerlerine yerleşebilirdi, Filistin’e yerleşemezdi. Ama yabancı uyruklu göçmenler kapitülasyonlara dayanıp konsoloslarının korumasına sığındı.",
+     "metin_en": "After the Russian pogroms of 1881, immigrants from the “Lovers of Zion” (Hovevei Zion) societies began arriving in Palestine; the first farming colonies, such as Rishon LeZion and Zikhron Ya’akov, were founded in 1882, and Baron Edmond de Rothschild soon kept them afloat with his money. Istanbul’s position was not new: the Englishman Laurence Oliphant’s offer to buy land in Palestine and settle Jews there had been turned down in 1879. In 1882 Abdülhamid II’s government drew the line: Jews fleeing persecution could settle elsewhere in the empire, but not in Palestine. Immigrants with foreign nationality, however, leaned on the capitulations and sheltered under their consuls’ protection.",
      "vurgu": [
       "Filistin’e yerleşemezdi"
      ],
@@ -176,18 +176,111 @@
      ],
      "kaynaklar": [
       {
-       "ad": "MESA: The Ottoman government and Jewish settlement in Palestine, 1882–1908",
-       "url": "https://my-mesa.org/program/abstracts/view/eyJpdiI6Ik9YUGZ1YnpRbzRLQWFTV21BMXl2dHc9PSIsInZhbHVlIjoieVhVTVFwNHZUK0xLZi9zYjloRUk2dz09IiwibWFjIjoiZjY5NTQ0Y2E3NTY2ODE1MWIzMjRmY2UyOGI1ZmM3OWRlOTliYzhmYTZiNmQ5YWFjMWU1ZjMyZGYxNDExN2M3MiIsInRhZyI6IiJ9"
+       "ad": "TDV İslâm Ansiklopedisi: Siyonizm",
+       "url": "https://islamansiklopedisi.org.tr/siyonizm"
       },
       {
-       "ad": "Wikipedia: First Aliyah",
-       "url": "https://en.wikipedia.org/wiki/First_Aliyah"
+       "ad": "Mim Kemal Öke, IJMES (1982)",
+       "url": "https://doi.org/10.1017/S0020743800051965"
       }
      ],
      "kaynakca": [
       {
-       "ad": "Neville J. Mandel, The Arabs and Zionism before World War I (University of California Press, 1976)",
+       "ad": "Neville J. Mandel, The Arabs and Zionism before World War I (University of California Press, 1976), 1. bölüm",
+       "tur": "akademik",
+       "ad_en": "Neville J. Mandel, The Arabs and Zionism before World War I (University of California Press, 1976), chapter 1"
+      },
+      {
+       "ad": "Mim Kemal Öke, “The Ottoman Empire, Zionism, and the Question of Palestine (1880–1908)”, International Journal of Middle East Studies 14/3 (1982), 329–341",
        "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1888-01",
+     "baslik": "Ziyarete önce bir ay, sonra üç ay",
+     "baslik_en": "A visit of one month, then three",
+     "metin": "Babıâli, Kudüs’e gelen yabancı Yahudilerin kalışını önce bir ayla sınırladı; 1888’de süre üç aya çıkarıldı. Pasaportlara Osmanlı konsolosluklarınca vize basılacak, yolcu süre dolunca ayrılacağına kefil gösterecekti; ABD elçiliğinin itiraz yazısına göre kefil gösteremeyen hapse atılıyordu. Sadrazam ABD elçisi Oscar Straus’a iki gerekçe saydı: Paskalya günlerinde Kudüs’te tırmanan dinî gerilim ve dünyadaki Yahudilerin Kudüs ve çevresinde güçlenip eski krallıklarını yeniden kurmak istediği yolundaki haberler. ABD ve Fransa kuralı, kapitülasyonlara ve din ayrımı gözetmeme taahhüdüne aykırı sayıp itiraz etti.",
+     "metin_en": "The Sublime Porte first limited the stay of foreign Jews arriving in Jerusalem to one month; in 1888 the limit was raised to three months. Passports were to be visaed by Ottoman consulates, and travellers had to furnish a guarantor that they would leave when their time was up; according to the US legation’s protest, those who could not were thrown into prison. The Grand Vizier gave the US minister Oscar Straus two reasons: religious tension that ran high in Jerusalem around Easter, and reports that Jews around the world meant to strengthen themselves in and around Jerusalem and restore their ancient kingdom. The United States and France objected that the rule broke the capitulations and the pledge not to discriminate by religion.",
+     "vurgu": [
+      "kalışını önce bir ayla sınırladı"
+     ],
+     "vurgu_en": [
+      "first limited the stay of foreign Jews arriving in Jerusalem to one month"
+     ],
+     "kaynaklar": [
+      {
+       "ad": "FRUS 1888, belge 349: Straus’un raporu, 28 Ocak 1888",
+       "url": "https://history.state.gov/historicaldocuments/frus1888p2/d349"
+      },
+      {
+       "ad": "FRUS 1888, belge 391: üç aylık sınır",
+       "url": "https://history.state.gov/historicaldocuments/frus1888p2/d391"
+      },
+      {
+       "ad": "FRUS 1888, belge 370: ABD’nin itirazı",
+       "url": "https://history.state.gov/historicaldocuments/frus1888p2/d370"
+      }
+     ],
+     "kaynakca": [
+      {
+       "ad": "Papers Relating to the Foreign Relations of the United States (FRUS), 1888, 2. kısım: Türkiye yazışmaları",
+       "ad_en": "Papers Relating to the Foreign Relations of the United States (FRUS), 1888, part 2: correspondence with Turkey",
+       "tur": "birincil"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1891-06",
+     "baslik": "Kudüs’ten Sadrazam’a ilk itiraz",
+     "baslik_en": "The first protest from Jerusalem to the Grand Vizier",
+     "metin": "Rusya’dan yeni bir göç dalgasının yolda olduğu haberi üzerine Kudüs’ün ileri gelenleri Haziran 1891’de Sadrazam’a telgraf çekti: Rus Yahudilerinin Filistin’e girmesi ve toprak alması yasaklansın. Neville Mandel bu telgrafı, yeni Yahudi yerleşimine karşı Filistinli Arapların ilk toplu itirazı sayar.",
+     "metin_en": "On news that a new wave of immigrants was on its way from Russia, the notables of Jerusalem telegraphed the Grand Vizier in June 1891: Russian Jews should be barred from entering Palestine and from buying land. Neville Mandel counts this telegram as the first collective protest by Palestinian Arabs against the new Jewish settlement.",
+     "vurgu": [
+      "ilk toplu itirazı"
+     ],
+     "vurgu_en": [
+      "the first collective protest"
+     ],
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Neville J. Mandel, The Arabs and Zionism before World War I (University of California Press, 1976), 2. bölüm",
+       "tur": "akademik",
+       "ad_en": "Neville J. Mandel, The Arabs and Zionism before World War I (University of California Press, 1976), chapter 2"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1894-03",
+     "baslik": "Toprak satışına “siyasi” yasak",
+     "baslik_en": "A “political” ban on land sales",
+     "metin": "Babıâli 1893’te ABD elçisine, Kudüs’te orada oturmayanlara ve spekülasyon için alım yapanlara toprak satışını önlemek istediğini söyledi. Mart 1894’te ABD’ye verdiği nota daha açıktı: Filistin’de Yahudi göçmenlerin mülk edinme yasağı “siyasi nitelikteki kaygılardan” doğuyordu ve tek amacı Yahudi göçmenlerin Filistin’e kalıcı olarak yerleşmesini önlemekti. Yabancı uyruklu bir Yahudi ev ya da arazi alacaksa yasaklı göçmenlerden olmadığını konsolosluk belgesiyle gösterecek, evi bu göçmenlere oturtmayacağına, araziye Yahudi kolonisi kurmayacağına söz verecekti.",
+     "metin_en": "In 1893 the Porte told the US minister that it wanted to stop land in Jerusalem being sold to non-residents and to speculators. The note it handed to the United States in March 1894 was plainer: the ban on Jewish immigrants acquiring property in Palestine was “dictated by considerations of a political nature” and had as its sole object preventing the permanent settlement of Jewish immigrants in Palestine. A Jew of foreign nationality buying a house or land had to show a consular certificate that he did not belong to the barred class of immigrants, and pledge not to let such immigrants live in the house, nor to found a Jewish colony on the land.",
+     "vurgu": [
+      "Yahudi göçmenlerin Filistin’e kalıcı olarak yerleşmesini önlemekti"
+     ],
+     "vurgu_en": [
+      "preventing the permanent settlement of Jewish immigrants in Palestine"
+     ],
+     "kaynaklar": [
+      {
+       "ad": "FRUS 1893, belge 617: Sadrazamın açıklaması",
+       "url": "https://history.state.gov/historicaldocuments/frus1893/d617"
+      },
+      {
+       "ad": "FRUS 1898, belge 1126: 1894 notası",
+       "url": "https://history.state.gov/historicaldocuments/frus1898/d1126"
+      }
+     ],
+     "kaynakca": [
+      {
+       "ad": "Papers Relating to the Foreign Relations of the United States (FRUS), 1893 ve 1898: Türkiye yazışmaları",
+       "ad_en": "Papers Relating to the Foreign Relations of the United States (FRUS), 1893 and 1898: correspondence with Turkey",
+       "tur": "birincil"
       }
      ]
     },
@@ -196,22 +289,31 @@
      "tarih": "1896-06",
      "baslik": "Herzl’in teklifi, padişahın cevabı",
      "baslik_en": "Herzl’s offer, the sultan’s answer",
-     "metin": "Viyanalı gazeteci Theodor Herzl, Şubat 1896’da yayımladığı “Yahudi Devleti” kitabında Yahudi meselesinin çözümünü ayrı bir devlette gördü. Haziran’da İstanbul’a geldi; aracısı Philip Newlinski üzerinden, Avrupalı alacaklıların denetimindeki Osmanlı borçlarını Yahudi bankerlerin parasıyla düzeltme karşılığında Filistin’in Yahudi göçüne açılmasını önerdi. Bir anlatıma göre teklif 20 milyon sterlindi. Herzl’in günlüğüne göre padişahın cevabı Newlinski’yle geldi.",
-     "metin_en": "In “The Jewish State”, published in February 1896, the Viennese journalist Theodor Herzl saw the answer to the Jewish question in a separate state. In June he came to Istanbul; through his go-between Philip Newlinski he proposed sorting out the Ottoman debt, controlled by European creditors, with money from Jewish bankers in return for opening Palestine to Jewish immigration. By one account the offer was £20 million. According to Herzl’s diary, the sultan’s answer came back through Newlinski.",
+     "metin": "Viyanalı gazeteci Theodor Herzl, Şubat 1896’da yayımladığı “Yahudi Devleti” kitabında Yahudi meselesinin çözümünü ayrı bir devlette gördü. Haziran’da İstanbul’a geldi. Aracısı Philip Newlinski’ydi; Polonyalı bir soylu ve gazeteci olan Newlinski, Avrupa başkentlerinde padişah hesabına da çalışıyordu. Teklif şuydu: Avrupalı alacaklıların denetimindeki Osmanlı maliyesi Yahudi bankerlerin parasıyla düzeltilecek, karşılığında Filistin Yahudi göçüne açılacaktı. TDV İslâm Ansiklopedisi’nin özetiyle Siyonistler padişaha iki kez gitti: önce Filistin’i bir bedel karşılığında satın almayı, sonra Osmanlı borçlarını üstlenmeyi önerdiler. Herzl’in günlüğüne göre padişahın cevabı 19 Haziran’da Newlinski’yle geldi.",
+     "metin_en": "In “The Jewish State”, published in February 1896, the Viennese journalist Theodor Herzl saw the answer to the Jewish question in a separate state. In June he came to Istanbul. His go-between was Philip Newlinski, a Polish nobleman and journalist who also worked for the sultan in Europe’s capitals. The offer: the Ottoman finances, controlled by European creditors, would be put in order with money from Jewish bankers, and in return Palestine would be opened to Jewish immigration. As the TDV Encyclopedia of Islam sums it up, the Zionists approached the sultan twice: first offering to buy Palestine for a price, then to take over the Ottoman debt. According to Herzl’s diary, the sultan’s answer came back through Newlinski on 19 June.",
      "kaynaklar": [
       {
-       "ad": "TRT World: How Theodor Herzl failed to convince the Ottomans to sell Palestine",
+       "ad": "Herzl, The Jewish State (1896), tam metin",
+       "url": "https://gutenberg.org/files/25282/25282-h/25282-h.htm"
+      },
+      {
+       "ad": "TRT World: Herzl’in Osmanlı’yı ikna edemeyişi",
        "url": "https://www.trtworld.com/magazine/how-theodor-herzl-failed-to-convince-the-ottomans-to-sell-palestine-12765755"
       },
       {
-       "ad": "Wikipedia: Der Judenstaat",
-       "url": "https://en.wikipedia.org/wiki/Der_Judenstaat"
+       "ad": "TDV İslâm Ansiklopedisi: Siyonizm",
+       "url": "https://islamansiklopedisi.org.tr/siyonizm"
       }
      ],
      "kaynakca": [
       {
-       "ad": "The Complete Diaries of Theodor Herzl, cilt 1, 19 Haziran 1896 (Herzl Press, 1960)",
+       "ad": "The Complete Diaries of Theodor Herzl, haz. Raphael Patai, c. 1 (Herzl Press, 1960), 19 Haziran 1896",
+       "ad_en": "The Complete Diaries of Theodor Herzl, ed. Raphael Patai, vol. 1 (Herzl Press, 1960), 19 Haziran 1896",
        "tur": "birincil"
+      },
+      {
+       "ad": "Mim Kemal Öke, “The Ottoman Empire, Zionism, and the Question of Palestine (1880–1908)”, International Journal of Middle East Studies 14/3 (1982), 329–341",
+       "tur": "akademik"
       }
      ]
     },
@@ -229,8 +331,8 @@
      "tarih": "1897-08-29",
      "baslik": "Basel’de Birinci Siyonist Kongresi",
      "baslik_en": "The First Zionist Congress in Basel",
-     "metin": "Herzl’in topladığı kongre, Basel Programı’nı kabul etti: “Siyonizm, Yahudi halkı için Filistin’de kamu hukukuyla güvence altına alınmış bir yurt kurmayı amaçlar.” Program bunun yollarını da saydı: Filistin’de Yahudi çiftçi ve zanaatkârların yerleştirilmesi, dünyadaki Yahudilerin örgütlenmesi ve hedef için gereken hükümet onaylarının alınması. Dünya Siyonist Örgütü burada kuruldu. Toprak talebi açıktı, ama “devlet” kelimesi Osmanlı’yı ürkütmemek için programa yazılmadı. Herzl günlüğüne başka bir şey yazdı.",
-     "metin_en": "The congress Herzl convened adopted the Basel Programme: “Zionism seeks to establish a home for the Jewish people in Palestine secured under public law.” The programme listed the means: settling Jewish farmers and artisans in Palestine, organising Jews worldwide and obtaining the government consent needed for the goal. The World Zionist Organization was founded here. The claim to the land was explicit, but the word “state” was kept out of the programme so as not to alarm the Ottomans. Herzl wrote something else in his diary.",
+     "metin": "Herzl’in topladığı kongre Basel Programı’nı kabul etti: “Siyonizm, Yahudi halkı için Filistin’de kamu hukukuyla güvence altına alınmış bir yurt kurmayı amaçlar.” Program bunun yollarını da saydı: Filistin’de Yahudi çiftçi ve zanaatkârların yerleştirilmesi, dünyadaki Yahudilerin örgütlenmesi ve hedef için gereken hükümet onaylarının alınması. Siyonist Örgüt burada kuruldu, Herzl başkan seçildi. Programda “devlet” yerine Max Nordau’nun önerdiği Almanca “Heimstätte” (yurt) kelimesi kullanıldı. Herzl günlüğüne başka bir şey yazdı.",
+     "metin_en": "The congress Herzl convened adopted the Basel Programme: “Zionism seeks to establish a home for the Jewish people in Palestine secured under public law.” The programme also listed the means: settling Jewish farmers and craftsmen in Palestine, organising the Jews of the world, and obtaining the government consent needed for the goal. The Zionist Organization was founded here, with Herzl as its president. Instead of “state”, the programme used the German word “Heimstätte” (home), suggested by Max Nordau. Herzl wrote something else in his diary.",
      "vurgu": [
       "kamu hukukuyla güvence altına alınmış bir yurt"
      ],
@@ -239,12 +341,23 @@
      ],
      "kaynaklar": [
       {
-       "ad": "Wikipedia: First Zionist Congress",
-       "url": "https://en.wikipedia.org/wiki/First_Zionist_Congress"
+       "ad": "Posen Library: Basel Programı (The Jewish Chronicle, 3 Eylül 1897)",
+       "url": "https://www.posenlibrary.com/node/8897"
       },
       {
-       "ad": "Uri Avnery: The First Zionist Congress and the charter",
-       "url": "https://uriavnery.com/texts/uri_avnery/l020/html/l020p054.htm"
+       "ad": "Encyclopaedia Judaica: Basle Program",
+       "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/basle-program"
+      },
+      {
+       "ad": "TDV İslâm Ansiklopedisi: Siyonizm",
+       "url": "https://islamansiklopedisi.org.tr/siyonizm"
+      }
+     ],
+     "kaynakca": [
+      {
+       "ad": "Basel Programı, Birinci Siyonist Kongresi, 30 Ağustos 1897",
+       "ad_en": "Basel Programme, First Zionist Congress, 30 August 1897",
+       "tur": "birincil"
       }
      ]
     },
@@ -252,8 +365,8 @@
      "tur": "alinti",
      "kisi": "Theodor Herzl",
      "kisi_en": "Theodor Herzl",
-     "eser": "Günlük, 3 Eylül 1897",
-     "eser_en": "Diary, 3 September 1897",
+     "eser": "Günlük, 3 Eylül 1897 (Patai baskısı, c. 2, s. 581)",
+     "eser_en": "Diary, 3 September 1897 (Patai edition, vol. 2, p. 581)",
      "alinti": "Basel’de Yahudi devletini kurdum. Bunu bugün yüksek sesle söylesem herkes güler. Belki beş yıl içinde, ama elli yıl içinde mutlaka herkes görecek.",
      "alinti_en": "At Basel I founded the Jewish State. If I said this out loud today, I would be answered by universal laughter. Perhaps in five years, and certainly in fifty, everyone will know it.",
      "metin": "Elli yıl sonra, Kasım 1947’de BM taksim kararı çıktı.",
@@ -261,15 +374,32 @@
     },
     {
      "yeni": true,
-     "tarih": "1898-10",
-     "baslik": "Kayzer Wilhelm’in aracılığı",
-     "baslik_en": "Kaiser Wilhelm’s mediation",
-     "metin": "Alman İmparatoru II. Wilhelm’in İstanbul ve Kudüs gezisi sırasında Herzl, Kayzer’den padişaha ne istemesini istediği sorusuna tek kelimeyle cevap verdi: Alman koruması altında, Filistin’de imtiyazlı bir şirket. Kayzer konuyu padişaha iki kez açtı; Abdülhamid, Yahudilerin Osmanlı’nın büyük dış borcunu üstlenmesi karşılığında bile reddetti. Siyonizmin Filistin’in yerli halkı arasında çok sevilmediği biliniyordu.",
-     "metin_en": "During German Emperor Wilhelm II’s visit to Istanbul and Jerusalem, Herzl answered the Kaiser’s question about what he should ask the sultan in a word: a chartered company in Palestine under German protection. The Kaiser raised the matter twice with the sultan; Abdülhamid refused, even in return for the Jews taking on the Ottoman state’s large foreign debt. Zionism was known to be deeply unpopular among Palestine’s local population.",
+     "tarih": "1898-10-18",
+     "baslik": "Kayzer’den beklenen himaye",
+     "baslik_en": "The protection expected from the Kaiser",
+     "metin": "Alman İmparatoru II. Wilhelm, Osmanlı ve Filistin gezisi sırasında Herzl’i 18 Ekim 1898’de İstanbul’da kabul etti. Herzl’in günlüğüne göre Kayzer, padişahtan ne istemesi gerektiğini tek kelimeyle sordu; Herzl’in cevabı “Alman koruması altında imtiyazlı bir şirket”ti. 2 Kasım’da Kudüs’teki ikinci kabulde Kayzer su, tarım ve ağaçlandırmadan söz etti; Herzl’in umduğu Alman himayesi sözü gelmedi.",
+     "metin_en": "During his tour of the Ottoman Empire and Palestine, German Emperor Wilhelm II received Herzl in Istanbul on 18 October 1898. According to Herzl’s diary, the Kaiser asked him to say in a word what he should ask of the sultan; Herzl’s answer was “a chartered company under German protection”. At the second audience in Jerusalem on 2 November, the Kaiser talked about water, farming and afforestation; the German protection Herzl had hoped for was never promised.",
+     "vurgu": [
+      "“Alman koruması altında imtiyazlı bir şirket”"
+     ],
+     "vurgu_en": [
+      "“a chartered company under German protection”"
+     ],
      "kaynaklar": [
       {
-       "ad": "Wikipedia: Wilhelm II’s voyage to the Levant in 1898",
-       "url": "https://en.wikipedia.org/wiki/Wilhelm_II%27s_voyage_to_the_Levant_in_1898"
+       "ad": "Herzl’in günlükleri, c. 2, s. 734 ve 755–757",
+       "url": "https://archive.org/stream/TheCompleteDiariesOfTheodorHerzl_201606/TheCompleteDiariesOfTheodorHerzlEngVolume2_OCR_djvu.txt"
+      }
+     ],
+     "kaynakca": [
+      {
+       "ad": "The Complete Diaries of Theodor Herzl, haz. Raphael Patai, c. 2 (Herzl Press, 1960), s. 734, 755–757",
+       "ad_en": "The Complete Diaries of Theodor Herzl, ed. Raphael Patai, vol. 2 (Herzl Press, 1960), pp. 734, 755–757",
+       "tur": "birincil"
+      },
+      {
+       "ad": "Isaiah Friedman, Germany, Turkey, and Zionism 1897–1918 (Oxford University Press, 1977)",
+       "tur": "akademik"
       }
      ]
     },
@@ -278,8 +408,8 @@
      "tarih": "1899-03-01",
      "baslik": "Yusuf Ziya el-Halidi: “Filistin’i rahat bırakın”",
      "baslik_en": "Yusuf Diya al-Khalidi: “Leave Palestine alone”",
-     "metin": "Kudüs’ün eski belediye başkanı ve 1877’de Osmanlı Meclis-i Mebusanı’nda Kudüs mebusu olan Yusuf Ziya el-Halidi, Fransa Hahambaşısı Zadoc Kahn aracılığıyla Herzl’e bir mektup yazdı. Yahudilerin çektiği zulmü kabul etti, Siyonizmin fikir olarak doğal olduğunu söyledi; ama Filistin’in boş olmadığını, halkının bu planı kabul etmeyeceğini ve büyük devletlerin de buna izin vermeyeceğini anlattı. Mektubu şu cümleyle bitirdi: “Allah adına, Filistin’i rahat bıraksınlar.” Herzl 19 Mart’ta cevap verdi: Yahudi göçünün Araplara refah getireceğini yazdı, yerli halkın yerinden edilmesi ihtimaline hiç değinmedi.",
-     "metin_en": "Yusuf Diya al-Khalidi, a former mayor of Jerusalem and Jerusalem’s deputy in the Ottoman parliament of 1877, wrote to Herzl through Zadoc Kahn, the Chief Rabbi of France. He acknowledged the persecution Jews suffered and called Zionism natural as an idea; but he explained that Palestine was not empty, that its people would not accept the plan and that the great powers would not allow it either. He ended with the sentence: “In the name of God, let Palestine be left alone.” Herzl replied on 19 March: he wrote that Jewish immigration would bring prosperity to the Arabs, and did not address the possibility of the local population being displaced at all.",
+     "metin": "Kudüs belediye başkanlığı yapmış, 1877’de Meclis-i Mebusan’da Kudüs mutasarrıflığının tek temsilcisi olmuş Yusuf Ziya el-Halidi, 1 Mart 1899’da Fransa Hahambaşısı Zadoc Kahn’a, Herzl’e iletilmesi için yedi sayfalık bir mektup yazdı. Yahudilere saygısını anlattı, Siyonizmin ilke olarak “doğal, güzel ve adil” olduğunu kabul etti. Ama Filistin’in Osmanlı’nın ayrılmaz bir parçası olduğunu ve başka halkların yaşadığını, büyük devletlerin bu plan için gereken gücü vermeyeceğini, hareketin Osmanlı’daki Yahudileri de tehlikeye atacağını yazdı ve başka bir yer aranmasını önerdi. Mektubu şu cümleyle bitirdi: “Allah adına, Filistin’i rahat bıraksınlar.” Herzl 19 Mart’ta cevap verdi: Yahudi göçünün ülkeye yeni kaynaklar getireceğini, yerli halkın gönderilmesinin düşünülmediğini yazdı. Raşid Halidi’ye göre Herzl mektubun asıl tezini, ülkenin halkının bu plana razı olmayacağını, görmezden geldi.",
+     "metin_en": "Yusuf Diya al-Khalidi, a former mayor of Jerusalem who in 1877 had been the only representative of the Jerusalem district in the Ottoman parliament, wrote a seven-page letter on 1 March 1899 to Zadoc Kahn, chief rabbi of France, to be passed on to Herzl. He expressed his respect for the Jews and granted that Zionism was in principle “natural, beautiful and just”. But he wrote that Palestine was an integral part of the Ottoman Empire and inhabited by other peoples, that the great powers would not supply the force the plan required, and that the movement would endanger the Jews of the Ottoman Empire; he suggested looking for another place. He ended the letter: “In the name of God, let Palestine be left alone.” Herzl replied on 19 March that Jewish immigration would bring the country new resources and that sending the inhabitants away was not contemplated. According to Rashid Khalidi, Herzl ignored the letter’s main point: that the country’s people would not consent to the plan.",
      "vurgu": [
       "“Allah adına, Filistin’i rahat bıraksınlar.”"
      ],
@@ -288,42 +418,152 @@
      ],
      "kaynaklar": [
       {
-       "ad": "Wikipedia: Yusuf Diya al-Khalidi",
-       "url": "https://en.wikipedia.org/wiki/Yusuf_Diya_al-Khalidi"
+       "ad": "PalQuest (Filistin Araştırmaları Enstitüsü): Yusuf Ziya el-Halidi",
+       "url": "https://www.palquest.org/en/node/39653"
+      },
+      {
+       "ad": "The Intercept: Raşid Halidi’nin kitabından bölüm",
+       "url": "https://theintercept.com/2020/02/01/hundred-years-war-palestine-book-rashid-khalidi/"
       }
      ],
      "kaynakca": [
       {
        "ad": "Rashid Khalidi, The Hundred Years’ War on Palestine (Metropolitan Books, 2020), giriş bölümü",
+       "ad_en": "Rashid Khalidi, The Hundred Years’ War on Palestine (Metropolitan Books, 2020), introduction",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Alexander Schölch, “An Ottoman Bismarck from Jerusalem: Yusuf Diya’ al-Khalidi (1842–1906)”, Jerusalem Quarterly 24 (2005)",
        "tur": "akademik"
       }
      ]
     },
     {
      "yeni": true,
-     "tarih": "1901-05",
-     "baslik": "Yıldız Sarayı’nda Herzl: borç karşılığı imtiyaz",
-     "baslik_en": "Herzl at Yıldız Palace: a charter for the debt",
-     "metin": "Herzl Mayıs 1901’de Yıldız Sarayı’nda padişah tarafından kabul edildi, ama Siyonist temsilci olarak değil gazeteci olarak. Görüşmede imtiyazdan söz etmedi; birkaç gün sonra padişahın adamlarına teklifini açtı: Osmanlı kamu borcu birleştirilecek, karşılığında Yahudilerin Filistin’e bir millet olarak yerleşmesine izin veren bir imtiyaz verilecekti. Osmanlı tarafı Yahudi göçmenlerin imparatorluğun başka vilayetlerine dağınık olarak yerleşebileceğini, ama Filistin’e yerleşemeyeceğini söyledi; Herzl reddetti. İmtiyaz yerine bir Mecidiye nişanıyla döndü. 1902’deki ikinci deneme de sonuçsuz kaldı. Herzl bunun üzerine İngiltere’ye yöneldi; 1903’te İngilizlerin Doğu Afrika’da toprak önerisi (“Uganda planı”) kongreyi böldü ve 1905’te reddedildi. Hareket Filistin’den başka bir yeri kabul etmeyecekti.",
-     "metin_en": "In May 1901 Herzl was received by the sultan at Yıldız Palace, but as a journalist rather than as a Zionist envoy. He did not mention the charter at the audience; a few days later he put his offer to the sultan’s officials: the Ottoman public debt would be consolidated, and in return a charter would allow Jews to settle in Palestine as a nation. The Ottoman side said Jewish immigrants could settle scattered across other provinces of the empire, but not in Palestine; Herzl refused. He returned with a Mecidiye decoration instead of a charter. A second attempt in 1902 also failed. Herzl then turned to Britain; in 1903 a British offer of land in East Africa (the “Uganda plan”) split the congress and was rejected in 1905. The movement would accept nowhere but Palestine.",
+     "tarih": "1901-01",
+     "baslik": "Kırmızı tezkere: üç aylık izin",
+     "baslik_en": "The red permit: three months’ leave",
+     "metin": "Ocak 1901’de Dahiliye Nezareti, Filistin’e hacı ya da ziyaretçi olarak gelen bütün yabancı Yahudiler için yeni bir kural koydu: Yafa’ya inen yolcu pasaportunu Osmanlı memurlarına teslim edip yerine bir Osmanlı belgesi alacak, üç ay kalacak, süre dolunca belgeyi verip pasaportunu geri alarak ülkeden çıkacaktı. Bu geçici izin “kırmızı tezkere” diye anıldı. Osmanlı hükümeti gerekçesini 1898’de ABD elçisine şöyle anlatmıştı: mesele Yahudilere karşı bir önyargı değil, herhangi bir dinî topluluğun Filistin’de ağır basacak sayıya ulaşmasının siyasi karışıklık doğurabilmesiydi. Osmanlı Arşivi’ndeki 24 Temmuz 1901 tarihli imzasız bir Yıldız belgesi, katalog özetine göre, Rusya ve Romanya’dan gelen Yahudilerin Yahudi devleti kurmak amacıyla Kudüs çevresinde toprak aldığını ve bunun önlenmesi gerektiğini yazıyordu.",
+     "metin_en": "In January 1901 the Ottoman Ministry of the Interior issued a new rule for all foreign Jews coming to Palestine as pilgrims or visitors: on landing at Jaffa the traveller would hand his passport to the Ottoman officials and receive an Ottoman document instead, stay three months, and at the end surrender the document, take back the passport and leave the country. This temporary permit became known as the “red permit” (kırmızı tezkere). The Ottoman government had explained its reasoning to the US minister in 1898: the issue was not prejudice against Jews, but that any religious community reaching preponderant numbers in Palestine could cause political complications. An unsigned Yıldız document of 24 July 1901 in the Ottoman Archives, according to the catalogue summary, said that Jews from Russia and Romania were buying land around Jerusalem in order to establish a Jewish state and that this had to be prevented.",
      "vurgu": [
-      "Mecidiye nişanıyla döndü"
+      "“kırmızı tezkere”"
      ],
      "vurgu_en": [
-      "a Mecidiye decoration instead of a charter"
+      "“red permit”"
      ],
      "kaynaklar": [
       {
-       "ad": "MESA: Abdülhamid II and Herzl at Yıldız, May 1901",
-       "url": "https://my-mesa.org/program/abstracts/view/eyJpdiI6IlRUVkhqK2pHeG9yL2J4aUtqVURra3c9PSIsInZhbHVlIjoiTXhKQzc3THNKaUM5aHhxV3ZBdWNKQT09IiwibWFjIjoiZjA5NTJlMzY0N2RiNDA4NzkwMzg4M2I3YWU4ZTVlNjE4MDQxMmE5NWIyOTRkMmE4ZmQ3YTMxYzA1YzY2MmQ1NyIsInRhZyI6IiJ9"
+       "ad": "FRUS 1901, belge 460: Dahiliye’nin yeni kuralı",
+       "url": "https://history.state.gov/historicaldocuments/frus1901/d460"
       },
       {
-       "ad": "Raab Collection: Herzl reports the failure of negotiations with Turkey",
-       "url": "https://www.raabcollection.com/theodor-herzl-autograph/theodor-herzl-reports-failure-negotiation-turkey"
+       "ad": "FRUS 1898, belge 1117: Osmanlı hükümetinin gerekçesi",
+       "url": "https://history.state.gov/historicaldocuments/frus1898/d1117"
       },
       {
-       "ad": "Wikipedia: Uganda Scheme",
-       "url": "https://en.wikipedia.org/wiki/Uganda_Scheme"
+       "ad": "Osmanlı Arşivi, Y.PRK.BŞK 64/128 (Open Jerusalem kataloğu)",
+       "url": "https://www.openjerusalem.org/ark:/58142/3BDQ4"
+      }
+     ],
+     "kaynakca": [
+      {
+       "ad": "Başbakanlık Osmanlı Arşivi, Yıldız Perakende Evrakı Başkitabet Dairesi Maruzatı (Y.PRK.BŞK) 64/128, 7 Rebiülahir 1319 / 24 Temmuz 1901",
+       "ad_en": "Ottoman Archives (BOA), Y.PRK.BŞK 64/128, 7 Rebiülahir 1319 / 24 July 1901",
+       "tur": "birincil"
+      },
+      {
+       "ad": "M. Lutfullah Karaman, “Siyonizm”, TDV İslâm Ansiklopedisi, c. 37 (2009), 329–335",
+       "ad_en": "M. Lutfullah Karaman, “Siyonizm” (Zionism), TDV İslâm Ansiklopedisi, vol. 37 (2009), 329–335",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1901-05-17",
+     "baslik": "Yıldız Sarayı’nda Herzl: borç karşılığı imtiyaz",
+     "baslik_en": "Herzl at Yıldız Palace: a charter for the debt",
+     "metin": "Abdülhamid Herzl’i 17 Mayıs 1901’de Yıldız Sarayı’nda kabul etti. Herzl’in günlüğüne göre padişah “Yahudilerin dostuyum, hep öyle oldum” dedi ve dış borç yükünü hafifletmek istediğini anlattı; Herzl’e önce Mecidiye nişanının ikinci rütbesi bildirildi, sonra büyük kordonu verildi. Herzl borçların birleştirilmesi için Yahudi bankerlerin parasını önerdi. 20 Mayıs’taki görüşmede padişahın adamları Yahudilerin gelebileceğini, ama Osmanlı tabiiyetine geçip eski uyruklarından çıkmaları ve askerlik yapmaları gerektiğini söyledi. Herzl bunun üzerine ilk kez açıkça imtiyaz istedi: bir Yahudi kolonizasyon şirketine toprak ve yerleşim hakkı.",
+     "metin_en": "Abdülhamid received Herzl at Yıldız Palace on 17 May 1901. According to Herzl’s diary, the sultan said “I am and always have been a friend of the Jews” and spoke of wanting to ease the burden of the foreign debt; Herzl was first told he would receive the Mejidiye order, second class, and was then given its Grand Cordon. Herzl offered Jewish bankers’ money to consolidate the debt. At a meeting on 20 May the sultan’s men said Jews could come, but they would have to take Ottoman nationality, renounce their former citizenship and serve in the army. Herzl then asked openly for a charter for the first time: land and settlement rights for a Jewish colonisation company.",
+     "vurgu": [
+      "sonra büyük kordonu verildi"
+     ],
+     "vurgu_en": [
+      "then given its Grand Cordon"
+     ],
+     "kaynaklar": [
+      {
+       "ad": "Herzl’in günlükleri, c. 3, s. 1112–1136",
+       "url": "https://archive.org/stream/TheCompleteDiariesOfTheodorHerzl_201606/TheCompleteDiariesOfTheodorHerzlEngVolume3_OCR_djvu.txt"
+      }
+     ],
+     "kaynakca": [
+      {
+       "ad": "The Complete Diaries of Theodor Herzl, haz. Raphael Patai, c. 3 (Herzl Press, 1960), s. 1112–1136",
+       "ad_en": "The Complete Diaries of Theodor Herzl, ed. Raphael Patai, vol. 3 (Herzl Press, 1960), pp. 1112–1136",
+       "tur": "birincil"
+      },
+      {
+       "ad": "Mim Kemal Öke, “The Ottoman Empire, Zionism, and the Question of Palestine (1880–1908)”, International Journal of Middle East Studies 14/3 (1982), 329–341",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1902-02-18",
+     "baslik": "Filistin’siz imtiyaz",
+     "baslik_en": "A charter without Palestine",
+     "metin": "Herzl Şubat 1902’de yeniden İstanbul’a çağrıldı. 18 Şubat tarihli Osmanlı teklifine göre Yahudi göçmenler Osmanlı tebaası olacak, askerlik yapacak, toplu halde gelmeyecekti; nereye yerleşecekleri her seferinde hükümetçe belirlenecek, göç Anadolu ve Mezopotamya ile sınırlı kalacaktı. Filistin teklifin dışındaydı. Karşılığında padişah Yahudi bir mali gruptan maden işletmesi, borçların birleştirilmesi ve bayındırlık için kredi istiyordu. Herzl günlüğüne “Filistin’siz bir imtiyaz! Hemen reddettim” diye yazdı. Görüşmeler burada tıkandı; Herzl 1904’te öldü.",
+     "metin_en": "Herzl was summoned to Istanbul again in February 1902. Under the Ottoman offer of 18 February, Jewish immigrants would become Ottoman subjects, serve in the army and not come on a mass basis; where they settled would be decided each time by the government, and immigration would be limited to Anatolia and Mesopotamia. Palestine was left out. In return the sultan wanted a mining concession, consolidation of the debt and a loan for public works from a Jewish financial group. Herzl wrote in his diary: “A charter without Palestine! I refused at once.” The talks stalled there; Herzl died in 1904.",
+     "vurgu": [
+      "“Filistin’siz bir imtiyaz! Hemen reddettim”"
+     ],
+     "vurgu_en": [
+      "“A charter without Palestine! I refused at once.”"
+     ],
+     "kaynaklar": [
+      {
+       "ad": "Herzl’in günlükleri, c. 3, s. 1220–1230",
+       "url": "https://archive.org/stream/TheCompleteDiariesOfTheodorHerzl_201606/TheCompleteDiariesOfTheodorHerzlEngVolume3_OCR_djvu.txt"
+      },
+      {
+       "ad": "TDV İslâm Ansiklopedisi: Siyonizm",
+       "url": "https://islamansiklopedisi.org.tr/siyonizm"
+      }
+     ],
+     "kaynakca": [
+      {
+       "ad": "The Complete Diaries of Theodor Herzl, haz. Raphael Patai, c. 3 (Herzl Press, 1960), s. 1220–1230",
+       "ad_en": "The Complete Diaries of Theodor Herzl, ed. Raphael Patai, vol. 3 (Herzl Press, 1960), pp. 1220–1230",
+       "tur": "birincil"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1909-04",
+     "baslik": "Meşrutiyet, tahttan indirme ve ikinci göç dalgası",
+     "baslik_en": "The constitution, the deposition and the second wave",
+     "metin": "1908’de Meşrutiyet ilan edildi. TDV İslâm Ansiklopedisi’ne göre yeni rejim başlangıçta Siyonistlere umut verdi: kırmızı tezkere kaldırıldı, Filistin’de toprak alımı serbest bırakıldı. Nisan 1909’da, 31 Mart Vakası’nın ardından II. Abdülhamid tahttan indirildi; yeni yönetim daha sonra yeniden kısıtlamalar koydu. Ama ikinci büyük göç dalgası tam bu yıllara denk geldi: 1909’da Yafa’nın kuzeyinde Tel Aviv kuruldu, Filistin’deki Yahudi nüfusu 1914’e kadar 60 bine yaklaştı.",
+     "metin_en": "The constitution was restored in 1908. According to the TDV Encyclopedia of Islam, the new regime at first gave the Zionists hope: the red permit was abolished and land purchase in Palestine was freed. In April 1909, after the 31 March Incident, Abdülhamid II was deposed; the new government later imposed restrictions again. But the second great wave of immigration came in exactly these years: Tel Aviv was founded north of Jaffa in 1909, and the Jewish population of Palestine approached 60,000 by 1914.",
+     "vurgu": [
+      "kırmızı tezkere kaldırıldı"
+     ],
+     "vurgu_en": [
+      "the red permit was abolished"
+     ],
+     "kaynaklar": [
+      {
+       "ad": "TDV İslâm Ansiklopedisi: Siyonizm",
+       "url": "https://islamansiklopedisi.org.tr/siyonizm"
+      }
+     ],
+     "kaynakca": [
+      {
+       "ad": "M. Lutfullah Karaman, “Siyonizm”, TDV İslâm Ansiklopedisi, c. 37 (2009), 329–335",
+       "ad_en": "M. Lutfullah Karaman, “Siyonizm” (Zionism), TDV İslâm Ansiklopedisi, vol. 37 (2009), 329–335",
+       "tur": "akademik"
       }
      ]
     },
@@ -334,16 +574,7 @@
      "baslik_en": "The first objections in the Arab press and the Ottoman parliament",
      "metin": "1908’de Meşrutiyet’in ilanıyla basın ve meclis açıldı, Siyonist toprak alımları açıkça tartışılmaya başladı. Hayfa’da Necib Nassar’ın 1908’de çıkardığı el-Kermil ve Yafa’da İsa el-İsa ile Yusuf el-İsa’nın 1911’de kurduğu Filastin, Sursuk gibi Beyrutlu toprak sahiplerinin köyleri satması ve köylülerin topraktan çıkarılması üzerine yazdı. Mayıs 1911’de Kudüs mebusları Ruhi el-Halidi ve Said el-Hüseyni Siyonizmi Meclis-i Mebusan’da gündeme getirdi. Tarihçenin gazeteler bölümünde Filastin’in 1935 tarihli bir sayısı bütünüyle çevrildi.",
      "metin_en": "With the restoration of the constitution in 1908 the press and parliament opened up, and Zionist land purchases began to be debated openly. Al-Karmil, launched by Najib Nassar in Haifa in 1908, and Filastin, founded by Issa al-Issa and Yousef al-Issa in Jaffa in 1911, wrote about absentee landowners in Beirut such as the Sursocks selling villages and peasants being evicted. In May 1911 Jerusalem’s deputies Ruhi al-Khalidi and Said al-Husseini raised Zionism in the Ottoman parliament. The newspapers section of this history has a full translation of a 1935 issue of Filastin.",
-     "kaynaklar": [
-      {
-       "ad": "Wikipedia: Filastin (newspaper)",
-       "url": "https://en.wikipedia.org/wiki/Falastin"
-      },
-      {
-       "ad": "Wikipedia: Al-Karmil (newspaper)",
-       "url": "https://en.wikipedia.org/wiki/Al-Karmil_(newspaper)"
-      }
-     ],
+     "kaynaklar": [],
      "kaynakca": [
       {
        "ad": "Rashid Khalidi, Palestinian Identity: The Construction of Modern National Consciousness (Columbia University Press, 1997)",
