@@ -120,13 +120,17 @@ def _veri():
     def bolgeO(o):
         return yh.bolge(o.get("baslik")) or yh.bolge(o.get("yer_ad"))
 
+    def etiket(o):   # gösterimde Gazze, Kudüs ve Batı Şeria tek "Filistin" (taslak4.js GRUP)
+        b = bolgeO(o)
+        return "Filistin" if b in ("Gazze", "Kudüs", "Batı Şeria") else b
+
     def puan(o):   # taslak4.js puan() ile aynı
         say = kamplar(o.get("kaynaklar"))
         return (len(say) * 4 + min(sum(say.values()), 10) + min(say.get("Filistin", 0), 3) * 2
                 + (5 if bolgeO(o) in ("Gazze", "Batı Şeria", "Kudüs") else 0) + (2 if o.get("gorsel") else 0) - min(yas(o) / 4, 10))
     g = (oku("data/gundem.json", {}) or {}).get("olaylar") or []
     OL = sorted([o for o in g if sum(kamplar(o.get("kaynaklar")).values()) >= 2 and bolgeO(o)], key=puan, reverse=True)
-    return OL, meta, bolgeO, oku("data/olay-spot.json", {}) or {}
+    return OL, meta, etiket, oku("data/olay-spot.json", {}) or {}
 
 
 def on_ciz_parcalari():
