@@ -382,3 +382,28 @@ a.t2-kume-ana:hover h3{text-decoration:underline;text-decoration-thickness:1px;t
   .t2-ulke-ic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px}
 }
 @media (min-width:1000px){.t2-ulke-sekme{margin:0 -28px 14px;padding:0 28px 2px}}
+
+/* başlık altı girişler */
+.t2-cevre-s{font-size:.86rem;line-height:1.45;color:var(--ikincil);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.t2-kume-not{-webkit-line-clamp:4}
+/* tam genişlik arka plan bandı */
+.t2-genis-kap{max-width:1200px;margin:0 auto;padding:0 max(10px,env(safe-area-inset-right,0px)) 28px max(10px,env(safe-area-inset-left,0px))}
+.t2-genis{display:block}
+@media (min-width:1000px){
+  .t2-genis-kap{padding:0 var(--kanat-s) 40px var(--kanat)}
+  .t2-genis .t2-analiz{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* alt kuşak */
+.t2-alt{background:#16201b;color:#cfd8d3;text-align:left;padding:36px 0 calc(24px + env(safe-area-inset-bottom,0px));border-top:0;font-size:.88rem}
+.t2-alt-ic{max-width:1200px;margin:0 auto;padding:0 var(--kanat-s) 0 var(--kanat);display:grid;gap:28px}
+.t2-alt h2{margin:0 0 10px;font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8fc4a8}
+.t2-alt nav{display:flex;flex-direction:column;gap:7px}
+.t2-alt nav a,.t2-alt-iletisim a{color:#eef3f0}
+.t2-alt nav a:hover,.t2-alt-iletisim a:hover{text-decoration:underline}
+.t2-alt .t2-marka{color:#fff;font-size:1.15rem}
+.t2-alt-marka p{margin:10px 0 0;max-width:34ch;line-height:1.5}
+.t2-alt-iletisim p{margin:0 0 8px;line-height:1.5}
+.t2-eposta span{color:#fff;font-weight:600;user-select:all}
+.t2-eposta button{margin-left:6px;padding:3px 10px;border-radius:999px;border:1px solid #3a4a42;background:transparent;color:#cfd8d3;font:600 .74rem var(--sans);cursor:pointer}
+.t2-alt .t2-alt-not{max-width:1200px;margin:28px auto 0;padding:18px var(--kanat-s) 0 var(--kanat);border-top:1px solid #2a3731;font-size:.76rem;line-height:1.55;color:#93a29a}
+@media (min-width:760px){.t2-alt-ic{grid-template-columns:1.4fr 1fr 1fr 1fr 1.3fr}}

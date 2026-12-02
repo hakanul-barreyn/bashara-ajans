@@ -189,9 +189,11 @@
   }
   function cevreListe(ana, cevre, bolgeK) {   // çevredeki olaylar; azsa aynı bölgeden son başlıklar
     var ul = el("ul", "t2-cevre-l");
-    cevre.forEach(function (o) {
+    cevre.forEach(function (o, i) {
       var li = el("li"), a = el("a"); a.href = o.sayfa || "#";
-      a.append(el("span", "t2-cevre-b", obas(o)), el("span", "t2-meta", metaSatir(o.kaynaklar) + " · " + once(o.son)));
+      a.appendChild(el("span", "t2-cevre-b", obas(o)));
+      if (i < 2 && olaySpot(o)) a.appendChild(el("span", "t2-cevre-s", olaySpot(o)));
+      a.appendChild(el("span", "t2-meta", metaSatir(o.kaynaklar) + " · " + once(o.son)));
       li.appendChild(a); ul.appendChild(li);
     });
     if (cevre.length < 3) {
@@ -233,7 +235,7 @@
     var ic = el("div", "t2-kume-ic"), sol = el("a", "t2-kume-ana"); sol.href = o.sayfa || "#";
     if (olayGorsel(o)) sol.appendChild(resimKutu(o, 800, "t2-gorsel orta"));
     sol.append(el("h3", null, obas(o)), el("p", "t2-meta", metaSatir(o.kaynaklar) + " · " + once(o.son)));
-    if (o.not && (NOT_ONAY[o.id] || {}).durum !== "reddedildi") sol.appendChild(el("p", "t2-kume-not", temiz(EN ? o.not_en || o.not : o.not)));
+    if (olaySpot(o)) sol.appendChild(el("p", "t2-kume-not", olaySpot(o)));   // giriş: olayın kendisi (yayınların nasıl yazdığı manşetteki "Haberin haberi"nde)
     ic.append(sol, cevreListe(o, k.cevre, k.k)); sec.appendChild(ic);
     return sec;
   }
@@ -269,8 +271,11 @@
       sec.appendChild(ul); B.appendChild(sec);
     }
   }
-  function mansetSpot() {   // manşetin spotu: olayı yazan Filistin ya da Arap yayınlarının özetinden ilk iki cümle
+  var SPOT = {};   // data/olay-spot.json (yayın adımında yazılır): olayı yazan haberlerin özetinden iki cümle
+  function olaySpot(o) { var x = SPOT[o.id]; return x ? temiz(EN ? x.en : x.tr) : ""; }
+  function mansetSpot() {   // manşetin spotu: önce olay spotu, yoksa eldeki haberlerin özetinden
     var o = MANSET, sp = document.querySelector(".t2-spot"); if (!o || !sp) return;
+    if (olaySpot(o)) { sp.textContent = olaySpot(o); sp.hidden = false; return; }
     var xs = (o.haberler || []).map(function (i) { return HABER[i]; }).filter(function (h) { return h && (EN ? h.ozet_en : h.ozet_tr && !h.ozet_spot) && onde(h.kaynak); });
     var on = function (h) { return ["Filistin", "Arap dünyası"].indexOf(H.kampAd(K[h.kaynak])) >= 0 ? 1 : 0; };
     xs.sort(function (a, b) { return on(b) - on(a); });
@@ -393,6 +398,16 @@
     });
     if (!kap.children.length) kap.closest("section").hidden = true;
   }
+
+  // ---- alt kuşak: e-posta kopyalama (mailto bağlantıları her yerde çalışmayabilir; adres seçilebilir metin olarak da duruyor)
+  (function () {
+    var b = $("t2EpostaKopya"); if (!b) return;
+    b.onclick = function () {
+      var a = "iletisim@alborotonews.com";
+      (navigator.clipboard ? navigator.clipboard.writeText(a) : Promise.reject()).then(function () { b.textContent = t("Kopyalandı", "Copied"); },
+        function () { var r = document.createRange(); r.selectNodeContents(b.previousElementSibling); var x = getSelection(); x.removeAllRanges(); x.addRange(r); });
+    };
+  })();
 
   // ---- ara bantlar: tarihçe fotoğrafı
   al("data/gorsel/kapak/kapak.json").then(function (L) {
@@ -708,8 +723,8 @@
   al("data/logolar.json").then(function (d) { LOGO = d || {}; });
   al("kaynaklar.json").then(function (k) {
     (Array.isArray(k) ? k : (k && k.kaynaklar) || []).forEach(function (x) { K[x.id] = x; });
-    Promise.all([al("data/gundem.json"), al("data/dosyalar-site.json"), al("data/gorsel/dosya-foto/kapak.json"), al("data/olaylar.json"), al("site/takip.json"), al("data/dogrulama.json")]).then(function (r) {
-      NOT_ONAY = (r[5] && r[5].not_onay) || {};
+    Promise.all([al("data/gundem.json"), al("data/dosyalar-site.json"), al("data/gorsel/dosya-foto/kapak.json"), al("data/olaylar.json"), al("site/takip.json"), al("data/dogrulama.json"), al("data/olay-spot.json")]).then(function (r) {
+      NOT_ONAY = (r[5] && r[5].not_onay) || {}; SPOT = r[6] || {};
       var g = r[0], D = r[1];
       if (!g && !D) {   // veri okunamadı: boş kutu bırakma
         [["t2Kume1"], ["t2Canli"]].forEach(function (x) { var e = $(x[0]); if (e) { e.textContent = ""; e.appendChild(el("p", "t2-bos", t("Veri şu an okunamadı. Birkaç dakika sonra yeniden deneyin.", "Data could not be loaded. Please try again in a few minutes."))); } });

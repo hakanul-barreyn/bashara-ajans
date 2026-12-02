@@ -54,6 +54,37 @@ def surumle():
     print(f"Sürüm: {n} sayfada CSS/JS sürümü dosya özetine göre yazıldı")
 
 
+# ---------------------------------------------------------------- 1b. olay spotları
+def cumle2(t):
+    c = [x for x in re.split(r"(?<=[.!?])\s+", (t or "").strip()) if x]
+    return " ".join(c[:2])
+
+
+def spotlar():
+    """data/olay-spot.json: gündemdeki her olay için başlığın altına girecek iki cümlelik giriş.
+    Olayı yazan haberlerin Türkçe özetlerinden (masanın yapay zekâ özeti; kaynak metni değil), Filistin ve Arap basını öncelikli."""
+    K = {k["id"]: k for k in (oku("kaynaklar.json", []) or [])}
+    d = oku("data/haberler.json", {}) or {}
+    H = {h["id"]: h for h in (d.get("haberler") if isinstance(d, dict) else d) or []}
+    g = (oku("data/gundem.json", {}) or {}).get("olaylar") or []
+    def on(h):   # kişisel Telegram kanalları sona; Filistin ve Arap basını öne
+        k = K.get(h.get("kaynak")) or {}
+        return (1 if "t.me/" in (k.get("url") or "") else 0, 0 if almanak.kamp(k) in ("Filistin", "Arap dünyası") else 1)
+    cikti = {}
+    for o in g:
+        xs = [H[i] for i in o.get("haberler", []) if i in H and H[i].get("ozet_tr") and not H[i].get("ozet_spot")
+              and not (K.get(H[i].get("kaynak")) or {}).get("silahli")]
+        if not xs:
+            continue
+        xs.sort(key=on)
+        en = next((x.get("ozet_en") for x in xs if x.get("ozet_en")), None)
+        cikti[o["id"]] = {"tr": cumle2(xs[0]["ozet_tr"]), "en": cumle2(en) if en else None}
+    os.makedirs(os.path.join(KOK, "data"), exist_ok=True)
+    json.dump(cikti, open(os.path.join(KOK, "data", "olay-spot.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    print(f"Spot: {len(cikti)}/{len(g)} olay")
+    return cikti
+
+
 # ---------------------------------------------------------------- 2. ön çizim
 BOLGE = [("Gazze", r"Gazze|Han Yunus|Refah|Cebaliye|Deyr el-Belah|Nuseyrat|Beyt Lahiya|Mevasi"), ("Kudüs", r"Kudüs|Aksa"),
          ("Batı Şeria", r"Batı Şeria|Cenin|Nablus|Ramallah|El-Halil|Tulkerim|Tubas|yerleşimci"), ("Lübnan", r"Lübnan|Hizbullah|Beyrut"),
@@ -84,6 +115,7 @@ def on_ciz():
     K = {k["id"]: k for k in (oku("kaynaklar.json", []) or [])}
     onde = lambda i: K.get(i) and not K[i].get("geri") and not K[i].get("silahli") and not K[i].get("dusunce")
     g = (oku("data/gundem.json", {}) or {}).get("olaylar") or []
+    SPOT = oku("data/olay-spot.json", {}) or {}
     karar = (oku("data/dogrulama.json", {}) or {}).get("not_onay") or {}
 
     def kamplar(ids):
@@ -115,7 +147,7 @@ def on_ciz():
         bk = bolge(m["baslik"]) or ""
         cevre = [o for o in OL[1:] if bolge(o["baslik"]) == bk][:4]
         parca["kume1"] = (f'<div class="t2-kume-ana"><span class="t2-ust-et">{E(bk)}</span><a class="t2-manset-a" href="{E(m.get("sayfa"))}">'
-                          f'<h1>{E(m["baslik"])}</h1><p class="t2-meta">Alboroto · {E(meta(m.get("kaynaklar")))}</p></a>{notu}</div>'
+                          f'<h1>{E(m["baslik"])}</h1><p class="t2-spot">{E((SPOT.get(m["id"]) or {}).get("tr"))}</p><p class="t2-meta">Alboroto · {E(meta(m.get("kaynaklar")))}</p></a>{notu}</div>'
                           '<div class="t2-cevre"><h2 class="t2-et">Aynı konuda</h2><ul class="t2-cevre-l">'
                           + "".join(f'<li><a href="{E(o.get("sayfa"))}"><span class="t2-cevre-b">{E(o["baslik"])}</span>'
                                     f'<span class="t2-meta">{E(meta(o.get("kaynaklar")))}</span></a></li>' for o in cevre) + "</ul></div>")
@@ -128,7 +160,7 @@ def on_ciz():
             kul.add(b)
             ic = [x for x in kalan if x is not o and bolge(x["baslik"]) == b][:3]
             bloklar.append(f'<section class="t2-kume"><h2 class="t2-et">{E(b.replace("i", "İ").upper())}</h2><div class="t2-kume-ic"><a class="t2-kume-ana" href="{E(o.get("sayfa"))}">'
-                           f'<h3>{E(o["baslik"])}</h3><p class="t2-meta">{E(meta(o.get("kaynaklar")))}</p></a><ul class="t2-cevre-l">'
+                           f'<h3>{E(o["baslik"])}</h3><p class="t2-meta">{E(meta(o.get("kaynaklar")))}</p><p class="t2-kume-not">{E((SPOT.get(o["id"]) or {}).get("tr"))}</p></a><ul class="t2-cevre-l">'
                            + "".join(f'<li><a href="{E(x.get("sayfa"))}"><span class="t2-cevre-b">{E(x["baslik"])}</span></a></li>' for x in ic)
                            + "</ul></div></section>")
         parca["kumeA"] = "".join(bloklar)
@@ -186,7 +218,7 @@ def on_ciz():
 
 
 if __name__ == "__main__":
-    for f in (on_ciz, surumle):   # önce ön çizim, sonra sürüm (sürüm bütün HTML'lere)
+    for f in (spotlar, on_ciz, surumle):   # önce ön çizim, sonra sürüm (sürüm bütün HTML'lere)
         try:
             f()
         except Exception as e:   # noqa: BLE001

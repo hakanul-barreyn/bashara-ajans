@@ -99,13 +99,6 @@
     <!-- sonraki kümeler -->
     <div class="t2-kumeler" id="t2KumeB"></div>
 
-    <!-- arka plan: analiz yazıları -->
-    <section class="t2-kume t2-analiz-b" aria-labelledby="t2AnalizBas">
-      <h2 class="t2-et" id="t2AnalizBas" data-tr="ARKA PLAN · ANALİZ" data-en="BACKGROUND · ANALYSIS">ARKA PLAN · ANALİZ</h2>
-      <div class="t2-analiz" id="t2Analiz"></div>
-      <a class="t2-ok" href="analizler.html" data-tr="Bütün analizler →" data-en="All analysis →">Bütün analizler →</a>
-    </section>
-
     <!-- son kümeler ve diğer olaylar -->
     <div class="t2-kumeler" id="t2KumeC"></div>
 
@@ -133,8 +126,40 @@
   </aside>
 </main>
 
+<!-- arka plan: analiz, iki sütunun altında tam genişlik -->
+<div class="t2-genis-kap">
+    <!-- arka plan: analiz yazıları -->
+    <section class="t2-kume t2-analiz-b t2-genis" aria-labelledby="t2AnalizBas">
+      <h2 class="t2-et" id="t2AnalizBas" data-tr="ARKA PLAN · ANALİZ" data-en="BACKGROUND · ANALYSIS">ARKA PLAN · ANALİZ</h2>
+      <div class="t2-analiz" id="t2Analiz"></div>
+      <a class="t2-ok" href="analizler.html" data-tr="Bütün analizler →" data-en="All analysis →">Bütün analizler →</a>
+    </section>
+
+</div>
+
 <footer class="t2-alt">
-  <p data-tr="Tasarım taslağı. Yayındaki ana sayfa değişmedi." data-en="Design draft. The live homepage is unchanged.">Tasarım taslağı. Yayındaki ana sayfa değişmedi.</p>
+  <div class="t2-alt-ic">
+    <div class="t2-alt-marka">
+      <a class="t2-marka" href="taslak2.html"><img src="site/logo.svg" alt="" width="30" height="30"><span>Alboroto</span></a>
+      <p data-tr="Haberin haberi. Dünya basınının Filistin ve bölge haberlerini yan yana koyar; kimin neyi nasıl yazdığını ölçer." data-en="The news about the news. Puts the world press's coverage of Palestine and the region side by side and measures who writes what, and how.">Haberin haberi. Dünya basınının Filistin ve bölge haberlerini yan yana koyar; kimin neyi nasıl yazdığını ölçer.</p>
+    </div>
+    <nav aria-labelledby="altB1"><h2 id="altB1" data-tr="Haberler" data-en="News">Haberler</h2>
+      <a href="taslak2.html" data-tr="Ana sayfa" data-en="Home">Ana sayfa</a><a href="olaylar.html" data-tr="Olaylar" data-en="Events">Olaylar</a>
+      <a href="arsiv.html" data-tr="Arşiv" data-en="Archive">Arşiv</a><a href="analizler.html" data-tr="Analizler" data-en="Analysis">Analizler</a>
+      <a href="aciklamalar.html" data-tr="Açıklamalar" data-en="Statements">Açıklamalar</a></nav>
+    <nav aria-labelledby="altB2"><h2 id="altB2" data-tr="Dosyalar ve kitaplar" data-en="Files and books">Dosyalar ve kitaplar</h2>
+      <a href="raporlar.html" data-tr="Raporlar" data-en="Reports">Raporlar</a><a href="almanak.html" data-tr="Almanak" data-en="Almanac">Almanak</a>
+      <a href="tarihce.html" data-tr="Tarihçe" data-en="History">Tarihçe</a><a href="ebu-safiye.html" data-tr="Dr. Hüsam Ebu Safiye" data-en="Dr. Hussam Abu Safiya">Dr. Hüsam Ebu Safiye</a>
+      <a href="isimler.html" data-tr="İsimler" data-en="Names">İsimler</a></nav>
+    <nav aria-labelledby="altB3"><h2 id="altB3" data-tr="Alboroto" data-en="Alboroto">Alboroto</h2>
+      <a href="hakkimizda.html" data-tr="Hakkımızda" data-en="About">Hakkımızda</a><a href="yontem.html" data-tr="Yöntem" data-en="Methodology">Yöntem</a>
+      <a href="kaynaklar.html" data-tr="Kaynaklar" data-en="Sources">Kaynaklar</a><a href="duzeltmeler.html" data-tr="Düzeltmeler" data-en="Corrections">Düzeltmeler</a></nav>
+    <div class="t2-alt-iletisim"><h2 data-tr="İletişim" data-en="Contact">İletişim</h2>
+      <p data-tr="İletişim, düzeltme ve cevap hakkı:" data-en="Contact, corrections and right of reply:">İletişim, düzeltme ve cevap hakkı:</p>
+      <p class="t2-eposta"><span>iletisim@alborotonews.com</span> <button type="button" id="t2EpostaKopya" data-tr="Kopyala" data-en="Copy">Kopyala</button></p>
+      <p><a href="data/rss.xml">RSS</a></p></div>
+  </div>
+  <p class="t2-alt-not" data-tr="Paylaşılan her haber görüşümüzü yansıtmaz; haberler basın dilini karşılaştırmak için paylaşılır. Özetler yapay zekâyla yazılır ve kaynağın yerine geçmez; her haberde orijinaline bağlantı var. Saatler TSİ." data-en="Sharing a story does not mean we endorse it; stories are shared to compare how the press reports them. Summaries are written with AI and do not replace the source; every story links to its original. Times are UTC+3.">Paylaşılan her haber görüşümüzü yansıtmaz; haberler basın dilini karşılaştırmak için paylaşılır. Özetler yapay zekâyla yazılır ve kaynağın yerine geçmez; her haberde orijinaline bağlantı var. Saatler TSİ.</p>
 </footer>
 
 <script src="site/sayac.js?v=202611112340"></script>
