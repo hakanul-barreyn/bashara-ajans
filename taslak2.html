@@ -48,6 +48,7 @@
     <a href="hakkimizda.html" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
   </nav>
   <nav class="t2-bolgeler" id="t2Bolgeler" aria-label="Bölgeler"></nav>
+  <nav class="t2-alt-bolge" id="t2AltBolge" aria-label="Filistin" hidden></nav>
 </header>
 
 <div class="t2-gun"><b data-tr="Günün özeti" data-en="Your briefing">Günün özeti</b><span id="t2Tarih"></span>
@@ -77,6 +78,13 @@
     <!-- 2. ve 3. kümeler -->
     <div class="t2-kumeler" id="t2KumeA"><!--ON:kumeA--><!--/ON--></div>
 
+    <!-- ülkelerin gündemi -->
+    <section class="t2-kume t2-ulkeler-b" id="t2UlkeBolum" aria-labelledby="t2UlkeBas">
+      <h2 class="t2-et" id="t2UlkeBas" data-tr="ÜLKELERİN GÜNDEMİ" data-en="EACH COUNTRY'S AGENDA">ÜLKELERİN GÜNDEMİ</h2>
+      <nav class="t2-ulke-sekme" id="t2UlkeSekme" aria-label="Ülkeler"></nav>
+      <div class="t2-ulke" id="t2Ulkeler"></div>
+    </section>
+
     <!-- ara bant: tarihçe -->
     <a class="t2-bant t2-tarihce" href="tarihce.html">
       <figure id="t2TarihceFoto"></figure>
@@ -88,8 +96,18 @@
       </div>
     </a>
 
-    <!-- sonraki kümeler ve diğer olaylar -->
+    <!-- sonraki kümeler -->
     <div class="t2-kumeler" id="t2KumeB"></div>
+
+    <!-- arka plan: analiz yazıları -->
+    <section class="t2-kume t2-analiz-b" aria-labelledby="t2AnalizBas">
+      <h2 class="t2-et" id="t2AnalizBas" data-tr="ARKA PLAN · ANALİZ" data-en="BACKGROUND · ANALYSIS">ARKA PLAN · ANALİZ</h2>
+      <div class="t2-analiz" id="t2Analiz"></div>
+      <a class="t2-ok" href="analizler.html" data-tr="Bütün analizler →" data-en="All analysis →">Bütün analizler →</a>
+    </section>
+
+    <!-- son kümeler ve diğer olaylar -->
+    <div class="t2-kumeler" id="t2KumeC"></div>
 
     <!-- aşağı doğru akan liste -->
     <section class="t2-akis" aria-labelledby="t2AkisBas">

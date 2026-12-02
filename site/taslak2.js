@@ -58,6 +58,48 @@
     return s;
   }
 
+  // ---- ülke ülke basın grupları (taslak.js ile aynı) ve yayın logoları
+  var GRUPLAR = [
+    { id: "filistin", ad: "Filistin basını", en: "Palestinian press", ulke: ["Filistin"], renk: "#007a3d", yerel: "فلسطين" },
+    { id: "israil", ad: "İsrail basını", en: "Israeli press", ulke: ["İsrail"], renk: "#2f5fb3", yerel: "ישראל" },
+    { id: "lubnan", ad: "Lübnan basını", en: "Lebanese press", ulke: ["Lübnan"], renk: "#5b8c3a", yerel: "لبنان" },
+    { id: "korfez", ad: "Suudi ve Körfez basını", en: "Saudi and Gulf press", ulke: ["Suudi Arabistan", "BAE", "Kuveyt", "Bahreyn", "Umman"], renk: "#8a6d1f", yerel: "الخليج" },
+    { id: "katar", ad: "Katar basını", en: "Qatari press", ulke: ["Katar"], renk: "#7a1f3d", yerel: "قطر" },
+    { id: "misir", ad: "Mısır basını", en: "Egyptian press", ulke: ["Mısır"], renk: "#a0522d", yerel: "مصر" },
+    { id: "mesrik", ad: "Suriye, Irak ve Ürdün basını", en: "Syrian, Iraqi and Jordanian press", ulke: ["Suriye", "Irak", "Ürdün"], renk: "#6b7f3a", yerel: "الشام والعراق" },
+    { id: "iran", ad: "İran basını", en: "Iranian press", ulke: ["İran"], renk: "#3f7f6b", yerel: "ایران" },
+    { id: "yemen", ad: "Yemen basını", en: "Yemeni press", ulke: ["Yemen"], renk: "#6a4c93", yerel: "اليمن" },
+    { id: "magrip", ad: "Mağrip basını", en: "Maghreb press", ulke: ["Cezayir", "Fas", "Tunus", "Libya"], renk: "#b5651d", yerel: "المغرب العربي" },
+    { id: "turkiye", ad: "Türkiye basını", en: "Turkish press", ulke: ["Türkiye"], renk: "#c8102e" },
+    { id: "ingiltere", ad: "İngiltere basını", en: "British press", ulke: ["İngiltere"], renk: "#4a5560" },
+    { id: "abd", ad: "ABD basını", en: "US press", ulke: ["ABD"], renk: "#2b3a55" },
+    { id: "fransa", ad: "Fransa basını", en: "French press", ulke: ["Fransa"], renk: "#2c4f9e" },
+    { id: "almanya", ad: "Almanya basını", en: "German press", ulke: ["Almanya"], renk: "#3d3d3d" },
+    { id: "ispanya", ad: "İspanya basını", en: "Spanish press", ulke: ["İspanya"], renk: "#b0402a" },
+    { id: "italya", ad: "İtalya basını", en: "Italian press", ulke: ["İtalya"], renk: "#2e7d5b" },
+    { id: "rusya", ad: "Rusya basını", en: "Russian press", ulke: ["Rusya"], renk: "#6b3a3a" },
+    { id: "asya", ad: "Asya basını", en: "Asian press", ulke: ["Çin", "Hindistan", "Malezya", "Endonezya", "Pakistan", "Japonya", "Bangladeş"], renk: "#8a5a2b" }];
+  var G_ULKE = {}; GRUPLAR.forEach(function (g) { g.ulke.forEach(function (u) { G_ULKE[u] = g; }); });
+  function grupOf(k) { return (k && G_ULKE[k.ulke]) || null; }
+  var LOGO = {};
+  function harf(ad) { var p = String(ad || "?").replace(/^(the|al|el)[\s-]+/i, "").split(/[\s-]+/).filter(Boolean); return ((p[0] || "?")[0] + (p[1] ? p[1][0] : "")).toLocaleUpperCase("tr"); }
+  // logo: kaynağın kendi logosu (data/logolar.json) ya da DuckDuckGo simgesi, ikisi de wsrv.nl üzerinden;
+  // İsrail merkezli yayınlarda kaynağın sunucusuna doğrudan gidilmez. Logo yoksa baş harfli rozet.
+  function logo(id, px) {
+    var k = K[id] || {}, g = grupOf(k), s = el("span", "lg"); s.style.setProperty("--lg", (px || 18) + "px"); s.style.setProperty("--renk", (g && g.renk) || "#7b847e");
+    s.setAttribute("aria-hidden", "true"); s.appendChild(el("i", null, harf(k.ad)));
+    var host = ""; try { host = new URL(k.url).hostname; } catch (e) { /* adres yok */ }
+    var ddg = host && "https://icons.duckduckgo.com/ip3/" + host + ".ico";
+    var L = [(LOGO[id] || {}).url && vekil(LOGO[id].url, 96), ddg && vekil(ddg, 96), k.bolge !== "İsrail" && ddg].filter(Boolean);
+    if (L.length) {
+      var im = el("img"), n = 0; im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.src = L[0];
+      im.onerror = function () { n++; if (n < L.length) im.src = L[n]; else im.remove(); };
+      im.onload = function () { if (im.naturalWidth < 8) im.onerror(); else s.classList.add("dolu"); };
+      s.appendChild(im);
+    }
+    return s;
+  }
+
   // ---- bölgeler
   var BOLGE = [
     ["Gazze", "Gaza", /Gazze|Han Yunus|Refah|Cebaliye|Deyr el-Belah|Nuseyrat|Beyt Lahiya|Mevasi|Gaza|Khan Yunis|Rafah|Jabalia/i],
@@ -71,9 +113,13 @@
     ["İsrail", "Israel", /Netanyahu|Eizenkot|Eisenkot|Knesset|Tel Aviv|İsrail|Israel/i]];
   function bolgeO(o) { return bolgeOf(o.baslik) || bolgeOf(o.yer_ad); }   // önce başlık, sonra olayın yeri (Kudüs başkent olarak geçebilir)
   function bolgeOf(s) { for (var i = 0; i < BOLGE.length; i++) if (BOLGE[i][2].test(s || "")) return BOLGE[i]; return null; }
-  var SEKMELER = [["", "Gündem", "Top stories"], ["Gazze", "Gazze", "Gaza"], ["Batı Şeria", "Batı Şeria", "West Bank"], ["Kudüs", "Kudüs", "Jerusalem"],
-    ["Lübnan", "Lübnan", "Lebanon"], ["Yemen", "Yemen", "Yemen"], ["İran", "İran", "Iran"], ["İsrail", "İsrail", "Israel"]];
+  // Filistin üst şeritte tek sekme (toprakları bir bütün olarak anılır); seçilince Gazze, Batı Şeria, Kudüs alt seçenekleri açılır
+  var FILISTIN = ["Gazze", "Batı Şeria", "Kudüs"];
+  var SEKMELER = [["", "Gündem", "Top stories"], ["Filistin", "Filistin", "Palestine"], ["Lübnan", "Lübnan", "Lebanon"], ["Yemen", "Yemen", "Yemen"],
+    ["İran", "İran", "Iran"], ["Suriye", "Suriye", "Syria"], ["Irak", "Irak", "Iraq"], ["İsrail", "İsrail", "Israel"]];
+  var ALT = [["Filistin", "Tümü", "All"], ["Gazze", "Gazze", "Gaza"], ["Batı Şeria", "Batı Şeria", "West Bank"], ["Kudüs", "Kudüs", "Jerusalem"]];
   var secBolge = "";
+  function bolgeUyar(k) { return !secBolge || (secBolge === "Filistin" ? FILISTIN.indexOf(k) >= 0 : k === secBolge); }
 
   // ---- üst çubuk
   (function () {
@@ -85,17 +131,25 @@
     document.querySelectorAll("[data-tr-aria]").forEach(function (e) { e.setAttribute("aria-label", EN ? e.dataset.enAria : e.dataset.trAria); });
     document.documentElement.lang = EN ? "en" : "tr";
     $("t2Tarih").textContent = new Date().toLocaleDateString(EN ? "en-GB" : "tr-TR", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Istanbul" });
-    var nav = $("t2Bolgeler");
+    var nav = $("t2Bolgeler"), alt = $("t2AltBolge");
+    function sec(k) {
+      secBolge = k;
+      var ust = FILISTIN.indexOf(k) >= 0 ? "Filistin" : k;
+      nav.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.k === ust)); });
+      alt.hidden = ust !== "Filistin";
+      alt.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.k === k)); });
+      kumelerCiz();
+      al("data/analizler.json").then(analizCiz);
+      var d2 = k && DOS_L.filter(function (x) { return x.bolge && bolgeUyar(x.bolge); })[0];
+      if (d2 && !ACIK[d2.id]) dosyaAc(d2.id, false);
+    }
     SEKMELER.forEach(function (s) {
       var b = el("button", null, EN ? s[2] : s[1]); b.type = "button"; b.dataset.k = s[0]; b.setAttribute("aria-pressed", String(s[0] === ""));
-      b.onclick = function () {
-        secBolge = s[0];
-        nav.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        kumelerCiz();
-        var d2 = s[0] && DOS_L.filter(function (x) { return x.bolge === s[0]; })[0];
-        if (d2 && !ACIK[d2.id]) dosyaAc(d2.id, false);
-      };
-      nav.appendChild(b);
+      b.onclick = function () { sec(s[0]); }; nav.appendChild(b);
+    });
+    ALT.forEach(function (s) {
+      var b = el("button", null, EN ? s[2] : s[1]); b.type = "button"; b.dataset.k = s[0];
+      b.onclick = function () { sec(s[0]); }; alt.appendChild(b);
     });
   })();
 
@@ -186,9 +240,9 @@
   function kumelerCiz() {
     KUME_ID = {};
     var L = OL.filter(function (o) { return anahtar(o) !== "diger"; });   // bölgeye ya da dosyaya bağlanmayan olay (konu dışı) gösterilmez
-    if (secBolge) L = L.filter(function (o) { return anahtar(o) === secBolge; });
+    if (secBolge) L = L.filter(function (o) { return bolgeUyar(anahtar(o)); });
     var kul = {}, K2 = [];
-    while (K2.length < 5) {
+    while (K2.length < 9) {
       var ana = L.filter(function (o) { return !kul[o.id]; })[0]; if (!ana) break;
       kul[ana.id] = 1; var k = anahtar(ana), d = olayDosya(ana);
       var cevre = L.filter(function (o) { return !kul[o.id] && (anahtar(o) === k || (d && olayDosya(o) === d)); }).slice(0, K2.length ? 3 : 4);
@@ -197,11 +251,12 @@
     }
     var kalan = L.filter(function (o) { return !kul[o.id]; });
     L.forEach(function (o) { (o.haberler || []).forEach(function (h) { KUME_ID[h] = 1; }); });
-    var A = $("t2KumeA"), B = $("t2KumeB"); A.textContent = ""; B.textContent = "";
+    var A = $("t2KumeA"), B = $("t2KumeC"); A.textContent = ""; $("t2KumeB").textContent = ""; B.textContent = "";
     if (!K2.length) { $("t2Kume1").textContent = ""; $("t2Kume1").appendChild(el("p", "t2-bos", t("Bu bölgede bugün öne çıkan olay yok.", "No major story from this region today."))); return; }
     anaKume(K2[0]);
     K2.slice(1, 3).forEach(function (k) { A.appendChild(kumeKart(k)); });
-    K2.slice(3).forEach(function (k) { B.appendChild(kumeKart(k)); });
+    K2.slice(3, 6).forEach(function (k) { $("t2KumeB").appendChild(kumeKart(k)); });
+    K2.slice(6).forEach(function (k) { $("t2KumeC").appendChild(kumeKart(k)); });
     if (kalan.length) {
       var sec = el("section", "t2-kume"); sec.appendChild(el("h2", "t2-et", t("DİĞER OLAYLAR", "MORE STORIES")));
       var ul = el("ul", "t2-cevre-l iki");
@@ -233,9 +288,9 @@
     var orj = temiz(h.baslik_orj);
     return !EN && h.dil && h.dil !== "tr" && orj && bas === orj;
   }
-  function yayinAd(id, url) {   // yayın adı; Telegram'dan gelen haberde "Telegram" etiketi
-    var b = el("b", null, (K[id] || {}).ad || "");
-    if (/(^|\/\/)t\.me\//.test(url || "")) b.appendChild(el("span", "t2-tg", "Telegram"));
+  function yayinAd(id, url) {   // logo ve yayın adı; kişisel Telegram kanallarında etiket
+    var b = el("b"); b.append(logo(id, 16), document.createTextNode((K[id] || {}).ad || ""));
+    if (/(^|\/\/)t\.me\//.test((K[id] || {}).url || "")) b.appendChild(el("span", "t2-tg", t("Telegram kanalı", "Telegram channel")));   // kaynağın kendisi bir Telegram kanalıysa
     b.appendChild(document.createTextNode(": "));
     return b;
   }
@@ -267,6 +322,77 @@
     $("t2ListeDaha").hidden = GOSTERILEN >= LISTE.length;
   }
   $("t2ListeDaha").onclick = listeDevam;
+
+  // ---- ülkelerin gündemi: her ülkenin basını bugün en çok neyi yazdı (olaylar) ve son başlıkları
+  var ULKE_SEC = "filistin", ULKE_H = {}, AKIS_SOZ = null;
+  function ulkeHaberleri() { var o = {}; Object.keys(HABER).forEach(function (i) { o[i] = HABER[i]; }); Object.keys(ULKE_H).forEach(function (i) { o[i] = ULKE_H[i]; }); return o; }
+  function ulkelerCiz() {
+    var kok = $("t2Ulkeler"); if (!kok) return;
+    var tum = ulkeHaberleri(), say = {};
+    Object.keys(tum).forEach(function (i) { var h = tum[i], g = grupOf(K[h.kaynak]); if (g && onde(h.kaynak) && baslikH(h)) say[g.id] = (say[g.id] || 0) + 1; });
+    var G = GRUPLAR.filter(function (g) { return (say[g.id] || 0) >= 3; });
+    if (!G.length) { kok.closest("section").hidden = true; return; }
+    if (!G.some(function (g) { return g.id === ULKE_SEC; })) ULKE_SEC = G[0].id;
+    var nav = $("t2UlkeSekme"); nav.textContent = "";
+    G.forEach(function (g) {
+      var b = el("button"); b.type = "button"; b.setAttribute("aria-pressed", String(g.id === ULKE_SEC)); b.style.setProperty("--renk", g.renk);
+      b.append(el("i"), document.createTextNode(EN ? g.en.replace(/ press$/, "") : g.ad.replace(/ basını$/, "")));
+      b.onclick = function () { ULKE_SEC = g.id; ulkelerCiz(); };
+      nav.appendChild(b);
+    });
+    var g = GRUPLAR.filter(function (x) { return x.id === ULKE_SEC; })[0];
+    kok.textContent = ""; kok.style.setProperty("--renk", g.renk);
+    var bas = el("div", "t2-ulke-bas"); bas.append(el("h3", null, EN ? g.en : g.ad));
+    if (g.yerel) bas.appendChild(el("span", "t2-ulke-yerel", g.yerel));
+    kok.appendChild(bas);
+    var ic = el("div", "t2-ulke-ic");
+    // en çok yazdıkları: gündemdeki olaylar, bu ülkenin kaç yayını yazdıysa
+    var ol = OL.map(function (o) { var n = 0, gor = {}; (o.kaynaklar || []).forEach(function (i) { if (!gor[i] && onde(i) && grupOf(K[i]) === g) { gor[i] = 1; n++; } }); return [o, n]; })
+      .filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 4);
+    if (ol.length) {
+      var s1 = el("div", "t2-ulke-ol"); s1.appendChild(el("span", "t2-mini-et", t("En çok yazdıkları", "What they covered most")));
+      var ul = el("ul", "t2-cevre-l");
+      ol.forEach(function (x) { var li = el("li"), a = el("a"); a.href = x[0].sayfa || "#"; a.append(el("span", "t2-cevre-b", obas(x[0])), el("span", "t2-meta", x[1] + t(" yayınları yazdı", " of their outlets"))); li.appendChild(a); ul.appendChild(li); });
+      s1.appendChild(ul); ic.appendChild(s1);
+    }
+    // son başlıkları: kendi gündemleri (yayın başına bir)
+    var L = Object.keys(tum).map(function (i) { return tum[i]; }).filter(function (h) { return grupOf(K[h.kaynak]) === g && onde(h.kaynak) && baslikH(h) && h.nitelik !== "analiz"; })
+      .sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
+    var gor = {}, son = L.filter(function (h) { if (gor[h.kaynak] && Object.keys(gor).length < 4) return false; gor[h.kaynak] = (gor[h.kaynak] || 0) + 1; return gor[h.kaynak] <= 2; }).slice(0, 6);
+    var s2 = el("div", "t2-ulke-son"); s2.appendChild(el("span", "t2-mini-et", t("Kendi gündemleri: son başlıklar", "Their own agenda: latest headlines")));
+    var ol2 = el("ol", "t2-liste");
+    son.forEach(function (h) { var li = el("li"), a = dis(el("a")); a.href = h.url; var sp = el("span"); sp.append(yayinAd(h.kaynak, h.url), document.createTextNode(baslikH(h))); a.append(el("time", null, saat(h.tarih)), sp); li.appendChild(a); ol2.appendChild(li); });
+    s2.appendChild(ol2); ic.appendChild(s2);
+    kok.appendChild(ic);
+  }
+  // ülke bölümü görününce son iki günün akışı da yüklenir (daha çok ülke ve başlık)
+  function ulkeAkis() {
+    if (AKIS_SOZ) return;
+    AKIS_SOZ = al("data/haberler-akis.json").then(function (d) {
+      ((d && d.haberler) || []).forEach(function (h) { if (!HABER[h.id]) ULKE_H[h.id] = h; });
+      ulkelerCiz();
+    });
+  }
+  (function () {
+    var s = $("t2UlkeBolum"); if (!s) return;
+    if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); ulkeAkis(); } }, { rootMargin: "400px" }); io.observe(s); }
+    else ulkeAkis();
+  })();
+
+  // ---- arka plan: analiz yazıları ve düşünce kuruluşları
+  function analizCiz(d) {
+    var kap = $("t2Analiz"); if (!kap) return; kap.textContent = "";
+    var sinir = Date.now() - 4 * 864e5, gor = {};
+    var L = ((d && d.analizler) || []).filter(function (a) { var b = temiz(EN ? a.baslik_en : a.baslik_tr); return b && !YABANCI.test(b) && new Date(a.tarih) > sinir && !(K[a.kaynak] || {}).geri; });
+    L.sort(function (a, b) { return (b.dusunce ? 1 : 0) - (a.dusunce ? 1 : 0) || String(b.tarih).localeCompare(String(a.tarih)); });
+    L.filter(function (a) { if (gor[a.kaynak]) return false; gor[a.kaynak] = 1; return true; }).slice(0, 4).forEach(function (a) {
+      var k = dis(el("a", "t2-analiz-kart")); k.href = a.url;
+      var ust = el("span", "t2-analiz-ust"); ust.append(logo(a.kaynak, 22), el("b", null, a.kurum), el("span", null, a.dusunce && a.dusunce !== "None" ? t("düşünce kuruluşu", "think tank") : t("analiz", "analysis")));
+      k.append(ust, el("h3", null, temiz(EN ? a.baslik_en : a.baslik_tr)), el("span", "t2-meta", (a.ulke ? a.ulke + " · " : "") + once(a.tarih)));
+      kap.appendChild(k);
+    });
+    if (!kap.children.length) kap.closest("section").hidden = true;
+  }
 
   // ---- ara bantlar: tarihçe fotoğrafı
   al("data/gorsel/kapak/kapak.json").then(function (L) {
@@ -579,6 +705,7 @@
   }
 
   // ---- yükle
+  al("data/logolar.json").then(function (d) { LOGO = d || {}; });
   al("kaynaklar.json").then(function (k) {
     (Array.isArray(k) ? k : (k && k.kaynaklar) || []).forEach(function (x) { K[x.id] = x; });
     Promise.all([al("data/gundem.json"), al("data/dosyalar-site.json"), al("data/gorsel/dosya-foto/kapak.json"), al("data/olaylar.json"), al("site/takip.json"), al("data/dogrulama.json")]).then(function (r) {
@@ -596,6 +723,7 @@
       DOS_L.forEach(function (x) { DOS[x.id] = x; });
       Object.keys((D && D.haber) || {}).forEach(function (h) { FEED_DOS[h] = D.haber[h][0]; });
       kumelerCiz();
+      al("data/analizler.json").then(analizCiz);
       var h = (location.hash.match(/^#d-(.+)$/) || [])[1];
       if (!DOS_L.length) { $("dosyalar").remove(); return; }
       ACIK[DOS[h] ? h : DOS_L[0].id] = 1;   // bağlantıdaki ya da en üstteki (en sıcak) dosya açık gelir
@@ -604,7 +732,7 @@
       al("data/haberler-ilk.json").then(function (d) {
         var L = ((d && d.haberler) || []).sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
         L.forEach(function (x) { HABER[x.id] = x; });
-        kumelerCiz(); sonCiz(L); listeKur(L);
+        kumelerCiz(); sonCiz(L); listeKur(L); ulkelerCiz();
         dosyalarCiz();   // takip dosyasının yeni başlıkları artık eşlenebilir
       });
     });

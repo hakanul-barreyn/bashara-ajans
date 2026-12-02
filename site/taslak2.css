@@ -8,7 +8,7 @@
    7. Bağlantı çağrısı: yeşil, kalın, ok işaretiyle ("Haberin tamamı →").
    8. Meta satırı soluk: "11 yayın · Arap dünyası 7 · Diğer 1".
    9. İnce çizgiler (1px), 3px köşe, gölge yok. "Haberin haberi" kutusu açık yeşil zemin (#e9f2ec) üzerinde koyu yazı.
-   11. Zemin açık, hafif sıcak gri (#f6f6f2); her bölüm beyaz, 20px yuvarlak köşeli bir kutu. Üst çubuk beyaz.
+   11. Zemin beyaza yakın (#fafaf8); kutular beyaz, ince çizgiyle ayrılır; her bölüm beyaz, 20px yuvarlak köşeli bir kutu. Üst çubuk beyaz.
    10. Fotoğrafın künyesi her zaman görünür. */
 .t2{--zemin:#faf8f4;--murekkep:#141816;--ikincil:#333a36;--soluk:#5d6560;--cizgi:#e3dfd6;--kart:#fff;--yesil:#1f6e4b;--kirmizi:#b3261e;
   --hardal:#8a5a12;--koyu:#0b0d0c;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -328,10 +328,57 @@ a.t2-kume-ana:hover h3{text-decoration:underline;text-decoration-thickness:1px;t
 .t2-dos.acik .t2-canli-bas{padding-top:4px}
 
 /* yayına hazırlık: etiketler, notlar, yükleme */
-.t2-tg{display:inline-block;margin:0 4px 0 2px;padding:0 5px;border-radius:3px;background:#e8eef7;color:#2d4f86;font:700 .62rem/1.6 var(--sans);letter-spacing:.04em;vertical-align:1px}
+.t2-tg{display:inline-block;margin:0 2px 0 6px;padding:0 5px;border-radius:3px;background:#e8eef7;color:#2d4f86;font:700 .62rem/1.6 var(--sans);letter-spacing:.04em;vertical-align:1px}
 .t2-gun-not{flex-basis:100%;font-size:.8rem;color:var(--soluk)}
 .t2-gun-not a{color:var(--yesil);font-weight:600}
 .t2-gun-not a:hover{text-decoration:underline}
 .t2-dogrulama{margin:0;font-size:.76rem;color:var(--soluk)}
 .t2-yukleniyor{margin:0;padding:24px 0;color:var(--soluk);font-size:.9rem}
 .t2-onay{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;background:#fbf0d9;color:var(--hardal);font:700 .62rem/1.6 var(--sans);letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
+
+/* ---- beyaza yakın zemin, logolar, ülkelerin gündemi, analiz, Filistin alt sekmeleri */
+.t2{--zemin:#fafaf8}
+.t2-kume,.t2-akis,.t2-son,.t2-dosyalar,.t2-bant{border:1px solid #ebebe5}
+.t2-hekim,.t2-almanak{border-color:transparent}
+/* telefon sırası */
+.t2-kume-bas{order:1}.t2-son{order:2}.t2-dosyalar{order:3}.t2-ara-1{order:4}#t2KumeA{order:5}.t2-ulkeler-b{order:6}.t2-tarihce{order:7}#t2KumeB{order:8}.t2-analiz-b{order:9}#t2KumeC{order:10}.t2-akis{order:11}
+#t2KumeC{display:flex;flex-direction:column;gap:12px}
+@media (min-width:1000px){#t2KumeC{gap:24px}}
+/* logo */
+.lg{--lg:18px;position:relative;display:inline-grid;place-items:center;width:var(--lg);height:var(--lg);border-radius:4px;background:var(--renk);color:#fff;
+  font:800 calc(var(--lg) * .42)/1 var(--sans);vertical-align:-3px;margin-right:5px;overflow:hidden;flex:0 0 auto}
+.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;opacity:0}
+.lg.dolu{background:#fff;box-shadow:0 0 0 1px #e6e6e0}
+.lg.dolu img{opacity:1}
+.lg.dolu i{visibility:hidden}
+.lg i{font-style:normal}
+/* Filistin alt sekmeleri */
+.t2-alt-bolge{display:flex;gap:8px;max-width:1200px;margin:0 auto;padding:8px var(--kanat-s) 10px var(--kanat);overflow-x:auto;scrollbar-width:none}
+.t2-alt-bolge button{flex:0 0 auto;padding:5px 12px;border-radius:999px;border:1px solid var(--cizgi);background:var(--kart);font:600 .8rem var(--sans);color:var(--ikincil);cursor:pointer}
+.t2-alt-bolge button[aria-pressed="true"]{background:var(--yesil);border-color:var(--yesil);color:#fff}
+/* ülkelerin gündemi */
+.t2-ulke-sekme{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px 2px}
+.t2-ulke-sekme::-webkit-scrollbar{display:none}
+.t2-ulke-sekme button{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--cizgi);background:var(--kart);font:600 .82rem var(--sans);color:var(--ikincil);cursor:pointer}
+.t2-ulke-sekme button i{width:8px;height:8px;border-radius:50%;background:var(--renk)}
+.t2-ulke-sekme button[aria-pressed="true"]{border-color:var(--renk);box-shadow:inset 0 0 0 1px var(--renk);color:var(--murekkep)}
+.t2-ulke-bas{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:3px solid var(--renk);padding-top:10px;margin-bottom:6px}
+.t2-ulke-bas h3{margin:0;font:700 1.25rem/1.25 var(--serif)}
+.t2-ulke-yerel{font:600 1rem var(--serif);color:var(--soluk)}
+.t2-ulke-ic{display:flex;flex-direction:column;gap:14px}
+.t2-ulke-ol .t2-cevre-l li:first-child a{border-top:0}
+.t2-ulke-son .t2-liste a:first-child{border-top:0}
+/* analiz kartları */
+.t2-analiz{display:grid;gap:12px;margin-bottom:12px}
+.t2-analiz-kart{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border:1px solid var(--cizgi);border-radius:14px;background:var(--kart)}
+.t2-analiz-kart:hover{border-color:#cfcfc6}
+.t2-analiz-kart:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.t2-analiz-ust{display:flex;align-items:center;gap:2px;font-size:.78rem;color:var(--soluk)}
+.t2-analiz-ust b{color:var(--murekkep);margin-right:6px}
+.t2-analiz-ust span:last-child{text-transform:uppercase;font-size:.66rem;font-weight:700;letter-spacing:.06em;color:var(--hardal)}
+.t2-analiz-kart h3{margin:0;font:700 1.04rem/1.32 var(--serif)}
+@media (min-width:760px){
+  .t2-analiz{grid-template-columns:1fr 1fr}
+  .t2-ulke-ic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px}
+}
+@media (min-width:1000px){.t2-ulke-sekme{margin:0 -28px 14px;padding:0 28px 2px}}
