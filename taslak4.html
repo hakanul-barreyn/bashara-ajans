@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https://zbshaber.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f2ef">
+<meta name="robots" content="noindex">
+<title>Alboroto · taslak 4</title>
+<link rel="icon" href="site/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="site/taslak4.css?v=1">
+<script src="site/dil.js?v=202611202300"></script>
+<script src="site/marka.js?v=202611150800"></script>
+</head>
+<body class="t4">
+
+<!-- künye: ortalı amblem ve yazı; amblem yazının büyük harf yüksekliğini geçmez -->
+<header class="t4-kunye">
+  <div class="t4-kunye-ic">
+    <div class="t4-kunye-sol">
+      <button class="t4-dugme" id="t4Menu" type="button" aria-expanded="false" aria-controls="t4MenuPanel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span data-tr="Bölümler" data-en="Sections">Bölümler</span>
+      </button>
+    </div>
+    <a class="t4-marka" href="taslak4.html" aria-label="Alboroto ana sayfa"><img src="site/logo.svg" alt="" width="34" height="34"><span>ALBOROTO</span></a>
+    <div class="t4-kunye-sag">
+      <a class="t4-dugme" id="t4Dil" href="?lang=en">EN</a>
+      <a class="t4-dugme" href="arsiv.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span data-tr="Ara" data-en="Search">Ara</span></a>
+    </div>
+    <p class="t4-tarih" id="t4Tarih"></p>
+  </div>
+  <nav class="t4-menu" id="t4MenuPanel" hidden></nav>
+</header>
+<nav class="t4-serit-menu" aria-label="Bölümler">
+  <a href="#gundem" data-tr="Gündem" data-en="Top stories">Gündem</a>
+  <a href="#dosyalar" data-tr="Süren dosyalar" data-en="Ongoing stories">Süren dosyalar</a>
+  <a href="#gorus" data-tr="Görüş" data-en="Opinion">Görüş</a>
+  <a href="#bolgeler" data-tr="Bölgeler" data-en="Regions">Bölgeler</a>
+  <a href="#bm" data-tr="BM'de bu hafta" data-en="UN this week">BM'de bu hafta</a>
+  <a href="#insan" data-tr="İnsan hikâyeleri" data-en="Human stories">İnsan hikâyeleri</a>
+  <a href="#kultur" data-tr="Kültür ve sanat" data-en="Culture and arts">Kültür ve sanat</a>
+  <a href="tarihce.html" data-tr="Tarihçe" data-en="History">Tarihçe</a>
+  <a href="almanak.html" data-tr="Almanak" data-en="Almanac">Almanak</a>
+  <a href="raporlar.html" data-tr="Raporlar" data-en="Reports">Raporlar</a>
+</nav>
+
+<main class="t4-sayfa">
+
+  <!-- manşet kartı ve altında dört kart -->
+  <section class="t4-bolum t4-ust" id="gundem" aria-label="Manşet">
+    <div class="t4-kart t4-manset" id="t4Manset"><p class="t4-bos" data-tr="Yükleniyor…" data-en="Loading…">Yükleniyor…</p></div>
+    <div class="t4-dortlu" id="t4Dortlu"></div>
+  </section>
+
+  <!-- son haberler: başlık üstte -->
+  <section class="t4-bolum t4-ustbas" aria-labelledby="t4SonBas">
+    <header class="t4-bas"><i class="t4-serit"></i><h2 id="t4SonBas" data-tr="Son haberler" data-en="Latest news">Son haberler</h2></header>
+    <div class="t4-sira" id="t4Son"></div>
+  </section>
+
+  <!-- süren dosyalar -->
+  <section class="t4-bolum t4-solbas" id="dosyalar" aria-labelledby="t4DosBas">
+    <header class="t4-bas"><i class="t4-serit kirmizi"></i><h2 id="t4DosBas" data-tr="Süren dosyalar" data-en="Ongoing stories">Süren dosyalar</h2>
+      <nav><a href="taslak3.html#dosyalar" data-tr="Canlı ağaçlar" data-en="Live trees">Canlı ağaçlar</a><a href="olaylar.html" data-tr="Olay arşivi" data-en="Event archive">Olay arşivi</a></nav></header>
+    <div class="t4-izgara t4-dosyalar" id="t4Dosyalar"></div>
+  </section>
+
+  <!-- görüş: kurum ve düşünce kuruluşu yazıları -->
+  <section class="t4-bolum t4-solbas" id="gorus" aria-labelledby="t4GorusBas">
+    <header class="t4-bas"><i class="t4-serit kisa"></i><h2 id="t4GorusBas" data-tr="Görüş ve analiz" data-en="Opinion and analysis">Görüş ve analiz</h2>
+      <nav><a href="analizler.html" data-tr="Bütün analizler" data-en="All analysis">Bütün analizler</a><a href="analizler.html#dusunce" data-tr="Düşünce kuruluşları" data-en="Think tanks">Düşünce kuruluşları</a></nav></header>
+    <div class="t4-gorus" id="t4Gorus"></div>
+  </section>
+
+  <!-- tam boy görsel bandı: tarihçe -->
+  <a class="t4-tamboy" id="t4Tarihce" href="tarihce.html">
+    <figure id="t4TarihceFoto"></figure>
+    <span class="t4-vurgu"><span data-tr="Tarihçe: 1882'den bugüne bu topraklarda ne oldu?" data-en="History: what happened on this land, 1882 to today?">Tarihçe: 1882'den bugüne bu topraklarda ne oldu?</span></span>
+  </a>
+
+  <!-- en çok yazılanlar -->
+  <section class="t4-bolum t4-beyazbant" aria-labelledby="t4EnBas">
+    <div class="t4-beyazbant-ic">
+      <header class="t4-bas"><i class="t4-serit"></i><h2 id="t4EnBas" data-tr="En çok yazılanlar" data-en="Most covered">En çok yazılanlar</h2></header>
+      <div class="t4-enler">
+        <ol class="t4-numara" id="t4EnCok"></ol>
+        <aside class="t4-yan-kutu" id="t4HaberinHaberi"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- bölgeler ızgarası -->
+  <section class="t4-bolum" id="bolgeler" aria-label="Bölgeler">
+    <div class="t4-bolgeler" id="t4Bolgeler"></div>
+  </section>
+
+  <!-- BM'de bu hafta -->
+  <section class="t4-bolum t4-solbas" id="bm" aria-labelledby="t4BmBas">
+    <header class="t4-bas"><i class="t4-serit"></i><h2 id="t4BmBas" data-tr="BM'de bu hafta" data-en="UN this week">BM'de bu hafta</h2>
+      <p class="t4-bas-not" data-tr="Genel Kurul ve Güvenlik Konseyi oylamaları, BM kuruluşlarının raporları ve açıklamaları; Türkçe." data-en="General Assembly and Security Council votes, UN agency reports and statements.">Genel Kurul ve Güvenlik Konseyi oylamaları, BM kuruluşlarının raporları ve açıklamaları; Türkçe.</p></header>
+    <div class="t4-bm" id="t4Bm"></div>
+  </section>
+
+  <!-- insan hikâyeleri -->
+  <section class="t4-bolum t4-solbas" id="insan" aria-labelledby="t4InsanBas">
+    <header class="t4-bas"><i class="t4-serit kisa"></i><h2 id="t4InsanBas" data-tr="İnsan hikâyeleri" data-en="Human stories">İnsan hikâyeleri</h2>
+      <p class="t4-bas-not" data-tr="Rakamların arkasındaki hayatlar: Filistin ve bölgeden." data-en="The lives behind the numbers, from Palestine and the region.">Rakamların arkasındaki hayatlar: Filistin ve bölgeden.</p></header>
+    <div class="t4-izgara" id="t4Insan"></div>
+  </section>
+
+  <!-- tam boy bant: tutuklu hekim -->
+  <a class="t4-tamboy t4-hekim" href="ebu-safiye.html">
+    <div class="t4-hekim-ic">
+      <span class="t4-hekim-et" data-tr="Tutuklu hekim" data-en="Detained doctor">Tutuklu hekim</span>
+      <p class="t4-hekim-sayi"><b data-sayac="gun">—</b><span data-tr="gündür tutuklu" data-en="days in detention">gündür tutuklu</span></p>
+      <span class="t4-vurgu"><span>Dr. Hüsam Ebu Safiye</span></span>
+      <p data-tr="Kemal Advan Hastanesi'nin başhekimi. 27 Aralık 2024'te hastanesinden alındı; iddianame yok, yargılama yok." data-en="Director of Kamal Adwan Hospital. Taken from his hospital on 27 December 2024; no indictment, no trial.">Kemal Advan Hastanesi'nin başhekimi. 27 Aralık 2024'te hastanesinden alındı; iddianame yok, yargılama yok.</p>
+    </div>
+  </a>
+
+  <!-- kültür ve sanat -->
+  <section class="t4-bolum t4-solbas" id="kultur" aria-labelledby="t4KulturBas">
+    <header class="t4-bas"><i class="t4-serit kisa"></i><h2 id="t4KulturBas" data-tr="Kültür ve sanat" data-en="Culture and arts">Kültür ve sanat</h2>
+      <p class="t4-bas-not" data-tr="Filistin sanatı, mirası, edebiyatı ve bölgenin kültür gündemi." data-en="Palestinian art, heritage and literature, and the region's cultural agenda.">Filistin sanatı, mirası, edebiyatı ve bölgenin kültür gündemi.</p></header>
+    <div class="t4-kultur" id="t4Kultur"></div>
+  </section>
+
+  <!-- kaçırdıysanız -->
+  <section class="t4-bolum t4-beyazbant t4-kacirma" aria-labelledby="t4KacBas">
+    <div class="t4-beyazbant-ic genis">
+      <header class="t4-bas"><i class="t4-serit kisa"></i><h2 id="t4KacBas" data-tr="Kaçırdıysanız" data-en="In case you missed it">Kaçırdıysanız</h2></header>
+      <div class="t4-kayan" id="t4Kacirma"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="t4-alt">
+  <div class="t4-alt-ic">
+    <a class="t4-marka acik" href="taslak4.html"><img src="site/logo.svg" alt="" width="28" height="28"><span>ALBOROTO</span></a>
+    <nav class="t4-alt-baglanti">
+      <a href="hakkimizda.html" data-tr="Hakkımızda" data-en="About">Hakkımızda</a><a href="yontem.html" data-tr="Yöntem" data-en="Methodology">Yöntem</a>
+      <a href="kaynaklar.html" data-tr="Kaynaklar" data-en="Sources">Kaynaklar</a><a href="duzeltmeler.html" data-tr="Düzeltmeler" data-en="Corrections">Düzeltmeler</a>
+      <a href="arsiv.html" data-tr="Arşiv" data-en="Archive">Arşiv</a><a href="raporlar.html" data-tr="Raporlar" data-en="Reports">Raporlar</a>
+      <a href="almanak.html" data-tr="Almanak" data-en="Almanac">Almanak</a><a href="tarihce.html" data-tr="Tarihçe" data-en="History">Tarihçe</a>
+      <a href="aciklamalar.html" data-tr="Açıklamalar" data-en="Statements">Açıklamalar</a><a href="data/rss.xml">RSS</a>
+    </nav>
+    <p class="t4-eposta"><span data-tr="İletişim, düzeltme ve cevap hakkı:" data-en="Contact, corrections and right of reply:">İletişim, düzeltme ve cevap hakkı:</span> <b>iletisim@alborotonews.com</b></p>
+    <p class="t4-alt-not" data-tr="Paylaşılan her haber görüşümüzü yansıtmaz; haberler basın dilini karşılaştırmak için paylaşılır. Özetler ve çeviriler yapay zekâyla yazılır, kaynağın yerine geçmez; her haberde orijinaline bağlantı var. Saatler TSİ." data-en="Sharing a story does not mean we endorse it. Summaries and translations are written with AI and do not replace the source; every story links to its original. Times are UTC+3.">Paylaşılan her haber görüşümüzü yansıtmaz; haberler basın dilini karşılaştırmak için paylaşılır. Özetler ve çeviriler yapay zekâyla yazılır, kaynağın yerine geçmez; her haberde orijinaline bağlantı var. Saatler TSİ.</p>
+  </div>
+</footer>
+
+<script src="site/sayac.js?v=202611112340"></script>
+<script src="site/hesap-ortak.js?v=202611200700"></script>
+<script src="site/taslak4.js?v=1"></script>
+</body>
+</html>

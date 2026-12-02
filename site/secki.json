@@ -1,0 +1,183 @@
+{
+ "_aciklama": "Elle seçilen insan hikâyeleri ve kültür-sanat haberleri. Yalnızca başlık, bağlantı ve denetimden geçmiş görsel (gorsel_ok) tutulur; haber metni tutulmaz. 30 günden eski kayıtlar sayfada gösterilmez.",
+ "guncelleme": "2026-12-02",
+ "insan": [
+  {
+   "id": "f3aac4c1fb5d",
+   "k": 25,
+   "u": "https://www.aljazeera.com/video/newsfeed/2026/12/1/a-tent-in-gaza-offers-children-with-autism-a-space-to-learn-and-connect",
+   "t": "2026-12-01T13:13:22+00:00",
+   "b": "Gazze'deki bir çadır, otizmli çocuklara öğrenme ve birbirleriyle bağ kurma alanı sunuyor",
+   "be": "A tent in Gaza offers children with autism a space to learn and connect",
+   "bolge": "Gazze"
+  },
+  {
+   "id": "dfd9cdbfcdb1",
+   "k": 14,
+   "u": "https://www.arab48.com/فلسطينيات/أخبار/2026/11/30/-رأيت-الموت-بعيني--عامل-مقدسي-يروي-تفاصيل-نجاته-من-هجوم-مستوطنين-قرب-رام-الله",
+   "t": "2026-11-30T21:46:00+00:00",
+   "b": "\"Ölümü gözümle gördüm\"... Kudüslü bir işçi, Ramallah yakınlarındaki yerleşimci saldırısından kurtuluşunu anlatıyor",
+   "be": "\"I saw death with my own eyes\"... Jerusalemite worker recounts his escape from settler attack near Ramallah",
+   "bolge": "Batı Şeria",
+   "g": "https://data.arab48.com/data/news/2026/11/30/20261130114507.jpg"
+  },
+  {
+   "id": "44e2e682bd31",
+   "k": 32,
+   "u": "https://www.middleeasteye.net/live-blog/live-blog-update/watch-gaza-school-builds-flood-barrier-cooking-pots-ahead-winter-storm",
+   "t": "2026-12-02T00:37:06+00:00",
+   "b": "İzle: Gazze'de bir okul, kış fırtınası öncesinde yemek tencerelerinden sel bariyeri inşa ediyor",
+   "be": "Watch: Gaza school builds flood barrier from cooking pots ahead of winter storm",
+   "bolge": "Gazze"
+  },
+  {
+   "id": "0f8ff73ebf56",
+   "k": 115,
+   "u": "https://www.lemonde.fr/international/article/2026/12/01/mazen-rantisi-medecin-palestinien-ancien-detenu-il-faut-que-le-monde-sache-ce-qui-se-passe-dans-les-prisons-israeliennes_6817275_3210.html",
+   "t": "2026-12-01T18:30:07+00:00",
+   "b": "Filistinli doktor ve eski tutuklu Mazen Rantisi: İsrail hapishanelerinde «neler olduğunu dünyanın bilmesi» gerekiyor",
+   "be": "Mazen Rantisi, Palestinian doctor and former detainee: the world must know what happens in Israeli prisons",
+   "bolge": "Batı Şeria"
+  },
+  {
+   "id": "57d3f90e89d0",
+   "k": 11,
+   "u": "https://t.me/QudsNen/247084",
+   "t": "2026-12-01T14:10:13+00:00",
+   "b": "Gazze'de İsrail güçlerince öldürülen beş yaşındaki Hind Rajab'ın annesi, Hollanda'nın Lahey kentindeki Dünya Forumu'nda dayanışma standına katıldı",
+   "be": "The mother of five-year-old Hind Rajab, killed by Israeli forces in Gaza, joined a solidarity stand at the World Forum in The Hague, Netherlands",
+   "bolge": "Gazze"
+  },
+  {
+   "id": "81dd0665ccd7",
+   "k": 29,
+   "u": "https://www.alquds.co.uk/%d8%b5%d9%8a%d8%a7%d8%af%d9%88-%d8%b5%d9%88%d8%b1-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a%d8%a9-%d9%82%d9%88%d8%a7%d8%b1%d8%a8-%d9%85%d8%ad%d8%a7%d8%b5%d8%b1%d8%a9-%d9%88%d8%a3%d8%b1%d8%b2/",
+   "t": "2026-12-02T06:40:34+00:00",
+   "b": "Lübnan'ın Sur kentindeki balıkçılar: Kuşatılmış tekneler, tehdit altındaki geçim kaynakları",
+   "be": "Fishermen of Tyre, Lebanon: besieged boats, threatened livelihoods",
+   "bolge": "Lübnan"
+  },
+  {
+   "id": "1eaa4c5893c9",
+   "k": 12,
+   "u": "https://alquds.com/en/posts/280743-palestinian-doctor-battling-cancer-in-belgium-fights-a-legal-battle-to-reunite",
+   "t": "2026-12-01T06:34:26+00:00",
+   "b": "Belçika'da kanserle mücadele eden Filistinli doktor, Gazze'de mahsur kalan ailesiyle yeniden bir araya gelmek için hukuki mücadele veriyor",
+   "be": "Palestinian doctor battling cancer in Belgium fights a legal battle to reunite with his family trapped in Gaza",
+   "bolge": "Gazze"
+  },
+  {
+   "id": "08a841bf495a",
+   "k": 204,
+   "u": "https://www.thehindu.com/news/international/the-view-from-india-newsletter-gazasenduringfightfor-survival/article71760355.ece",
+   "t": "2026-12-01T07:38:05+00:00",
+   "b": "Gazze'nin süregelen hayatta kalma mücadelesi",
+   "be": "Gaza's enduring fight for survival",
+   "bolge": "Gazze",
+   "g": "https://th-i.thgim.com/public/newsletter/newsletter-international/8j64fz/article71760416.ece/alternates/FREE_1200/image%20-%202026-11-30T142037.924.jpeg"
+  },
+  {
+   "id": "2cab9a237e5b",
+   "k": 67,
+   "u": "https://www.aa.com.tr/en/middle-east/palestinian-electricity-worker-recounts-brutal-assault-by-israeli-occupiers-in-west-bank/4143404",
+   "t": "2026-12-01T02:08:40+00:00",
+   "b": "Bir Filistinli elektrik işçisi, Batı Şeria'da İsrailli işgalcilerin uğradığı vahşi saldırıyı anlattı",
+   "be": "Palestinian electricity worker recounts brutal assault by Israeli occupiers in West Bank",
+   "bolge": "Batı Şeria"
+  }
+ ],
+ "kultur": [
+  {
+   "id": "49da7d024634",
+   "k": 127,
+   "u": "https://t.me/ShehabTelegram2/343414",
+   "t": "2026-12-02T06:03:40+00:00",
+   "b": "UNESCO, 'Kudüs simidi' yapım geleneğini oybirliğiyle Filistin kültürel mirasına ekledi",
+   "be": "UNESCO unanimously adds the Jerusalem ka'ak tradition to Palestine's cultural heritage",
+   "bolge": "Kudüs"
+  },
+  {
+   "id": "598d52babe17",
+   "k": 29,
+   "u": "https://www.alquds.co.uk/%d8%a7%d9%84%d8%b1%d8%a7%d9%85%d9%8a-%d8%a7%d9%84%d8%b1%d8%a7%d9%88%d9%8a-%d8%a7%d9%84%d9%82%d8%b5%d8%a9-%d9%80-%d8%a7%d9%84%d9%82%d8%b5%d9%8a%d8%af%d8%a9/",
+   "t": "2026-12-01T21:04:19+00:00",
+   "b": "Rami el-Ravi: Hikaye - Şiir",
+   "be": "Rami Al-Rawi: The Story - The Poem",
+   "bolge": "Filistin",
+   "g": "https://www.alquds.co.uk/wp-content/uploads/2026/12/Untitled-10.jpg"
+  },
+  {
+   "id": "de2787e19d63",
+   "k": 145,
+   "u": "https://arabi21.com/story/1806795/%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D9%88-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86-%D9%81%D9%8A-%D9%82%D9%84%D8%A8-%D8%A7%D9%84%D8%AD%D9%83%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%B3%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D9%83%D8%A7%D9%87%D9%86-%D8%A7%D9%84%D8%AB%D8%A7%D8%A6%D8%B1-%D9%85%D9%86%D9%88%D9%8A%D9%84-%D9%85%D8%B3%D9%84%D9%85",
+   "t": "2026-12-01T11:29:14+00:00",
+   "b": "Filistin'in Hristiyanları ulusal hikâyenin merkezinde.. isyankâr rahip Manuel Müslim'in hayatı",
+   "be": "Palestine's Christians at the heart of the national story... the life of the rebel priest Manuel Musallam",
+   "bolge": "Filistin"
+  },
+  {
+   "id": "82a58da20f0f",
+   "k": 35,
+   "u": "https://www.thenationalnews.com/arts-culture/film-tv/2026/12/02/feed-the-children-of-gaza-when-michael-caine-lent-his-voice-to-palestinian-cause/",
+   "t": "2026-12-02T07:02:05.336000+00:00",
+   "b": "'Gazze'nin çocuklarını doyurun': Michael Caine'in sesini Filistin davasına verdiği an",
+   "be": "'Feed the children of Gaza': When Michael Caine lent his voice to Palestinian cause",
+   "bolge": "Filistin"
+  },
+  {
+   "id": "ff3fbcdcfaf9",
+   "k": 16,
+   "u": "https://www.middleeastmonitor.com/20261130-over-1000-attend-21st-palestine-festival-in-london-in-solidarity-with-gaza-and-celebration-of-palestinian-resilience/",
+   "t": "2026-11-30T21:55:23+00:00",
+   "b": "Gazze ile dayanışma ve Filistin direnişinin kutlanması amacıyla düzenlenen 21. Filistin Festivali'ne Londra'da 1.000'den fazla kişi katıldı",
+   "be": "Over 1,000 attend 21st Palestine Festival in London in solidarity with Gaza and celebration of Palestinian resilience",
+   "bolge": "Filistin"
+  },
+  {
+   "id": "d0c4351ae891",
+   "k": 29,
+   "u": "https://www.alquds.co.uk/%d9%85%d8%b9%d8%b1%d8%b6-%d9%87%d8%b0%d8%a7-%d8%a7%d9%84%d8%a8%d9%8a%d8%aa-%d9%84%d9%84%d8%ac%d9%85%d9%8a%d8%b9-%d9%81%d9%8a-%d8%a8%d9%8a%d8%b1%d9%88%d8%aa-%d8%aa%d8%b9%d8%a8%d9%8a%d8%b1/",
+   "t": "2026-12-01T18:09:15+00:00",
+   "b": "Beyrut'ta «Bu Ev Herkesin» sergisi: Yıkılan evlerden ilham alan sanatsal bir ifade",
+   "be": "The 'This House is for Everyone' exhibition in Beirut: An artistic expression inspired by destroyed houses",
+   "bolge": "Lübnan"
+  },
+  {
+   "id": "c4150460f0a9",
+   "k": 221,
+   "u": "https://www.telesurtv.net/solidaridad-palestina-cultura/",
+   "t": "2026-12-01T01:52:56+00:00",
+   "b": "Filistin ile Dayanışma Günü birçok ülkede kültürel etkinliklerle anıldı",
+   "be": "Palestine Solidarity Day marked with cultural events in several countries",
+   "bolge": "Filistin"
+  },
+  {
+   "id": "98841a601d2c",
+   "k": 66,
+   "u": "https://www.aa.com.tr/en/europe/-greek-cypriot-artists-oppose-plans-to-expand-cultural-cooperation-with-israel/4144208",
+   "t": "2026-12-01T13:56:37+00:00",
+   "b": "Rum Kıbrıslı sanatçılar, İsrail ile kültürel işbirliğini genişletme planlarına karşı çıkıyor",
+   "be": "Greek Cypriot artists oppose plans to expand cultural cooperation with Israel",
+   "bolge": "Kıbrıs"
+  },
+  {
+   "id": "dfd58a285951",
+   "k": 11,
+   "u": "https://t.me/QudsNen/247110",
+   "t": "2026-12-01T18:55:23+00:00",
+   "b": "Uluslararası Af Örgütü, Avrupa Yayın Birliği'ne, yaklaşan Genel Kurul'unda İsrail'i Eurovision Şarkı Yarışması'ndan men etmesi çağrısında bulundu",
+   "be": "Amnesty International has called on the European Broadcasting Union to suspend Israel from the Eurovision Song Contest at its upcoming Gener…",
+   "bolge": "Filistin"
+  },
+  {
+   "id": "9b92daff7945",
+   "k": 29,
+   "u": "https://www.alquds.co.uk/%d8%a7%d9%84%d8%b3%d8%b1%d8%af%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d9%88%d8%b3%d9%8a%d9%82%d9%8a%d8%a9-%d8%a7%d9%84%d8%b3%d9%88%d8%b1%d9%8a%d8%a9-%d9%85%d8%a7%d9%84%d9%83-%d8%ac%d9%86%d8%af%d9%84%d9%8a/",
+   "t": "2026-11-30T21:15:01+00:00",
+   "b": "Suriye müziksel anlatısı: Malik Cendeli Budapeşte'de Doğu'dan bir hikâye anlatıyor",
+   "be": "Syrian musical narrative: Malek Jandali tells a story from the East in Budapest",
+   "bolge": "Suriye",
+   "g": "https://www.alquds.co.uk/wp-content/uploads/2026/11/Untitled-5-23.jpg"
+  }
+ ]
+}
