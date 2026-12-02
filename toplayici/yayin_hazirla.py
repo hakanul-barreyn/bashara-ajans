@@ -227,8 +227,15 @@ def on_ciz_sayfa(sayfa_adi):
     print(f"Ön çizim: {sayfa_adi} ({', '.join(k for k, v in parca.items() if v)}; {len(ld)} canlı dosya yapısal verisi)")
 
 
+def bolumler():
+    """Ana sayfa (index.html) ve bölüm sayfaları taslak4.html'den (toplayici/bolum_sayfalari.py)."""
+    import bolum_sayfalari as bs
+    bs.KOK = KOK
+    bs.uret()
+
+
 if __name__ == "__main__":
-    for f in (spotlar, on_ciz, surumle):   # önce ön çizim, sonra sürüm (sürüm bütün HTML'lere)
+    for f in (spotlar, bolumler, on_ciz, surumle):   # önce sayfalar ve ön çizim, sonra sürüm (sürüm bütün HTML'lere)
         try:
             f()
         except Exception as e:   # noqa: BLE001

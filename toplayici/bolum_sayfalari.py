@@ -1,0 +1,207 @@
+"""Ana sayfa ve bölüm sayfaları: taslak4.html tek kaynak; yayın hazırlığında (yayin_hazirla.py) her seferinde üretilir.
+
+Üretilenler: index.html (ana sayfa, indekslenir), gundem.html, dosyalar.html, gorus.html, bolgeler.html, bm.html,
+insan.html, kultur.html. Her biri taslak4.html'in künyesini, menüsünü ve alt kuşağını kullanır; bölüm sayfaları
+<main> yerine kendi bölümlerini koyar ve <body data-sayfa="..."> ile taslak4.js'e uzun liste çizdirir.
+Arama motoru ve betiksiz okur için ana sayfa, Gündem ve Süren dosyalar sunucuda önceden çizilir (betik üzerine yazar).
+Eski ana sayfa akis.html olarak durur (#h-, #o- adresleri oraya gider).
+
+Kullanım: python3 toplayici/bolum_sayfalari.py [kök]
+"""
+import datetime as dt
+import html
+import json
+import os
+import re
+import sys
+
+KOK = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 and __name__ == "__main__" else os.path.join(os.path.dirname(__file__), ".."))
+SITE = "https://alborotonews.com/"
+E = lambda x: html.escape(str(x or ""), quote=True)
+
+LD_KURUM = {"@context": "https://schema.org", "@graph": [
+    {"@type": "NewsMediaOrganization", "@id": SITE + "#kurum", "name": "Alboroto", "alternateName": ["Alboroto News", "Alboroto Haber", "alborotonews"],
+     "url": SITE, "logo": {"@type": "ImageObject", "url": SITE + "site/simge-512.png", "width": 512, "height": 512},
+     "description": "Gazze, Filistin ve bölge haberlerini 240 yayının diliyle karşılaştıran ve basın dilini ölçen bağımsız haber ve araştırma sitesi.",
+     "email": "iletisim@alborotonews.com", "correctionsPolicy": SITE + "duzeltmeler.html", "ethicsPolicy": SITE + "hakkimizda.html",
+     "knowsLanguage": ["tr", "en"], "foundingDate": "2026"},
+    {"@type": "WebSite", "@id": SITE + "#site", "name": "Alboroto", "alternateName": ["Alboroto News", "Alboroto Haber"], "url": SITE,
+     "inLanguage": ["tr", "en"], "publisher": {"@id": SITE + "#kurum"}}]}
+
+# ad, data-sayfa, başlık (title), açıklama, sayfa başlığı TR/EN, giriş TR/EN, şerit rengi, içerik kutusu
+SAYFALAR = [
+    ("gundem.html", "gundem", "Gündem: dünya basınının bugün en çok yazdığı Filistin ve bölge haberleri",
+     "Gazze, Batı Şeria, Kudüs, Lübnan, Yemen, İran ve bölgeden olaylar; her olayda kaç yayının nasıl yazdığı yan yana.",
+     ("Gündem", "Top stories"), ("Dünya basınının son iki günde en çok yazdığı olaylar. Her olayın kendi sayfasında kimin nasıl yazdığı yan yana.",
+                                 "The events the world's press covered most in the last two days. Each event page compares who wrote what."),
+     "", '<div class="t4-izgara" id="t4GundemListe">{on}</div>'),
+    ("dosyalar.html", "dosyalar", "Süren dosyalar: Gazze ateşkesi, Batı Şeria, Lübnan, İran ve bölgede süren olaylar",
+     "Haftalardır süren olayların gelişme sırası: her dosyada son gelişmeler, olay ağacı ve kaynaklar.",
+     ("Süren dosyalar", "Ongoing stories"), ("Haftalardır süren olaylar, gelişme sırasıyla. Her dosyanın kendi sayfasında olay ağacı ve kaynaklar var.",
+                                             "Stories that have been running for weeks, in order. Each has its own page with the story tree and sources."),
+     "kirmizi", '<div class="t4-izgara t4-dosyalar" id="t4Dosyalar">{on}</div>'),
+    ("gorus.html", "gorus", "Görüş ve analiz: bölge basını ve düşünce kuruluşlarından yorumlar, Türkçe",
+     "Arap, İsrail, Türk ve Batı basınından analiz ve görüş yazıları ile düşünce kuruluşlarının değerlendirmeleri, Türkçe başlıklarla.",
+     ("Görüş ve analiz", "Opinion and analysis"), ("Bölge basınından ve düşünce kuruluşlarından son iki haftanın analiz ve görüş yazıları; başlıklar Türkçe, yazılar kaynağında.",
+                                                    "Analysis and opinion from the region's press and think tanks over the last two weeks; articles at their source."),
+     "kisa", '<div class="t4-gorus" id="t4Gorus"></div>'),
+    ("bolgeler.html", "bolgeler", "Bölgeler: Gazze, Kudüs, Batı Şeria, Lübnan, Yemen, İran, Suriye, Irak, İsrail",
+     "Her bölgenin bugünkü olayları ve son başlıkları, dünya basınından.",
+     ("Bölgeler", "Regions"), ("Her bölgenin bugünkü olayları ve son başlıkları.", "Today's events and latest headlines for each region."),
+     "", '<div class="t4-bolgeler" id="t4Bolgeler"></div>'),
+    ("bm.html", "bm", "BM'de bu hafta: Birleşmiş Milletler oylamaları ve gündemi, Türkçe",
+     "Genel Kurul ve Güvenlik Konseyi oylamaları, UNRWA, DSÖ, UNICEF, OCHA ve BM kuruluşlarının Filistin ve bölgeye dair açıklamaları, Türkçe.",
+     ("BM'de bu hafta", "UN this week"), ("Genel Kurul ve Güvenlik Konseyi oylamaları, BM kuruluşlarının raporları ve açıklamaları. Türkiye'de Türkçe izlenemeyen gündem, tek sayfada.",
+                                          "General Assembly and Security Council votes, UN agency reports and statements, in one place."),
+     "", '<div class="t4-bm" id="t4Bm"></div>'),
+    ("insan.html", "insan", "İnsan hikâyeleri: Gazze, Batı Şeria, Kudüs ve Lübnan'dan hayatlar",
+     "Rakamların arkasındaki hayatlar: Filistin ve bölgeden insan hikâyeleri, dünya basınından seçilmiş.",
+     ("İnsan hikâyeleri", "Human stories"), ("Rakamların arkasındaki hayatlar: Filistin ve bölgeden, editör seçkisiyle.",
+                                             "The lives behind the numbers, from Palestine and the region, selected by our editors."),
+     "kisa", '<div class="t4-izgara" id="t4Insan"></div>'),
+    ("kultur.html", "kultur", "Kültür ve sanat: Filistin sanatı, mirası, edebiyatı",
+     "Filistin sanatı, mirası ve edebiyatı ile bölgenin kültür gündemi; UNESCO kararları, sergiler, filmler, kitaplar.",
+     ("Kültür ve sanat", "Culture and arts"), ("Filistin sanatı, mirası, edebiyatı ve bölgenin kültür gündemi.",
+                                               "Palestinian art, heritage and literature, and the region's cultural agenda."),
+     "kisa", '<div class="t4-kultur" id="t4Kultur"></div>'),
+]
+
+
+def oku(yol, v=None):
+    try:
+        return json.load(open(os.path.join(KOK, yol), encoding="utf-8"))
+    except Exception:
+        return v
+
+
+def bas_blok(ad, baslik, aciklama, resim=None):
+    adres = SITE + ("" if ad == "index.html" else ad)
+    r = resim or SITE + "site/paylas-amblem.png"
+    return (f'<title>{html.escape(baslik, quote=False)} | Alboroto</title>\n'
+            f'<meta name="description" content="{E(aciklama)}">\n'
+            f'<link rel="canonical" href="{E(adres)}">\n'
+            '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Alboroto News">\n'
+            f'<meta property="og:title" content="{E(baslik)}">\n<meta property="og:description" content="{E(aciklama)}">\n'
+            f'<meta property="og:url" content="{E(adres)}">\n<meta property="og:image" content="{E(r)}">\n'
+            '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            '<meta name="twitter:card" content="summary_large_image">\n'
+            '<link rel="apple-touch-icon" href="site/simge-192.png">\n<link rel="manifest" href="manifest.webmanifest">\n'
+            '<link rel="alternate" type="application/rss+xml" title="Alboroto" href="data/rss.xml">')
+
+
+# ---------------------------------------------------------------- sunucuda ön çizim (betik üzerine yazar)
+def _veri():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import almanak
+    import yayin_hazirla as yh
+    K = {k["id"]: k for k in (oku("kaynaklar.json", []) or [])}
+    onde = lambda i: K.get(i) and not K[i].get("geri") and not K[i].get("silahli") and not K[i].get("dusunce")
+
+    def kamplar(ids):
+        say = {}
+        for i in set(ids or []):
+            if onde(i):
+                c = almanak.kamp(K[i])
+                say[c] = say.get(c, 0) + 1
+        return say
+
+    def meta(ids):
+        say = kamplar(ids); n = sum(say.values())
+        return " · ".join([f"{n} yayın"] + [f"{c} {say[c]}" for c in sorted(say, key=lambda c: -say[c])[:3]]) if n else ""
+
+    simdi = dt.datetime.now(dt.timezone.utc)
+
+    def yas(o):
+        try:
+            return (simdi - dt.datetime.fromisoformat(str(o.get("son")).replace("Z", "+00:00"))).total_seconds() / 3600
+        except Exception:
+            return 0
+
+    def bolgeO(o):
+        return yh.bolge(o.get("baslik")) or yh.bolge(o.get("yer_ad"))
+
+    def puan(o):   # taslak4.js puan() ile aynı
+        say = kamplar(o.get("kaynaklar"))
+        return (len(say) * 4 + min(sum(say.values()), 10) + min(say.get("Filistin", 0), 3) * 2
+                + (5 if bolgeO(o) in ("Gazze", "Batı Şeria", "Kudüs") else 0) + (2 if o.get("gorsel") else 0) - min(yas(o) / 4, 10))
+    g = (oku("data/gundem.json", {}) or {}).get("olaylar") or []
+    OL = sorted([o for o in g if sum(kamplar(o.get("kaynaklar")).values()) >= 2 and bolgeO(o)], key=puan, reverse=True)
+    return OL, meta, bolgeO, oku("data/olay-spot.json", {}) or {}
+
+
+def on_ciz_parcalari():
+    try:
+        OL, meta, bolgeO, SPOT = _veri()
+    except Exception as e:   # noqa: BLE001
+        print(f"::warning::bolum_sayfalari ön çizim: {e}")
+        return {}
+    p = {}
+    if OL:
+        m = OL[0]
+        sp = (SPOT.get(m["id"]) or {}).get("tr")
+        p["manset"] = (f'<div class="t4-manset-m"><span class="t4-yer">{E(bolgeO(m))}</span><a href="{E(m.get("sayfa"))}"><h1>{E(m["baslik"])}</h1></a>'
+                       + (f'<p class="t4-spot">{E(sp)}</p>' if sp else "") + f'<p class="t4-meta">Alboroto · {E(meta(m.get("kaynaklar")))}</p></div>')
+        p["dortlu"] = "".join(f'<a href="{E(o.get("sayfa"))}"><span class="t4-yer">{E(bolgeO(o))}</span><span class="t4-baslik">{E(o["baslik"])}</span>'
+                              f'<span class="t4-meta">{E(meta(o.get("kaynaklar")))}</span></a>' for o in OL[1:5])
+        p["gundem"] = "".join(f'<a class="t4-kart" href="{E(o.get("sayfa"))}"><div><span class="t4-yer">{E(bolgeO(o))}</span><span class="t4-baslik">{E(o["baslik"])}</span>'
+                              + (f'<span class="t4-ozet">{E((SPOT.get(o["id"]) or {}).get("tr"))}</span>' if (SPOT.get(o["id"]) or {}).get("tr") else "")
+                              + f'<span class="t4-meta">{E(meta(o.get("kaynaklar")))}</span></div></a>' for o in OL[:40])
+    dos = ((oku("data/dosyalar-site.json", {}) or {}).get("dosyalar") or [])
+    p["dosyalar"] = "".join(f'<a class="t4-kart" href="d/{E(x["id"])}.html"><span class="t4-suruyor">Sürüyor</span><span class="t4-baslik">{E(x["ad"])}</span>'
+                            + (f'<ul class="t4-dos-son"><li><span>{E(x.get("son_b"))}</span></li></ul>' if x.get("son_b") else "") + "</a>" for x in dos)
+    return p
+
+
+# ---------------------------------------------------------------- üretim
+def _menu_isaretle(s, ad):
+    return s.replace(f'<a href="{ad}" data-tr=', f'<a href="{ad}" aria-current="page" data-tr=')
+
+
+def uret():
+    yol = os.path.join(KOK, "taslak4.html")
+    if not os.path.exists(yol):
+        return
+    kaynak = open(yol, encoding="utf-8").read()
+    if "<!--BAS-->" not in kaynak:
+        print("::warning::bolum_sayfalari: taslak4.html'de <!--BAS--> işareti yok")
+        return
+    P = on_ciz_parcalari()
+    bugun = dt.datetime.now(dt.timezone.utc).date()
+    gun = f"{(bugun - dt.date(2024, 12, 27)).days:,}".replace(",", ".")
+    yaz = []
+
+    def bas_koy(s, blok):
+        return re.sub(r"<!--BAS-->.*?<!--/BAS-->", lambda _m: blok, s, flags=re.S)
+
+    # ana sayfa
+    s = bas_koy(kaynak, bas_blok("index.html", "Alboroto: Filistin ve bölge haberleri, dünya basını yan yana",
+                                 "Alboroto (Alboroto News): Gazze, Filistin ve bölge haberleri. 240 yayının haberini yan yana koyar, kimin neyi nasıl yazdığını ölçer.")
+                + f'\n<script type="application/ld+json">{json.dumps(LD_KURUM, ensure_ascii=False)}</script>')
+    s = s.replace('<body class="t4">', '<body class="t4" data-sayfa="ana">', 1)
+    s = s.replace('<b data-sayac="gun">—</b>', f'<b data-sayac="gun">{gun}</b>')
+    if P.get("manset"):
+        s = re.sub(r'(<div class="t4-manset" id="t4Manset">).*?(</div>\s*<div class="t4-dortlu")', lambda m: m.group(1) + P["manset"] + "</div>\n      <div class=\"t4-dortlu\"", s, count=1, flags=re.S)
+        s = s.replace('<div class="t4-dortlu" id="t4Dortlu"></div>', f'<div class="t4-dortlu" id="t4Dortlu">{P.get("dortlu", "")}</div>', 1)
+    if P.get("dosyalar"):
+        s = s.replace('<div class="t4-izgara t4-dosyalar" id="t4Dosyalar"></div>', f'<div class="t4-izgara t4-dosyalar" id="t4Dosyalar">{P["dosyalar"]}</div>', 1)
+    yaz.append(("index.html", s))
+
+    # bölüm sayfaları
+    for ad, kod, baslik, aciklama, (h_tr, h_en), (g_tr, g_en), renk, kutu in SAYFALAR:
+        s = bas_koy(kaynak, bas_blok(ad, baslik, aciklama))
+        s = s.replace('<body class="t4">', f'<body class="t4" data-sayfa="{kod}">', 1)
+        on = P.get("gundem" if kod == "gundem" else "dosyalar" if kod == "dosyalar" else "", "")
+        sinif = "t4-bolum" if kod == "bolgeler" else "t4-bolum t4-solbas"
+        ana = (f'<main class="t4-sayfa t4-bolum-sayfa">\n  <section class="{sinif}" aria-labelledby="t4SayfaBas">\n'
+               f'    <header class="t4-bas"><i class="t4-serit {renk}"></i><h1 id="t4SayfaBas" data-tr="{E(h_tr)}" data-en="{E(h_en)}">{E(h_tr)}</h1>'
+               f'<p class="t4-bas-not" data-tr="{E(g_tr)}" data-en="{E(g_en)}">{E(g_tr)}</p></header>\n'
+               f'    {kutu.replace("{on}", on)}\n  </section>\n</main>')
+        s = re.sub(r'<main class="t4-sayfa">.*?</main>', lambda _m: ana, s, count=1, flags=re.S)
+        yaz.append((ad, _menu_isaretle(s, ad)))
+    for ad, s in yaz:
+        open(os.path.join(KOK, ad), "w", encoding="utf-8").write(s)
+    print(f"Bölüm sayfaları: {', '.join(a for a, _ in yaz)} (ön çizim: {', '.join(k for k, v in P.items() if v) or 'yok'})")
+
+
+if __name__ == "__main__":
+    uret()
