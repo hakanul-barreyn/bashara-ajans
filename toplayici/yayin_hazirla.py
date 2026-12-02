@@ -60,6 +60,11 @@ def cumle2(t):
     return " ".join(c[:2])
 
 
+# yapay zekâ haber yerine sayfanın kendisini anlatmışsa (menü, reklam, erişilemedi…) spot olamaz
+BOZUK_OZET = re.compile(r"metnin (?:büyük )?(?:bölümü|kısmı)|menü|reklam|yorum bölüm|çerez|içermiyor|erişilemedi|sayfa(?:nın)? (?:içeriği|yüklen)|"
+                        r"metinde (?:olaya|habere) (?:ilişkin|dair)|ayrıntı (?:yer )?(?:almıyor|bulunmuyor)|abonelik|giriş yap", re.I)
+
+
 def spotlar():
     """data/olay-spot.json: gündemdeki her olay için başlığın altına girecek iki cümlelik giriş.
     Olayı yazan haberlerin Türkçe özetlerinden (masanın yapay zekâ özeti; kaynak metni değil), Filistin ve Arap basını öncelikli."""
@@ -73,7 +78,7 @@ def spotlar():
     cikti = {}
     for o in g:
         xs = [H[i] for i in o.get("haberler", []) if i in H and H[i].get("ozet_tr") and not H[i].get("ozet_spot")
-              and not (K.get(H[i].get("kaynak")) or {}).get("silahli")]
+              and not (K.get(H[i].get("kaynak")) or {}).get("silahli") and not BOZUK_OZET.search(H[i]["ozet_tr"])]
         if not xs:
             continue
         xs.sort(key=on)

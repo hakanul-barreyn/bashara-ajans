@@ -407,3 +407,8 @@ a.t2-kume-ana:hover h3{text-decoration:underline;text-decoration-thickness:1px;t
 .t2-eposta button{margin-left:6px;padding:3px 10px;border-radius:999px;border:1px solid #3a4a42;background:transparent;color:#cfd8d3;font:600 .74rem var(--sans);cursor:pointer}
 .t2-alt .t2-alt-not{max-width:1200px;margin:28px auto 0;padding:18px var(--kanat-s) 0 var(--kanat);border-top:1px solid #2a3731;font-size:.76rem;line-height:1.55;color:#93a29a}
 @media (min-width:760px){.t2-alt-ic{grid-template-columns:1.4fr 1fr 1fr 1fr 1.3fr}}
+
+/* manşet başlığı her zaman serif; tek sütunlu küme */
+.t2-manset-a h1{margin:12px 0 0;font:700 clamp(1.7rem,3.6vw,2.5rem)/1.15 var(--serif);text-wrap:balance}
+@media (min-width:1000px){.t2-kume-bas.tek{grid-template-columns:minmax(0,1fr)}.t2-kume-bas.tek .t2-gorsel img{aspect-ratio:21/9}}
+@media (min-width:760px){.t2-kume-ic.tek{grid-template-columns:minmax(0,1fr)}}

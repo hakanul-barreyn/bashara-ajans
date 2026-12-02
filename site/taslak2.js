@@ -224,9 +224,10 @@
     a.appendChild(el("p", "t2-meta", "Alboroto · " + metaSatir(o.kaynaklar) + " · " + once(o.son)));
     sol.appendChild(a);
     var hk = o.not && hhKutu(o); if (hk) sol.appendChild(hk);
-    var sag = el("div", "t2-cevre");
-    sag.append(el("h2", "t2-et", t("Aynı konuda", "Related")), cevreListe(o, k.cevre, k.k));
-    kok.append(sol, sag);
+    var cl = cevreListe(o, k.cevre, k.k);
+    kok.appendChild(sol);
+    if (cl.children.length) { var sag = el("div", "t2-cevre"); sag.append(el("h2", "t2-et", t("Aynı konuda", "Related")), cl); kok.appendChild(sag); kok.classList.remove("tek"); }
+    else kok.classList.add("tek");
     mansetSpot();
   }
   function kumeKart(k) {   // ara küme: bölge etiketi, görselli ana olay, yanında çevresi
@@ -236,8 +237,29 @@
     if (olayGorsel(o)) sol.appendChild(resimKutu(o, 800, "t2-gorsel orta"));
     sol.append(el("h3", null, obas(o)), el("p", "t2-meta", metaSatir(o.kaynaklar) + " · " + once(o.son)));
     if (olaySpot(o)) sol.appendChild(el("p", "t2-kume-not", olaySpot(o)));   // giriş: olayın kendisi (yayınların nasıl yazdığı manşetteki "Haberin haberi"nde)
-    ic.append(sol, cevreListe(o, k.cevre, k.k)); sec.appendChild(ic);
+    var cl = cevreListe(o, k.cevre, k.k); ic.appendChild(sol); if (cl.children.length) ic.appendChild(cl); else ic.classList.add("tek");
+    sec.appendChild(ic);
     return sec;
+  }
+  function bolgeHaberCiz() {   // bölge seçiliyken: o bölgenin son haberleri (gündem kümesine girmemiş olanlar dahil)
+    if (!secBolge) return null;
+    var tum = ulkeHaberleri(), gor = {};
+    var L = Object.keys(tum).map(function (i) { return tum[i]; }).filter(function (h) {
+      var b = baslikH(h); if (!b || !onde(h.kaynak) || h.nitelik === "analiz") return false;
+      var k = (bolgeOf(b) || [])[0]; if (!k || !bolgeUyar(k)) return false;
+      var a = b.toLocaleLowerCase("tr").slice(0, 60); if (gor[a]) return false; gor[a] = 1; return true;
+    }).sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); }).slice(0, 15);
+    if (!AKIS_SOZ) ulkeAkis();   // son iki günün akışı gelince liste uzar
+    var sec = el("section", "t2-kume"), ad = secBolge === "Filistin" ? t("Filistin", "Palestine") : bolgeAdi(secBolge);
+    sec.appendChild(el("h2", "t2-et", t("BÖLGEDEN SON HABERLER · ", "LATEST FROM THE REGION · ") + ad.toLocaleUpperCase(EN ? "en" : "tr")));
+    if (!L.length) { sec.appendChild(el("p", "t2-bos", t("Yükleniyor…", "Loading…"))); return sec; }
+    var ol = el("ol", "t2-liste"), son = "";
+    L.forEach(function (h) {
+      var g = gunAd(h.tarih); if (g !== son) { ol.appendChild(el("li", "t2-liste-gun", g)); son = g; }
+      var li = el("li"), a = dis(el("a")); a.href = h.url; var sp = el("span"); sp.append(yayinAd(h.kaynak, h.url), document.createTextNode(baslikH(h)));
+      a.append(el("time", null, saat(h.tarih)), sp); li.appendChild(a); ol.appendChild(li);
+    });
+    sec.appendChild(ol); return sec;
   }
   function kumelerCiz() {
     KUME_ID = {};
@@ -254,8 +276,13 @@
     var kalan = L.filter(function (o) { return !kul[o.id]; });
     L.forEach(function (o) { (o.haberler || []).forEach(function (h) { KUME_ID[h] = 1; }); });
     var A = $("t2KumeA"), B = $("t2KumeC"); A.textContent = ""; $("t2KumeB").textContent = ""; B.textContent = "";
-    if (!K2.length) { $("t2Kume1").textContent = ""; $("t2Kume1").appendChild(el("p", "t2-bos", t("Bu bölgede bugün öne çıkan olay yok.", "No major story from this region today."))); return; }
+    if (!K2.length) {
+      $("t2Kume1").textContent = ""; $("t2Kume1").appendChild(el("p", "t2-bos", t("Bu bölgede bugün birden çok yayının yazdığı bir olay yok.", "No story from this region was covered by several outlets today.")));
+      var bh0 = bolgeHaberCiz(); if (bh0) A.appendChild(bh0);
+      return;
+    }
     anaKume(K2[0]);
+    var bh = bolgeHaberCiz(); if (bh) A.appendChild(bh);
     K2.slice(1, 3).forEach(function (k) { A.appendChild(kumeKart(k)); });
     K2.slice(3, 6).forEach(function (k) { $("t2KumeB").appendChild(kumeKart(k)); });
     K2.slice(6).forEach(function (k) { $("t2KumeC").appendChild(kumeKart(k)); });
@@ -276,7 +303,8 @@
   function mansetSpot() {   // manşetin spotu: önce olay spotu, yoksa eldeki haberlerin özetinden
     var o = MANSET, sp = document.querySelector(".t2-spot"); if (!o || !sp) return;
     if (olaySpot(o)) { sp.textContent = olaySpot(o); sp.hidden = false; return; }
-    var xs = (o.haberler || []).map(function (i) { return HABER[i]; }).filter(function (h) { return h && (EN ? h.ozet_en : h.ozet_tr && !h.ozet_spot) && onde(h.kaynak); });
+    var BOZ = /metnin (?:büyük )?(?:bölümü|kısmı)|menü|reklam|yorum bölüm|çerez|içermiyor|erişilemedi|ayrıntı (?:yer )?(?:almıyor|bulunmuyor)|abonelik/i;
+    var xs = (o.haberler || []).map(function (i) { return HABER[i]; }).filter(function (h) { return h && (EN ? h.ozet_en : h.ozet_tr && !h.ozet_spot) && onde(h.kaynak) && !BOZ.test(h.ozet_tr || ""); });
     var on = function (h) { return ["Filistin", "Arap dünyası"].indexOf(H.kampAd(K[h.kaynak])) >= 0 ? 1 : 0; };
     xs.sort(function (a, b) { return on(b) - on(a); });
     if (!xs[0]) return;
@@ -299,7 +327,13 @@
     b.appendChild(document.createTextNode(": "));
     return b;
   }
-  function baslikH(h) { var b = temiz(EN ? h.baslik_en : h.baslik_tr); return bozuk(h, b) ? "" : b; }
+  var LATIN = { tr: 1, en: 1, fr: 1, es: 1, de: 1, it: 1, pt: 1, nl: 1 };
+  function baslikH(h) {
+    var b = temiz(EN ? h.baslik_en : h.baslik_tr);
+    if (!b && h.baslik_orj && (EN ? h.dil === "en" : h.dil === "tr")) b = temiz(h.baslik_orj);
+    if (!b && h.baslik_orj && LATIN[h.dil]) return temiz(h.baslik_orj).length >= 12 ? temiz(h.baslik_orj) : "";   // çeviri gecikirse özgün başlık
+    return bozuk(h, b) ? "" : b;
+  }
   var GELISME = {}, KUME_ID = {};
   function uygunH(h) { var bas = baslikH(h); return bas && onde(h.kaynak) && h.ilgili !== false && h.nitelik !== "analiz" && (FEED_DOS[h.id] || KONU.test(bas)) && !KUME_ID[h.id]; }
   function sonCiz(L) {
@@ -376,6 +410,7 @@
     AKIS_SOZ = al("data/haberler-akis.json").then(function (d) {
       ((d && d.haberler) || []).forEach(function (h) { if (!HABER[h.id]) ULKE_H[h.id] = h; });
       ulkelerCiz();
+      if (secBolge) kumelerCiz();
     });
   }
   (function () {

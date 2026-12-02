@@ -1230,6 +1230,20 @@ def main():
     anahtar = os.environ.get("GEMINI_API_KEY", "").strip()
     bekle = tarih_coz(durum.get("_gemini_bekle"))
     model = None
+    # Türkçe yayınların başlığı zaten Türkçe: Gemini beklemede olsa da akışta Türkçe başlık olarak görünsün
+    for h in eski.values():
+        if h.get("dil") == "tr" and not h.get("baslik_tr") and h.get("baslik_orj"):
+            h["baslik_tr"] = ekler.guvenli(temiz(h["baslik_orj"], 200))
+            h["baslik_kaba"] = True
+    # Gemini kotası beklemedeyken başlık çevirisi durmasın: Claude ile (model=None → Gemini denenmez, doğrudan Claude).
+    # Yoksa akıştaki yeni haberlerin Türkçe başlığı olmaz, site ve brifing boş kalır.
+    if bekle and bekle > SIMDI and yz.etkin() and yz.butce_var("ceviri"):
+        try:
+            diller.baslik_cevir(anahtar, [None], eski,
+                                butce_var=lambda: time.time() - BASLANGIC < CALISMA_SURESI and yz.butce_var("ceviri"),
+                                sayac=lambda: None, log=log)
+        except Exception as e:
+            log(f"Başlık çevirisi (Claude) hatası: {e}")
     if anahtar and not (bekle and bekle > SIMDI):
         modeller = gemini_modeller(anahtar)
         model = modeller[0] if modeller else None
