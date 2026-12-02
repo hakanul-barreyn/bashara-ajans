@@ -10,8 +10,8 @@
    6. "En çok yazılanlar": beyaz tam genişlik bant, iki sütun, büyük ince numaralar.
    7. Bölge ızgarası: beş sütun; her sütunda vurgu renginde bölge adı, görselli bir kart ve altında iki başlık.
    8. "Kaçırdıysanız": beyaz tam genişlik bant, yana kayan görselli kartlar.
-   9. Künye ortada ve iki dilli: solda geometrik Kufi Arapça ad (Reem Kufi 700, keşideli), ortada amblem, sağda dar kesim Latin ad
-      (Noto Serif Display); iki ad aynı genişlikte. Amblem büyük harf
+   9. Künye ortada: renkli amblem ve dar kesim Latin ad (Noto Serif Display). Arapça ad (Reem Kufi 700, keşideli) yalnızca alt
+      kuşakta, Latin adla aynı genişlikte ve silik. Amblem büyük harf
       yüksekliğini geçmez. Altında tarih (miladi ve hicri) ve saat. Menü ayrı beyaz şeritte, çizgiyle ayrılmış.
    10. Görselin künyesi her zaman görünür.
    11. Görselin kendi köşesi yoktur; kartın kenarına değdiği yerde kartın köşesini alır. Tek başına duran görsel kart köşesiyle (12px) kesilir. */
@@ -59,11 +59,13 @@
 .t4-serit-menu a{padding:2px 12px;border-left:1px solid #c9c9c3}
 .t4-serit-menu a:first-child{border-left:0;padding-left:0}
 .t4-serit-menu a:hover{color:var(--vurgu)}
+/* künyede yalnızca amblem ve Latin ad */
+.t4-kunye .t4-marka{display:inline-flex;gap:.24em;font-size:clamp(1.55rem,6.6vw,1.9rem)}
 /* telefonda dil düğmesi Bölümler menüsüne geçer, künyeye yer kalsın */
 @media (max-width:759px){#t4Dil{display:none}}
 @media (min-width:760px){
   .t4-dugme span{display:inline}
-  .t4-marka{font-size:2.7rem}
+  .t4-marka,.t4-kunye .t4-marka{font-size:2.7rem}
   .t4-serit-menu{justify-content:center}
 }
 

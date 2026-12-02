@@ -135,9 +135,10 @@
   (function () {
     var Y = "site/amblem.svg#a", YESIL = "#149954", BEYAZ = "#ffffff";
     var ET = "M47.5 7.574A42.5 42.5 0 0 0 47.5 92.426Z";                                   // sol yarı, halkanın içi
-    var CEKIRDEK = "M47.5 11.481A38.6 38.6 0 0 0 47.5 88.519Z";                            // sol yarı, yarığın içi
+    var CEKIRDEK = "M47.5 12.082A38 38 0 0 0 47.5 87.918Z";                                // sol yarı, beyaz bandın içi (et)
     var ICSAG = "M47.5 7.574A42.5 42.5 0 0 1 47.5 92.426Z";                                 // orta çubuk ve dünya kafesi
-    var defs = '<defs><clipPath id="t4aEt"><path d="' + ET + '"/></clipPath><clipPath id="t4aIcsag"><path d="' + ICSAG + '"/></clipPath></defs>';
+    // kabukla et arasındaki beyaz bant renkli halde yarıktan kalın (4,5 birim) ve orta çubuğa kadar kesintisiz: küçük boyda da görünsün
+    var defs = '<defs><clipPath id="t4aEt"><path d="' + CEKIRDEK + '"/></clipPath><clipPath id="t4aIcsag"><path d="' + ICSAG + '"/></clipPath></defs>';
     // tabanda tek yeşil disk (halka ve dünya gözleri; ek izi kalmasın), solda beyaz yarık zemini ve koyu çekirdek zemini
     var renkli = '<g class="renkli"><circle cx="50" cy="50" r="48" fill="' + YESIL + '"/>' +
       '<path d="' + ET + '" fill="' + BEYAZ + '"/><path d="' + CEKIRDEK + '" fill="#1a1a1a"/>' +
