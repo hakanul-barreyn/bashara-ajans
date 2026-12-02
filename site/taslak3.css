@@ -1,0 +1,45 @@
+/* taslak3: taslak2'nin tasarım dili, üst bölüm geniş ekranda üç sütun.
+   Sol: "Aynı konuda" ve "Gelişmeler" (saatli başlık listeleri) · Orta: manşet · Sağ: canlı dosya ve süren dosyalar.
+   Altı tam genişlik: sayaç ve almanak, bölge kümeleri, ülkelerin gündemi, tarihçe, analiz, son haberler. */
+.t3-ust,.t3-alt{max-width:1200px;margin:0 auto;padding:12px max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px}
+.t3-alt{padding-bottom:28px}
+.t3-sol,.t3-orta,.t3-sag{display:contents}
+/* telefon ve dar ekran sırası */
+.t3 .t3-orta>.t2-kume-bas{order:1}.t3 .t3-cevre-k{order:2}.t3 .t3-sol>.t2-son{order:3}.t3 .t3-sag>.t2-dosyalar{order:4}.t3 .t3-tum-dos{order:5}.t3 .t3-orta>#t2KumeA{order:6}
+.t3 .t2-kume-bas{display:flex;flex-direction:column;gap:16px}
+.t3 .t2-son{margin:0}
+.t3-cevre-k .t2-cevre-l li:first-child a{border-top:0}
+/* sağ sütunda ilk üç dosya; gerisi "Bütün süren dosyalar" ile */
+.t3 #t2Canli:not(.hepsi)>.t2-dos:nth-child(n+4){display:none}
+.t3-tum-dos{align-self:flex-start;margin:0}
+@media (min-width:1200px){
+  .t3-ust{display:grid;grid-template-columns:270px minmax(0,1fr) 330px;gap:24px;align-items:start;padding-top:16px}
+  .t3-sol,.t3-orta,.t3-sag{display:flex;flex-direction:column;gap:24px;min-width:0}
+  .t3-alt{gap:24px;padding:24px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+  .t3 .t2-kume-bas{padding:24px 28px}
+  .t3 .t2-kume-bas .t2-gorsel img{aspect-ratio:16/10}
+  .t3 .t2-manset-a h1{font-size:clamp(1.8rem,2.6vw,2.4rem)}
+  /* dar sol sütun: sıkı listeler */
+  .t3-sol .t2-kume,.t3-sol .t2-son{padding:18px 18px}
+  .t3-sol .t2-cevre-b{font-size:.98rem}
+  .t3-sol .t2-son-liste a{grid-template-columns:44px minmax(0,1fr);gap:8px;padding:10px 0}
+  .t3-sol .t2-son-liste span{font-size:.88rem}
+  /* sağ sütun */
+  .t3-sag .t2-dosyalar{padding:18px 18px}
+  .t3-sag .t2-canli-bas h3{font-size:1.3rem}
+  .t3-sag .t2-orgu li{flex-basis:108px}
+  .t3-sag .t2-kart{padding:14px 14px 12px}
+  .t3-sag .t2-kart h4{font-size:1rem}
+  .t3-sag .t2-madde li,.t3-sag .t2-kaynaklar a{font-size:.84rem}
+  .t3-sag .t2-cizgi>li{padding-left:22px}
+  .t3-sag .t2-daha,.t3-sag .t2-dos-git{margin-left:22px}
+  .t3-sag .t2-hh{padding:12px 14px}
+  .t3-sag .t2-hh-m{font-size:.82rem}
+  .t3-tum-dos{margin-left:0!important}
+}
+
+/* orta sütunda kümeler: manşetin altında, içleri tek sütun */
+@media (min-width:1200px){
+  .t3-orta #t2KumeA{gap:24px}
+  .t3-orta .t2-kume{padding:24px 28px}
+}

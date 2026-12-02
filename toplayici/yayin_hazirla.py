@@ -113,7 +113,12 @@ def saat(t):
 
 
 def on_ciz():
-    yol = os.path.join(KOK, "taslak2.html")
+    for ad in ("taslak2.html", "taslak3.html"):
+        on_ciz_sayfa(ad)
+
+
+def on_ciz_sayfa(sayfa_adi):
+    yol = os.path.join(KOK, sayfa_adi)
     if not os.path.exists(yol):
         return
     s = open(yol, encoding="utf-8").read()
@@ -211,7 +216,7 @@ def on_ciz():
         G = sorted(x["gelismeler"], key=lambda g: g["t"])
         tz = lambda t: t if len(t) > 10 else t + "T12:00:00+00:00"
         ld.append({"@context": "https://schema.org", "@type": "LiveBlogPosting", "headline": x["ad"],
-                   "description": (x.get("ozet") or "")[:300], "url": SITE + "taslak2.html#d-" + x["id"],
+                   "description": (x.get("ozet") or "")[:300], "url": SITE + sayfa_adi + "#d-" + x["id"],
                    "coverageStartTime": tz(G[0]["t"]), "dateModified": tz(G[-1]["t"]),
                    "publisher": {"@type": "NewsMediaOrganization", "name": "Alboroto News", "url": SITE},
                    "liveBlogUpdate": [{"@type": "BlogPosting", "headline": g["b"], "datePublished": tz(g["t"]),
@@ -219,7 +224,7 @@ def on_ciz():
     blok = "".join(f'<script type="application/ld+json">{json.dumps(v, ensure_ascii=False)}</script>' for v in ld)
     s = re.sub(r"<!--ON:ld-->.*?<!--/ON-->", lambda _m: f"<!--ON:ld-->{blok}<!--/ON-->", s, flags=re.S)
     open(yol, "w", encoding="utf-8").write(s)
-    print(f"Ön çizim: taslak2.html ({', '.join(k for k, v in parca.items() if v)}; {len(ld)} canlı dosya yapısal verisi)")
+    print(f"Ön çizim: {sayfa_adi} ({', '.join(k for k, v in parca.items() if v)}; {len(ld)} canlı dosya yapısal verisi)")
 
 
 if __name__ == "__main__":

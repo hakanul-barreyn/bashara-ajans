@@ -170,11 +170,11 @@
   }
   function anahtar(o) { var b = bolgeO(o); return b ? b[0] : (olayDosya(o) || "diger"); }
   function bolgeAdi(k) { for (var i = 0; i < BOLGE.length; i++) if (BOLGE[i][0] === k) return EN ? BOLGE[i][1] : BOLGE[i][0]; return t("Diğer", "Other"); }
-  function resimKutu(o, w, cls) {
+  function resimKutu(o, w, cls, yedek) {
     var f = el("figure", cls), im = el("img"); im.alt = ""; im.referrerPolicy = "no-referrer"; im.decoding = "async"; im.loading = "lazy";
     im.src = vekil(olayGorsel(o), w); if (o.odak) im.style.objectPosition = o.odak;
     var cap = el("figcaption", null, t("Fotoğraf: ", "Photo: ") + o.gorsel_atif);
-    im.onerror = function () { f.remove(); }; f.append(im, cap); return f;
+    im.onerror = function () { var y = yedek && yedek(); if (y) f.replaceWith(y); else f.remove(); }; f.append(im, cap); return f;
   }
   var NOT_ONAY = {};   // data/dogrulama.json → not_onay: editörün Telegram'dan verdiği karar
   function hhKutu(o) {
@@ -212,11 +212,23 @@
     }
     return ul;
   }
+  // olayın kendi fotoğrafı yoksa: aynı bölgedeki süren dosyanın Commons fotoğrafı (künyesi görünür, "dosya fotoğrafı" diye belirtilir)
+  function dosyaFotoKutu(bolgeK) {
+    var d = DOS_L.filter(function (x) { return x.bolge === bolgeK && FOTO[x.id]; })[0], k = d && FOTO[d.id];
+    if (!k) return null;
+    var f = el("figure", "t2-gorsel"), im = el("img"); im.alt = EN ? k.en : k.tr; im.decoding = "async";
+    yerel(im, "data/gorsel/dosya-foto/" + k.dosya, 1200, function () { f.remove(); });
+    var kun = String(k.yazar || "").replace(/^(.+?)\s*\1$/, "$1").trim() + (k.lisans ? " · " + k.lisans : "") + " · Wikimedia Commons";
+    f.append(im, el("figcaption", null, t("Dosya fotoğrafı: ", "File photo: ") + (EN ? k.en : k.tr) + " · " + kun));
+    return f;
+  }
   function anaKume(k) {   // en üstteki küme: büyük görsel, başlık, spot, haberin haberi; yanda çevresi
     var kok = $("t2Kume1"); kok.textContent = "";
     var o = k.ana; MANSET = o;
     var sol = el("div", "t2-kume-ana"), b = bolgeO(o);
-    if (olayGorsel(o)) { var f = resimKutu(o, 1200, "t2-gorsel"); if (b) f.insertBefore(el("span", "t2-yer", (EN ? b[1] : b[0]).toLocaleUpperCase(EN ? "en" : "tr")), f.lastChild); sol.appendChild(f); }
+    var yerEt = function (f) { if (b && f) f.insertBefore(el("span", "t2-yer", (EN ? b[1] : b[0]).toLocaleUpperCase(EN ? "en" : "tr")), f.lastChild); return f; };
+    if (olayGorsel(o)) sol.appendChild(yerEt(resimKutu(o, 1200, "t2-gorsel", function () { return b && yerEt(dosyaFotoKutu(b[0])); })));
+    else if (b && dosyaFotoKutu(b[0])) { var f2 = dosyaFotoKutu(b[0]); f2.insertBefore(el("span", "t2-yer", (EN ? b[1] : b[0]).toLocaleUpperCase(EN ? "en" : "tr")), f2.lastChild); sol.appendChild(f2); }
     else if (b) sol.appendChild(el("span", "t2-ust-et", EN ? b[1] : b[0]));
     var a = el("a", "t2-manset-a"); a.href = o.sayfa || "#";
     a.appendChild(el("h1", null, obas(o)));
@@ -226,7 +238,11 @@
     var hk = o.not && hhKutu(o); if (hk) sol.appendChild(hk);
     var cl = cevreListe(o, k.cevre, k.k);
     kok.appendChild(sol);
-    if (cl.children.length) { var sag = el("div", "t2-cevre"); sag.append(el("h2", "t2-et", t("Aynı konuda", "Related")), cl); kok.appendChild(sag); kok.classList.remove("tek"); }
+    var t3 = $("t3Cevre");   // taslak3: "Aynı konuda" sol sütunda, manşetin dışında
+    if (t3) {
+      t3.textContent = ""; t3.closest("section").hidden = !cl.children.length;
+      if (cl.children.length) t3.append(el("h2", "t2-et", t("Aynı konuda", "Related")), cl);
+    } else if (cl.children.length) { var sag = el("div", "t2-cevre"); sag.append(el("h2", "t2-et", t("Aynı konuda", "Related")), cl); kok.appendChild(sag); kok.classList.remove("tek"); }
     else kok.classList.add("tek");
     mansetSpot();
   }
@@ -533,6 +549,8 @@
       if (ACIK[x.id]) dosyaAc(x.id, false);
     });
     esitle();
+    var tb = $("t3TumDos");   // taslak3: sağ sütunda ilk üç dosya, gerisi düğmeyle
+    if (tb) { tb.hidden = DOS_L.length <= 3; tb.onclick = function () { kok.classList.add("hepsi"); tb.hidden = true; }; }
   }
   function dosyaKapat(id) {
     var art = $("d-" + id); if (!art) return; delete ACIK[id];
@@ -561,11 +579,13 @@
     requestAnimationFrame(function () {
       if (!matchMedia("(min-width: 1000px)").matches || !LISTE.length) return;
       var ana = document.querySelector(".t2-ana"), yan = document.querySelector(".t2-yan"), n = 0;
+      if (!ana || !yan) return;   // taslak3'te yan sütun yok
       while (GOSTERILEN < LISTE.length && ana.getBoundingClientRect().bottom < yan.getBoundingClientRect().bottom - 40 && n++ < 20) listeDevam();
     });
   }
 
-  var GOSTER = 3;
+  var T3 = document.body.classList.contains("t3");   // taslak3: canlı dosya dar sağ sütunda, daha az gelişme görünür
+  var GOSTER = T3 ? 1 : 3;
   function canliCiz(x, kok) {
     if (x.takip) return takipCiz(x, kok);
     kok.textContent = "";
@@ -721,7 +741,7 @@
     }
     var hepsi = oto.concat(G.slice().reverse());
     hepsi.forEach(function (g) {
-      var li = el("li"); if (n++ >= 3) li.hidden = true;
+      var li = el("li"); if (n++ >= GOSTER) li.hidden = true;
       var kart = el("div", "t2-kart");
       if (g.oto) {
         li.className = "oto"; zaman(li, g.t);
@@ -746,7 +766,7 @@
       li.appendChild(kart); ol.appendChild(li);
     });
     kok.appendChild(ol);
-    var gizli = hepsi.length - 3;
+    var gizli = hepsi.length - GOSTER;
     if (gizli > 0) {
       var b = el("button", "t2-daha", t("Önceki gelişmeler (" + gizli + ")", "Earlier updates (" + gizli + ")")); b.type = "button";
       b.onclick = function () { ol.querySelectorAll("li[hidden]").forEach(function (l) { l.hidden = false; }); b.remove(); };
