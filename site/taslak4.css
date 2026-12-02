@@ -10,7 +10,7 @@
    6. "En çok yazılanlar": beyaz tam genişlik bant, iki sütun, büyük ince numaralar.
    7. Bölge ızgarası: beş sütun; her sütunda vurgu renginde bölge adı, görselli bir kart ve altında iki başlık.
    8. "Kaçırdıysanız": beyaz tam genişlik bant, yana kayan görselli kartlar.
-   9. Künye ortada ve iki dilli: solda köşeli kare Kufi Arapça ad (Handjet, kare öğe), ortada amblem, sağda dar kesim Latin ad
+   9. Künye ortada ve iki dilli: solda geometrik Kufi Arapça ad (Reem Kufi 700, keşideli), ortada amblem, sağda dar kesim Latin ad
       (Noto Serif Display); iki ad aynı genişlikte. Amblem büyük harf
       yüksekliğini geçmez. Altında tarih (miladi ve hicri) ve saat. Menü ayrı beyaz şeritte, çizgiyle ayrılmış.
    10. Görselin künyesi her zaman görünür.
@@ -38,8 +38,8 @@
 .t4-marka{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:.26em;font-family:"Noto Serif Display",var(--serif);font-stretch:62.5%;font-weight:800;font-size:clamp(1rem,4.6vw,1.3rem);line-height:1;white-space:nowrap}
 .t4-marka-l{justify-self:start;letter-spacing:.01em}
 .t4-marka img{width:.7em;height:.7em;min-width:.7em;align-self:center}   /* amblem büyük harf yüksekliğini geçmez */
-/* Arapça ad kare Kufi: Handjet'in kare öğeli (ELSH 2, Google'da varsayılan) ızgara harfleri; yatay keşideler kare Kufi'nin uzun çizgileri gibi */
-.t4-marka-a{justify-self:end;font-family:Handjet,"Noto Kufi Arabic","Geeza Pro",sans-serif;font-weight:900;font-variation-settings:"ELSH" 2,"ELGR" 1;font-size:1.3em;font-stretch:normal;line-height:1}
+/* Arapça ad geometrik Kufi (Reem Kufi 700); keşideler Kufi'nin uzun yatay çizgileri gibi, boyu Latin adın büyük harf yüksekliğine yakın tutar */
+.t4-marka-a{justify-self:end;font-family:"Reem Kufi","Noto Kufi Arabic","Geeza Pro",sans-serif;font-weight:700;font-size:1.3em;font-stretch:normal;line-height:1}
 .t4-tarih{grid-column:1/-1;margin:10px 0 0;text-align:center;font-size:.8rem;color:var(--soluk)}
 .t4-tarih b{color:var(--ikincil);font-weight:600}
 .t4-menu{max-width:var(--en);margin:0 auto;display:flex;flex-wrap:wrap;gap:4px 18px;padding-top:12px;font-weight:600;font-size:.92rem}
@@ -92,27 +92,50 @@ a:hover>.t4-baslik,a:hover .t4-baslik{text-decoration:underline;text-decoration-
 .lg.yuvarlak{border-radius:50%}
 
 /* manşet */
-.t4-ust{display:flex;flex-direction:column;gap:20px}
+/* manşet paneli: iç boşluklu; görsel kenara değmez, köşesi düz */
+.t4-ust-kart{display:flex;flex-direction:column;padding:0 22px 4px}
+.t4-gundem{display:flex;flex-wrap:nowrap;align-items:baseline;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding:15px 0 13px;border-bottom:1px solid var(--cizgi);font:600 .9rem/1.4 var(--sans)}
+.t4-gundem::-webkit-scrollbar{display:none}
+.t4-gundem b{color:var(--kirmizi);margin-right:7px;font-weight:700}
+.t4-gundem a+a::before{content:"•";margin:0 7px;color:var(--soluk);font-weight:400}
+.t4-gundem a:hover{text-decoration:underline}
+.t4-gundem a.sabit{color:var(--vurgu)}
+/* tek satır; sığmayan kısım sağda solarak yana kayar */
+.t4-gundem{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);padding-right:40px}
 .t4-manset{display:grid}
-.t4-manset .t4-gorsel{aspect-ratio:16/10}
-.t4-manset-m{display:flex;flex-direction:column;gap:12px;padding:20px}
-.t4-manset h1{margin:0;font:700 clamp(1.8rem,3.4vw,2.7rem)/1.12 var(--serif);text-wrap:balance}
+.t4-manset{gap:16px;padding:18px 0}
+.t4-manset .t4-gorsel{aspect-ratio:16/10;border-radius:0}
+.t4-manset-m{display:flex;flex-direction:column;gap:12px}
+.t4-manset h1{margin:0;font:700 clamp(1.7rem,2.9vw,2.35rem)/1.12 var(--serif);text-wrap:balance}
 .t4-manset a:hover h1{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.t4-spot{margin:0;font:400 1.08rem/1.55 var(--serif);color:var(--ikincil)}
+.t4-spot{margin:0;font:400 1.05rem/1.5 var(--serif);color:var(--ikincil);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
 .t4-hh{display:flex;flex-direction:column;gap:8px;margin-top:4px;padding:14px 16px;border-radius:10px;background:var(--vurgu-acik)}
 .t4-hh b{font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--vurgu)}
-.t4-hh p{margin:0;font-size:.9rem;line-height:1.5;color:var(--ikincil)}
+.t4-hh p{margin:0;font-size:.88rem;line-height:1.45;color:var(--ikincil);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
 .t4-hh .t4-onay{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;background:#fbf0d9;color:var(--hardal);font-size:.6rem;letter-spacing:.04em}
 .t4-serit-k{display:flex;height:7px;border-radius:4px;overflow:hidden;gap:2px}.t4-serit-k i{display:block;height:100%}
-.t4-dortlu{display:grid;gap:20px}
-.t4-dortlu>a{display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px}
+/* dört haber panelin içinde, aralarında ince çizgi; dış kenarlarda panelin iç boşluğu */
+.t4-dortlu{display:grid;border-top:1px solid var(--cizgi)}
+.t4-dortlu>a{display:flex;flex-direction:column;gap:8px;padding:15px 0 17px}
+.t4-dortlu>a+a{border-top:1px solid var(--cizgi)}
 @media (min-width:760px){
-  .t4-manset{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  .t4-manset{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;padding:22px 0}
   .t4-manset .t4-gorsel{aspect-ratio:auto;min-height:100%}
-  .t4-manset-m{padding:28px 30px}
+  .t4-manset-m{padding:0}
+  .t4-manset .t4-gorsel{max-height:470px}
   .t4-dortlu{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .t4-dortlu>a{padding:15px 20px 17px}
+  .t4-dortlu>a+a{border-top:0}
+  .t4-dortlu>a:nth-child(odd){padding-left:0}
+  .t4-dortlu>a:nth-child(even){padding-right:0;border-left:1px solid var(--cizgi)}
+  .t4-dortlu>a:nth-child(n+3){border-top:1px solid var(--cizgi)}
 }
-@media (min-width:1000px){.t4-dortlu{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1000px){
+  .t4-dortlu{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .t4-dortlu>a:nth-child(n){padding:15px 20px 17px;border-top:0;border-left:1px solid var(--cizgi)}
+  .t4-dortlu>a:first-child{padding-left:0;border-left:0}
+  .t4-dortlu>a:last-child{padding-right:0}
+}
 
 /* son haberler sırası */
 .t4-sira{display:grid;gap:20px}
@@ -266,3 +289,27 @@ a:hover>.t4-baslik,a:hover .t4-baslik{text-decoration:underline;text-decoration-
 .t4-bolge-bag{display:flex!important;flex-direction:column;gap:10px;padding:18px;background:var(--vurgu-acik)}
 /* telefonda dosya kartlarının yalnızca ilk ikisi görselli: sayfa gereksiz uzamasın */
 @media (max-width:759px){.t4-dosyalar>a.gorselli:nth-child(n+3) .t4-gorsel{display:none}.t4-dosyalar>a.gorselli:nth-child(n+3)>div{padding-top:18px}}
+
+/* ilk ekran: manşet ve dört haber birlikte görünsün. Ekran kısaysa (125% ölçekli dizüstüler) manşet sıkışır */
+@media (min-width:760px){
+  .t4-manset .t4-gorsel{max-height:clamp(280px,calc(100svh - 400px),460px)}
+}
+@media (min-width:760px) and (max-height:860px){
+  .t4-manset{padding:16px 0}
+  .t4-manset-m{gap:9px}
+  .t4-manset h1{font-size:clamp(1.6rem,2.4vw,2.05rem)}
+  .t4-spot{font-size:.98rem;-webkit-line-clamp:3;line-clamp:3}
+  .t4-hh{padding:11px 14px;gap:6px}
+  .t4-hh p{-webkit-line-clamp:2;line-clamp:2}
+  .t4-dortlu>a:nth-child(n){padding-top:12px;padding-bottom:14px}
+  .t4-dortlu .t4-baslik{font-size:1.02rem}
+}
+@media (min-width:760px) and (max-height:740px){
+  .t4-gundem{padding:11px 0 9px}
+  .t4-manset h1{font-size:clamp(1.5rem,2.2vw,1.8rem)}
+  .t4-spot{-webkit-line-clamp:2;line-clamp:2}
+}
+@media (min-width:760px) and (max-height:700px){
+  .t4-hh p{display:none}
+  .t4-manset .t4-gorsel{max-height:300px}
+}

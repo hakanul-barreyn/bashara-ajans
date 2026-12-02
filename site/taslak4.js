@@ -183,7 +183,7 @@
     kok.appendChild(m);
     var d = $("t4Dortlu"); d.textContent = "";
     OL.slice(1, 5).forEach(function (x) {
-      KUL[x.id] = 1; var k = el("a", "t4-kart"); k.href = x.sayfa || "#"; var bx = bolgeO(x);
+      KUL[x.id] = 1; var k = el("a"); k.href = x.sayfa || "#"; var bx = bolgeO(x);
       if (bx) k.appendChild(el("span", "t4-yer", bolgeAd(bx)));
       k.append(el("span", "t4-baslik", obas(x)), el("span", "t4-meta", metaSatir(x.kaynaklar) + " · " + once(x.son)));
       d.appendChild(k);
@@ -207,6 +207,17 @@
     if (!n) L.some(function (h) {   // görselli haber yoksa düz kartlar
       if (!uygun(h) || gor[h.kaynak]) return false; gor[h.kaynak] = 1;
       var a = dis(el("a", "t4-kart")); a.href = h.url; a.append(el("span", "t4-baslik", baslikH(h)), kaynakSatir(h.kaynak, h.tarih)); kok.appendChild(a); return ++n >= 4;
+    });
+  }
+
+  // ---- gündem şeridi (panelin üstünde): süren dosyaların kısa adları, sonda sabit bölümler
+  function kisaAd(ad) { return String(ad || "").split(/ ve | and |: /)[0].trim(); }
+  function gundemSerit(TAKIP) {
+    var kok = $("t4Gundem"); if (!kok) return;
+    while (kok.children.length > 1) kok.removeChild(kok.lastChild);
+    TAKIP.concat(DOS_L).forEach(function (x) { var a = el("a", null, kisaAd(EN ? x.ad_en || x.ad : x.ad)); a.href = "taslak3.html#d-" + x.id; kok.appendChild(a); });
+    [["#bm", "BM'de bu hafta", "UN this week"], ["ebu-safiye.html", "Tutuklu hekim", "Detained doctor"], ["tarihce.html", "Tarihçe", "History"]].forEach(function (x) {
+      var a = el("a", "sabit", EN ? x[2] : x[1]); a.href = x[0]; kok.appendChild(a);
     });
   }
 
@@ -406,7 +417,7 @@
       OL = (((r[0] && r[0].olaylar) || []).filter(function (o) { return kampSay(o.kaynaklar).n >= 2 && bolgeO(o); })).sort(function (a, b) { return puan(b) - puan(a); });
       mansetCiz(); enCokCiz();
       var TAKIP = (((r[3] && r[3].dosyalar) || []).filter(function (x) { return x.gelismeler && x.gelismeler.length && (Date.now() - new Date(takipSon(x))) / 36e5 < 72; }));
-      dosyalarCiz(TAKIP); gorusCiz(r[6]);
+      dosyalarCiz(TAKIP); gundemSerit(TAKIP); gorusCiz(r[6]);
       al("data/haberler-ilk.json").then(function (d) {
         var L = ((d && d.haberler) || []).sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
         L.forEach(function (h) { HABER[h.id] = h; });
