@@ -194,7 +194,7 @@ def cagir(metin, gorev="diger", gemini=None, sistem=None, gorsel=None, sicaklik=
         g["gemini_hata"] = g.get("gemini_hata", 0) + 1
         gemini = None   # aşağıda Haiku denenir; Gemini ikinci kez denenmez
     claude_olur = (etkin() or yalniz == "claude") and os.environ.get("ANTHROPIC_API_KEY") and yalniz != "gemini" \
-        and (not gorsel or gorsel[1] in GORSEL_TUR) and (not g.get("anahtar_hata") or yalniz == "claude")
+        and (not gorsel or gorsel[1] in GORSEL_TUR) and (not g.get("anahtar_hata") or yalniz == "claude") and not g.get("kredi_bitti")
     kod = None
     if claude_olur:
         if butce_var(gorev) or yalniz == "claude":
@@ -204,6 +204,8 @@ def cagir(metin, gorev="diger", gemini=None, sistem=None, gorsel=None, sicaklik=
             g["hata"] += 1
             if kod in (401, 403):
                 g["anahtar_hata"] = kod     # topla.py bunu görüp yöneticiye haber verir
+            elif kod == 400 and "credit balance" in str(g.get("son_hata", "")):
+                g["kredi_bitti"] = True     # kredi bitti: bugün Claude bir daha denenmez (her istek boşa zaman harcar); topla.py uyarır
             if yalniz == "claude":
                 return kod, None
         else:

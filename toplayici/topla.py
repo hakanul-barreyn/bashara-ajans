@@ -1079,6 +1079,11 @@ def yz_kapanis(durum, log=print):
                             "console.anthropic.com'dan yeni anahtar alıp GitHub Secrets'ta ANTHROPIC_API_KEY'i güncelle.")
             g["uyari_gitti"] = True
             log(f"UYARI: Claude anahtarı reddedildi ({g['anahtar_hata']})")
+        if (g.get("kredi_bitti") or "credit balance" in str(g.get("son_hata", ""))) and not g.get("kredi_uyari"):
+            not_ekle(durum, "Anthropic API kredisi bitti: başlık çevirisi, özetler ve haber metinleri durdu (Gemini'nin ücretsiz kotası da dolunca akış "
+                            "çevrilmemiş kalıyor). console.anthropic.com → Plans & Billing'den kredi yükle; anahtarı değiştirmen gerekmez.")
+            g["kredi_uyari"] = True
+            log("UYARI: Anthropic kredisi bitti")
         yz.kaydet()
     except Exception as e:   # noqa: BLE001
         log(f"Yapay zekâ defteri yazılamadı: {e}")
