@@ -148,13 +148,27 @@ def on_ciz_parcalari():
         print(f"::warning::bolum_sayfalari ön çizim: {e}")
         return {}
     p = {}
-    if OL:
-        m = OL[0]
-        sp = (SPOT.get(m["id"]) or {}).get("tr")
-        p["manset"] = (f'<div class="t4-manset-m"><span class="t4-yer">{E(bolgeO(m))}</span><a href="{E(olay_adres(m))}"><h1>{E(m["baslik"])}</h1></a>'
-                       + (f'<p class="t4-spot">{E(sp)}</p>' if sp else "") + f'<p class="t4-meta">Alboroto · {E(meta(m.get("kaynaklar")))}</p></div>')
+    M = oku("data/manset.json", None)   # Al Jazeera ve Jerusalem Post başlık çifti (manset.py); taslak4.js ikiliCiz ile aynı yapı
+    if OL or M:
+        mo = None
+        if M and M.get("aj") and M.get("jp"):
+            mo = next((o for o in OL if o["id"] == M.get("olay")), None)
+            def sat(h):
+                return f'<a class="t4-iki-s" href="h/{E(h["id"])}.html"><span class="t4-iki-k">{E(h["ad"])}</span><span class="t4-iki-b">{E(h.get("tr") or h.get("en"))}</span></a>'
+            ust = (f'<span class="t4-yer">{E(bolgeO(mo))}</span><a href="{E(olay_adres(mo))}"><h1>{E(mo["baslik"])}</h1></a>' if mo
+                   else f'<a href="h/{E(M["aj"]["id"])}.html"><h1>{E(M["aj"].get("tr") or M["aj"].get("en"))}</h1></a>')
+            p["manset"] = (f'<div class="t4-manset-m">{ust}<div class="t4-iki">{(sat(M["aj"]) if mo else "") + sat(M["jp"])}</div>'
+                           f'<p class="t4-meta">İki yayın, aynı konu</p></div>')
+            kalan = [o for o in OL if not mo or o["id"] != mo["id"]][:4]
+        else:
+            m = OL[0]
+            sp = (SPOT.get(m["id"]) or {}).get("tr")
+            p["manset"] = (f'<div class="t4-manset-m"><span class="t4-yer">{E(bolgeO(m))}</span><a href="{E(olay_adres(m))}"><h1>{E(m["baslik"])}</h1></a>'
+                           + (f'<p class="t4-spot">{E(sp)}</p>' if sp else "") + f'<p class="t4-meta">Alboroto · {E(meta(m.get("kaynaklar")))}</p></div>')
+            kalan = OL[1:5]
         p["dortlu"] = "".join(f'<a href="{E(olay_adres(o))}"><span class="t4-yer">{E(bolgeO(o))}</span><span class="t4-baslik">{E(o["baslik"])}</span>'
-                              f'<span class="t4-meta">{E(meta(o.get("kaynaklar")))}</span></a>' for o in OL[1:5])
+                              f'<span class="t4-meta">{E(meta(o.get("kaynaklar")))}</span></a>' for o in kalan)
+    if OL:
         p["gundem"] = "".join(f'<a class="t4-kart" href="{E(olay_adres(o))}"><div><span class="t4-yer">{E(bolgeO(o))}</span><span class="t4-baslik">{E(o["baslik"])}</span>'
                               + (f'<span class="t4-ozet">{E((SPOT.get(o["id"]) or {}).get("tr"))}</span>' if (SPOT.get(o["id"]) or {}).get("tr") else "")
                               + f'<span class="t4-meta">{E(meta(o.get("kaynaklar")))}</span></div></a>' for o in OL[:40])

@@ -227,6 +227,13 @@ def on_ciz_sayfa(sayfa_adi):
     print(f"Ön çizim: {sayfa_adi} ({', '.join(k for k, v in parca.items() if v)}; {len(ld)} canlı dosya yapısal verisi)")
 
 
+def manset():
+    """Manşet: Al Jazeera ve Jerusalem Post'un aynı konudaki en yeni başlık çifti (data/manset.json)."""
+    import manset as mn
+    m = mn.yaz(KOK)
+    print("Manşet:", (m["aj"].get("tr") or "")[:60] + " | " + (m["jp"].get("tr") or "")[:60] if m else "eşleşme yok, Gündem'in ilk olayı")
+
+
 def bolumler():
     """Ana sayfa (index.html) ve bölüm sayfaları taslak4.html'den (toplayici/bolum_sayfalari.py)."""
     import bolum_sayfalari as bs
@@ -235,7 +242,7 @@ def bolumler():
 
 
 if __name__ == "__main__":
-    for f in (spotlar, bolumler, on_ciz, surumle):   # önce sayfalar ve ön çizim, sonra sürüm (sürüm bütün HTML'lere)
+    for f in (spotlar, manset, bolumler, on_ciz, surumle):   # önce sayfalar ve ön çizim, sonra sürüm (sürüm bütün HTML'lere)
         try:
             f()
         except Exception as e:   # noqa: BLE001

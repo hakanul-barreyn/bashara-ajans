@@ -409,3 +409,22 @@ html[lang="en"] .t4-dil-tr,html:not([lang="en"]) .t4-dil-en{display:none}
 .t4-takip-liste p{margin:0 0 8px;font:400 1rem/1.6 var(--serif);max-width:70ch}
 .t4-takip-kaynak{font:400 .82rem/1.5 var(--sans)!important;color:var(--soluk)}
 .t4-takip-kaynak a{text-decoration:underline;text-underline-offset:2px}
+/* manşetteki iki başlık (Al Jazeera, Jerusalem Post): yayın adı solda, başlık sağda, saat en sonda */
+.t4-iki{display:flex;flex-direction:column;border-top:1px solid var(--cizgi)}
+.t4-iki-s{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:6px 14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--cizgi)}
+.t4-iki-k{font:700 .7rem/1.3 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--soluk)}
+.t4-iki-b{font:600 1.04rem/1.38 var(--serif);color:var(--murekkep)}
+.t4-iki-z{font:500 .74rem var(--sans);color:var(--soluk);font-variant-numeric:tabular-nums}
+.t4-iki-s:hover .t4-iki-b{text-decoration:underline;text-underline-offset:3px}
+.t4-kim{font-weight:700;color:var(--vurgu)}
+@media (max-width:560px){.t4-iki-s{grid-template-columns:minmax(0,1fr) auto}.t4-iki-b{grid-column:1 / -1}}
+.t4-ust-et{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.t4-manset.gorselsiz{grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){
+  .t4-manset.gorselsiz .t4-manset-m{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:40px;row-gap:12px;align-items:start}
+  .t4-manset.gorselsiz .t4-manset-m>*{grid-column:1}
+  .t4-manset.gorselsiz .t4-iki{grid-column:2;grid-row:1 / span 4;align-self:center}
+  .t4-manset.gorselsiz .t4-iki-s{grid-template-columns:minmax(0,1fr) auto}
+  .t4-manset.gorselsiz .t4-iki-k{grid-column:1 / -1}
+  .t4-manset.gorselsiz .t4-iki-b{font-size:1.25rem}
+}

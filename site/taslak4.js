@@ -322,8 +322,53 @@
     var b = bolgeO(o), k = kampSay(o.kaynaklar), yas = (Date.now() - new Date(o.son)) / 36e5;
     return k.sira.length * 4 + Math.min(k.n, 10) + Math.min(k.s["Filistin"] || 0, 3) * 2 + (b && ["Gazze", "Batı Şeria", "Kudüs"].indexOf(b[0]) >= 0 ? 5 : 0) + (o.gorsel ? 2 : 0) - Math.min(yas / 4, 10);
   }
+  // manşet: Al Jazeera ve Jerusalem Post'un aynı konudaki en yeni başlık çifti (data/manset.json, toplayici/manset.py);
+  // çift bir Gündem olayına denk gelirse üstte olayın başlığı. Çift yoksa eskisi gibi Gündem'in ilk olayı.
+  var MANSET = null;
+  function ikiliCiz(kok, M) {
+    bankaBirak("manset");
+    var o = M.olay && OL.filter(function (x) { return x.id === M.olay; })[0];
+    if (o) KUL[o.id] = 1;
+    function bas(h) { return temiz((EN ? h.en || h.tr : h.tr || h.en) || ""); }
+    var metin = bas(M.aj) + " · " + bas(M.jp) + " · " + (M.aj.en || "") + " " + (M.jp.en || "");
+    var f = null;
+    if (M.aj.gorsel || M.jp.gorsel) { var g0 = M.aj.gorsel ? M.aj : M.jp; f = kutu(g0.gorsel, t("Görsel: ", "Image: ") + g0.ad, 1400); yedekle(f, metin, M.aj.id, 1400, "manset"); }
+    else if (o) f = olayFoto(o, 1400, "manset");
+    else { var g = bankaPlan(metin, M.aj.id); if (g) f = bankaKutu(g, 1400, "manset"); }
+    if (f) kok.appendChild(f);
+    kok.classList.toggle("gorselsiz", !f);   // görsel yoksa iki başlık yan yana: solda manşet, sağda öteki yayın
+    var m = el("div", "t4-manset-m");
+    var b = (o && bolgeO(o)) || bolgeOf(metin), ust = el("div", "t4-ust-et");
+    if (b) ust.appendChild(el("span", "t4-yer", bolgeAd(b)));
+    if (!o) ust.appendChild(el("span", "t4-iki-k", M.aj.ad + " · " + saat(M.aj.tarih)));   // manşetteki başlık Al Jazeera'nın
+    m.appendChild(ust);
+    var a = el("a"); a.href = o ? olayAdres(o) : "h/" + M.aj.id + ".html";
+    a.appendChild(el("h1", null, o ? obas(o) : bas(M.aj))); m.appendChild(a);
+    var iki = el("div", "t4-iki");
+    [M.aj, M.jp].forEach(function (h, i) {
+      if (!o && i === 0) return;   // olay yoksa Al Jazeera'nın başlığı zaten manşette
+      var r = el("a", "t4-iki-s"); r.href = "h/" + h.id + ".html";
+      r.append(el("span", "t4-iki-k", h.ad), el("span", "t4-iki-b", bas(h)), el("span", "t4-iki-z", saat(h.tarih)));
+      iki.appendChild(r);
+    });
+    m.appendChild(iki);
+    var alt = el("p", "t4-meta"); alt.textContent = t("İki yayın, aynı konu · ", "Two outlets, one story · ") + "Al Jazeera " + saat(M.aj.tarih) + " · Jerusalem Post " + saat(M.jp.tarih);
+    if (o) { var kn = el("a", "t4-kim", t("Kim nasıl yazdı →", "Who wrote what →")); kn.href = olayAdres(o); alt.append(" · ", kn); }
+    m.appendChild(alt);
+    kok.appendChild(m);
+    var d = $("t4Dortlu"); d.textContent = "";
+    OL.filter(function (x) { return !o || x.id !== o.id; }).slice(0, 4).forEach(function (x) {
+      KUL[x.id] = 1; var k = el("a"); k.href = olayAdres(x); var bx = bolgeO(x);
+      if (bx) k.appendChild(el("span", "t4-yer", bolgeAd(bx)));
+      k.append(el("span", "t4-baslik", obas(x)), el("span", "t4-meta", metaSatir(x.kaynaklar) + " · " + once(x.son)));
+      d.appendChild(k);
+    });
+  }
   function mansetCiz() {
-    var kok = $("t4Manset"); if (!kok) return; kok.textContent = ""; var o = OL[0]; if (!o) { kok.appendChild(el("p", "t4-bos", t("Veri şu an okunamadı.", "Data could not be loaded."))); return; }
+    var kok = $("t4Manset"); if (!kok) return; kok.textContent = "";
+    if (MANSET && MANSET.aj && MANSET.jp) return ikiliCiz(kok, MANSET);
+    kok.classList.remove("gorselsiz");
+    var o = OL[0]; if (!o) { kok.appendChild(el("p", "t4-bos", t("Veri şu an okunamadı.", "Data could not be loaded."))); return; }
     KUL[o.id] = 1; bankaBirak("manset");
     var f = olayFoto(o, 1400, "manset"); if (f) kok.appendChild(f);
     var m = el("div", "t4-manset-m"), a = el("a"); a.href = olayAdres(o);
@@ -665,8 +710,8 @@
   al("data/logolar.json").then(function (d) { LOGO = d || {}; });
   al("kaynaklar.json").then(function (k) {
     (Array.isArray(k) ? k : (k && k.kaynaklar) || []).forEach(function (x) { K[x.id] = x; });
-    Promise.all([al("data/gundem.json"), al("data/dosyalar-site.json"), al("data/gorsel/dosya-foto/kapak.json"), al("site/takip.json"), al("data/dogrulama.json"), al("data/olay-spot.json"), al("data/analizler.json"), al("site/secki.json"), al("site/gorsel-yerler.json"), al("data/gorsel/banka/site.json")]).then(function (r) {
-      SECKI = r[7] || SECKI; bankaKur(r[8], r[9]);
+    Promise.all([al("data/gundem.json"), al("data/dosyalar-site.json"), al("data/gorsel/dosya-foto/kapak.json"), al("site/takip.json"), al("data/dogrulama.json"), al("data/olay-spot.json"), al("data/analizler.json"), al("site/secki.json"), al("site/gorsel-yerler.json"), al("data/gorsel/banka/site.json"), al("data/manset.json")]).then(function (r) {
+      SECKI = r[7] || SECKI; bankaKur(r[8], r[9]); MANSET = r[10];
       (r[2] || []).forEach(function (x) { FOTO[x.ad] = x; });
       NOT_ONAY = (r[4] && r[4].not_onay) || {}; SPOT = r[5] || {};
       DOS_L = ((r[1] && r[1].dosyalar) || []).slice().sort(function (p, q) { return (q.sicak || 0) - (p.sicak || 0) || String(q.son).localeCompare(String(p.son)); });
