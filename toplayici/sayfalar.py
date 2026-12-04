@@ -993,7 +993,7 @@ def sayfa(h, k, M, site, surum, dg=None, olay=None, kmap=None, sayfa_var=(), fot
 <meta name="twitter:description" content="{_e(aciklama)}">
 <meta name="twitter:image" content="{_e(resim)}">
 <link rel="icon" href="../site/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700;8..60,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@700&family=Noto+Serif+Display:wdth,wght@62.5,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700;8..60,800&display=swap">
 <link rel="stylesheet" href="../site/stil.css{v}">
 <link rel="stylesheet" href="../site/haber.css{v}">
 <script src="../site/dil.js{v}"></script>
@@ -1001,11 +1001,13 @@ def sayfa(h, k, M, site, surum, dg=None, olay=None, kmap=None, sayfa_var=(), fot
 <script src="../site/sayfa-haber.js{v}" defer></script>
 </head>
 <body class="mk-govde">
-<header class="mk-bas">
-  <div class="mk-bas-ic">
-    <a class="mk-logo" href="../"><img src="../site/logo.svg" alt="" width="30" height="30"><b data-marka="ad">{_e(M["ad"])}</b><span data-marka="slogan">{_e(M.get("slogan", ""))}</span></a>
-    <nav class="mk-menu"><a href="../">Akış</a><a href="../arsiv.html">Arşiv</a><a href="../raporlar.html">Raporlar</a><a href="../almanak.html">Almanak</a><a href="../kaynaklar.html">Kaynaklar</a><a href="../hakkimizda.html">Hakkımızda</a></nav>
+<header class="mk-bas mk-ust4">
+  <div class="mk-ust4-ic">
+    <a class="mk-k-dugme" href="../#bolumler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Bölümler</span></a>
+    <a class="mk-k-marka" href="../" aria-label="{_e(M["ad"])} ana sayfa"><svg class="mk-k-amblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="../site/amblem.svg#a"/></svg><span>ALBOROTO</span></a>
+    <div class="mk-k-sag"><a class="mk-k-dugme" href="?lang=en" data-dil-gec>EN</a><a class="mk-k-dugme" href="../arsiv.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Ara</span></a></div>
   </div>
+  <nav class="mk-k-serit" aria-label="Bölümler"><a href="../gundem.html">Gündem</a><a href="../dosyalar.html">Süren dosyalar</a><a href="../gorus.html">Görüş</a><a href="../bolgeler.html">Bölgeler</a><a href="../dunya-basini.html">Dünya basını</a><a href="../tarihce.html">Tarihçe</a><a href="../raporlar.html">Raporlar</a><a href="../kaynaklar.html">Kaynaklar</a></nav>
 </header>
 <div class="mk-sayfa">
   <article class="mk-makale" data-sonraki="{_e(sonraki)}" data-baslik="{_e(baslik_sekme)} | {_e(M["ad"])}">{makale}</article>

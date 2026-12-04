@@ -566,6 +566,32 @@
     s.appendChild(izg);
     return s;
   }
+  // Dünya basını: sekiz ülke/bölge grubundan son Türkçe başlıklar; her yayından önce birer haber
+  var DUNYA = [["ABD", "United States", "abd", ["ABD"]], ["İngiltere", "Britain", "ingiltere", ["İngiltere"]], ["Fransa", "France", "fransa", ["Fransa"]],
+    ["Almanya", "Germany", "almanya", ["Almanya"]], ["İtalya", "Italy", "italya", ["İtalya"]], ["İspanya", "Spain", "ispanya", ["İspanya"]],
+    ["Malezya ve Endonezya", "Malaysia and Indonesia", "malezya-endonezya", ["Malezya", "Endonezya"]], ["Afrika", "Africa", "afrika", null]];
+  function dunyaCiz() {
+    var kok = $("t4Dunya"); if (!kok) return; kok.textContent = "";
+    var derin = SAYFA === "dunya", n = derin ? 12 : 4;
+    var tum = Object.keys(HABER).map(function (i) { return HABER[i]; }).filter(function (h) { return cevrili(h) && onde(h.kaynak) && h.ilgili !== false; })
+      .sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
+    DUNYA.forEach(function (g) {
+      var hs = tum.filter(function (h) { var k = K[h.kaynak] || {}; return g[3] ? g[3].indexOf(k.ulke) >= 0 && (g[3].length > 1 || k.bolge === g[3][0]) : k.bolge === "Afrika" && k.ulke !== "Mısır"; });   // Batı ülkelerinde yalnız o ülkenin kendi basını (Londra'daki Arapça yayınlar Meşrik'te)
+      if (!hs.length) return;
+      var gor = {}, ilk = [], kalan = [];
+      hs.forEach(function (h) { (gor[h.kaynak] ? kalan : ilk).push(h); gor[h.kaynak] = 1; });
+      var sec = ilk.concat(kalan).slice(0, n);
+      var s = el("div", "t4-dunya-k"); s.id = derin ? g[2] : "";
+      s.appendChild(el("h3", null, EN ? g[1] : g[0]));
+      var ul = el("ul");
+      sec.forEach(function (h) {
+        var li = el("li"), a = el("a"); a.href = hAdres(h);
+        var ust = el("span", "t4-dunya-ust"); ust.append(el("b", null, (K[h.kaynak] || {}).ad || ""), " · " + saat(h.tarih));
+        a.append(ust, el("span", "t4-baslik", baslikH(h))); li.appendChild(a); ul.appendChild(li);
+      });
+      s.appendChild(ul); kok.appendChild(s);
+    });
+  }
   function bolgelerCiz() {
     var kok = $("t4Bolgeler"); if (!kok) return; kok.textContent = ""; bankaBirak("bolge");
     var derin = SAYFA === "bolgeler";
@@ -722,12 +748,12 @@
       al("data/haberler-ilk.json").then(function (d) {
         var L = ((d && d.haberler) || []).sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
         L.forEach(function (h) { HABER[h.id] = h; });
-        sonCiz(L); bolgelerCiz(); akisBolumleri(L);
+        sonCiz(L); bolgelerCiz(); dunyaCiz(); akisBolumleri(L);
         // son iki günün akışı: BM, insan hikâyeleri, kültür ve kaçırdıysanız için daha geniş havuz
         al("data/haberler-akis.json").then(function (d2) {
           var A = ((d2 && d2.haberler) || []).sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
           if (!A.length) return; A.forEach(function (h) { if (!HABER[h.id]) HABER[h.id] = h; });
-          bolgelerCiz(); akisBolumleri(Object.keys(HABER).map(function (i) { return HABER[i]; }).sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); }));
+          bolgelerCiz(); dunyaCiz(); akisBolumleri(Object.keys(HABER).map(function (i) { return HABER[i]; }).sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); }));
         });
       });
     });

@@ -1112,6 +1112,9 @@ def main():
     sinir = SIMDI - dt.timedelta(days=SAKLA_GUN)
     sinir_d = SIMDI - dt.timedelta(days=DUSUNCE_GUN)
     dusunce_id = {k["id"] for k in kaynaklar if k.get("dusunce")}
+    # Seyrek yayın yapan uzak bölgelerin (Malezya, Endonezya, Afrika) haberleri 5 gün kalır: yoksa sayfada hep birkaç başlık görünüyordu
+    sinir_u = SIMDI - dt.timedelta(days=5)
+    uzak_id = {k["id"] for k in kaynaklar if k.get("bolge") == "Afrika" or k.get("ulke") in ("Malezya", "Endonezya")}
     # Gemini kotası dolduğunda başka yoldan (elle ya da başka bir modelle) yapılmış başlık çevirileri:
     # ceviri/*.json = {haber_id: türkçe başlık}. Yalnızca Türkçe başlığı olmayan haberlere uygulanır.
     try:
@@ -1186,7 +1189,7 @@ def main():
         durum[str(k["id"])] = d
         for o in ogeler:
             t = o["tarih"] or SIMDI
-            if t < (sinir_d if k.get("dusunce") else sinir) or t > SIMDI + dt.timedelta(hours=2):
+            if t < (sinir_d if k.get("dusunce") else sinir_u if k["id"] in uzak_id else sinir) or t > SIMDI + dt.timedelta(hours=2):
                 continue
             if not str(o.get("url") or "").startswith(("https://", "http://")):
                 continue   # yalnızca web bağlantıları: "javascript:" gibi adresler sayfaya girmesin
@@ -1275,7 +1278,7 @@ def main():
         try:
             diller.baslik_cevir(anahtar, [None], eski,
                                 butce_var=lambda: time.time() - BASLANGIC < CALISMA_SURESI and _yzm.butce_var("ceviri"),
-                                sayac=lambda: None, log=log)
+                                sayac=lambda: None, log=log, ulke={str(k["id"]): k.get("ulke") for k in kaynaklar})
         except Exception as e:
             log(f"Başlık çevirisi (Claude) hatası: {e}")
     if anahtar and not (bekle and bekle > SIMDI):
@@ -1294,7 +1297,8 @@ def main():
             try:
                 n, kota = diller.baslik_cevir(anahtar, [model] + [m for m in modeller if m != model][:2], eski,
                                               butce_var=lambda: time.time() - BASLANGIC < CALISMA_SURESI and gunluk_istek(durum) < GEMINI_GUNLUK + 150,
-                                              sayac=lambda: gunluk_istek(durum, 1), log=log)   # başlık çevirisi sitede görünen kısım ve ucuz (istek başına 60 başlık): ayrı, geniş pay
+                                              sayac=lambda: gunluk_istek(durum, 1), log=log,
+                                              ulke={str(k["id"]): k.get("ulke") for k in kaynaklar})   # başlık çevirisi sitede görünen kısım ve ucuz (istek başına 60 başlık): ayrı, geniş pay
                 if kota:
                     durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=GEMINI_BEKLE_DK)).isoformat()
             except Exception as e:
@@ -1518,7 +1522,7 @@ def main():
 
     # Kaydet: eski haberleri at, ham metinleri temizle
     tut = [h for h in eski.values()
-           if (tarih_coz(h["tarih"]) or SIMDI) >= (sinir_d if h.get("kaynak") in dusunce_id else sinir)]
+           if (tarih_coz(h["tarih"]) or SIMDI) >= (sinir_d if h.get("kaynak") in dusunce_id else sinir_u if h.get("kaynak") in uzak_id else sinir)]
     # Sınır dolunca önce konu dışı haberler düşer: ilgili ve özeti yazılmış haberler atılıp bir sonraki
     # çalıştırmada "yeni" diye yeniden gelmesin (özet ve çeviri emeği kaybolmasın)
     tut.sort(key=lambda h: h["tarih"], reverse=True)

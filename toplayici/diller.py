@@ -68,12 +68,37 @@ BASLIK_PARTI = 60
 BASLIK_TUR = 8          # çalıştırma başına en çok istek
 
 
-def baslik_cevir(anahtar, modeller, haberler, butce_var, sayac, log=print):
+# Az haber gelen ülkeler çeviri sırasında öne alınır: her turda önce bu ülkelerden birer haber, sonra kalanlar.
+# Böylece İngiltere ya da Türkiye gibi çok haber üreten ülkeler sırayı doldurmaz.
+ONCELIKLI_ULKE = ("ABD", "İtalya", "İngiltere", "İspanya", "Fransa", "Almanya", "Malezya", "Endonezya",
+                  "Güney Afrika", "Nijerya", "Senegal", "Kenya", "Gana")
+ULKE_TAVAN = 90   # bir ülkeden bir çalıştırmada çevrilecek en çok başlık
+
+
+def _ulke_sirala(sira, ulke):
+    """Haberleri ülke ülke dönüşümlü sıralar (her ülkenin içinde en yeni önce); öncelikli ülkeler her turda başta."""
+    from collections import OrderedDict
+    kova = OrderedDict()
+    for h in sira:
+        kova.setdefault(ulke.get(str(h.get("kaynak")), "?"), []).append(h)
+    anahtarlar = [u for u in ONCELIKLI_ULKE if u in kova] + [u for u in kova if u not in ONCELIKLI_ULKE]
+    for u in anahtarlar:
+        kova[u] = kova[u][:ULKE_TAVAN]
+    out, i = [], 0
+    while any(i < len(kova[u]) for u in anahtarlar):
+        out += [kova[u][i] for u in anahtarlar if i < len(kova[u])]
+        i += 1
+    return out
+
+
+def baslik_cevir(anahtar, modeller, haberler, butce_var, sayac, log=print, ulke=None):
     """Özeti henüz yazılmamış ilgili haberlerin yalnızca başlığını çevirir (baslik_tr, baslik_en; baslik_kaba=True).
     Özet sonra yazılınca başlık da özetle birlikte yenilenir. Döndürür: (çevrilen, 429 alındı mı)"""
     sira = [h for h in haberler.values() if h.get("ilgili") and not h.get("baslik_tr") and not h.get("atla")
             and h.get("baslik_orj") and h.get("baslik_deneme", 0) < 2]
     sira.sort(key=lambda h: h["tarih"], reverse=True)
+    if ulke:
+        sira = _ulke_sirala(sira, ulke)
     toplam, model = 0, modeller[0]
     for i in range(0, min(len(sira), BASLIK_PARTI * BASLIK_TUR), BASLIK_PARTI):
         if not butce_var():

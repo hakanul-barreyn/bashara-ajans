@@ -207,3 +207,28 @@
    yazı tipi yüklenmeden her sayfada aynı görünür, rengi yazı renginden gelir. Metin ekran okuyucu ve arama için yerinde kalır. */
 .mk-logo b{font-size:0!important;line-height:0;letter-spacing:0;display:block;flex:none;height:21px;aspect-ratio:701.7/106;background:currentColor;-webkit-mask:url(marka-yazi.svg) left center/contain no-repeat;mask:url(marka-yazi.svg) left center/contain no-repeat}
 @media (max-width:560px){.mk-logo b{height:18px}}
+
+/* Aralık 2026: yeni tasarım dili. Gri fon, makale büyük beyaz kutuda, üstte ortalı yeni logo; kefiye dokusu yok. */
+body.mk-govde{--mk-zemin:#f2f2ef;background:#f2f2ef}
+body.mk-govde::before{content:none!important;display:none!important}
+.mk-ust4{display:block;background:#fff;border-bottom:0;box-shadow:0 1px 0 #e4e1d9;padding:0;margin:0;position:sticky;top:0;z-index:20}
+.mk-ust4 .mk-ust4-ic>*{min-width:0}
+.mk-ust4 .mk-k-marka{justify-self:center}
+.mk-ust4-ic{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mk-k-sag{justify-self:end;display:flex;gap:4px}
+.mk-k-dugme{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border-radius:8px;font:600 .82rem/1 "Plus Jakarta Sans",system-ui,sans-serif;color:#161a18;text-decoration:none}
+.mk-k-dugme:hover{background:#f2f2ef}
+.mk-k-dugme svg{width:18px;height:18px}
+.mk-k-marka{display:inline-flex;align-items:center;gap:.24em;color:#161a18;text-decoration:none;font-family:"Noto Serif Display",Georgia,serif;font-stretch:62.5%;font-weight:800;font-size:clamp(1.45rem,6vw,1.9rem);line-height:1;letter-spacing:.01em}
+.mk-k-amblem{width:.72em;height:.72em;fill:currentColor}
+.mk-k-serit{display:flex;gap:4px 20px;justify-content:center;overflow-x:auto;scrollbar-width:none;border-top:1px solid #ecebe6;padding-block:9px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font:600 .8rem/1.2 "Plus Jakarta Sans",system-ui,sans-serif;white-space:nowrap}
+.mk-k-serit::-webkit-scrollbar{display:none}
+.mk-k-serit a{color:#3d4541;text-decoration:none}.mk-k-serit a:hover{color:#1f6e4b}
+body.mk-govde .mk-sayfa{background:#fff;border-radius:12px;margin:24px auto;max-width:1180px;box-sizing:border-box;padding-block:40px 36px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+body.mk-govde .mk-akis,body.mk-govde .mk-alt{max-width:1180px;margin-inline:auto}
+@media (max-width:760px){
+  .mk-k-dugme span{display:none}
+  .mk-k-serit{justify-content:flex-start}
+  body.mk-govde .mk-sayfa{margin:12px 0;border-radius:0;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+}
+

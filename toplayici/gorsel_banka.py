@@ -9,7 +9,7 @@
 Üç tür görsel:
 1) foto: Wikimedia Commons'ta açık lisanslı fotoğraflar. Her çalıştırmada sıradaki birkaç yer (site/gorsel-yerler.json)
    için kategori, arama ve konum sorgusuyla aday toplanır; önce Gündem'de geçen ama bankada az fotoğrafı olan yerler gelir.
-   Her aday Gemini'nin görsel denetiminden geçer. Kurallar: insan yok, şiddet ve ceset yok, asker ve silah yok, grafik ya da
+   Her aday Gemini'nin görsel denetiminden geçer. Kurallar: insan yalnız Gazze dışında (çocuk ve acı içindeki insan yok), şiddet ve ceset yok, asker ve silah yok, grafik ya da
    afiş yok, silahlı grup bayrağı ya da sembolü öne çıkmıyor, yer ile uyumlu, görsel kalitesi yeterli. İsrail ordusu, hükümet
    basın ofisi ve silahlı grupların kaynak olduğu fotoğraflar hiç denetime girmez (gorsel_denetim._commons, YASAK_KAYNAK).
    Denetimden geçen fotoğraf doğrudan bankaya girer; çıkarmak için kimliği banka-red.json'a yazılır (toplayici/).
@@ -36,15 +36,22 @@ DENEME = int(os.environ.get("BANKA_DENEME", "24"))     # bir çalıştırmada en
 YER_SAYISI = int(os.environ.get("BANKA_YER", "6"))     # bir çalıştırmada kaç yer taranır
 
 BAYRAK = ("insan", "siddet", "mustehcen", "asker", "silah", "yazi_grafik", "bayrak_sembol")
+# Aralık 2026: Gazze dışındaki yerlerde insanlı fotoğraf kabul (gösteri, pazar, cami, meclis, diplomasi). Çocuk, acı içindeki
+# ya da yaralı insan, şiddet her yerde red. Gazze'de otomatik fotoğrafta insan hâlâ yok (yas ve yıkım görüntüsü riski).
+BAYRAK_INSANLI = ("siddet", "mustehcen", "asker", "silah", "yazi_grafik", "bayrak_sembol", "cocuk", "aci")
+INSANSIZ_YER = {"gazze", "gazze-kenti", "cebaliye", "beyt-lahiya", "beyt-hanun", "deyr-el-belah", "nuseyrat", "han-yunus",
+                "refah", "mevasi", "kerem-ebu-salim"}
 KONULAR = ("yikim", "sokak", "manzara", "kutsal", "tarim", "liman", "hastane", "okul", "kamp", "duvar", "sinir",
-           "yerlesim", "kurum", "yardim", "altyapi", "tarihi")
+           "yerlesim", "kurum", "yardim", "altyapi", "tarihi", "gosteri", "diplomasi", "gundelik")
 TALIMAT = ("Bu fotoğraf bir haber sitesinde, {yer} ({yer_en}) ile ilgili haber kartlarında \"arşiv fotoğrafı\" olarak kullanılacak. "
            "Yalnızca JSON döndür: {{\"insan\": true|false, \"siddet\": true|false, \"mustehcen\": true|false, \"asker\": true|false, "
-           "\"silah\": true|false, \"yazi_grafik\": true|false, \"bayrak_sembol\": true|false, \"yer_uyumlu\": true|false, \"kalite\": 1-5, "
+           "\"silah\": true|false, \"cocuk\": true|false, \"aci\": true|false, \"yazi_grafik\": true|false, \"bayrak_sembol\": true|false, \"yer_uyumlu\": true|false, \"kalite\": 1-5, "
            "\"konu\": [...], \"aciklama\": \"...\", \"aciklama_en\": \"...\", \"odak_x\": 0-100, \"odak_y\": 0-100}}. "
            "insan: tanınabilir ya da belirgin bir insan var mı (çok uzaktaki küçük siluetler hariç)? Şüphedeysen true. "
            "siddet: ceset, kan, yaralı, patlama anı ya da enkaz altında insan var mı? Şüphedeysen true. "
            "mustehcen: çıplaklık ya da müstehcen öğe var mı? "
+           "cocuk: fotoğrafta tanınabilir bir çocuk var mı? Şüphedeysen true. "
+           "aci: ağlayan, yas tutan, yaralı, korkmuş ya da acı içinde biri var mı? Şüphedeysen true. "
            "asker: asker, polis, tank, zırhlı araç, askerî tesis ya da ordu tanıtım fotoğrafı mı? "
            "silah: silah, füze, roket, mühimmat görünüyor mu? "
            "yazi_grafik: tasarlanmış grafik, afiş, harita, logo, belge ya da ekran görüntüsü mü? "
@@ -265,7 +272,7 @@ def fotolar(cikti, b, E, anahtar, model, kok_veri="."):
                 kalite = int(c.get("kalite") or 0)
             except (TypeError, ValueError):
                 kalite = 0
-            uygun = all(c.get(x) is False for x in BAYRAK) and c.get("yer_uyumlu") is True and kalite >= 3
+            uygun = all(c.get(x) is False for x in (BAYRAK if k in INSANSIZ_YER or "gazze" in E.ata(k) else BAYRAK_INSANLI)) and c.get("yer_uyumlu") is True and kalite >= 3
             print("  " + ("uygun" if uygun else "red"), ad[:70], {x: c.get(x) for x in ("insan", "asker", "yer_uyumlu", "kalite")})
             if not uygun:
                 red.add(s); continue

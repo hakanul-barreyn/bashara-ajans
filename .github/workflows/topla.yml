@@ -6,7 +6,7 @@ name: Haberleri topla
 
 on:
   schedule:
-    - cron: "7 * * * *"      # saatte bir (Aralık 2026: Claude kredisi bitti, Gemini kotası korunuyor; eskiden 15 dakika)
+    - cron: "7 */3 * * *"    # üç saatte bir (Aralık 2026: her turda daha çok haber birikir, çeviri partileri dolu gider; eskiden saatte bir)
   workflow_dispatch:          # Actions sekmesinden elle çalıştırmak için
     inputs:
       ig_simdi:
