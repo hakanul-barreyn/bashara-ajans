@@ -425,6 +425,11 @@ html.ta-lb-acik{overflow:hidden}
 .sykes path,.mandalar path{stroke:rgba(255,255,255,.9)}
 .h-etiket text{fill:#1d2421;stroke:rgba(255,253,248,.85);stroke-width:2.6px}
 .h-etiket .bolge,.h-etiket .soluk{fill:rgba(29,36,33,.7)}
+/* açık haritada deniz adları ve notlar da koyu: beyaz hale üstünde açık renk okunmuyordu */
+.h-etiket .deniz{fill:#2f5f7d;stroke-width:2.2px}
+.h-etiket .not{fill:#8a4b0f}
+.h-etiket .not tspan+tspan{fill:#1d2421}
+.h-etiket .kare{stroke:#1d2421}
 
 /* ---------- gazete: özgün sayfa ve çevirisi ---------- */
 .ta-gz-kk{background:#e9e2cf}
@@ -505,3 +510,11 @@ html.ta-lb-acik{overflow:hidden}
   .ta-gzl-sekme{flex:0 0 86px;scroll-snap-align:start}
   .ta-gzl-sekme-yazi span{display:none}
 }
+/* saat saat şerit (7 Ekim) */
+.ta-saatler{list-style:none;margin:16px 0 4px;padding:0;display:grid;gap:0;border-left:2px solid var(--renk)}
+.ta-saatler li{display:grid;grid-template-columns:4.6em 1fr;gap:12px;padding:8px 0 8px 12px;position:relative}
+.ta-saatler li+li{border-top:1px solid var(--ta-cizgi)}
+.ta-saatler li::before{content:"";position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--renk)}
+.ta-saat{font:800 .82em/1.5 var(--ta-sans);letter-spacing:.04em;color:var(--renk);text-transform:uppercase;padding-top:.15em}
+.ta-saatler p{margin:0;line-height:1.55}
+@media (max-width:520px){.ta-saatler li{grid-template-columns:1fr;gap:2px}}

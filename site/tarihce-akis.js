@@ -105,12 +105,13 @@
       a.olaylar.forEach(function (o, i) {
         var t = o.tur === "alinti" || o.tur === "biyografi" ? null : (o.ref ? (bul(o.ref) || {}).tarih : o.tarih);
         if (t) son = String(t);
-        sira.push({ a: a, ai: ai, o: o, t: t ? String(t) : son + "~", i: i });
+        sira.push({ a: a, ai: ai, o: o, t: o.sira || (t ? String(t) : son + "~"), i: i });   // "sira": yalnız sıralama için tarih
       });
     });
     sira.sort(function (x, y) { return x.t < y.t ? -1 : x.t > y.t ? 1 : x.ai - y.ai || x.i - y.i; });
     var ilk = {}, son = {};
-    sira.forEach(function (x, n) { if (!(x.a.anahtar in ilk)) ilk[x.a.anahtar] = n; son[x.a.anahtar] = n; });
+    // açılış kartı akışın "acilis" yılına ertelenebilir: önceki kartlar yerinde kalır, sunum o yıldan başlar
+    sira.forEach(function (x, n) { if (!(x.a.anahtar in ilk) && (!x.a.acilis || x.t >= String(x.a.acilis))) ilk[x.a.anahtar] = n; son[x.a.anahtar] = n; });
 
     var serit = el("div", "ta-serit");
     akis.appendChild(serit);
@@ -238,11 +239,22 @@
       var p = vurgula(el("p", "ta-metin" + (gz && metin.length > 420 && !o.buyuk ? " iki" : "")), metin, EN ? o.vurgu_en : o.vurgu);
       if (gs.length) k.appendChild(galeri(gs, o.buyuk));
       k.appendChild(p);
+      if (o.saatler) k.appendChild(saatSerit(o.saatler));
       if (o.sonuc) { var sn = el("div", "ta-sonuc"); sn.append(el("b", null, EN ? "Outcome" : "Sonuç"), el("p", null, D2(o, "sonuc"))); k.appendChild(sn); }
       if (o.sina) k.appendChild(sinaSerit(o.sina));
       var kk = kaynakSatiri(o.kaynaklar || v.kaynaklar); if (kk) k.appendChild(kk);
       var kc = kaynakca(o.kaynakca); if (kc) k.appendChild(kc);
       return k;
+    }
+    // gün içinde saat saat: sol sütunda saat, sağda olan
+    function saatSerit(L) {
+      var ol = el("ol", "ta-saatler");
+      L.forEach(function (x) {
+        var li = el("li");
+        li.append(el("time", "ta-saat", EN && x.s_en ? x.s_en : x.s), el("p", null, EN ? x.en : x.tr));
+        ol.appendChild(li);
+      });
+      return ol;
     }
     // Sina'nın iki işgali: 1948–1990 arasında iki taralı dilim; bu olayın ait olduğu işgal öne çıkar
     function sinaSerit(n) {
