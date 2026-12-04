@@ -182,8 +182,9 @@
     var konu = konuBul(metin), en = null, enP = 3.5;
     BANKA.forEach(function (g) {
       if (BKUL[g.id]) return;
+      if (g.insani && !konu.some(function (k) { return ["yardim", "hastane", "kamp", "okul"].indexOf(k) >= 0; })) return;   // bulanık insanlı fotoğraf yalnız insani durum haberinde
       var p = 0; g.yer.forEach(function (k) { p = Math.max(p, P[k] || 0); }); if (!p) return;
-      if (g.tur === "foto" || g.tur === "dosya") {
+      if (g.tur === "foto" || g.tur === "dosya" || g.tur === "bulanik") {
         p += 1 + Math.max(-1, Math.min(2, (g.kalite || 3) - 3));
         (g.konu || []).forEach(function (k) { if (konu.indexOf(k) >= 0) p += 2; });
         if (g.yil && g.yil < 2023 && gazzede(g)) p -= 4;
@@ -202,7 +203,7 @@
       im.src = "data/gorsel/" + g.yol; im.onerror = function () { f.remove(); };
       f.append(im, el("span", "t4-harita-ad", ad)); return f;
     }
-    if (g.tur === "uydu" || g.tur === "dosya") {
+    if (g.tur === "uydu" || g.tur === "dosya" || g.tur === "bulanik") {
       var f2 = el("figure", "t4-gorsel"), im2 = el("img"); im2.loading = "lazy"; im2.decoding = "async";
       yerel(im2, "data/gorsel/" + g.yol, w, function () { f2.remove(); });
       var atif = EN ? String(g.atif || "").replace("işleme:", "processed by") : g.atif;

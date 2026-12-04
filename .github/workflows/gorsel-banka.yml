@@ -41,7 +41,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           BANKA_DENEME: ${{ inputs.deneme || '16' }}
-        run: python toplayici/gorsel_banka.py cikti .
+        run: |
+          python -c "import PIL" 2>/dev/null || pip install -q Pillow
+          python toplayici/gorsel_banka.py cikti .
       - name: Kaydet
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

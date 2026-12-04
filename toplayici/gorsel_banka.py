@@ -60,7 +60,8 @@ TALIMAT = ("Bu fotoğraf bir haber sitesinde, {yer} ({yer_en}) ile ilgili haber 
            "kalite: bir haber kartında büyük gösterilmeye uygunluk (net, iyi kadraj, ilgi çekici): 1 kötü, 5 çok iyi. "
            "konu: şunlardan uyanlar: " + ", ".join(KONULAR) + ". "
            "aciklama: fotoğrafta görüneni anlatan, en çok 10 kelimelik nötr Türkçe açıklama (yer adı biliniyorsa ekle); "
-           "aciklama_en: aynısı İngilizce. odak_x, odak_y: fotoğrafın en önemli noktası (yüzde).")
+           "aciklama_en: aynısı İngilizce. odak_x, odak_y: fotoğrafın en önemli noktası (yüzde). "
+           "yuzler: fotoğraftaki her insan yüzünün kutusu, yüzde olarak [[x0, y0, x1, y1], ...]; küçük ve uzaktaki yüzler dahil. Yüz yoksa [].")
 
 
 # ------------------------------------------------------------------ sözlük ve eşleştirme (taslak4.js ile aynı kurallar)
@@ -143,7 +144,7 @@ def oku(cikti):
     return b
 
 
-SITE_ALAN = ("id", "tur", "url", "yol", "yer", "konu", "yil", "kalite", "odak", "atif", "ac", "ac_en", "tarih")
+SITE_ALAN = ("id", "tur", "url", "yol", "insani", "yer", "konu", "yil", "kalite", "odak", "atif", "ac", "ac_en", "tarih")
 
 
 def yaz(cikti, b):
@@ -154,7 +155,12 @@ def yaz(cikti, b):
     red = b.pop("red", [])
     json.dump(b, open(_yol(cikti, "banka.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(red, open(_yol(cikti, "red.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    site = [{k: g[k] for k in SITE_ALAN if g.get(k) not in (None, "", [])} for g in b["gorseller"]]
+    onay = _liste("banka-onay.json")
+    for g in b["gorseller"]:
+        if g["tur"] == "bulanik":
+            g["onay"] = g["id"] in onay
+    # bulanıklaştırılmış insanlı fotoğraflar editör onayından (toplayici/banka-onay.json) önce sitede görünmez
+    site = [{k: g[k] for k in SITE_ALAN if g.get(k) not in (None, "", [])} for g in b["gorseller"] if g["tur"] != "bulanik" or g.get("onay")]
     json.dump({"guncellendi": b["guncellendi"], "gorseller": site}, open(_yol(cikti, "site.json"), "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
     b["red"] = red
@@ -162,6 +168,40 @@ def yaz(cikti, b):
 
 def _kimlik(sayfa):
     return "f-" + hashlib.sha1(sayfa.encode()).hexdigest()[:10]
+
+
+def _liste(ad):
+    try:
+        return set(json.load(open(os.path.join(KOK, "toplayici", ad), encoding="utf-8")))
+    except (OSError, ValueError):
+        return set()
+
+
+def bulaniklastir(veri, yuzler):
+    """Yüz kutularını güçlü Gauss bulanıklığıyla kapatır; kutular %15 büyütülür. Özgün görüntü saklanmaz. Döndürür: JPEG baytları."""
+    import io
+    from PIL import Image, ImageFilter
+    im = Image.open(io.BytesIO(veri)).convert("RGB")
+    if im.width > 1600:
+        im = im.resize((1600, round(im.height * 1600 / im.width)))
+    W, H = im.size
+    n = 0
+    for k in yuzler or []:
+        try:
+            x0, y0, x1, y1 = [float(v) for v in k][:4]
+        except (TypeError, ValueError):
+            continue
+        gx, gy = (x1 - x0) * .15, (y1 - y0) * .15
+        kutu = (max(0, int((x0 - gx) * W / 100)), max(0, int((y0 - gy) * H / 100)), min(W, int((x1 + gx) * W / 100)), min(H, int((y1 + gy) * H / 100)))
+        if kutu[2] - kutu[0] < 2 or kutu[3] - kutu[1] < 2:
+            continue
+        p = im.crop(kutu)
+        p = p.resize((max(1, p.width // 12), max(1, p.height // 12))).resize(p.size).filter(ImageFilter.GaussianBlur(max(4, p.width // 6)))
+        im.paste(p, kutu); n += 1
+    if not n:
+        return None
+    out = io.BytesIO(); im.save(out, "JPEG", quality=84, optimize=True)
+    return out.getvalue()
 
 
 def _el_red():
@@ -274,6 +314,27 @@ def fotolar(cikti, b, E, anahtar, model, kok_veri="."):
                 kalite = 0
             uygun = all(c.get(x) is False for x in (BAYRAK if k in INSANSIZ_YER or "gazze" in E.ata(k) else BAYRAK_INSANLI)) and c.get("yer_uyumlu") is True and kalite >= 3
             print("  " + ("uygun" if uygun else "red"), ad[:70], {x: c.get(x) for x in ("insan", "asker", "yer_uyumlu", "kalite")})
+            insanli_yer = not (k in INSANSIZ_YER or "gazze" in E.ata(k))
+            if (not uygun and insanli_yer and (c.get("cocuk") or c.get("aci")) and c.get("yuzler")
+                    and all(c.get(x) is False for x in ("siddet", "mustehcen", "asker", "silah", "yazi_grafik", "bayrak_sembol"))
+                    and c.get("yer_uyumlu") is True and kalite >= 3):
+                # çocuk ya da yas: yüzler bulanıklaştırılır, editör onayına düşer, yalnız insani durum haberlerinde kullanılır
+                try:
+                    bv = bulaniklastir(veri, c.get("yuzler"))
+                except Exception as e:   # noqa: BLE001
+                    print("  bulanıklaştırma hatası", e); bv = None
+                if bv:
+                    kim = _kimlik(s)
+                    os.makedirs(_yol(cikti, "bulanik"), exist_ok=True)
+                    open(_yol(cikti, "bulanik", kim + ".jpg"), "wb").write(bv)
+                    b["gorseller"].append({"id": kim, "tur": "bulanik", "yol": "banka/bulanik/" + kim + ".jpg", "sayfa": s, "insani": True,
+                                           "atif": a["atif"] + " · yüzler Alboroto tarafından bulanıklaştırıldı", "yer": [k],
+                                           "konu": [x for x in (c.get("konu") or []) if x in KONULAR][:4], "yil": yil, "kalite": kalite,
+                                           "ac": str(c.get("aciklama") or "")[:110], "ac_en": str(c.get("aciklama_en") or "")[:110],
+                                           "eklendi": dt.date.today().isoformat()})
+                    bilinen.add(s); yeni += 1
+                    print("  bulanık, onay bekliyor", ad[:60])
+                    continue
             if not uygun:
                 red.add(s); continue
             # etiket: dosya adında ya da açıklamada bu yerin altındaki daha özel bir yer geçiyorsa o
