@@ -68,9 +68,9 @@ KAYNAK_BASINA = 60  # bir kaynaktan bir çalıştırmada alınacak en yeni haber
 KESIF_SURUMU = 7
 OZET_SINIRI = int(os.environ.get("OZET_SINIRI") or 100)
 PARTI = 20  # bir istekte kaç haber; istek sayısı ücretsiz kotanın asıl sınırı olduğu için partiler büyük
-GEMINI_GUNLUK = int(os.environ.get("GEMINI_GUNLUK") or 900)
+GEMINI_GUNLUK = int(os.environ.get("GEMINI_GUNLUK") or 750)  # Pasifik saatiyle gece yarısı sıfırlanan günlük kotanın altında kal (öteki iş akışlarına da pay)
 # 429 sonrası bekleme: toplayıcı saatte bir çalışıyor; bekleme bir saat olursa sonraki çalıştırma da hep beklemeye denk gelir
-GEMINI_BEKLE_DK = int(os.environ.get("GEMINI_BEKLE_DK") or 40)  # Pasifik saatiyle gece yarısı sıfırlanan günlük kotanın altında kal
+GEMINI_BEKLE_DK = int(os.environ.get("GEMINI_BEKLE_DK") or 40)
 import yz  # noqa: E402
 if yz.etkin():   # ara katman açıkken istek sayısını dolar tavanı (yz.GUNLUK_USD) sınırlar
     GEMINI_GUNLUK = 100000
