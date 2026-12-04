@@ -1010,9 +1010,10 @@
   var NH = {};
   function nehirKur(n, L, git) {
     var Y0 = 1880, Y1 = 2030;
-    function yuzde(t) { return ((t - Y0) / (Y1 - Y0) * 100).toFixed(3) + "%"; }
+    // ilk akış 1492'den başlar: cetvel 1880'den başlar, daha eski yıllar şeridin tepesinde durur (yıl yazısı doğru yılı gösterir)
+    function yuzde(t) { t = Math.max(t, Y0); return ((t - Y0) / (Y1 - Y0) * 100).toFixed(3) + "%"; }
     var ust = el("div", "tn-ust");
-    var yilE = el("b", "tn-yil", "1882"), adE = el("span", "tn-ad", ""), noE = el("span", "tn-no", "");
+    var yilE = el("b", "tn-yil", "1492"), adE = el("span", "tn-ad", ""), noE = el("span", "tn-no", "");
     ust.append(noE, yilE, adE);
     var cetvel = el("div", "tn-cetvel");
     for (var t = Y0; t <= Y1; t += 10) {
@@ -1035,7 +1036,7 @@
     var mobil = el("div", "tn-mobil");
     var parcalar = el("div", "tn-parca");
     L.forEach(function (a) { var i = el("i"); i.style.background = a.renk; i.dataset.akis = a.anahtar; parcalar.appendChild(i); });
-    var myil = el("b", "tn-myil", "1882"), mad = el("span", "tn-mad", "");
+    var myil = el("b", "tn-myil", "1492"), mad = el("span", "tn-mad", "");
     mobil.append(myil, mad, parcalar);
     n.append(ust, cetvel, mobil);
     var simdiYil = null, simdiAkis = null;

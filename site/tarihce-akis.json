@@ -147,27 +147,414 @@
  "akislar": [
   {
    "anahtar": "siyonizm",
-   "ad": "Siyonizm ve Abdülhamid Osmanlısı",
-   "ad_en": "Zionism and Abdülhamid’s Ottoman state",
-   "ar": "الصهيونية والعهد الحميدي",
+   "ad": "Siyon’a dönüşten siyasi Siyonizme",
+   "ad_en": "From the return to Zion to political Zionism",
+   "ar": "من العودة إلى صهيون إلى الصهيونية السياسية",
    "yillar": [
-    1882,
+    1492,
     1914
    ],
    "renk": "#7d4e57",
    "gorsel": "gazze-tren-1935",
-   "tez": "Siyonist hareket Filistin’i 1880’lerde, henüz Osmanlı toprağıyken hedefledi. Rusya’daki pogromlardan kaçan ilk göçmenler tarım kolonileri kurdu; 1897’de Basel’de toplanan kongre Filistin’de “kamu hukukuyla güvence altına alınmış bir yurt” istedi. Theodor Herzl bu toprağı Osmanlı borçlarını düzeltme karşılığında padişahtan almaya çalıştı. II. Abdülhamid reddetti; Filistin’e göçü, ziyaret süresini ve toprak satışını sınırladı. Ama yabancı uyruklu göçmenler kapitülasyonlara ve konsoloslarının korumasına dayandı, yasaklar tam işlemedi.",
-   "tez_en": "The Zionist movement set its sights on Palestine in the 1880s, while it was still Ottoman land. The first immigrants, fleeing pogroms in Russia, founded farming colonies; the congress that met in Basel in 1897 demanded “a home in Palestine secured under public law”. Theodor Herzl tried to obtain the land from the sultan in return for putting the Ottoman debt in order. Abdülhamid II refused and restricted immigration, the length of visits and land sales to Palestine; but immigrants of foreign nationality leaned on the capitulations and their consuls’ protection, and the bans never fully worked.",
+   "tez": "Yahudi dualarında ve bayramlarında Siyon’a dönüş yüzyıllardır anıldı. 1492 sürgününden sonra bu özlem Safed’de, Taberiye’de ve 1700’de Kudüs’te küçük göçlere dönüştü. 19. yüzyıl Avrupası’nda Yahudilere eşit yurttaşlık verilip verilmeyeceği tartışılırken (“Yahudi meselesi”) cemaatler ikiye ayrıldı: bir kısmı dönüş dualarını terk etti, bir kısmı dönüşü siyasi bir programa çevirdi. Rusya’daki 1881 pogromlarından sonra ilk göçmenler tarım kolonileri kurdu. 1897’de Basel’de toplanan kongre Filistin’de “kamu hukukuyla güvence altına alınmış bir yurt” istedi. Hamle Avrupa’dan geldi. II. Abdülhamid yönetimi göçü, ziyaret süresini ve toprak satışını sınırlayarak karşılık verdi. Ama yabancı uyruklu göçmenler kapitülasyonlara ve konsoloslarının korumasına dayandı; yasaklar tam işlemedi.",
+   "tez_en": "For centuries Jewish prayers and festivals invoked the return to Zion. After the expulsion of 1492 that longing turned into small migrations to Safed, Tiberias and, in 1700, Jerusalem. As 19th-century Europe debated whether to give Jews equal citizenship (the “Jewish question”), the communities split: some dropped the prayers for return, others turned the return into a political programme. After the Russian pogroms of 1881 the first immigrants founded farming colonies. In 1897 the congress that met in Basel demanded “a home in Palestine secured under public law”. The first move came from Europe. Abdülhamid II’s government answered by restricting immigration, the length of visits and land sales. But immigrants of foreign nationality leaned on the capitulations and their consuls’ protection, and the bans never fully worked.",
    "gecis": "Savaş geldi; Filistin’in kaderini artık İstanbul değil cephe belirleyecekti.",
    "gecis_en": "War came; Palestine’s fate would now be decided at the front, not in Istanbul.",
    "olaylar": [
     {
      "yeni": true,
+     "tarih": "1492-03",
+     "baslik": "Sürgün ve Osmanlı’ya sığınma",
+     "baslik_en": "Expulsion and refuge in the Ottoman lands",
+     "metin": "İspanya’nın Katolik hükümdarları 31 Mart 1492’de Elhamra Fermanı’yla Yahudilere iki yol bıraktı: vaftiz ya da sürgün. Gidenlerin önemli bir kısmı Osmanlı limanlarına geldi; II. Bayezid onları Selanik, İstanbul ve öteki kentlere yerleştirdi. Portekiz 1497’de Yahudileri toplu olarak vaftiz ettirdi. “Converso”, İbranice adıyla “anusim” denen bu zorla Hristiyanlaştırılanların bir bölümü sonraki on yıllarda Osmanlı topraklarına kaçıp yeniden Yahudiliğe döndü. Sürgün, kurtuluşun yaklaştığı beklentisini de güçlendirdi: Kudüs’te yaşayan kabalacı Abraham ben Eliezer ha-Levi kurtuluşun yakın olduğunu yazdı.",
+     "metin_en": "On 31 March 1492 Spain’s Catholic monarchs, by the Alhambra Decree, left the Jews two choices: baptism or exile. Many of those who left reached Ottoman ports, and Bayezid II settled them in Salonica, Istanbul and other cities. In 1497 Portugal had its Jews baptised en masse. Some of these forced converts, known as “conversos” or in Hebrew “anusim”, fled to Ottoman lands over the following decades and returned to Judaism. The expulsion also sharpened the expectation that redemption was near: Abraham ben Eliezer ha-Levi, a kabbalist living in Jerusalem, wrote that it was close at hand.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Esther Benbassa and Aron Rodrigue, Sephardi Jewry: A History of the Judeo-Spanish Community, 14th–20th Centuries (University of California Press, 2000)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Avigdor Levy (der.), The Jews of the Ottoman Empire (Darwin Press, 1994), giriş",
+       "tur": "akademik",
+       "ad_en": "Avigdor Levy (ed.), The Jews of the Ottoman Empire (Darwin Press, 1994), introduction"
+      },
+      {
+       "ad": "Gershom Scholem, Major Trends in Jewish Mysticism (Schocken, 1941)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1538",
+     "baslik": "Safed: sürgünlerin bilgin kenti",
+     "baslik_en": "Safed: the exiles’ city of scholars",
+     "metin": "Celile’deki Safed, 16. yüzyılda Osmanlı yönetiminde yün dokumacılığıyla büyüdü ve Sefarad sürgünlerinin toplandığı yer oldu. Haham Yakov Berab 1538’de, Mesih’in gelişine hazırlık sayılan hahamlık atamasını (semiha) yeniden başlatmaya kalktı; Kudüs hahamlarının itirazıyla girişim söndü. Yosef Karo Yahudi hukukunun temel derlemesi Şulhan Aruh’u Safed’de yazdı (Venedik, 1565). Kabala da burada yeni bir biçim aldı: Moşe Kordovero’dan sonra 1570’te gelen İzak Luria, 1572’deki ölümüne dek sürgünü ve kurtuluşu evrensel bir onarım (tikkun) olarak yorumlayan öğretisini kurdu. Bu öğreti bir asır sonra Sabatay Sevi hareketinin zemini oldu.",
+     "metin_en": "Safed in the Galilee grew under Ottoman rule in the 16th century through wool weaving and became the gathering place of the Sephardi exiles. In 1538 Rabbi Jacob Berab tried to revive rabbinic ordination (semikhah), seen as a preparation for the Messiah’s coming; the attempt died out after the Jerusalem rabbis objected. Joseph Karo wrote the Shulchan Arukh, the standard code of Jewish law, in Safed (Venice, 1565). Kabbalah took a new form there too: after Moses Cordovero, Isaac Luria, who arrived in 1570, built until his death in 1572 a teaching that read exile and redemption as a cosmic repair (tikkun). A century later that teaching became the ground of the Sabbatai Zevi movement.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Gershom Scholem, Major Trends in Jewish Mysticism (Schocken, 1941), 7. bölüm",
+       "tur": "akademik",
+       "ad_en": "Gershom Scholem, Major Trends in Jewish Mysticism (Schocken, 1941), lecture 7"
+      },
+      {
+       "ad": "Abraham David, To Come to the Land: Immigration and Settlement in Sixteenth-Century Eretz-Israel (University of Alabama Press, 1999)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Uriel Heyd, Ottoman Documents on Palestine, 1552–1615 (Clarendon Press, 1960)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1561",
+     "baslik": "Taberiye’yi yeniden kurma girişimi",
+     "baslik_en": "The attempt to rebuild Tiberias",
+     "metin": "Portekiz’den kaçan converso bankacı Dona Gracia Mendes Nasi ile yeğeni Yosef Nasi, İstanbul’da Kanuni Süleyman’ın sarayına yakın bir aileydi. Yosef 1561’de padişahtan Taberiye ile yedi köy üzerinde yetki aldı. 1564-65 kışında kentin harap surları yeniden örüldü, ipek için dut ağaçları dikildi, zanaatkârlar çağrıldı. Yahudilerin Filistin’de bir kenti padişahın izniyle ve kendi paralarıyla yeniden kurmayı denediği ilk örnek budur. Ama büyük bir göç getirmedi ve Nasi ailesinden sonra söndü.",
+     "metin_en": "Doña Gracia Mendes Nasi, a converso banker who had fled Portugal, and her nephew Joseph Nasi were a family close to Suleiman the Magnificent’s court in Istanbul. In 1561 Joseph obtained from the sultan authority over Tiberias and seven villages. In the winter of 1564–65 the town’s ruined walls were rebuilt, mulberry trees were planted for silk and craftsmen were invited. It was the first time Jews tried to rebuild a town in Palestine with the sultan’s permission and their own money. But it brought no large immigration and faded after the Nasi family.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Cecil Roth, The House of Nasi: Doña Gracia (Jewish Publication Society, 1947)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Cecil Roth, The House of Nasi: The Duke of Naxos (Jewish Publication Society, 1948)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Uriel Heyd, Ottoman Documents on Palestine, 1552–1615 (Clarendon Press, 1960)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1665-05",
+     "baslik": "Gazzeli Natan ve Sabatay Sevi",
+     "baslik_en": "Nathan of Gaza and Sabbatai Zevi",
+     "metin": "İzmirli Sabatay Sevi, Mayıs 1665’te Gazze’de genç kabalacı Natan’ın onu kurtarıcı ilan etmesiyle bütün Yahudi dünyasını sarsan bir hareketin merkezine geçti. Natan, Luria kabalasının diliyle sürgünün bittiğini ve dağınık Yahudilerin Siyon’a toplanacağını yazdı. Amsterdam’dan Yemen’e cemaatler oruç tuttu; bazı aileler mallarını satıp yola çıkmaya hazırlandı. Osmanlı yönetimi Sevi’yi 1666’da tutuklayıp Edirne’ye götürdü. Sevi Eylül 1666’da IV. Mehmed’in huzurunda Müslüman olduğunu ilan etti ve Aziz Mehmed Efendi adını aldı. Bu geçiş içten değildi: Sevi gizlice Yahudi ritüellerini ve kurtarıcılık iddiasını sürdürdü; bu yüzden 1673’te Arnavutluk kıyısındaki Ülgün’e sürüldü ve 1676’da orada öldü. Onu izleyerek görünüşte Müslüman olanlar, özellikle 1683’te Selanik’te topluca geçen yüzlerce aile, kendi içinde evlenen ve gizli dua geleneğini koruyan ayrı bir topluluk oldu: Osmanlıların “Dönme” dediği Sabetaycılar. Dönme ailelerinin bir kısmı 19. yüzyıl sonunda Selanik’in ticaret ve eğitim hayatında öne çıktı; bazıları İttihat ve Terakki’yi destekledi. Ama Dönmelerin Siyonist hareketle bir bağı yoktu. “Osmanlı devletini içeriden ele geçirdikleri” iddiası belgelere dayanmaz; Marc David Baer bu iddiayı sonradan üretilmiş bir komplo anlatısı olarak inceler. Hareketin çöküşü, Yahudi dünyasında dönüşü Tanrı’nın işine bırakan geleneksel çizgiyi güçlendirdi.",
+     "metin_en": "In May 1665 Sabbatai Zevi of Izmir became the centre of a movement that shook the whole Jewish world when the young kabbalist Nathan of Gaza proclaimed him redeemer. Nathan wrote, in the language of Lurianic Kabbalah, that the exile was over and that the scattered Jews would be gathered to Zion. From Amsterdam to Yemen communities fasted; some families sold their property and prepared to set out. The Ottoman authorities arrested Zevi in 1666 and took him to Edirne. In September 1666, before Mehmed IV, he declared himself a Muslim and took the name Aziz Mehmed Efendi. The conversion was not sincere: Zevi secretly kept up Jewish rituals and his messianic claim, and for this he was exiled in 1673 to Ulcinj on the Albanian coast, where he died in 1676. Those who followed him into outward Islam, above all the several hundred families who converted together in Salonica in 1683, became a separate community that married among themselves and kept a secret liturgy: the Sabbateans the Ottomans called “Dönme”. In the late 19th century some Dönme families became prominent in Salonica’s trade and education, and some supported the Committee of Union and Progress. But the Dönme had no link to the Zionist movement. The claim that they “took over the Ottoman state from within” has no documentary basis; Marc David Baer examines it as a conspiracy narrative produced later. The movement’s collapse strengthened the traditional line in the Jewish world that left the return to God.",
+     "vurgu": [
+      "Bu geçiş içten değildi"
+     ],
+     "vurgu_en": [
+      "The conversion was not sincere"
+     ],
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Gershom Scholem, Sabbatai Sevi: The Mystical Messiah, 1626–1676 (Princeton University Press, 1973)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Marc David Baer, The Dönme: Jewish Converts, Muslim Revolutionaries, and Secular Turks (Stanford University Press, 2010)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1700-10",
+     "baslik": "Yehuda HeHasid’in kafilesi ve “Hurva”",
+     "baslik_en": "Judah he-Hasid’s caravan and the “Hurva”",
+     "metin": "Polonyalı vaiz Yehuda HeHasid, Mesih’i Kutsal Topraklar’da beklemek için yüzlerce kişilik bir kafileyle yola çıktı; kafile Ekim 1700’de Kudüs’e vardı. HeHasid birkaç gün sonra öldü. Aşkenaz topluluk sinagog yapmak için Arap alacaklılardan borç aldı, ödeyemedi; alacaklılar 1720’de yapıyı ateşe verdi. Kalıntı yüzyılı aşkın süre “Hurva” (yıkıntı) diye anıldı ve Aşkenazlar uzun yıllar Kudüs’e yerleşemedi. Sinagog ancak 1864’te yeniden açıldı.",
+     "metin_en": "The Polish preacher Judah he-Hasid set out with a caravan of several hundred people to await the Messiah in the Holy Land; they reached Jerusalem in October 1700. Judah died a few days later. The Ashkenazi community borrowed from Arab creditors to build a synagogue and could not repay; in 1720 the creditors set the building on fire. For more than a century the ruin was known as the “Hurva” (ruin), and for many years Ashkenazim could not settle in Jerusalem. The synagogue reopened only in 1864.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Jacob Barnai, The Jews in Palestine in the Eighteenth Century: Under the Patronage of the Istanbul Committee of Officials for Palestine (University of Alabama Press, 1992)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1777",
+     "baslik": "Hasidler, Gaon’un öğrencileri ve “halukka”",
+     "baslik_en": "Hasidim, the Gaon’s disciples and the “halukka”",
+     "metin": "Doğu Avrupa’dan iki dindar akım Filistin’e küçük ama süreklilik taşıyan göçler gönderdi. 1777’de Vitebskli Menahem Mendel’in başını çektiği yaklaşık 300 Hasid Safed’e, sonra Taberiye’ye yerleşti. 1808’den itibaren Vilna Gaonu’nun öğrencileri (Peruşim) önce Safed’e, sonra Kudüs’e geldi. Bu topluluklar kendini dua ve Tevrat öğrenimine adamıştı. Geçimlerini Avrupa’daki cemaatlerin topladığı bağışların paylaştırılmasıyla, “halukka” düzeniyle sağladılar. Sonradan “eski yişuv” diye anılan bu topluluk, Siyonist göçmenlerden önce Filistin’deki Yahudi varlığının çekirdeğiydi.",
+     "metin_en": "Two pious currents from Eastern Europe sent small but lasting migrations to Palestine. In 1777 about 300 Hasidim led by Menachem Mendel of Vitebsk settled in Safed and then Tiberias. From 1808 the disciples of the Vilna Gaon (Perushim) came first to Safed, then to Jerusalem. These communities devoted themselves to prayer and Torah study. They lived on the distribution of donations collected by communities in Europe, the “halukka”. Later called the “old Yishuv”, this community was the core of the Jewish presence in Palestine before the Zionist immigrants.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Jacob Barnai, The Jews in Palestine in the Eighteenth Century: Under the Patronage of the Istanbul Committee of Officials for Palestine (University of Alabama Press, 1992)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Arie Morgenstern, Hastening Redemption: Messianism and the Resettlement of the Land of Israel (Oxford University Press, 2006)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1837-01-01",
+     "baslik": "Safed depremi: ağırlık Kudüs’e geçiyor",
+     "baslik_en": "The Safed earthquake: the weight shifts to Jerusalem",
+     "metin": "1 Ocak 1837’deki Celile depremi Safed’i ve Taberiye’yi büyük ölçüde yıktı; Safed’in Yahudi mahallesinde ölenler binlerle sayıldı. Hayatta kalanların bir kısmı Kudüs’e göçtü. Mısırlı İbrahim Paşa’nın yönetimi (1831-1840) gayrimüslimlere görece serbestlik tanımıştı; Avrupa konsoloslukları da açılmaya başlıyordu. Kudüs, yüzyılın ikinci yarısında Filistin’deki Yahudi yaşamının merkezi oldu; yüzyılın sonuna doğru kentin en kalabalık topluluğu Yahudilerdi.",
+     "metin_en": "The Galilee earthquake of 1 January 1837 largely destroyed Safed and Tiberias; the dead in Safed’s Jewish quarter numbered in the thousands. Some survivors moved to Jerusalem. Ibrahim Pasha’s Egyptian administration (1831–1840) had given non-Muslims relative freedom, and European consulates were starting to open. In the second half of the century Jerusalem became the centre of Jewish life in Palestine; towards the century’s end Jews were the city’s largest community.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Yehoshua Ben-Arieh, Jerusalem in the 19th Century: The Old City (Yad Izhak Ben-Zvi and St. Martin’s Press, 1984)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Alexander Schölch, Palestine in Transformation, 1856–1882 (Institute for Palestine Studies, 1993)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1838",
+     "baslik": "İngiltere’nin Kudüs konsolosluğu ve Hristiyan “dönüş” düşüncesi",
+     "baslik_en": "Britain’s Jerusalem consulate and the Christian idea of “restoration”",
+     "metin": "İngiltere 1838’de Kudüs’te bir yardımcı konsolosluk açtı; ertesi yıl konsolosa Yahudilere koruma sağlaması talimatı verildi. Bu adımın arkasında evanjelik çevrelerin milenyumcu inancı vardı: Yahudilerin Filistin’e dönüşü, İsa’nın ikinci gelişinin ön koşulu sayılıyordu. Lord Shaftesbury bu düşünceyi Dışişleri Bakanı Palmerston’a taşıdı. Yahudilerin kendi siyasi hareketinden yarım yüzyıl önce, “Yahudilerin dönüşü” böylece bir Avrupa dış politika diline girdi. Bu çizgi Laurence Oliphant’ın 1879 teklifine ve sonra İngiliz siyasetine uzandı.",
+     "metin_en": "In 1838 Britain opened a vice-consulate in Jerusalem; the following year the consul was instructed to afford protection to Jews. Behind the step lay the millenarian belief of evangelical circles that the return of the Jews to Palestine was a precondition of Christ’s second coming. Lord Shaftesbury carried the idea to the Foreign Secretary, Palmerston. Half a century before the Jews’ own political movement, the “restoration of the Jews” thus entered the language of a European foreign policy. The line ran on to Laurence Oliphant’s proposal of 1879 and later into British policy.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Donald M. Lewis, The Origins of Christian Zionism: Lord Shaftesbury and Evangelical Support for a Jewish Homeland (Cambridge University Press, 2010)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1840-02",
+     "baslik": "Şam olayı: Avrupa Yahudilerinin ilk ortak diplomasisi",
+     "baslik_en": "The Damascus affair: European Jewry’s first joint diplomacy",
+     "metin": "Şubat 1840’ta Şam’da bir Katolik rahip ve uşağı kaybolunca yerel Yahudiler onları ayinde öldürmekle suçlandı; tutuklananlara işkence yapıldı, bazıları öldü. Londra’dan Moses Montefiore ve Paris’ten Adolphe Crémieux, Avrupa hükümetlerinin desteğiyle Mısır valisi Mehmed Ali Paşa’ya gidip tutukluların bırakılmasını sağladı. Montefiore İstanbul’da Sultan Abdülmecid’den bu iftirayı reddeden bir ferman da aldı (Kasım 1840). Tarihçiler olayı, Avrupa Yahudilerinin uzak bir cemaat için ilk kez ortak siyasi baskı kurduğu an sayar. Montefiore’nin Filistin’deki sonraki girişimleri bu ağdan doğdu.",
+     "metin_en": "In February 1840, when a Catholic priest and his servant disappeared in Damascus, local Jews were accused of murdering them for a ritual; those arrested were tortured and some died. Moses Montefiore from London and Adolphe Crémieux from Paris, backed by European governments, went to the governor of Egypt, Muhammad Ali Pasha, and secured the prisoners’ release. In Istanbul Montefiore also obtained a firman from Sultan Abdülmecid rejecting the blood libel (November 1840). Historians see the affair as the first time European Jews brought joint political pressure to bear for a distant community. Montefiore’s later ventures in Palestine grew out of this network.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Jonathan Frankel, The Damascus Affair: “Ritual Murder,” Politics, and the Jews in 1840 (Cambridge University Press, 1997)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Abigail Green, Moses Montefiore: Jewish Liberator, Imperial Hero (Harvard University Press, 2010)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1845-07",
+     "baslik": "Frankfurt: dönüş dualarını bırakanlar",
+     "baslik_en": "Frankfurt: the rabbis who dropped the prayers for return",
+     "metin": "Avrupa’da Yahudilere eşit yurttaşlık tanınıp tanınmayacağı tartışılırken Alman Yahudilerinin bir kısmı dini bu yeni koşullara uydurmaya çalıştı. Yahudi Aydınlanması (Haskala) ile başlayan bu akım Reform hareketine dönüştü. Temmuz 1845’te Frankfurt’ta toplanan Reform hahamları, Mesih düşüncesini korudu ama Filistin’e dönüşü ve Yahudi devletinin yeniden kurulmasını isteyen duaların kaldırılmasına karar verdi. Gerekçeleri, Yahudiliğin bir millet değil bir din olduğu ve Yahudilerin yurdunun yaşadıkları ülke olduğuydu. Zacharias Frankel İbraniceyi duadan çıkarma tartışması üzerine toplantıyı terk etti. Elli yıl sonra siyasi Siyonizm tam bu tezin karşısına çıkacaktı.",
+     "metin_en": "While Europe debated whether to grant Jews equal citizenship, some German Jews tried to fit their religion to the new conditions. The current that began with the Jewish Enlightenment (Haskalah) became the Reform movement. In July 1845 Reform rabbis meeting in Frankfurt kept the messianic idea but decided to drop the prayers asking for a return to Palestine and the restoration of a Jewish state. Their reasoning: Judaism was a religion, not a nation, and the Jews’ homeland was the country they lived in. Zacharias Frankel walked out over the debate on removing Hebrew from the liturgy. Fifty years later political Zionism would set itself squarely against this thesis.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Michael A. Meyer, Response to Modernity: A History of the Reform Movement in Judaism (Oxford University Press, 1988)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Walter Laqueur, A History of Zionism (Weidenfeld and Nicolson, 1972), 1. bölüm",
+       "tur": "akademik",
+       "ad_en": "Walter Laqueur, A History of Zionism (Weidenfeld and Nicolson, 1972), ch. 1"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1856-02-18",
+     "baslik": "Zimmîlikten eşit tebaalığa",
+     "baslik_en": "From dhimmi to equal subject",
+     "metin": "1839 Gülhane Hatt-ı Hümâyunu bütün tebaanın can, mal ve namus güvencesini ilan etmişti. 18 Şubat 1856 Islahat Fermanı bir adım daha attı: din ve mezhep farkı gözetmeksizin eşitlik, memuriyete giriş ve cizyenin yerine askerlik bedeli. 1865 Hahamhane Nizamnamesi Yahudi cemaatinin yönetimini seçimle kurulan meclislere bağladı; 1869 Tabiiyet-i Osmaniye Kanunnamesi Osmanlı yurttaşlığını tanımladı. Osmanlı Yahudileri için bu, zimmîlikten eşit tebaalığa geçişti. Kâğıt üzerinde bir Müslüman, bir Rum, bir Ermeni ve bir Yahudi artık aynı haklara sahipti. Ama eşitlik cemaatleri kaldırmadı; tersine her birine kendi nizamnamesini ve seçilmiş meclisini verdi: Rum 1862, Ermeni 1863, Yahudi 1865. Ussama Makdisi, bu düzenin dinî kimliği siyasi temsilin birimi yaptığını ve bir “mezhepçilik kültürü” ürettiğini savunur. 1860’ta Cebel-i Lübnan’daki çatışmalar ve ardından kurulan mezhep temelli yönetim bunun ilk örneğiydi. Filistin’e Avrupa’dan gelen Aşkenazların çoğu ise Osmanlı tabiiyetine geçmedi. Kapitülasyonların sağladığı konsolos korumasını ve vergi ayrıcalıklarını tercih etti; bu tercih sonraki kısıtlamaların uygulanmasını da zorlaştırdı.",
+     "metin_en": "The Gülhane Edict of 1839 had proclaimed security of life, property and honour for all subjects. The Reform Edict of 18 February 1856 went further: equality regardless of religion or sect, access to public office, and a military exemption tax in place of the jizya. The Chief Rabbinate Regulation of 1865 placed the Jewish community’s administration under elected councils; the Ottoman Nationality Law of 1869 defined Ottoman citizenship. For Ottoman Jews this was the passage from dhimmi to equal subject. On paper a Muslim, a Greek, an Armenian and a Jew now had the same rights. But equality did not abolish the communities; on the contrary, it gave each its own regulation and elected council: the Greeks in 1862, the Armenians in 1863, the Jews in 1865. Ussama Makdisi argues that this order made religious identity the unit of political representation and produced a “culture of sectarianism”; the 1860 conflict in Mount Lebanon and the sectarian administration set up after it were its first instance. Most of the Ashkenazim who came to Palestine from Europe, however, did not take Ottoman nationality. They preferred the consular protection and tax privileges of the capitulations, a choice that also made later restrictions harder to enforce.",
+     "vurgu": [
+      "“mezhepçilik kültürü”"
+     ],
+     "vurgu_en": [
+      "“culture of sectarianism”"
+     ],
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Islahat Fermanı (1856), Hahamhane Nizamnamesi (1865), Tabiiyet-i Osmaniye Kanunnamesi (1869), Düstur, 1. tertip",
+       "tur": "birincil",
+       "ad_en": "Reform Edict (1856), Chief Rabbinate Regulation (1865), Ottoman Nationality Law (1869), Düstur, 1st series"
+      },
+      {
+       "ad": "Roderic H. Davison, Reform in the Ottoman Empire, 1856–1876 (Princeton University Press, 1963)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Ussama Makdisi, The Culture of Sectarianism: Community, History, and Violence in Nineteenth-Century Ottoman Lebanon (University of California Press, 2000)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Neville J. Mandel, The Arabs and Zionism before World War I (University of California Press, 1976), 1. bölüm",
+       "tur": "akademik",
+       "ad_en": "Neville J. Mandel, The Arabs and Zionism before World War I (University of California Press, 1976), ch. 1"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1858-04-21",
+     "baslik": "Arazi Kanunnamesi ve yabancılara mülk izni",
+     "baslik_en": "The Land Code and foreigners’ right to property",
+     "metin": "21 Nisan 1858 tarihli Arazi Kanunnamesi devlet toprakları (arazi-i emiriyye) üzerindeki tasarruf hakkını kişi adına tapuya bağladı. Yaygın anlatıya göre Filistin köylüsü (fellah) vergi ve askerlik korkusuyla toprağını kendi adına yazdırmaktan kaçındı; kayıtlar şehirli eşrafın ve tüccarın elinde toplandı. Son araştırmalar bu kaçınmanın bölgeden bölgeye değiştiğini gösteriyor. 1867’de çıkan bir kanun yabancıların Osmanlı ülkesinde mülk edinmesine izin verdi. Yeni tapu düzeni ve bu izin, sonraki on yıllarda büyük toprak satışlarının hukuki zeminini oluşturdu.",
+     "metin_en": "The Land Code of 21 April 1858 tied the right of use over state land (arazi-i emiriyye) to title deeds in individual names. According to the common account, Palestinian peasants (fellahin) avoided registering land in their own names for fear of taxes and conscription, and the titles gathered in the hands of urban notables and merchants. Recent research shows that this avoidance varied from region to region. A law of 1867 allowed foreigners to acquire property in the Ottoman lands. The new title system and this permission laid the legal ground for the large land sales of the following decades.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Arazi Kanunnamesi, 7 Ramazan 1274 / 21 Nisan 1858, Düstur, 1. tertip, c. 1",
+       "tur": "birincil",
+       "ad_en": "Ottoman Land Code, 7 Ramadan 1274 / 21 April 1858, Düstur, 1st series, vol. 1"
+      },
+      {
+       "ad": "Alexander Schölch, Palestine in Transformation, 1856–1882 (Institute for Palestine Studies, 1993)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Martha Mundy and Richard Saumarez Smith, Governing Property, Making the Modern State: Law, Administration and Production in Ottoman Syria (I.B. Tauris, 2007)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Kenneth W. Stein, The Land Question in Palestine, 1917–1939 (University of North Carolina Press, 1984), 1. bölüm",
+       "tur": "akademik",
+       "ad_en": "Kenneth W. Stein, The Land Question in Palestine, 1917–1939 (University of North Carolina Press, 1984), ch. 1"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1860",
+     "baslik": "Mişkenot Şaananim: surların dışındaki ilk Yahudi mahallesi",
+     "baslik_en": "Mishkenot Sha’ananim: the first Jewish quarter outside the walls",
+     "metin": "Moses Montefiore, Amerikalı Yahudi tüccar Judah Touro’nun vasiyetiyle bıraktığı parayla Kudüs surlarının hemen dışında bir yerleşim yaptırdı. 1860’ta bitirilen Mişkenot Şaananim, kalabalık ve sağlıksız Eski Şehir’den yoksul Yahudileri çıkarmayı amaçlıyordu; yanına bir de yel değirmeni kuruldu. Başta kimse surların dışında geceyi geçirmek istemedi. Ardından Yahudi girişimcilerin kurduğu mahalleler geldi: Mahane İsrail (1868), Nahalat Şiva (1869), Mea Şearim (1874). Kudüs’ün surların dışına taşması, büyük ölçüde bu Yahudi yapılaşmasıyla başladı.",
+     "metin_en": "With money left in the will of the American Jewish merchant Judah Touro, Moses Montefiore built housing just outside Jerusalem’s walls. Completed in 1860, Mishkenot Sha’ananim was meant to move poor Jews out of the crowded, unhealthy Old City; a windmill was put up beside it. At first nobody wanted to spend the night outside the walls. Then came neighbourhoods founded by Jewish entrepreneurs: Mahane Israel (1868), Nahalat Shiv’a (1869), Mea She’arim (1874). Jerusalem’s spread beyond its walls began largely with this Jewish building.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Yehoshua Ben-Arieh, Jerusalem in the 19th Century: Emergence of the New City (Yad Izhak Ben-Zvi and St. Martin’s Press, 1986)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Abigail Green, Moses Montefiore: Jewish Liberator, Imperial Hero (Harvard University Press, 2010)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1862",
+     "baslik": "Hess ve Kalischer: kurtuluşu insan eli başlatır",
+     "baslik_en": "Hess and Kalischer: redemption begins by human hand",
+     "metin": "Aynı yıl iki kitap dönüş fikrini yeni bir zemine taşıdı. Sosyalist düşünür Moses Hess “Rom und Jerusalem”de Yahudileri bir millet olarak tanımladı; Avrupa’da asimilasyonun Yahudi düşmanlığını bitirmeyeceğini, çözümün Filistin’de bir Yahudi toplumu olduğunu yazdı. Prusyalı haham Zvi Hirş Kalischer “Drişat Siyon”da kurtuluşun bir mucizeyle değil, toprağa yerleşme ve tarımla, yani insan eliyle başlayacağını savundu. Saraybosna doğumlu haham Yehuda Alkalai da 1840’lardan beri benzer çağrılar yapıyordu. Bu metinler Sabatay Sevi’den beri kuşkuyla bakılan “dönüşü hızlandırma” fikrini yeniden meşrulaştırdı.",
+     "metin_en": "In the same year two books moved the idea of return onto new ground. In “Rome and Jerusalem” the socialist thinker Moses Hess defined the Jews as a nation and wrote that assimilation in Europe would not end hatred of Jews; the answer was a Jewish society in Palestine. In “Derishat Zion” the Prussian rabbi Zvi Hirsch Kalischer argued that redemption would begin not with a miracle but with settlement on the land and farming, that is, by human hand. The Sarajevo-born rabbi Judah Alkalai had been making similar calls since the 1840s. These texts gave new legitimacy to the idea of “hastening the return”, viewed with suspicion since Sabbatai Zevi.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Moses Hess, Rom und Jerusalem, die letzte Nationalitätsfrage (Leipzig, 1862)",
+       "tur": "birincil"
+      },
+      {
+       "ad": "Arthur Hertzberg (ed.), The Zionist Idea: A Historical Analysis and Reader (Doubleday and Herzl Press, 1959)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Shlomo Avineri, The Making of Modern Zionism: The Intellectual Origins of the Jewish State (Basic Books, 1981)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1869",
+     "baslik": "Sursuklar Merc ibn Âmir’i satın alıyor",
+     "baslik_en": "The Sursocks buy the Marj Ibn Amir",
+     "metin": "Beyrutlu Rum Ortodoks bankacı Sursuk ailesi, Osmanlı hükümetinin sattığı Merc ibn Âmir (Yizreel) ovasındaki geniş arazileri 1869-1872 arasında satın aldı. Ovadaki köylüler toprağı işlemeyi kiracı olarak sürdürdü. Bu satın alma, Arazi Kanunnamesi’nden sonra Filistin toprağının bir kısmının ülke dışında yaşayan büyük mal sahiplerinin eline nasıl geçtiğinin en bilinen örneğidir. Aynı araziler 1910’dan itibaren Siyonist kurumlara satılacaktı.",
+     "metin_en": "Between 1869 and 1872 the Sursocks, a Greek Orthodox banking family of Beirut, bought extensive land sold by the Ottoman government in the plain of Marj Ibn Amir (Jezreel). The plain’s peasants went on working the land as tenants. The purchase is the best-known example of how, after the Land Code, part of Palestine’s land passed into the hands of large owners living outside the country. From 1910 the same land would be sold to Zionist bodies.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Alexander Schölch, Palestine in Transformation, 1856–1882 (Institute for Palestine Studies, 1993)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Rashid Khalidi, Palestinian Identity: The Construction of Modern National Consciousness (Columbia University Press, 1997), 5. bölüm",
+       "tur": "akademik",
+       "ad_en": "Rashid Khalidi, Palestinian Identity: The Construction of Modern National Consciousness (Columbia University Press, 1997), ch. 5"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1870",
+     "baslik": "Mikve İsrail: ilk tarım okulu",
+     "baslik_en": "Mikveh Israel: the first agricultural school",
+     "metin": "Paris merkezli Alliance Israélite Universelle (1860) Doğu’daki Yahudi çocuklarına Fransızca ve modern eğitim veren okullar açıyordu. Cemiyetin temsilcisi Charles Netter, Osmanlı hükümetinden Yafa yakınında toprak kiralayarak 1870’te Mikve İsrail tarım okulunu kurdu. Amaç, halukka bağışlarıyla geçinen Yahudi gençlerine toprağı işlemeyi öğretmekti. Okul sonraki koloniler için bir yetiştirme merkezi oldu; 1882’de gelen ilk göçmenlerin bir kısmı işe burada başladı.",
+     "metin_en": "The Paris-based Alliance Israélite Universelle (1860) opened schools giving Jewish children in the East a French and modern education. Its envoy Charles Netter leased land near Jaffa from the Ottoman government and founded the Mikveh Israel agricultural school in 1870. The aim was to teach Jewish youths who lived on halukka donations to work the land. The school became a training centre for the later colonies; some of the first immigrants of 1882 started work there.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Aron Rodrigue, French Jews, Turkish Jews: The Alliance Israélite Universelle and the Politics of Jewish Schooling in Turkey, 1860–1925 (Indiana University Press, 1990)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Walter Laqueur, A History of Zionism (Weidenfeld and Nicolson, 1972)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1878",
+     "baslik": "Petah Tikva: eski yişuvdan ilk köy",
+     "baslik_en": "Petah Tikva: the first village of the old Yishuv",
+     "metin": "Pogromlardan ve Siyonist örgütlerden önce, Kudüs’teki dindar Yahudilerden bir grup halukka bağışına bağımlı hayattan çıkmak istedi. 1878’de Yafa’nın kuzeydoğusunda, Yarkon kıyısındaki Mülâbbis köyünden toprak alıp Petah Tikva’yı kurdular. Sıtma ve kötü hasat yüzünden yerleşim birkaç yıl içinde boşaldı. 1882-83’te ilk göç dalgasıyla gelenler burayı yeniden kurdu. Petah Tikva, Filistin’deki Yahudi tarım yerleşiminin Avrupa’daki Siyonizmden bağımsız bir kökü olduğunu gösterir.",
+     "metin_en": "Before the pogroms and before the Zionist organisations, a group of religious Jews in Jerusalem wanted to escape a life dependent on halukka donations. In 1878 they bought land from the village of Mulabbis on the Yarkon, north-east of Jaffa, and founded Petah Tikva. Malaria and bad harvests emptied the settlement within a few years. Arrivals of the first wave of immigration refounded it in 1882–83. Petah Tikva shows that Jewish farming settlement in Palestine had a root independent of European Zionism.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Walter Laqueur, A History of Zionism (Weidenfeld and Nicolson, 1972)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Neville J. Mandel, The Arabs and Zionism before World War I (University of California Press, 1976), 2. bölüm",
+       "tur": "akademik",
+       "ad_en": "Neville J. Mandel, The Arabs and Zionism before World War I (University of California Press, 1976), ch. 2"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1881",
+     "baslik": "Ben-Yehuda ve İbraniceyi gündelik dile çevirme",
+     "baslik_en": "Ben-Yehuda and Hebrew as an everyday language",
+     "metin": "Litvanyalı Eliezer Ben-Yehuda 1879’da yayımladığı “Ciddi bir soru” makalesinde Yahudilerin ancak kendi topraklarında ve kendi dilleriyle millet olabileceğini yazdı. 1881’in sonunda Kudüs’e yerleşti ve evinde yalnız İbranice konuştu; 1882’de doğan oğlu Ben-Siyon, yüzyıllar sonra İbraniceyle büyüyen ilk çocuk sayılır. Ben-Yehuda gazeteler çıkardı, 1890’da Dil Kurulu’nun kurulmasına öncülük etti, büyük sözlüğüne başladı. Kudüs’ün dindar çevreleri kutsal dili gündelik işlerde kullanmasına karşı çıktı. Ama ikinci göç dalgasından sonra İbranice yeni yerleşimlerin ortak dili oldu.",
+     "metin_en": "In his 1879 article “A Weighty Question”, the Lithuanian-born Eliezer Ben-Yehuda wrote that the Jews could become a nation only on their own land and in their own language. At the end of 1881 he settled in Jerusalem and spoke only Hebrew at home; his son Ben-Zion, born in 1882, is counted as the first child in centuries to grow up in Hebrew. Ben-Yehuda published newspapers, led the founding of the Hebrew Language Committee in 1890 and began his great dictionary. Jerusalem’s religious circles objected to using the holy tongue for everyday matters. But after the second wave of immigration Hebrew became the common language of the new settlements.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Jack Fellman, The Revival of a Classical Tongue: Eliezer Ben Yehuda and the Modern Hebrew Language (Mouton, 1973)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Arthur Hertzberg (ed.), The Zionist Idea: A Historical Analysis and Reader (Doubleday and Herzl Press, 1959)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
      "tarih": "1882",
      "baslik": "İlk göç dalgası ve Osmanlı’nın ilk yasağı",
      "baslik_en": "The first wave of immigration and the first Ottoman ban",
-     "metin": "Rusya’daki 1881 pogromlarından sonra “Siyon Sevenler” (Hovevei Zion) cemiyetlerinden göçmenler Filistin’e gelmeye başladı; Rişon Lesiyon ve Zihron Yaakov gibi ilk tarım kolonileri 1882’de kuruldu, kısa süre sonra Baron Edmond de Rothschild bunları parayla ayakta tuttu. İstanbul’un tavrı yeni değildi: İngiliz Laurence Oliphant’ın Filistin’de toprak alıp Yahudi yerleştirme teklifi 1879’da reddedilmişti. II. Abdülhamid yönetimi 1882’de çizgiyi koydu: zulümden kaçan Yahudiler imparatorluğun başka yerlerine yerleşebilirdi, Filistin’e yerleşemezdi. Ama yabancı uyruklu göçmenler kapitülasyonlara dayanıp konsoloslarının korumasına sığındı.",
-     "metin_en": "After the Russian pogroms of 1881, immigrants from the “Lovers of Zion” (Hovevei Zion) societies began arriving in Palestine; the first farming colonies, such as Rishon LeZion and Zikhron Ya’akov, were founded in 1882, and Baron Edmond de Rothschild soon kept them afloat with his money. Istanbul’s position was not new: the Englishman Laurence Oliphant’s offer to buy land in Palestine and settle Jews there had been turned down in 1879. In 1882 Abdülhamid II’s government drew the line: Jews fleeing persecution could settle elsewhere in the empire, but not in Palestine. Immigrants with foreign nationality, however, leaned on the capitulations and sheltered under their consuls’ protection.",
+     "metin": "II. Aleksandr’ın 1881’de öldürülmesinin ardından Rusya’da pogromlar başladı; Mayıs 1882 yasaları Yahudilerin köylere yerleşmesini yasakladı. Odesalı hekim Leo Pinsker aynı yıl “Otoemansipasyon”da Yahudilerin kurtuluşu başkalarından değil kendi topraklarından beklemesi gerektiğini yazdı; Harkovlu öğrencilerin Bilu grubu Temmuz 1882’de Yafa’ya indi. Rusya’daki 1881 pogromlarından sonra “Siyon Sevenler” (Hovevei Zion) cemiyetlerinden göçmenler Filistin’e gelmeye başladı; Rişon Lesiyon ve Zihron Yaakov gibi ilk tarım kolonileri 1882’de kuruldu, kısa süre sonra Baron Edmond de Rothschild bunları parayla ayakta tuttu. İstanbul’un tavrı yeni değildi: İngiliz Laurence Oliphant’ın Filistin’de toprak alıp Yahudi yerleştirme teklifi 1879’da reddedilmişti. II. Abdülhamid yönetimi 1882’de çizgiyi koydu: zulümden kaçan Yahudiler imparatorluğun başka yerlerine yerleşebilirdi, Filistin’e yerleşemezdi. Ama yabancı uyruklu göçmenler kapitülasyonlara dayanıp konsoloslarının korumasına sığındı. 1903’e dek süren bu ilk dalgayla yaklaşık 25 bin kişi geldi.",
+     "metin_en": "After the assassination of Alexander II in 1881 pogroms broke out in Russia; the May Laws of 1882 barred Jews from settling in villages. That same year the Odessa physician Leo Pinsker wrote in “Auto-Emancipation” that Jews should expect their liberation not from others but from a land of their own; the Bilu group of students from Kharkov landed at Jaffa in July 1882. After the Russian pogroms of 1881, immigrants from the “Lovers of Zion” (Hovevei Zion) societies began arriving in Palestine; the first farming colonies, such as Rishon LeZion and Zikhron Ya’akov, were founded in 1882, and Baron Edmond de Rothschild soon kept them afloat with his money. Istanbul’s position was not new: the Englishman Laurence Oliphant’s offer to buy land in Palestine and settle Jews there had been turned down in 1879. In 1882 Abdülhamid II’s government drew the line: Jews fleeing persecution could settle elsewhere in the empire, but not in Palestine. Immigrants with foreign nationality, however, leaned on the capitulations and sheltered under their consuls’ protection. Some 25,000 people came in this first wave, which lasted until 1903.",
      "vurgu": [
       "Filistin’e yerleşemezdi"
      ],
@@ -186,6 +573,14 @@
      ],
      "kaynakca": [
       {
+       "ad": "Leon Pinsker, Autoemancipation! (Berlin, 1882)",
+       "tur": "birincil"
+      },
+      {
+       "ad": "David Vital, The Origins of Zionism (Clarendon Press, 1975)",
+       "tur": "akademik"
+      },
+      {
        "ad": "Neville J. Mandel, The Arabs and Zionism before World War I (University of California Press, 1976), 1. bölüm",
        "tur": "akademik",
        "ad_en": "Neville J. Mandel, The Arabs and Zionism before World War I (University of California Press, 1976), chapter 1"
@@ -198,11 +593,31 @@
     },
     {
      "yeni": true,
+     "tarih": "1884-11",
+     "baslik": "Kattowitz: cemiyetler birleşiyor",
+     "baslik_en": "Kattowitz: the societies unite",
+     "metin": "Rusya’daki Siyon Sevenler cemiyetleri, dağınık bağışları ve kolonilere yardımı tek elde toplamak için Kasım 1884’te Alman sınırındaki Kattowitz’te (bugün Katowice) toplandı. Başkanlığa Leo Pinsker seçildi. Toplantı Moses Montefiore’nin 100. yaş günü adına yapıldı; amaç Filistin’de “toprağa dönüş” ve tarımla geçinen bir Yahudi köylülüğü yaratmaktı. Hareket amaçlarını Rus ve Osmanlı yetkililerini kışkırtmamak için hayırseverlik diliyle anlattı. Siyasi bir hedef, yani devlet, henüz açıkça söylenmiyordu.",
+     "metin_en": "To bring scattered donations and aid to the colonies under one roof, the Lovers of Zion societies of Russia met in November 1884 at Kattowitz (today Katowice) on the German border. Leo Pinsker was elected chairman. The meeting was held in honour of Moses Montefiore’s hundredth birthday; the aim was a “return to the soil” and a Jewish peasantry living from farming in Palestine. The movement described its aims in the language of charity so as not to provoke the Russian and Ottoman authorities. A political goal, a state, was not yet stated openly.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "David Vital, The Origins of Zionism (Clarendon Press, 1975)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Walter Laqueur, A History of Zionism (Weidenfeld and Nicolson, 1972), 2. bölüm",
+       "tur": "akademik",
+       "ad_en": "Walter Laqueur, A History of Zionism (Weidenfeld and Nicolson, 1972), ch. 2"
+      }
+     ]
+    },
+    {
+     "yeni": true,
      "tarih": "1888-01",
      "baslik": "Ziyarete önce bir ay, sonra üç ay",
      "baslik_en": "A visit of one month, then three",
-     "metin": "Babıâli, Kudüs’e gelen yabancı Yahudilerin kalışını önce bir ayla sınırladı; 1888’de süre üç aya çıkarıldı. Pasaportlara Osmanlı konsolosluklarınca vize basılacak, yolcu süre dolunca ayrılacağına kefil gösterecekti; ABD elçiliğinin itiraz yazısına göre kefil gösteremeyen hapse atılıyordu. Sadrazam ABD elçisi Oscar Straus’a iki gerekçe saydı: Paskalya günlerinde Kudüs’te tırmanan dinî gerilim ve dünyadaki Yahudilerin Kudüs ve çevresinde güçlenip eski krallıklarını yeniden kurmak istediği yolundaki haberler. ABD ve Fransa kuralı, kapitülasyonlara ve din ayrımı gözetmeme taahhüdüne aykırı sayıp itiraz etti.",
-     "metin_en": "The Sublime Porte first limited the stay of foreign Jews arriving in Jerusalem to one month; in 1888 the limit was raised to three months. Passports were to be visaed by Ottoman consulates, and travellers had to furnish a guarantor that they would leave when their time was up; according to the US legation’s protest, those who could not were thrown into prison. The Grand Vizier gave the US minister Oscar Straus two reasons: religious tension that ran high in Jerusalem around Easter, and reports that Jews around the world meant to strengthen themselves in and around Jerusalem and restore their ancient kingdom. The United States and France objected that the rule broke the capitulations and the pledge not to discriminate by religion.",
+     "metin": "Göçmenler Filistin’e çoğunlukla hacı ya da ziyaretçi olarak girip kalıyordu. Babıâli, Kudüs’e gelen yabancı Yahudilerin kalışını önce bir ayla sınırladı; 1888’de süre üç aya çıkarıldı. Pasaportlara Osmanlı konsolosluklarınca vize basılacak, yolcu süre dolunca ayrılacağına kefil gösterecekti; ABD elçiliğinin itiraz yazısına göre kefil gösteremeyen hapse atılıyordu. Sadrazam ABD elçisi Oscar Straus’a iki gerekçe saydı: Paskalya günlerinde Kudüs’te tırmanan dinî gerilim ve dünyadaki Yahudilerin Kudüs ve çevresinde güçlenip eski krallıklarını yeniden kurmak istediği yolundaki haberler. ABD ve Fransa kuralı, kapitülasyonlara ve din ayrımı gözetmeme taahhüdüne aykırı sayıp itiraz etti.",
+     "metin_en": "Immigrants mostly entered Palestine as pilgrims or visitors and stayed on. The Sublime Porte first limited the stay of foreign Jews arriving in Jerusalem to one month; in 1888 the limit was raised to three months. Passports were to be visaed by Ottoman consulates, and travellers had to furnish a guarantor that they would leave when their time was up; according to the US legation’s protest, those who could not were thrown into prison. The Grand Vizier gave the US minister Oscar Straus two reasons: religious tension that ran high in Jerusalem around Easter, and reports that Jews around the world meant to strengthen themselves in and around Jerusalem and restore their ancient kingdom. The United States and France objected that the rule broke the capitulations and the pledge not to discriminate by religion.",
      "vurgu": [
       "kalışını önce bir ayla sınırladı"
      ],
@@ -233,6 +648,25 @@
     },
     {
      "yeni": true,
+     "tarih": "1890",
+     "baslik": "“Siyonizm” kelimesi ve Baron Hirsch’in kuruluşu",
+     "baslik_en": "The word “Zionism” and Baron Hirsch’s association",
+     "metin": "Viyanalı yazar Nathan Birnbaum 1890’da çıkardığı “Selbst-Emancipation” dergisinde hareketin adını koydu: “Zionismus”. Birnbaum’a göre Yahudilik bir din topluluğu değil bir milletti ve bu milletin Filistin’de siyasi bir merkeze ihtiyacı vardı. Aynı yıllarda Alman Yahudi bankacı Baron Maurice de Hirsch, Rusya’dan kaçan Yahudileri çiftliğe yerleştirmek için 1891’de Londra’da Yahudi Kolonizasyon Cemiyeti’ni (ICA) kurdu. Hirsch’in ilk hedefi Filistin değil Arjantin’di. Rothschild Filistin’deki kolonilerin yönetimini 1900’de ICA’ya devretti; Filistin’e özgü PICA ancak 1924’te kuruldu.",
+     "metin_en": "In 1890 the Viennese writer Nathan Birnbaum gave the movement its name in his journal “Selbst-Emancipation”: “Zionismus”. For Birnbaum Jewry was not a religious community but a nation, and that nation needed a political centre in Palestine. In those same years the German Jewish banker Baron Maurice de Hirsch founded the Jewish Colonization Association (ICA) in London in 1891 to settle Jews fleeing Russia on farms. Hirsch’s first target was not Palestine but Argentina. Rothschild handed the running of the Palestine colonies to the ICA in 1900; the Palestine-specific PICA was founded only in 1924.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Walter Laqueur, A History of Zionism (Weidenfeld and Nicolson, 1972)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "David Vital, The Origins of Zionism (Clarendon Press, 1975)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
      "tarih": "1891-06",
      "baslik": "Kudüs’ten Sadrazam’a ilk itiraz",
      "baslik_en": "The first protest from Jerusalem to the Grand Vizier",
@@ -258,8 +692,8 @@
      "tarih": "1894-03",
      "baslik": "Toprak satışına “siyasi” yasak",
      "baslik_en": "A “political” ban on land sales",
-     "metin": "Babıâli 1893’te ABD elçisine, Kudüs’te orada oturmayanlara ve spekülasyon için alım yapanlara toprak satışını önlemek istediğini söyledi. Mart 1894’te ABD’ye verdiği nota daha açıktı: Filistin’de Yahudi göçmenlerin mülk edinme yasağı “siyasi nitelikteki kaygılardan” doğuyordu ve tek amacı Yahudi göçmenlerin Filistin’e kalıcı olarak yerleşmesini önlemekti. Yabancı uyruklu bir Yahudi ev ya da arazi alacaksa yasaklı göçmenlerden olmadığını konsolosluk belgesiyle gösterecek, evi bu göçmenlere oturtmayacağına, araziye Yahudi kolonisi kurmayacağına söz verecekti.",
-     "metin_en": "In 1893 the Porte told the US minister that it wanted to stop land in Jerusalem being sold to non-residents and to speculators. The note it handed to the United States in March 1894 was plainer: the ban on Jewish immigrants acquiring property in Palestine was “dictated by considerations of a political nature” and had as its sole object preventing the permanent settlement of Jewish immigrants in Palestine. A Jew of foreign nationality buying a house or land had to show a consular certificate that he did not belong to the barred class of immigrants, and pledge not to let such immigrants live in the house, nor to found a Jewish colony on the land.",
+     "metin": "Kolonilerin genişlemesi için toprak gerekiyordu; Siyon Sevenler ve Rothschild’in ajanları araziyi çoğunlukla yabancı uyruklu ya da Osmanlı tebaası aracılar üzerinden alıyordu. Babıâli 1893’te ABD elçisine, Kudüs’te orada oturmayanlara ve spekülasyon için alım yapanlara toprak satışını önlemek istediğini söyledi. Mart 1894’te ABD’ye verdiği nota daha açıktı: Filistin’de Yahudi göçmenlerin mülk edinme yasağı “siyasi nitelikteki kaygılardan” doğuyordu ve tek amacı Yahudi göçmenlerin Filistin’e kalıcı olarak yerleşmesini önlemekti. Yabancı uyruklu bir Yahudi ev ya da arazi alacaksa yasaklı göçmenlerden olmadığını konsolosluk belgesiyle gösterecek, evi bu göçmenlere oturtmayacağına, araziye Yahudi kolonisi kurmayacağına söz verecekti.",
+     "metin_en": "The colonies needed land to grow; the agents of the Lovers of Zion and of Rothschild mostly bought it through intermediaries of foreign nationality or Ottoman subjects. In 1893 the Porte told the US minister that it wanted to stop land in Jerusalem being sold to non-residents and to speculators. The note it handed to the United States in March 1894 was plainer: the ban on Jewish immigrants acquiring property in Palestine was “dictated by considerations of a political nature” and had as its sole object preventing the permanent settlement of Jewish immigrants in Palestine. A Jew of foreign nationality buying a house or land had to show a consular certificate that he did not belong to the barred class of immigrants, and pledge not to let such immigrants live in the house, nor to found a Jewish colony on the land.",
      "vurgu": [
       "Yahudi göçmenlerin Filistin’e kalıcı olarak yerleşmesini önlemekti"
      ],
@@ -286,16 +720,37 @@
     },
     {
      "yeni": true,
-     "tarih": "1896-06",
-     "baslik": "Herzl’in teklifi, padişahın cevabı",
-     "baslik_en": "Herzl’s offer, the sultan’s answer",
-     "metin": "Viyanalı gazeteci Theodor Herzl, Şubat 1896’da yayımladığı “Yahudi Devleti” kitabında Yahudi meselesinin çözümünü ayrı bir devlette gördü. Haziran’da İstanbul’a geldi. Aracısı Philip Newlinski’ydi; Polonyalı bir soylu ve gazeteci olan Newlinski, Avrupa başkentlerinde padişah hesabına da çalışıyordu. Teklif şuydu: Avrupalı alacaklıların denetimindeki Osmanlı maliyesi Yahudi bankerlerin parasıyla düzeltilecek, karşılığında Filistin Yahudi göçüne açılacaktı. TDV İslâm Ansiklopedisi’nin özetiyle Siyonistler padişaha iki kez gitti: önce Filistin’i bir bedel karşılığında satın almayı, sonra Osmanlı borçlarını üstlenmeyi önerdiler. Herzl’in günlüğüne göre padişahın cevabı 19 Haziran’da Newlinski’yle geldi.",
-     "metin_en": "In “The Jewish State”, published in February 1896, the Viennese journalist Theodor Herzl saw the answer to the Jewish question in a separate state. In June he came to Istanbul. His go-between was Philip Newlinski, a Polish nobleman and journalist who also worked for the sultan in Europe’s capitals. The offer: the Ottoman finances, controlled by European creditors, would be put in order with money from Jewish bankers, and in return Palestine would be opened to Jewish immigration. As the TDV Encyclopedia of Islam sums it up, the Zionists approached the sultan twice: first offering to buy Palestine for a price, then to take over the Ottoman debt. According to Herzl’s diary, the sultan’s answer came back through Newlinski on 19 June.",
+     "tarih": "1895-01-05",
+     "baslik": "Dreyfus Davası ve “Yahudi Devleti”",
+     "baslik_en": "The Dreyfus affair and “The Jewish State”",
+     "metin": "Viyana’nın Neue Freie Presse gazetesinin Paris muhabiri Theodor Herzl, 5 Ocak 1895’te Yahudi yüzbaşı Alfred Dreyfus’un rütbesinin sökülüşünü ve kalabalığın “Kahrolsun Yahudiler” sesini izledi. Herzl sonradan bu sahnenin kendisini Siyonist yaptığını yazdı; Jacques Kornberg gibi tarihçiler bu anlatının geriye dönük olduğunu, Viyana’daki Yahudi düşmanlığının daha belirleyici olduğunu gösterir. Şubat 1896’da yayımlanan “Der Judenstaat” Yahudi meselesini siyasi bir mesele olarak tanımladı: çözüm, büyük devletlerin onayıyla kurulacak bir Yahudi devletiydi. Kitap Filistin’i ve Arjantin’i aday saydı; Herzl kısa sürede Filistin’de karar kıldı.",
+     "metin_en": "On 5 January 1895 Theodor Herzl, Paris correspondent of Vienna’s Neue Freie Presse, watched the degradation of the Jewish captain Alfred Dreyfus and heard the crowd shout “Death to the Jews”. Herzl later wrote that this scene made him a Zionist; historians such as Jacques Kornberg show that the account was retrospective and that antisemitism in Vienna weighed more. “Der Judenstaat”, published in February 1896, defined the Jewish question as a political one: the answer was a Jewish state founded with the consent of the great powers. The book named Palestine and Argentina as candidates; Herzl soon settled on Palestine.",
      "kaynaklar": [
       {
        "ad": "Herzl, The Jewish State (1896), tam metin",
+       "ad_en": "Herzl, The Jewish State (1896), full text",
        "url": "https://gutenberg.org/files/25282/25282-h/25282-h.htm"
+      }
+     ],
+     "kaynakca": [
+      {
+       "ad": "Theodor Herzl, Der Judenstaat: Versuch einer modernen Lösung der Judenfrage (M. Breitenstein, 1896)",
+       "tur": "birincil"
       },
+      {
+       "ad": "Jacques Kornberg, Theodor Herzl: From Assimilation to Zionism (Indiana University Press, 1993)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1896-06",
+     "baslik": "Herzl’in teklifi, padişahın cevabı",
+     "baslik_en": "Herzl’s offer, the sultan’s answer",
+     "metin": "Herzl hedefe diplomasiyle varmak istiyordu: toprağı sahibinden, padişahtan almak. Haziran 1896’da İstanbul’a geldi. Aracısı Philip Newlinski’ydi; Polonyalı bir soylu ve gazeteci olan Newlinski, Avrupa başkentlerinde padişah hesabına da çalışıyordu. Teklif şuydu: Avrupalı alacaklıların Düyûn-ı Umûmiye aracılığıyla denetlediği Osmanlı maliyesi Yahudi bankerlerin parasıyla düzeltilecek, karşılığında Filistin Yahudi göçüne açılacaktı. TDV İslâm Ansiklopedisi’nin özetiyle Siyonistler padişaha iki kez gitti: önce Filistin’i bir bedel karşılığında satın almayı, sonra Osmanlı borçlarını üstlenmeyi önerdiler. Herzl’in günlüğüne göre padişahın cevabı 19 Haziran’da Newlinski’yle geldi. Padişah Filistin’i kapalı tuttu ama başka bir yer açmaya hazırdı: Şubat 1902’de Herzl’e iletilen öneriye göre Yahudi göçmenler Osmanlı tebaasına geçmek ve dağınık yerleşmek şartıyla Anadolu’ya ve Mezopotamya’ya (Irak) yerleşebilecek, Filistin’e yerleşemeyecekti.",
+     "metin_en": "Herzl wanted to reach his goal by diplomacy: to obtain the land from its owner, the sultan. In June 1896 he came to Istanbul. His go-between was Philip Newlinski, a Polish nobleman and journalist who also worked for the sultan in Europe’s capitals. The offer: the Ottoman finances, controlled by European creditors through the Public Debt Administration, would be put in order with money from Jewish bankers, and in return Palestine would be opened to Jewish immigration. As the TDV Encyclopedia of Islam sums it up, the Zionists approached the sultan twice: first offering to buy Palestine for a price, then to take over the Ottoman debt. According to Herzl’s diary, the sultan’s answer came back through Newlinski on 19 June. The sultan kept Palestine closed but was ready to open other land: under the proposal put to Herzl in February 1902, Jewish immigrants could settle in Anatolia and Mesopotamia (Iraq), on condition that they became Ottoman subjects and settled dispersed, but not in Palestine.",
+     "kaynaklar": [
       {
        "ad": "TRT World: Herzl’in Osmanlı’yı ikna edemeyişi",
        "url": "https://www.trtworld.com/magazine/how-theodor-herzl-failed-to-convince-the-ottomans-to-sell-palestine-12765755"
@@ -315,6 +770,12 @@
        "ad": "Mim Kemal Öke, “The Ottoman Empire, Zionism, and the Question of Palestine (1880–1908)”, International Journal of Middle East Studies 14/3 (1982), 329–341",
        "tur": "akademik"
       }
+     ],
+     "vurgu": [
+      "Mezopotamya’ya (Irak)"
+     ],
+     "vurgu_en": [
+      "Mesopotamia (Iraq)"
      ]
     },
     {
@@ -331,8 +792,8 @@
      "tarih": "1897-08-29",
      "baslik": "Basel’de Birinci Siyonist Kongresi",
      "baslik_en": "The First Zionist Congress in Basel",
-     "metin": "Herzl’in topladığı kongre Basel Programı’nı kabul etti: “Siyonizm, Yahudi halkı için Filistin’de kamu hukukuyla güvence altına alınmış bir yurt kurmayı amaçlar.” Program bunun yollarını da saydı: Filistin’de Yahudi çiftçi ve zanaatkârların yerleştirilmesi, dünyadaki Yahudilerin örgütlenmesi ve hedef için gereken hükümet onaylarının alınması. Siyonist Örgüt burada kuruldu, Herzl başkan seçildi. Programda “devlet” yerine Max Nordau’nun önerdiği Almanca “Heimstätte” (yurt) kelimesi kullanıldı. Herzl günlüğüne başka bir şey yazdı.",
-     "metin_en": "The congress Herzl convened adopted the Basel Programme: “Zionism seeks to establish a home for the Jewish people in Palestine secured under public law.” The programme also listed the means: settling Jewish farmers and craftsmen in Palestine, organising the Jews of the world, and obtaining the government consent needed for the goal. The Zionist Organization was founded here, with Herzl as its president. Instead of “state”, the programme used the German word “Heimstätte” (home), suggested by Max Nordau. Herzl wrote something else in his diary.",
+     "metin": "Yaklaşık 200 delege Basel’de toplandı; Yahudi dünyasında ilk kez bir millet meclisi gibi çalışan bir kurul doğdu. Herzl’in topladığı kongre Basel Programı’nı kabul etti: “Siyonizm, Yahudi halkı için Filistin’de kamu hukukuyla güvence altına alınmış bir yurt kurmayı amaçlar.” Program bunun yollarını da saydı: Filistin’de Yahudi çiftçi ve zanaatkârların yerleştirilmesi, dünyadaki Yahudilerin örgütlenmesi ve hedef için gereken hükümet onaylarının alınması. Siyonist Örgüt burada kuruldu, Herzl başkan seçildi. Programda “devlet” yerine Max Nordau’nun önerdiği Almanca “Heimstätte” (yurt) kelimesi kullanıldı. Salonda tallit’ten esinlenen mavi-beyaz bir bayrak asıldı; Hatikva sonraki kongrelerde söylendi, hareketin marşı olarak resmen 1933’te kabul edildi. Herzl günlüğüne başka bir şey yazdı.",
+     "metin_en": "Some 200 delegates met in Basel; for the first time the Jewish world had a body that worked like a national assembly. The congress Herzl convened adopted the Basel Programme: “Zionism seeks to establish a home for the Jewish people in Palestine secured under public law.” The programme also listed the means: settling Jewish farmers and craftsmen in Palestine, organising the Jews of the world, and obtaining the government consent needed for the goal. The Zionist Organization was founded here, with Herzl as its president. Instead of “state”, the programme used the German word “Heimstätte” (home), suggested by Max Nordau. A blue-and-white flag inspired by the tallit hung in the hall; Hatikvah was sung at later congresses and officially adopted as the movement’s anthem only in 1933. Herzl wrote something else in his diary.",
      "vurgu": [
       "kamu hukukuyla güvence altına alınmış bir yurt"
      ],
@@ -440,11 +901,36 @@
     },
     {
      "yeni": true,
+     "tarih": "1899",
+     "baslik": "Banka ve Milli Fon: hareketin kurumları",
+     "baslik_en": "A bank and a National Fund: the movement’s institutions",
+     "metin": "Siyonist Örgüt diplomasinin yanında kendi para kurumlarını da kurdu. Yahudi Kolonyal Tröstü (Jewish Colonial Trust) 1899’da Londra’da bir anonim şirket olarak kuruldu; padişahla yapılacak bir anlaşmanın parasını sağlaması bekleniyordu. Aralık 1901’deki Beşinci Kongre Yahudi Milli Fonu’nu (Keren Kayemet) kurdu. Fonun ilkesi, satın alınan toprağın “Yahudi halkının ortak ve satılmaz mülkü” olmasıydı. Bu ilke ikinci göç dalgasında toprağın kimin elinde kalacağı meselesini belirledi.",
+     "metin_en": "Alongside diplomacy the Zionist Organization built its own financial institutions. The Jewish Colonial Trust was founded in London in 1899 as a joint-stock company; it was expected to raise the money for a deal with the sultan. The Fifth Congress, in December 1901, founded the Jewish National Fund (Keren Kayemet). The fund’s principle was that land it bought would be “the common and inalienable property of the Jewish people”. That principle decided, in the second wave of immigration, whose hands the land would stay in.",
+     "vurgu": [
+      "“Yahudi halkının ortak ve satılmaz mülkü”"
+     ],
+     "vurgu_en": [
+      "“the common and inalienable property of the Jewish people”"
+     ],
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Walter Laqueur, A History of Zionism (Weidenfeld and Nicolson, 1972)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "David Vital, Zionism: The Formative Years (Clarendon Press, 1982)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
      "tarih": "1901-01",
      "baslik": "Kırmızı tezkere: üç aylık izin",
      "baslik_en": "The red permit: three months’ leave",
-     "metin": "Ocak 1901’de Dahiliye Nezareti, Filistin’e hacı ya da ziyaretçi olarak gelen bütün yabancı Yahudiler için yeni bir kural koydu: Yafa’ya inen yolcu pasaportunu Osmanlı memurlarına teslim edip yerine bir Osmanlı belgesi alacak, üç ay kalacak, süre dolunca belgeyi verip pasaportunu geri alarak ülkeden çıkacaktı. Bu geçici izin “kırmızı tezkere” diye anıldı. Osmanlı hükümeti gerekçesini 1898’de ABD elçisine şöyle anlatmıştı: mesele Yahudilere karşı bir önyargı değil, herhangi bir dinî topluluğun Filistin’de ağır basacak sayıya ulaşmasının siyasi karışıklık doğurabilmesiydi. Osmanlı Arşivi’ndeki 24 Temmuz 1901 tarihli imzasız bir Yıldız belgesi, katalog özetine göre, Rusya ve Romanya’dan gelen Yahudilerin Yahudi devleti kurmak amacıyla Kudüs çevresinde toprak aldığını ve bunun önlenmesi gerektiğini yazıyordu.",
-     "metin_en": "In January 1901 the Ottoman Ministry of the Interior issued a new rule for all foreign Jews coming to Palestine as pilgrims or visitors: on landing at Jaffa the traveller would hand his passport to the Ottoman officials and receive an Ottoman document instead, stay three months, and at the end surrender the document, take back the passport and leave the country. This temporary permit became known as the “red permit” (kırmızı tezkere). The Ottoman government had explained its reasoning to the US minister in 1898: the issue was not prejudice against Jews, but that any religious community reaching preponderant numbers in Palestine could cause political complications. An unsigned Yıldız document of 24 July 1901 in the Ottoman Archives, according to the catalogue summary, said that Jews from Russia and Romania were buying land around Jerusalem in order to establish a Jewish state and that this had to be prevented.",
+     "metin": "Ocak 1901’de Dahiliye Nezareti, Filistin’e hacı ya da ziyaretçi olarak gelen bütün yabancı Yahudiler için yeni bir kural koydu: Yafa’ya inen yolcu pasaportunu Osmanlı memurlarına teslim edip yerine bir Osmanlı belgesi alacak, üç ay kalacak, süre dolunca belgeyi verip pasaportunu geri alarak ülkeden çıkacaktı. Bu geçici izin “kırmızı tezkere” diye anıldı. Osmanlı hükümeti gerekçesini 1898’de ABD elçisine şöyle anlatmıştı: mesele Yahudilere karşı bir önyargı değil, herhangi bir dinî topluluğun Filistin’de ağır basacak sayıya ulaşmasının siyasi karışıklık doğurabilmesiydi. Osmanlı Arşivi’ndeki 24 Temmuz 1901 tarihli imzasız bir Yıldız belgesi, katalog özetine göre, Rusya ve Romanya’dan gelen Yahudilerin Yahudi devleti kurmak amacıyla Kudüs çevresinde toprak aldığını ve bunun önlenmesi gerektiğini yazıyordu. Göçmenler belgeyi teslim etmeden kalmayı sürdürdü; konsolosluklar uyruklarının sınır dışı edilmesine çoğunlukla izin vermedi.",
+     "metin_en": "In January 1901 the Ottoman Ministry of the Interior issued a new rule for all foreign Jews coming to Palestine as pilgrims or visitors: on landing at Jaffa the traveller would hand his passport to the Ottoman officials and receive an Ottoman document instead, stay three months, and at the end surrender the document, take back the passport and leave the country. This temporary permit became known as the “red permit” (kırmızı tezkere). The Ottoman government had explained its reasoning to the US minister in 1898: the issue was not prejudice against Jews, but that any religious community reaching preponderant numbers in Palestine could cause political complications. An unsigned Yıldız document of 24 July 1901 in the Ottoman Archives, according to the catalogue summary, said that Jews from Russia and Romania were buying land around Jerusalem in order to establish a Jewish state and that this had to be prevented. Immigrants stayed on without surrendering the document; the consulates mostly refused to let their nationals be deported.",
      "vurgu": [
       "“kırmızı tezkere”"
      ],
@@ -514,8 +1000,8 @@
      "tarih": "1902-02-18",
      "baslik": "Filistin’siz imtiyaz",
      "baslik_en": "A charter without Palestine",
-     "metin": "Herzl Şubat 1902’de yeniden İstanbul’a çağrıldı. 18 Şubat tarihli Osmanlı teklifine göre Yahudi göçmenler Osmanlı tebaası olacak, askerlik yapacak, toplu halde gelmeyecekti; nereye yerleşecekleri her seferinde hükümetçe belirlenecek, göç Anadolu ve Mezopotamya ile sınırlı kalacaktı. Filistin teklifin dışındaydı. Karşılığında padişah Yahudi bir mali gruptan maden işletmesi, borçların birleştirilmesi ve bayındırlık için kredi istiyordu. Herzl günlüğüne “Filistin’siz bir imtiyaz! Hemen reddettim” diye yazdı. Görüşmeler burada tıkandı; Herzl 1904’te öldü.",
-     "metin_en": "Herzl was summoned to Istanbul again in February 1902. Under the Ottoman offer of 18 February, Jewish immigrants would become Ottoman subjects, serve in the army and not come on a mass basis; where they settled would be decided each time by the government, and immigration would be limited to Anatolia and Mesopotamia. Palestine was left out. In return the sultan wanted a mining concession, consolidation of the debt and a loan for public works from a Jewish financial group. Herzl wrote in his diary: “A charter without Palestine! I refused at once.” The talks stalled there; Herzl died in 1904.",
+     "metin": "Herzl Şubat 1902’de yeniden İstanbul’a çağrıldı. 18 Şubat tarihli Osmanlı teklifine göre Yahudi göçmenler Osmanlı tebaası olacak, askerlik yapacak, toplu halde gelmeyecekti; nereye yerleşecekleri her seferinde hükümetçe belirlenecek, göç Anadolu ve Mezopotamya ile sınırlı kalacaktı. Filistin teklifin dışındaydı. Karşılığında padişah Yahudi bir mali gruptan maden işletmesi, borçların birleştirilmesi ve bayındırlık için kredi istiyordu. Herzl günlüğüne “Filistin’siz bir imtiyaz! Hemen reddettim” diye yazdı. Görüşmeler burada tıkandı; Herzl umudunu İngiltere’ye bağladı.",
+     "metin_en": "Herzl was summoned to Istanbul again in February 1902. Under the Ottoman offer of 18 February, Jewish immigrants would become Ottoman subjects, serve in the army and not come on a mass basis; where they settled would be decided each time by the government, and immigration would be limited to Anatolia and Mesopotamia. Palestine was left out. In return the sultan wanted a mining concession, consolidation of the debt and a loan for public works from a Jewish financial group. Herzl wrote in his diary: “A charter without Palestine! I refused at once.” The talks stalled there; Herzl turned his hopes to Britain.",
      "vurgu": [
       "“Filistin’siz bir imtiyaz! Hemen reddettim”"
      ],
@@ -542,16 +1028,75 @@
     },
     {
      "yeni": true,
-     "tarih": "1909-04",
-     "baslik": "Meşrutiyet, tahttan indirme ve ikinci göç dalgası",
-     "baslik_en": "The constitution, the deposition and the second wave",
-     "metin": "1908’de Meşrutiyet ilan edildi. TDV İslâm Ansiklopedisi’ne göre yeni rejim başlangıçta Siyonistlere umut verdi: kırmızı tezkere kaldırıldı, Filistin’de toprak alımı serbest bırakıldı. Nisan 1909’da, 31 Mart Vakası’nın ardından II. Abdülhamid tahttan indirildi; yeni yönetim daha sonra yeniden kısıtlamalar koydu. Ama ikinci büyük göç dalgası tam bu yıllara denk geldi: 1909’da Yafa’nın kuzeyinde Tel Aviv kuruldu, Filistin’deki Yahudi nüfusu 1914’e kadar 60 bine yaklaştı.",
-     "metin_en": "The constitution was restored in 1908. According to the TDV Encyclopedia of Islam, the new regime at first gave the Zionists hope: the red permit was abolished and land purchase in Palestine was freed. In April 1909, after the 31 March Incident, Abdülhamid II was deposed; the new government later imposed restrictions again. But the second great wave of immigration came in exactly these years: Tel Aviv was founded north of Jaffa in 1909, and the Jewish population of Palestine approached 60,000 by 1914.",
+     "tarih": "1903-08",
+     "baslik": "Kişinev’den Uganda krizine",
+     "baslik_en": "From Kishinev to the Uganda crisis",
+     "metin": "Nisan 1903’te Besarabya’daki Kişinev’de çıkan pogromda düzinelerce Yahudi öldürüldü; olay bütün Yahudi dünyasında acil bir sığınak arayışını hızlandırdı. İngiliz Sömürgeler Bakanı Joseph Chamberlain Herzl’e Doğu Afrika’da, bugünkü Kenya’daki Uasin Gishu yaylasında bir yerleşim alanı önerdi (yanlış olarak “Uganda” diye anıldı). Herzl teklifi Ağustos 1903’teki Altıncı Kongre’ye geçici bir sığınak olarak sundu. Kongre bölgeye bir inceleme heyeti gönderilmesini 295’e karşı 178 oyla, 98 çekimserle kabul etti. Rusya delegelerinin çoğu salonu terk etti; Filistin’de bulunan Menahem Ussişkin ise plana en sert karşı çıkanlardandı. Herzl Temmuz 1904’te öldü. 1905’teki Yedinci Kongre Filistin dışındaki bütün seçenekleri reddetti; Israel Zangwill ayrılıp Yahudi Toprak Örgütü’nü (ITO) kurdu.",
+     "metin_en": "In April 1903 a pogrom in Kishinev, Bessarabia, killed dozens of Jews; it sharpened the search for an urgent refuge across the Jewish world. The British Colonial Secretary Joseph Chamberlain offered Herzl an area for settlement in East Africa, on the Uasin Gishu plateau in today’s Kenya (mistakenly known as “Uganda”). Herzl put the offer to the Sixth Congress in August 1903 as a temporary refuge. The congress voted 295 to 178, with 98 abstentions, to send a commission to the area. Most of the Russian delegates walked out; Menahem Ussishkin, who was in Palestine, was among the plan’s fiercest opponents. Herzl died in July 1904. The Seventh Congress in 1905 rejected every option outside Palestine; Israel Zangwill left and founded the Jewish Territorial Organization (ITO).",
      "vurgu": [
-      "kırmızı tezkere kaldırıldı"
+      "295’e karşı 178 oyla"
      ],
      "vurgu_en": [
-      "the red permit was abolished"
+      "295 to 178"
+     ],
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Robert G. Weisbord, African Zion: The Attempt to Establish a Jewish Colony in the East Africa Protectorate, 1903–1905 (Jewish Publication Society, 1968)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "David Vital, Zionism: The Formative Years (Clarendon Press, 1982)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "The Complete Diaries of Theodor Herzl, haz. Raphael Patai, c. 4 (Herzl Press, 1960)",
+       "tur": "akademik",
+       "ad_en": "The Complete Diaries of Theodor Herzl, ed. Raphael Patai, vol. 4 (Herzl Press, 1960)"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1904",
+     "baslik": "İkinci göç dalgası: emek ve öz savunma",
+     "baslik_en": "The second wave: labour and self-defence",
+     "metin": "Kişinev’den ve 1905 Rus Devrimi’nin bastırılmasından sonra gelen ikinci dalgayla 1914’e dek Filistin’e 35-40 bin kişi geldiği tahmin edilir. Gelenlerin bir kısmı sosyalist gençlerdi ve ilk dalganın kolonilerine eleştiriyle baktılar: o kolonilerde işi çoğunlukla Arap çiftçiler yapıyordu. “İbranice emek” ilkesiyle yalnız Yahudi işçi çalıştırılmasını istediler; Gershon Shafir bu ilkenin toprağa ve işgücüne dayalı ayrışmanın kaynağı olduğunu gösterir. 1907’de gizli Bar Giora grubu, 1909’da HaShomer (Bekçi) örgütü kuruldu; kolonilerin bekçiliği Arap muhafızlardan Yahudi silahlı bekçilere geçti. 1908’de Arthur Ruppin Yafa’da Siyonist Örgüt’ün Filistin Bürosu’nu açtı. 1910’da Ürdün Nehri’nin Taberiye Gölü’nden çıktığı yerde, Milli Fon’un aldığı Umm Cuni toprağında ilk ortak yerleşim (kvutza) Degania kuruldu.",
+     "metin_en": "The second wave, which came after Kishinev and the crushing of the 1905 Russian Revolution, is estimated to have brought 35,000–40,000 people to Palestine by 1914. Some of the newcomers were young socialists who looked critically at the colonies of the first wave, where the work was mostly done by Arab farmhands. Under the principle of “Hebrew labour” they demanded that only Jewish workers be employed; Gershon Shafir shows that this principle was the source of a separation built on land and labour. The clandestine Bar Giora group was founded in 1907 and the HaShomer (Watchman) organisation in 1909; guarding the colonies passed from Arab watchmen to armed Jewish guards. In 1908 Arthur Ruppin opened the Zionist Organization’s Palestine Office in Jaffa. In 1910 the first collective settlement (kvutza), Degania, was founded on the land of Umm Juni bought by the National Fund, where the Jordan leaves the Sea of Galilee.",
+     "vurgu": [
+      "“İbranice emek”"
+     ],
+     "vurgu_en": [
+      "“Hebrew labour”"
+     ],
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Gershon Shafir, Land, Labor and the Origins of the Israeli-Palestinian Conflict, 1882–1914 (Cambridge University Press, 1989)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Anita Shapira, Israel: A History (Brandeis University Press, 2012)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Jonathan Frankel, Prophecy and Politics: Socialism, Nationalism, and the Russian Jews, 1862–1917 (Cambridge University Press, 1981)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1908-07",
+     "baslik": "Meşrutiyet: Osmanlı Yahudilerinin iki yolu",
+     "baslik_en": "The constitution: two paths for Ottoman Jews",
+     "metin": "1908’de Meşrutiyet ilan edildi. Devrimin arkasındaki İttihat ve Terakki Cemiyeti’nin Paris kolunu yöneten Ahmed Rıza bir Auguste Comte pozitivistiydi ve “intizam ve terakki” (düzen ve ilerleme) şiarını savunuyordu. Cemiyet 1908’den sonra güç kazandı; Ocak 1913’teki Bâb-ı Âli Baskını’yla iktidarı tamamen ele geçirdi. Selanik ve İstanbul’un Sefarad Yahudilerinin büyük kısmı yeni rejimi “Osmanlı kardeşliği” diliyle karşıladı; Hahambaşı Haim Nahum Siyonizme mesafeliydi. Filistin’deki Siyonistler ise yeni rejimden kısıtlamaların kalkmasını umdu. TDV İslâm Ansiklopedisi kırmızı tezkerenin kaldırıldığını ve toprak alımının serbest bırakıldığını yazar; Neville Mandel ise kısıtlamaların kâğıt üzerinde sürdüğünü, uygulamanın gevşediğini gösterir. Nisan 1909’da, 31 Mart Vakası’nın ardından II. Abdülhamid tahttan indirildi. Aynı ay Yafa’nın kuzeyindeki kumullarda Ahuzat Bayit derneğinin 66 ailesi arsaları kurayla paylaştı; mahalle 1910’da Tel Aviv adını aldı. Filistin’deki Yahudi nüfusu 1914’e kadar 60 bine yaklaştı.",
+     "metin_en": "The constitution was restored in 1908. Ahmed Rıza, who led the Paris branch of the Committee of Union and Progress behind the revolution, was a follower of Auguste Comte’s positivism and championed the motto “order and progress”. The Committee grew in power after 1908 and took full control of the government with the Raid on the Sublime Porte in January 1913. Most of the Sephardi Jews of Salonica and Istanbul greeted the new regime in the language of “Ottoman brotherhood”; Chief Rabbi Haim Nahum kept his distance from Zionism. The Zionists in Palestine, for their part, hoped the new regime would lift the restrictions. The TDV Encyclopedia of Islam writes that the red permit was abolished and land purchase freed; Neville Mandel shows that the restrictions stayed on paper while enforcement slackened. In April 1909, after the 31 March Incident, Abdülhamid II was deposed. That same month, on the dunes north of Jaffa, the 66 families of the Ahuzat Bayit society divided the plots by lottery; in 1910 the quarter took the name Tel Aviv. The Jewish population of Palestine approached 60,000 by 1914.",
+     "vurgu": [
+      "Tel Aviv adını aldı"
+     ],
+     "vurgu_en": [
+      "took the name Tel Aviv"
      ],
      "kaynaklar": [
       {
@@ -561,8 +1106,64 @@
      ],
      "kaynakca": [
       {
+       "ad": "M. Şükrü Hanioğlu, The Young Turks in Opposition (Oxford University Press, 1995)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Feroz Ahmad, The Young Turks: The Committee of Union and Progress in Turkish Politics, 1908–1914 (Clarendon Press, 1969)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Michelle U. Campos, Ottoman Brothers: Muslims, Christians, and Jews in Early Twentieth-Century Palestine (Stanford University Press, 2011)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Louis A. Fishman, Jews and Palestinians in the Late Ottoman Era, 1908–1914 (Edinburgh University Press, 2020)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Neville J. Mandel, The Arabs and Zionism before World War I (University of California Press, 1976), 3. bölüm",
+       "tur": "akademik",
+       "ad_en": "Neville J. Mandel, The Arabs and Zionism before World War I (University of California Press, 1976), ch. 3"
+      },
+      {
        "ad": "M. Lutfullah Karaman, “Siyonizm”, TDV İslâm Ansiklopedisi, c. 37 (2009), 329–335",
        "ad_en": "M. Lutfullah Karaman, “Siyonizm” (Zionism), TDV İslâm Ansiklopedisi, vol. 37 (2009), 329–335",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1910-12",
+     "baslik": "Fula: Sursuk toprağı el değiştiriyor",
+     "baslik_en": "Fula: Sursock land changes hands",
+     "metin": "Siyonist toprak ajanı Yehoşua Hankin, Sursukların Merc ibn Âmir’deki Fula (el-Fule) arazisini 1910’da satın aldı. Toprağı işleyen köylüler çıkarılacaktı. Nâsıra Kaymakamı Şükrü el-Aseli tapu devrini onaylamayı reddetti; olay Arap basınında Siyonist toprak alımlarına karşı ilk büyük kampanyaya dönüştü. Aseli sonra Şam mebusu olarak Meclis-i Mebusan’da konuyu gündeme taşıdı. Satış sonunda gerçekleşti; Merhavya yerleşimi bu topraklarda kuruldu. Sursuk arazilerinin büyük bölümü ise Manda döneminde, 1921’de satıldı. Tarihçiler toprağın kimden alındığını tartışır: Kenneth Stein Yahudi kurumlarının aldığı toprağın büyük kısmının ülke dışında yaşayan büyük mal sahiplerinden geldiğini savunur; Raşid Halidi ve Gershon Shafir toprağı işleyen köylünün satıcı olmasa da çıkarılan taraf olduğunu vurgular.",
+     "metin_en": "In 1910 the Zionist land agent Yehoshua Hankin bought the Sursocks’ land at Fula (al-Fula) in the Marj Ibn Amir. The peasants who worked it were to be evicted. Shukri al-Asali, district governor of Nazareth, refused to approve the transfer of title; the affair became the first great campaign in the Arab press against Zionist land purchases. Al-Asali later raised the matter in the Ottoman parliament as deputy for Damascus. The sale eventually went through, and the settlement of Merhavia was founded on the land. Most of the Sursock land, however, was sold during the Mandate, in 1921. Historians debate whom the land came from: Kenneth Stein argues that most of the land bought by Jewish bodies came from large owners living outside the country; Rashid Khalidi and Gershon Shafir stress that the peasants who worked it, though not the sellers, were the ones evicted.",
+     "vurgu": [
+      "Şükrü el-Aseli tapu devrini onaylamayı reddetti"
+     ],
+     "vurgu_en": [
+      "refused to approve the transfer of title"
+     ],
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Neville J. Mandel, The Arabs and Zionism before World War I (University of California Press, 1976), 3. bölüm",
+       "tur": "akademik",
+       "ad_en": "Neville J. Mandel, The Arabs and Zionism before World War I (University of California Press, 1976), ch. 3"
+      },
+      {
+       "ad": "Rashid Khalidi, Palestinian Identity: The Construction of Modern National Consciousness (Columbia University Press, 1997), 5. bölüm",
+       "tur": "akademik",
+       "ad_en": "Rashid Khalidi, Palestinian Identity: The Construction of Modern National Consciousness (Columbia University Press, 1997), ch. 5"
+      },
+      {
+       "ad": "Kenneth W. Stein, The Land Question in Palestine, 1917–1939 (University of North Carolina Press, 1984)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Gershon Shafir, Land, Labor and the Origins of the Israeli-Palestinian Conflict, 1882–1914 (Cambridge University Press, 1989)",
        "tur": "akademik"
       }
      ]
