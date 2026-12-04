@@ -119,28 +119,144 @@
 
   // ---- görseller
   var FOTO = {}, DOS_L = [];
-  function kutu(src, atif, w, alt) {
+  function kutu(src, atif, w, alt, odak) {
     var f = el("figure", "t4-gorsel"), im = el("img"); im.alt = alt || ""; im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer";
-    im.src = vekil(src, w); im.onerror = function () { f.remove(); };
+    im.src = vekil(src, w); im.onerror = function () { f.remove(); }; if (odak) im.style.objectPosition = odak;
     f.appendChild(im); if (atif) f.appendChild(el("figcaption", null, atif)); return f;
   }
-  function dosyaFoto(bolgeK, w) {
-    var d = DOS_L.filter(function (x) { return x.bolge === bolgeK && FOTO[x.id]; })[0], k = d && FOTO[d.id]; if (!k) return null;
+  // dosyanın elle seçilmiş fotoğrafı (toplayici/dosya_foto.json)
+  function dosyaFoto(id, w, bolum) {
+    var k = FOTO[id]; if (!k) return null; if (bolum) BKUL["d-" + id] = bolum;
     var f = el("figure", "t4-gorsel"), im = el("img"); im.alt = EN ? k.en : k.tr; im.loading = "lazy"; im.decoding = "async";
     yerel(im, "data/gorsel/dosya-foto/" + k.dosya, w || 900, function () { f.remove(); });
     f.append(im, el("figcaption", null, t("Dosya fotoğrafı · ", "File photo · ") + String(k.yazar || "").replace(/^(.+?)\s*\1$/, "$1").trim() + (k.lisans ? " · " + k.lisans : "") + " · Wikimedia Commons"));
     return f;
   }
-  function olayFoto(o, w) {
-    var b = bolgeO(o);
-    if (o.gorsel && o.gorsel_atif) {
-      var f = kutu(o.gorsel, t("Fotoğraf: ", "Photo: ") + o.gorsel_atif, w);
-      f.querySelector("img").onerror = function () { var y = b && dosyaFoto(b[0], w); if (y) f.replaceWith(y); else f.remove(); };
-      return f;
+
+  // ---- görsel bankası (data/gorsel/banka/site.json; toplayici/gorsel_banka.py, sözlük site/gorsel-yerler.json)
+  // Yer ve konu etiketli, tekrar kullanılan görseller: Commons fotoğrafı (insansız, Gemini denetimli), uydu kesiti, konum haritası.
+  // Haberin kendi denetimli görseli yoksa başlıktaki yere (yoksa üst yerine) ve konuya en yakın banka görseli seçilir.
+  // Aynı sayfada bir görsel bir kez çıkar; seçim haberin kimliğine bağlıdır (her yüklemede aynı haber aynı görseli alır).
+  var BANKA = [], YER = {}, YRX = [], KRX = [], BKUL = {};
+  var HARF = "a-z0-9çğöşüâîûéèêàáíóú؀-ۿ";
+  function norm(s) { return String(s || "").normalize("NFC").replace(/İ/g, "i").replace(/I/g, "i").toLowerCase().replace(/ı/g, "i").replace(/̇/g, "").replace(/[’`]/g, "'"); }
+  function kac(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function esRx(es) {   // gorsel_banka.py _rx ile aynı: "*" ek alabilir, "'" kesmeli biçim, ötekiler tam sözcük
+    return new RegExp("(?<![" + HARF + "])(?:" + es.map(norm).sort(function (a, b) { return b.length - a.length; }).map(function (e) {
+      return /\*$/.test(e) ? kac(e.slice(0, -1)) : /'$/.test(e) ? kac(e) : kac(e) + "(?![" + HARF + "])";
+    }).join("|") + ")", "g");
+  }
+  function bankaKur(S, B) {
+    try {
+      ((S && S.yerler) || []).forEach(function (y) { YER[y.k] = y; YRX.push({ k: y.k, rx: esRx(y.es), haric: (y.haric || []).map(norm) }); });
+      ((S && S.konular) || []).forEach(function (k) { KRX.push({ k: k.k, rx: esRx(k.es) }); });
+      BANKA = ((B && B.gorseller) || []).filter(function (g) { return g.yer && g.yer.length; });
+    } catch (e) { BANKA = []; }   // eski tarayıcı (geriye bakış desteği yok): banka kapalı, kartlar kendi görselleriyle
+  }
+  function yerBul(metin) {
+    var m = norm(metin), B = [];
+    YRX.forEach(function (y) {
+      var hs = []; y.haric.forEach(function (h) { var i = m.indexOf(h); while (i >= 0) { hs.push([i, i + h.length]); i = m.indexOf(h, i + 1); } });
+      y.rx.lastIndex = 0; var x;
+      while ((x = y.rx.exec(m))) { var b0 = x.index; if (!hs.some(function (z) { return z[0] <= b0 && b0 < z[1]; })) B.push([b0, b0 + x[0].length, y.k]); if (!x[0].length) y.rx.lastIndex++; }
+    });
+    B = B.filter(function (b) { return !B.some(function (o) { return o[0] <= b[0] && b[1] <= o[1] && o[1] - o[0] > b[1] - b[0]; }); }).sort(function (p, q) { return p[0] - q[0]; });
+    // başlığın başındaki konuşan ülke ya da kent olayın yeri değildir ("Mısır, ... kınadı", "İran: ...", "Egypt condemns ..."): sayılmaz
+    B = B.filter(function (b) { var bas = b[0] === 0 || / · $/.test(m.slice(Math.max(0, b[0] - 3), b[0])); return !(bas && (YER[b[2]] || {}).lat != null && KONUSAN.test(m.slice(b[1], b[1] + 24))); });
+    var s = []; B.forEach(function (b) { if (s.indexOf(b[2]) < 0) s.push(b[2]); }); return s;
+  }
+  var KONUSAN = /^(?:'[a-zçğöşü]+)?\s*[,:]|^\s+(?:condemn|say|said|warn|urge|call|den(?:y|ies)|reject|accuse|welcome|slam|demand|vow|threaten|announce|tell|told|ask)/;
+  function ata(k) { var z = [], y = (YER[k] || {}).ust; while (y && z.indexOf(y) < 0) { z.push(y); y = (YER[y] || {}).ust; } return z; }
+  function konuBul(metin) { var m = norm(metin); return KRX.filter(function (k) { k.rx.lastIndex = 0; return k.rx.test(m); }).map(function (k) { return k.k; }); }
+  function hsh(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function gazzede(g) { return g.yer.some(function (k) { return k === "gazze" || ata(k).indexOf("gazze") >= 0; }); }
+  // puan: haberdeki yer 10 (ikinci yer 9), üst yeri 6, onun üstü 4; fotoğraf +1 ve kalite, konu eşleşmesi +2,
+  // uydu +0,5, harita -1,5; Gazze'de savaş öncesi fotoğraf -4. En az 3,5 puan yoksa görsel konmaz.
+  function bankaPlan(metin, kimlik) {
+    if (!BANKA.length) return null;
+    var yer = yerBul(metin); if (!yer.length) return null;
+    var P = {}; yer.forEach(function (k, i) { P[k] = Math.max(P[k] || 0, 10 - Math.min(i, 2)); ata(k).forEach(function (u, j) { P[u] = Math.max(P[u] || 0, 6 - 2 * j); }); });
+    var konu = konuBul(metin), en = null, enP = 3.5;
+    BANKA.forEach(function (g) {
+      if (BKUL[g.id]) return;
+      var p = 0; g.yer.forEach(function (k) { p = Math.max(p, P[k] || 0); }); if (!p) return;
+      if (g.tur === "foto" || g.tur === "dosya") {
+        p += 1 + Math.max(-1, Math.min(2, (g.kalite || 3) - 3));
+        (g.konu || []).forEach(function (k) { if (konu.indexOf(k) >= 0) p += 2; });
+        if (g.yil && g.yil < 2023 && gazzede(g)) p -= 4;
+      } else if (g.tur === "uydu") p += 0.5; else if (g.tur === "harita") p -= 1.5;
+      p += (hsh(kimlik + "|" + g.id) % 1000) / 1000 * 1.5;
+      if (p > enP) { enP = p; en = g; }
+    });
+    return en;
+  }
+  function bankaBirak(bolum) { Object.keys(BKUL).forEach(function (k) { if (BKUL[k] === bolum) delete BKUL[k]; }); }
+  function bankaKutu(g, w, bolum) {
+    BKUL[g.id] = bolum || "?";
+    var y = YER[g.yer[0]] || {}, ad = (EN ? y.en : y.ad) || "";
+    if (g.tur === "harita") {
+      var f = el("figure", "t4-gorsel t4-harita"), im = el("img"); im.alt = t("Konum: ", "Location: ") + ad; im.loading = "lazy"; im.decoding = "async";
+      im.src = "data/gorsel/" + g.yol; im.onerror = function () { f.remove(); };
+      f.append(im, el("span", "t4-harita-ad", ad)); return f;
     }
-    return b ? dosyaFoto(b[0], w) : null;
+    if (g.tur === "uydu" || g.tur === "dosya") {
+      var f2 = el("figure", "t4-gorsel"), im2 = el("img"); im2.loading = "lazy"; im2.decoding = "async";
+      yerel(im2, "data/gorsel/" + g.yol, w, function () { f2.remove(); });
+      var atif = EN ? String(g.atif || "").replace("işleme:", "processed by") : g.atif;
+      im2.alt = g.tur === "uydu" ? t("Uydu görüntüsü: ", "Satellite image: ") + ad : (EN ? g.ac_en : g.ac) || ad;
+      f2.append(im2, el("figcaption", null, g.tur === "uydu" ? t("Uydu: ", "Satellite: ") + ad + (g.tarih ? ", " + gunAd(g.tarih + "T12:00:00Z") : "") + " · " + atif
+        : t("Arşiv: ", "File photo: ") + ((EN ? g.ac_en : g.ac) || ad) + " · " + atif));
+      return f2;
+    }
+    return kutu(g.url, t("Arşiv: ", "File photo: ") + ad + (g.yil ? ", " + g.yil : "") + " · " + g.atif, w, (EN ? g.ac_en : g.ac) || ad, g.odak);
+  }
+  function olayMetin(o) { return [o.baslik, o.baslik_en, o.yer_ad].join(" · "); }
+  function haberMetin(h) { return [h.baslik_tr, h.baslik_en, h.baslik_orj].join(" · "); }
+  // kendi görseli yüklenemezse bankadan yedek
+  function yedekle(f, metin, kimlik, w, bolum) {
+    f.querySelector("img").onerror = function () { var g = bankaPlan(metin, kimlik); if (g) f.replaceWith(bankaKutu(g, w, bolum)); else f.remove(); };
+    return f;
+  }
+  function olayFoto(o, w, bolum) {
+    if (o.gorsel && o.gorsel_atif) return yedekle(kutu(o.gorsel, t("Fotoğraf: ", "Photo: ") + o.gorsel_atif, w, "", o.odak), olayMetin(o), o.id, w, bolum);
+    var g = bankaPlan(olayMetin(o), o.id); return g ? bankaKutu(g, w, bolum) : null;
   }
   function haberFoto(h, w) { return h.gorsel && h.gorsel_ok === true ? kutu(h.gorsel, t("Görsel: ", "Image: ") + ((K[h.kaynak] || {}).ad || ""), w) : null; }
+  function haberGorsel(h, w, bolum) {
+    var f = haberFoto(h, w); if (f) return yedekle(f, haberMetin(h), h.id, w, bolum);
+    var g = bankaPlan(haberMetin(h), h.id); return g ? bankaKutu(g, w, bolum) : null;
+  }
+  // planlar: kartı kurmadan önce görseli olup olmadığını ve kendi görseli mi olduğunu söyler (dizici için)
+  function olayPlan(o, bolum) {
+    if (o.gorsel && o.gorsel_atif) return { kendi: true, yap: function (w) { return olayFoto(o, w, bolum); } };
+    var g = bankaPlan(olayMetin(o), o.id); return g && { kendi: false, g: g, yap: function (w) { return bankaKutu(g, w, bolum); } };
+  }
+  function haberPlan(h, bolum) {
+    if (h.gorsel && h.gorsel_ok === true) return { kendi: true, yap: function (w) { return haberGorsel(h, w, bolum); } };
+    var g = bankaPlan(haberMetin(h), h.id); return g && { kendi: false, g: g, yap: function (w) { return bankaKutu(g, w, bolum); } };
+  }
+
+  // ---- kart boyları: b büyük (iki sütun, geniş ekranda iki satır, büyük görsel ve özet), o orta (görsel üstte), k küçük (yalnız başlık).
+  // Desen bölüm boyunca tekrar eder. Büyük ve orta yuva görsel ister: sıradaki birkaç adaydan görseli olan öne alınır (büyükte
+  // önce kendi fotoğrafı olan), hiçbirinde yoksa kart küçük çizilir. Sütun sayısı ekrana göre CSS'te (.t4-mozaik).
+  var DESEN = { dort: "bookk", uc: "bokooo", ucUzun: "bokoookkk" };
+  function diz(kok, L, desen, sayi, planla, yap) {
+    var kalan = L.slice(), i = 0, b = 0;
+    while (kalan.length && i < sayi) {
+      var boy = desen[i % desen.length], j, p = null, bak = Math.min(boy === "b" ? 4 : 3, kalan.length);
+      if (boy !== "k") {
+        if (boy === "b") for (j = 0; j < bak; j++) { p = planla(kalan[j]); if (p && p.kendi) break; p = null; }
+        if (!p) for (j = 0; j < bak; j++) { p = planla(kalan[j]); if (p) break; }
+        if (!p) { j = 0; boy = "k"; }
+      } else j = 0;
+      var x = kalan.splice(j, 1)[0], f = p ? p.yap(boy === "b" ? 1100 : 640) : null;
+      var kart = yap(x, f ? boy : "k", f);
+      kart.classList.add({ b: "buyuk", o: "orta", k: "kucuk" }[f ? boy : "k"]);
+      if (f) { kart.classList.add("gorselli"); if (boy === "b" && b++ % 2) kart.classList.add("sag"); }
+      kok.appendChild(kart); i++;
+    }
+    return i;
+  }
 
   // ---- amblem: tek renk şekil (site/amblem.svg#a); renkli katmanda bölgeler kırpma yollarıyla boyanır, oyuklar
   // (çekirdek, yarık, dünya gözleri) arkadaki zeminden görünür. Renkli hal: yeşil halka ve dünya, üzerinde beyaz çizgiler
@@ -205,8 +321,8 @@
   }
   function mansetCiz() {
     var kok = $("t4Manset"); if (!kok) return; kok.textContent = ""; var o = OL[0]; if (!o) { kok.appendChild(el("p", "t4-bos", t("Veri şu an okunamadı.", "Data could not be loaded."))); return; }
-    KUL[o.id] = 1;
-    var f = olayFoto(o, 1400); if (f) kok.appendChild(f);
+    KUL[o.id] = 1; bankaBirak("manset");
+    var f = olayFoto(o, 1400, "manset"); if (f) kok.appendChild(f);
     var m = el("div", "t4-manset-m"), a = el("a"); a.href = o.sayfa || "#";
     var b = bolgeO(o); if (b) m.appendChild(el("span", "t4-yer", bolgeAd(b)));
     a.appendChild(el("h1", null, obas(o))); m.appendChild(a);
@@ -228,24 +344,21 @@
     });
   }
 
-  // ---- son haberler (dört kart, ilki görselli)
+  // ---- son haberler: bir büyük, iki orta, iki küçük kart (DESEN.dort)
   var HABER = {}, GOR_H = {};
   function sonCiz(L) {
-    var kok = $("t4Son"); if (!kok) return; kok.textContent = ""; var gor = {}, n = 0, gorselli = false;
-    cevriliOnce(L).some(function (h) {
-      if (!uygun(h) || gor[h.kaynak] || !bolgeOf(baslikH(h))) return false;
-      var f = !gorselli && haberFoto(h, 700);
-      if (n === 0 && !f) return false;   // ilk kart görselli olsun
-      gor[h.kaynak] = 1; GOR_H[h.id] = 1;
-      var a = el("a", "t4-kart" + (f ? " gorselli" : "")); a.href = hAdres(h);
-      var ic = el("div"); ic.append(el("span", "t4-baslik", baslikH(h)), kaynakSatir(h.kaynak, h.tarih));
-      if (f) { gorselli = true; a.append(f, ic); } else a.append(el("span", "t4-baslik", baslikH(h)), kaynakSatir(h.kaynak, h.tarih));
-      kok.appendChild(a); return ++n >= 4;
+    var kok = $("t4Son"); if (!kok) return; kok.textContent = ""; bankaBirak("son"); var gor = {};
+    var A = cevriliOnce(L).filter(function (h) { if (!uygun(h) || gor[h.kaynak] || !bolgeOf(baslikH(h))) return false; gor[h.kaynak] = 1; return true; });
+    if (!A.length) A = L.filter(function (h) { if (!uygun(h) || gor[h.kaynak]) return false; gor[h.kaynak] = 1; return true; });
+    diz(kok, A.slice(0, 16), DESEN.dort, 5, function (h) { return haberPlan(h, "son"); }, function (h, boy, f) {
+      GOR_H[h.id] = 1; return haberKart(h, boy, f);
     });
-    if (!n) L.some(function (h) {   // görselli haber yoksa düz kartlar
-      if (!uygun(h) || gor[h.kaynak]) return false; gor[h.kaynak] = 1;
-      var a = el("a", "t4-kart"); a.href = hAdres(h); a.append(el("span", "t4-baslik", baslikH(h)), kaynakSatir(h.kaynak, h.tarih)); kok.appendChild(a); return ++n >= 4;
-    });
+  }
+  function haberKart(h, boy, f) {
+    var a = el("a", "t4-kart"), ic = el("div"); a.href = hAdres(h);
+    var b = boy !== "k" && bolgeOf(baslikH(h)); if (b) ic.appendChild(el("span", "t4-yer", bolgeAd(b)));
+    ic.append(el("span", "t4-baslik", baslikH(h)), kaynakSatir(h.kaynak, h.tarih));
+    if (f) { a.classList.add("gorselli"); a.appendChild(f); } a.appendChild(ic); return a;
   }
 
   // ---- gündem şeridi (panelin üstünde): süren dosyaların kısa adları, sonda sabit bölümler
@@ -262,23 +375,26 @@
   // ---- süren dosyalar
   function takipSon(x) { return x.gelismeler.map(function (g) { return g.t.length <= 10 ? g.t + "T12:00:00Z" : g.t; }).sort().pop(); }
   function dosyalarCiz(TAKIP) {
-    var kok = $("t4Dosyalar"); if (!kok) return; kok.textContent = "";
-    var L = TAKIP.concat(DOS_L);
-    L.slice(0, N(6, 99)).forEach(function (x) {
-      var a = el("a", "t4-kart"); a.href = dosyaAdres(x);
-      var f = !x.takip && FOTO[x.id] && dosyaFoto(x.bolge, 700);
-      var ic = f ? el("div") : a; if (f) { a.className += " gorselli"; a.append(f, ic); }
+    var kok = $("t4Dosyalar"); if (!kok) return; kok.textContent = ""; bankaBirak("dosya");
+    var L = TAKIP.concat(DOS_L).slice(0, N(6, 99));
+    diz(kok, L, N(DESEN.uc, DESEN.ucUzun), L.length, function (x) {
+      if (FOTO[x.id]) return { kendi: true, yap: function (w) { return dosyaFoto(x.id, w, "dosya"); } };
+      // dosyanın uydu kapağı (d/ sayfasındaki), yoksa adındaki yere göre bankadan
+      var u = BANKA.filter(function (g) { return g.id === "u-d-" + x.id && !BKUL[g.id]; })[0] || bankaPlan([x.ad, x.ad_en].join(" · "), x.id);
+      return u && { kendi: false, yap: function (w) { return bankaKutu(u, w, "dosya"); } };
+    }, function (x, boy, f) {
+      var a = el("a", "t4-kart"), ic = el("div"); a.href = dosyaAdres(x); if (f) a.appendChild(f); a.appendChild(ic);
       var canli = x.takip ? (Date.now() - new Date(takipSon(x))) / 36e5 < 12 : false;
       ic.appendChild(el("span", canli ? "t4-canli" : "t4-suruyor", canli ? t("Canlı", "Live") : t("Sürüyor", "Ongoing")));
       ic.appendChild(el("span", "t4-baslik", EN ? x.ad_en || x.ad : x.ad));
       var son = [];
-      if (x.takip) son = x.gelismeler.slice().sort(function (p, q) { return q.t.localeCompare(p.t); }).slice(0, 2).map(function (g) { return [g.t, EN ? g.be : g.b]; });
+      if (x.takip) son = x.gelismeler.slice().sort(function (p, q) { return q.t.localeCompare(p.t); }).slice(0, 4).map(function (g) { return [g.t, EN ? g.be : g.b]; });
       else x.dallar.forEach(function (d) { (d.olaylar || []).forEach(function (e) { son.push([e.g, temiz(EN ? e.be || e.b : e.b)]); }); });
-      var gor = {}; son = son.sort(function (p, q) { return String(q[0]).localeCompare(String(p[0])); }).filter(function (z) { if (gor[z[1]]) return false; gor[z[1]] = 1; return true; }).slice(0, N(2, 4));
+      var gor = {}; son = son.sort(function (p, q) { return String(q[0]).localeCompare(String(p[0])); }).filter(function (z) { if (gor[z[1]]) return false; gor[z[1]] = 1; return true; }).slice(0, boy === "b" ? 4 : N(2, 4));
       var ul = el("ul", "t4-dos-son");
       son.forEach(function (z) { var li = el("li"); li.append(el("time", null, z[0].length > 10 ? saat(z[0]) + " · " + gunAd(z[0]) : gunAd(z[0] + "T12:00:00Z")), el("span", null, z[1])); ul.appendChild(li); });
       ic.appendChild(ul);
-      kok.appendChild(a);
+      return a;
     });
   }
 
@@ -303,17 +419,15 @@
 
   // ---- gündem sayfası: bütün olaylar, puan sırasıyla
   function gundemListeCiz() {
-    var kok = $("t4GundemListe"); if (!kok) return; kok.textContent = "";
+    var kok = $("t4GundemListe"); if (!kok) return; kok.textContent = ""; bankaBirak("gundem");
     if (!OL.length) { kok.appendChild(el("p", "t4-bos", t("Veri şu an okunamadı.", "Data could not be loaded."))); return; }
-    OL.slice(0, 40).forEach(function (o, i) {
-      var a = el("a", "t4-kart"); a.href = o.sayfa || "#";
-      var f = o.gorsel && o.gorsel_atif && i < 9 && olayFoto(o, i === 0 ? 1000 : 600);
-      var ic = el("div"); if (f) { a.className += " gorselli"; a.appendChild(f); } a.appendChild(ic);
+    diz(kok, OL.slice(0, 40), DESEN.ucUzun, 40, function (o) { return olayPlan(o, "gundem"); }, function (o, boy, f) {
+      var a = el("a", "t4-kart"), ic = el("div"); a.href = o.sayfa || "#"; if (f) a.appendChild(f); a.appendChild(ic);
       var b = bolgeO(o); if (b) ic.appendChild(el("span", "t4-yer", bolgeAd(b)));
       ic.appendChild(el("span", "t4-baslik", obas(o)));
       var sp = SPOT[o.id] && temiz(EN ? SPOT[o.id].en : SPOT[o.id].tr); if (sp) ic.appendChild(el("span", "t4-ozet", sp));
       ic.append(serit(o.kaynaklar), el("span", "t4-meta", metaSatir(o.kaynaklar) + " · " + once(o.son)));
-      kok.appendChild(a);
+      return a;
     });
   }
 
@@ -360,13 +474,13 @@
     var ana = el("div", "t4-bd-ana");
     if (ev.length) {
       var o = ev[0], a = el("a"); a.href = o.sayfa || "#";
-      var f = olayFoto(o, 900); if (f) a.appendChild(f);
+      var f = olayFoto(o, 900, "bolge"); if (f) a.appendChild(f);
       var ic = el("div", "t4-bd-ana-m"); ic.appendChild(el("span", "t4-baslik buyuk", obas(o)));
       var sp = SPOT[o.id] && temiz(EN ? SPOT[o.id].en : SPOT[o.id].tr); if (sp) ic.appendChild(el("span", "t4-ozet", sp));
       ic.append(serit(o.kaynaklar), el("span", "t4-meta", metaSatir(o.kaynaklar) + " · " + once(o.son)), el("span", "t4-kaynak", t("Kim nasıl yazdı →", "Who wrote what →")));
       a.appendChild(ic); ana.appendChild(a);
     } else if (hs.length) {
-      var h0 = hs[0], a0 = el("a"); a0.href = hAdres(h0); var f0 = haberFoto(h0, 900) || dosyaFoto(g[3][0], 900); if (f0) a0.appendChild(f0);
+      var h0 = hs[0], a0 = el("a"); a0.href = hAdres(h0); var f0 = haberGorsel(h0, 900, "bolge"); if (f0) a0.appendChild(f0);
       var i0 = el("div", "t4-bd-ana-m"); i0.append(el("span", "t4-baslik buyuk", baslikH(h0)), kaynakSatir(h0.kaynak, h0.tarih)); a0.appendChild(i0); ana.appendChild(a0);
     }
     izg.appendChild(ana);
@@ -405,7 +519,7 @@
     return s;
   }
   function bolgelerCiz() {
-    var kok = $("t4Bolgeler"); if (!kok) return; kok.textContent = "";
+    var kok = $("t4Bolgeler"); if (!kok) return; kok.textContent = ""; bankaBirak("bolge");
     var derin = SAYFA === "bolgeler";
     var tum = cevriliOnce(Object.keys(HABER).map(function (i) { return HABER[i]; }).sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); }));
     if (derin) {
@@ -421,8 +535,8 @@
       var s = el("div", "t4-bolge"), h3 = el("h3"), ha = el("a", null, EN ? g[1] : g[0]); ha.href = "bolgeler.html#" + g[2]; h3.appendChild(ha); s.appendChild(h3);
       var k = el("div", "t4-kart"), ana = el("a");
       var gor = {};
-      if (ev.length) { ana.href = ev[0].sayfa || "#"; var f = olayFoto(ev[0], 600); if (f) ana.appendChild(f); var d = el("div"); d.style.padding = "12px 14px 4px"; d.appendChild(el("span", "t4-baslik", obas(ev[0]))); ana.appendChild(d); }
-      else { var h0 = hs.shift(); ana.href = hAdres(h0); var f2 = haberFoto(h0, 600) || dosyaFoto(g[3][0], 600); if (f2) ana.appendChild(f2); var d2 = el("div"); d2.style.padding = "12px 14px 4px"; d2.appendChild(el("span", "t4-baslik", baslikH(h0))); ana.appendChild(d2); }
+      if (ev.length) { ana.href = ev[0].sayfa || "#"; var f = olayFoto(ev[0], 600, "bolge"); if (f) ana.appendChild(f); var d = el("div"); d.style.padding = "12px 14px 4px"; d.appendChild(el("span", "t4-baslik", obas(ev[0]))); ana.appendChild(d); }
+      else { var h0 = hs.shift(); ana.href = hAdres(h0); var f2 = haberGorsel(h0, 600, "bolge"); if (f2) ana.appendChild(f2); var d2 = el("div"); d2.style.padding = "12px 14px 4px"; d2.appendChild(el("span", "t4-baslik", baslikH(h0))); ana.appendChild(d2); }
       k.appendChild(ana);
       var ul = el("ul");
       ev.slice(1, 3).forEach(function (o) { var li = el("li"), a = el("a"); a.href = o.sayfa || "#"; a.appendChild(el("span", "t4-baslik", obas(o))); li.appendChild(a); ul.appendChild(li); });
@@ -453,8 +567,9 @@
   var KULTUR = rx("kültür|\\b<sanat\\b>|sanatı|sanatçı|sanatsal|festival|\\b<film|sinema|şiir|\\b<şair|müze|\\b<sergi|\\b<kitab|\\b<roman\\b>|romanı|müzik|şarkı|nakış|UNESCO|miras|\\b<simit|tiyatro|ressam|edebiyat|belgesel|tatreez|dabke|kaligrafi", "i");
   var KULTUR_HARIC = /savaş|saldırı|ordu|bakan|idam|seçim|mitingde|Eurovision Şarkı Yarışması'nda/i;
   var SECKI = { insan: [], kultur: [] };
-  function seckiKart(x, w) {
-    var a = el("a", "t4-kart"), f = x.g && kutu(x.g, t("Görsel: ", "Image: ") + ((K[x.k] || {}).ad || ""), w); a.href = "h/" + x.id + ".html";
+  function seckiKart(x, w) { return seckiKartF(x, x.g && kutu(x.g, t("Görsel: ", "Image: ") + ((K[x.k] || {}).ad || ""), w)); }
+  function seckiKartF(x, f) {
+    var a = el("a", "t4-kart"); a.href = "h/" + x.id + ".html";
     if (f) { a.className += " gorselli"; a.appendChild(f); }
     var ic = el("div"); if (x.bolge) ic.appendChild(el("span", "t4-yer", bolgeAd(x.bolge) || x.bolge));
     ic.append(el("span", "t4-baslik", temiz(EN ? x.be || x.b : x.b)), kaynakSatir(x.k, x.t)); a.appendChild(ic); return a;
@@ -487,26 +602,33 @@
     });
     if (!n) kok.appendChild(el("p", "t4-bos", t("Bu hafta BM'den haber yok.", "No UN news this week.")));
   }
-  function seciliKartlar(kok, L, rx, haric, sayi, bolgeSart, secki) {
-    if (!kok) return -1; kok.textContent = ""; var gor = {}, kis = {}, n = 0, sinir = Date.now() - 30 * 864e5;
+  // desen verilirse kartlar boy desenine göre dizilir (insan hikâyeleri); verilmezse ilk kart büyük (kültürün kendi ızgarası)
+  function seciliKartlar(kok, L, rx, haric, sayi, bolgeSart, secki, bolum, desen) {
+    if (!kok) return -1; kok.textContent = ""; bankaBirak(bolum); var gor = {}, kis = {}, A = [], sinir = Date.now() - 30 * 864e5;
     (secki || []).filter(function (x) { return new Date(x.t) > sinir; }).sort(function (p, q) { return (q.g ? 1 : 0) - (p.g ? 1 : 0); }).slice(0, sayi).forEach(function (x) {
-      gor[temiz(x.b).toLocaleLowerCase("tr").slice(0, 50)] = 1; kis[x.k] = 1; kok.appendChild(seckiKart(x, n === 0 ? 1000 : 600)); n++;
+      gor[temiz(x.b).toLocaleLowerCase("tr").slice(0, 50)] = 1; kis[x.k] = 1; A.push({ s: x });
     });
-    if (n >= sayi) return n;
-    var A = L.filter(function (h) {
-      var b = baslikH(h); if (!b || !onde(h.kaynak) || !rx.test(b) || (haric && haric.test(b))) return false;
-      if (bolgeSart && !bolgeSart(b)) return false;
-      var a = b.toLocaleLowerCase("tr").slice(0, 50); if (gor[a]) return false; gor[a] = 1; return true;
-    });
-    A = cevriliOnce(A.sort(function (a, b) { return (b.gorsel_ok === true ? 1 : 0) - (a.gorsel_ok === true ? 1 : 0) || String(b.tarih).localeCompare(String(a.tarih)); }));
-    A.some(function (h) {
-      if (kis[h.kaynak]) return false; kis[h.kaynak] = 1;
-      var f = haberFoto(h, n === 0 ? 1000 : 600), a = el("a", "t4-kart" + (f ? " gorselli" : "")); a.href = hAdres(h);
-      var ic = el("div"); ic.append(el("span", "t4-baslik", baslikH(h)), kaynakSatir(h.kaynak, h.tarih));
-      if (f) a.append(f, ic); else a.append(ic);
-      kok.appendChild(a); return ++n >= sayi;
-    });
-    return n;
+    if (A.length < sayi) {
+      var B = L.filter(function (h) {
+        var b = baslikH(h); if (!b || !onde(h.kaynak) || !rx.test(b) || (haric && haric.test(b))) return false;
+        if (bolgeSart && !bolgeSart(b)) return false;
+        var a = b.toLocaleLowerCase("tr").slice(0, 50); if (gor[a]) return false; gor[a] = 1; return true;
+      });
+      cevriliOnce(B.sort(function (a, b) { return (b.gorsel_ok === true ? 1 : 0) - (a.gorsel_ok === true ? 1 : 0) || String(b.tarih).localeCompare(String(a.tarih)); }))
+        .forEach(function (h) { if (kis[h.kaynak] || A.length >= sayi + 4) return; kis[h.kaynak] = 1; A.push({ h: h }); });
+    }
+    if (!desen) {
+      A.slice(0, sayi).forEach(function (x, n) {
+        var w = n === 0 ? 1000 : 600;
+        kok.appendChild(x.s ? seckiKart(x.s, w) : haberKart(x.h, "o", haberFoto(x.h, w)));
+      });
+      return Math.min(A.length, sayi);
+    }
+    return diz(kok, A, desen, sayi, function (x) {
+      if (x.h) return haberPlan(x.h, bolum);
+      if (x.s.g) return { kendi: true, yap: function (w) { return kutu(x.s.g, t("Görsel: ", "Image: ") + ((K[x.s.k] || {}).ad || ""), w); } };
+      var g = bankaPlan(x.s.b + " · " + (x.s.be || ""), x.s.id); return g && { kendi: false, yap: function (w) { return bankaKutu(g, w, bolum); } };
+    }, function (x, boy, f) { return x.s ? seckiKartF(x.s, f) : haberKart(x.h, boy, f); });
   }
   function kacirmaCiz(L) {
     var kok = $("t4Kacirma"); if (!kok) return; kok.textContent = ""; var gor = {}, n = 0, simdi = Date.now();
@@ -521,9 +643,9 @@
   }
   function akisBolumleri(L) {
     bmCiz(L);
-    var nI = seciliKartlar($("t4Insan"), L, INSAN, INSAN_HARIC, N(6, 18), function (b) { var k = (bolgeOf(b) || [])[0]; return ["Gazze", "Batı Şeria", "Kudüs", "Lübnan"].indexOf(k) >= 0; }, SECKI.insan);
+    var nI = seciliKartlar($("t4Insan"), L, INSAN, INSAN_HARIC, N(6, 18), function (b) { var k = (bolgeOf(b) || [])[0]; return ["Gazze", "Batı Şeria", "Kudüs", "Lübnan"].indexOf(k) >= 0; }, SECKI.insan, "insan", N(DESEN.uc, DESEN.ucUzun));
     if (!nI) $("t4Insan").appendChild(el("p", "t4-bos", t("Bugün seçilecek bir insan hikâyesi yok.", "No human stories today.")));
-    var nK = seciliKartlar($("t4Kultur"), L, KULTUR, KULTUR_HARIC, N(5, 18), null, SECKI.kultur);
+    var nK = seciliKartlar($("t4Kultur"), L, KULTUR, KULTUR_HARIC, N(5, 18), null, SECKI.kultur, "kultur");
     if (!nK) $("t4Kultur").appendChild(el("p", "t4-bos", t("Bugün kültür haberi yok.", "No culture news today.")));
     kacirmaCiz(L);
   }
@@ -540,8 +662,8 @@
   al("data/logolar.json").then(function (d) { LOGO = d || {}; });
   al("kaynaklar.json").then(function (k) {
     (Array.isArray(k) ? k : (k && k.kaynaklar) || []).forEach(function (x) { K[x.id] = x; });
-    Promise.all([al("data/gundem.json"), al("data/dosyalar-site.json"), al("data/gorsel/dosya-foto/kapak.json"), al("site/takip.json"), al("data/dogrulama.json"), al("data/olay-spot.json"), al("data/analizler.json"), al("site/secki.json")]).then(function (r) {
-      SECKI = r[7] || SECKI;
+    Promise.all([al("data/gundem.json"), al("data/dosyalar-site.json"), al("data/gorsel/dosya-foto/kapak.json"), al("site/takip.json"), al("data/dogrulama.json"), al("data/olay-spot.json"), al("data/analizler.json"), al("site/secki.json"), al("site/gorsel-yerler.json"), al("data/gorsel/banka/site.json")]).then(function (r) {
+      SECKI = r[7] || SECKI; bankaKur(r[8], r[9]);
       (r[2] || []).forEach(function (x) { FOTO[x.ad] = x; });
       NOT_ONAY = (r[4] && r[4].not_onay) || {}; SPOT = r[5] || {};
       DOS_L = ((r[1] && r[1].dosyalar) || []).slice().sort(function (p, q) { return (q.sicak || 0) - (p.sicak || 0) || String(q.son).localeCompare(String(p.son)); });

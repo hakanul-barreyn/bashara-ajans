@@ -135,7 +135,7 @@ def _commons(params):
             + (1 if w / h >= 1.3 else -2 if w / h < 1 else 0) \
             + (2 if yil and int(yil.group(0)) >= 2024 and WAFA.search(sanatci + " " + _html.unescape((md.get("Credit") or {}).get("value", "")) + " " + _html.unescape((md.get("Attribution") or {}).get("value", ""))) else 0)
         c = {"url": ii.get("thumburl") or ii.get("url"), "sayfa": ii.get("descriptionurl"), "atif": f"{sanatci} · {lis} · Wikimedia Commons",
-             "puan": puan, "yil": int(yil.group(0)) if yil else None}
+             "puan": puan, "yil": int(yil.group(0)) if yil else None, "kat": _re.sub(r"\s+", " ", kat.replace("|", " "))[:400]}
         if _israil_resmi(c, kat + " " + _html.unescape((md.get("Credit") or {}).get("value", ""))):
             continue
         cikti.append(c)
@@ -228,7 +228,7 @@ def commons_ara(konum, yer_ad, sorgular=None):
                 pass
             if len(a) >= 15:
                 break
-    return a
+    return [{k: v for k, v in x.items() if k != "kat"} for x in a]   # kategori metni önbelleğe yazılmaz (yalnız görsel bankası kullanır)
 
 
 def denetle(kok, anahtar, model, log=print, sayac=None):

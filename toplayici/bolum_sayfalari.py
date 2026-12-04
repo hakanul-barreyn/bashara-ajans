@@ -34,12 +34,12 @@ SAYFALAR = [
      "Gazze, Batı Şeria, Kudüs, Lübnan, Yemen, İran ve bölgeden olaylar; her olayda kaç yayının nasıl yazdığı yan yana.",
      ("Gündem", "Top stories"), ("Dünya basınının son iki günde en çok yazdığı olaylar. Her olayın kendi sayfasında kimin nasıl yazdığı yan yana.",
                                  "The events the world's press covered most in the last two days. Each event page compares who wrote what."),
-     "", '<div class="t4-izgara" id="t4GundemListe">{on}</div>'),
+     "", '<div class="t4-mozaik uc" id="t4GundemListe">{on}</div>'),
     ("dosyalar.html", "dosyalar", "Süren dosyalar: Gazze ateşkesi, Batı Şeria, Lübnan, İran ve bölgede süren olaylar",
      "Haftalardır süren olayların gelişme sırası: her dosyada son gelişmeler, olay ağacı ve kaynaklar.",
      ("Süren dosyalar", "Ongoing stories"), ("Haftalardır süren olaylar, gelişme sırasıyla. Her dosyanın kendi sayfasında olay ağacı ve kaynaklar var.",
                                              "Stories that have been running for weeks, in order. Each has its own page with the story tree and sources."),
-     "kirmizi", '<div class="t4-izgara t4-dosyalar" id="t4Dosyalar">{on}</div>'),
+     "kirmizi", '<div class="t4-mozaik uc t4-dosyalar" id="t4Dosyalar">{on}</div>'),
     ("gorus.html", "gorus", "Görüş ve analiz: bölge basını ve düşünce kuruluşlarından yorumlar, Türkçe",
      "Arap, İsrail, Türk ve Batı basınından analiz ve görüş yazıları ile düşünce kuruluşlarının değerlendirmeleri, Türkçe başlıklarla.",
      ("Görüş ve analiz", "Opinion and analysis"), ("Bölge basınından ve düşünce kuruluşlarından son iki haftanın analiz ve görüş yazıları; başlıklar Türkçe, yazılar kaynağında.",
@@ -58,7 +58,7 @@ SAYFALAR = [
      "Rakamların arkasındaki hayatlar: Filistin ve bölgeden insan hikâyeleri, dünya basınından seçilmiş.",
      ("İnsan hikâyeleri", "Human stories"), ("Rakamların arkasındaki hayatlar: Filistin ve bölgeden, editör seçkisiyle.",
                                              "The lives behind the numbers, from Palestine and the region, selected by our editors."),
-     "kisa", '<div class="t4-izgara" id="t4Insan"></div>'),
+     "kisa", '<div class="t4-mozaik uc" id="t4Insan"></div>'),
     ("kultur.html", "kultur", "Kültür ve sanat: Filistin sanatı, mirası, edebiyatı",
      "Filistin sanatı, mirası ve edebiyatı ile bölgenin kültür gündemi; UNESCO kararları, sergiler, filmler, kitaplar.",
      ("Kültür ve sanat", "Culture and arts"), ("Filistin sanatı, mirası, edebiyatı ve bölgenin kültür gündemi.",
@@ -187,7 +187,7 @@ def uret():
         s = re.sub(r'(<div class="t4-manset" id="t4Manset">).*?(</div>\s*<div class="t4-dortlu")', lambda m: m.group(1) + P["manset"] + "</div>\n      <div class=\"t4-dortlu\"", s, count=1, flags=re.S)
         s = s.replace('<div class="t4-dortlu" id="t4Dortlu"></div>', f'<div class="t4-dortlu" id="t4Dortlu">{P.get("dortlu", "")}</div>', 1)
     if P.get("dosyalar"):
-        s = s.replace('<div class="t4-izgara t4-dosyalar" id="t4Dosyalar"></div>', f'<div class="t4-izgara t4-dosyalar" id="t4Dosyalar">{P["dosyalar"]}</div>', 1)
+        s = s.replace('<div class="t4-mozaik uc t4-dosyalar" id="t4Dosyalar"></div>', f'<div class="t4-mozaik uc t4-dosyalar" id="t4Dosyalar">{P["dosyalar"]}</div>', 1)
     yaz.append(("index.html", s))
 
     # bölüm sayfaları

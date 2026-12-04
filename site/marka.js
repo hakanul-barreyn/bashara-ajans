@@ -39,6 +39,7 @@ window.MARKA = {
     var ad = document.querySelector(".ust .marka-ad");
     var sl = [].filter.call(document.querySelectorAll(".ust .slogan"), function (x) { return x.offsetParent && !x.hidden; })[0];
     if (!ad || !sl) return;
+    if (getComputedStyle(ad).fontSize === "0px") { sl.style.transform = ""; return; }   // yazı işareti SVG maskesiyle çiziliyor
     sl.style.transform = "";
     var d = taban(ad) - taban(sl);
     if (Math.abs(d) < 12) sl.style.transform = "translateY(" + d.toFixed(1) + "px)";

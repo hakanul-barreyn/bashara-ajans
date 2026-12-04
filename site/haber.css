@@ -203,3 +203,7 @@
 .hs-bilgi>span{display:block;margin-top:6px;padding:8px 10px;border-radius:3px;background:#f3f1ec;border:1px solid var(--mk-cizgi);color:var(--mk-yazi2);font-size:.8rem;line-height:1.45;white-space:normal;max-width:34rem}
 .hs-taksim .hs-cip{display:inline-flex;flex-wrap:wrap;align-items:center}
 .hs-taksim .hs-cip:has(.hs-bilgi[open]){border-radius:3px;flex-basis:100%}
+/* yazı işareti: yeni künyeyle aynı (Noto Serif Display, dar ve kalın), harf şekline çevrilmiş SVG (site/marka-yazi.svg) maske olarak;
+   yazı tipi yüklenmeden her sayfada aynı görünür, rengi yazı renginden gelir. Metin ekran okuyucu ve arama için yerinde kalır. */
+.mk-logo b{font-size:0!important;line-height:0;letter-spacing:0;display:block;flex:none;height:21px;aspect-ratio:701.7/106;background:currentColor;-webkit-mask:url(marka-yazi.svg) left center/contain no-repeat;mask:url(marka-yazi.svg) left center/contain no-repeat}
+@media (max-width:560px){.mk-logo b{height:18px}}

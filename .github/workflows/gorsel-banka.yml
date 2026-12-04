@@ -1,0 +1,51 @@
+name: Görsel bankası (Commons fotoğrafları, uydu, konum haritaları)
+
+# Üç saatte bir: sıradaki yerler için Commons'tan açık lisanslı fotoğraf adayı toplar, Gemini denetiminden geçenleri
+# bankaya ekler; uydu kesitlerini ve dosya fotoğraflarını bankaya bağlar; eksik konum haritalarını çizer.
+# "gorsel" dalının banka/ klasörüne yazar; toplayıcı ve hızlı yayın her yayında bu dalı data/gorsel klasörüne koyar.
+# Kurallar ve sözlük: toplayici/gorsel_banka.py, site/gorsel-yerler.json. Bir görseli çıkarmak: kimliğini toplayici/banka-red.json'a yazın.
+
+on:
+  schedule:
+    - cron: "53 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      deneme:
+        description: "Bu çalıştırmada en çok kaç aday denetlensin"
+        required: false
+        default: "24"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gunluk-gorsel        # "gorsel" dalına yazan bütün iş akışları sırayla çalışır
+  cancel-in-progress: false
+
+jobs:
+  banka:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Önceki çıktı ve gündem
+        run: |
+          mkdir -p cikti
+          if git fetch -q --depth 1 origin gorsel 2>/dev/null; then git archive FETCH_HEAD | tar -x -C cikti; fi
+          (git fetch -q --depth 1 origin veri && git archive FETCH_HEAD data/gundem.json | tar -x) || true
+      - name: Banka
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          BANKA_DENEME: ${{ inputs.deneme || '24' }}
+        run: python toplayici/gorsel_banka.py cikti .
+      - name: Kaydet
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd cikti && rm -rf .git && git init -q -b gorsel && git add -A
+          git -c user.name="zbs-gorsel" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Görsel bankası"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:gorsel
