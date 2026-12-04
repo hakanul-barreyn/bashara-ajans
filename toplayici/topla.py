@@ -68,7 +68,9 @@ KAYNAK_BASINA = 60  # bir kaynaktan bir çalıştırmada alınacak en yeni haber
 KESIF_SURUMU = 7
 OZET_SINIRI = int(os.environ.get("OZET_SINIRI") or 100)
 PARTI = 20  # bir istekte kaç haber; istek sayısı ücretsiz kotanın asıl sınırı olduğu için partiler büyük
-GEMINI_GUNLUK = int(os.environ.get("GEMINI_GUNLUK") or 900)  # Pasifik saatiyle gece yarısı sıfırlanan günlük kotanın altında kal
+GEMINI_GUNLUK = int(os.environ.get("GEMINI_GUNLUK") or 900)
+# 429 sonrası bekleme: toplayıcı saatte bir çalışıyor; bekleme bir saat olursa sonraki çalıştırma da hep beklemeye denk gelir
+GEMINI_BEKLE_DK = int(os.environ.get("GEMINI_BEKLE_DK") or 40)  # Pasifik saatiyle gece yarısı sıfırlanan günlük kotanın altında kal
 import yz  # noqa: E402
 if yz.etkin():   # ara katman açıkken istek sayısını dolar tavanı (yz.GUNLUK_USD) sınırlar
     GEMINI_GUNLUK = 100000
@@ -1294,7 +1296,7 @@ def main():
                                               butce_var=lambda: time.time() - BASLANGIC < CALISMA_SURESI and gunluk_istek(durum) < GEMINI_GUNLUK - 60,
                                               sayac=lambda: gunluk_istek(durum, 1), log=log)
                 if kota:
-                    durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=60)).isoformat()
+                    durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=GEMINI_BEKLE_DK)).isoformat()
             except Exception as e:
                 log(f"Başlık çevirisi hatası: {e}")
 
@@ -1341,7 +1343,7 @@ def main():
                     if kod == 429:
                         kod = 503      # yedek modelin kotası: genel kota beklemesi başlatma
                 if kod == 429:
-                    durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=60)).isoformat()
+                    durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=GEMINI_BEKLE_DK)).isoformat()
                     log("Gemini kotası doldu; bir saat sonra yeniden denenecek")
                     break
                 if kod != 200:
@@ -1408,7 +1410,7 @@ def main():
             if isinstance(sonuc, list):
                 try:
                     if gunluk_istek(durum) < GEMINI_GUNLUK - 30 and diller.olay_cevir(anahtar, model, sonuc, lambda: gunluk_istek(durum, 1), log=log):
-                        durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=60)).isoformat()
+                        durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=GEMINI_BEKLE_DK)).isoformat()
                 except Exception as e:
                     log(f"Olay çevirisi hatası: {e}")
                 yaz(OLAYLAR, {"guncellendi": SIMDI.isoformat(), "olaylar": sonuc})
@@ -1420,7 +1422,7 @@ def main():
                 durum["_olay_surum"] = 8
                 log(f"{len(sonuc)} olay kümesi çıkarıldı")
             elif sonuc == 429:
-                durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=60)).isoformat()
+                durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=GEMINI_BEKLE_DK)).isoformat()
                 log("Olay kümeleme: Gemini kotası doldu")
             else:
                 log(f"Olay kümeleme yapılamadı ({sonuc})")
@@ -1442,7 +1444,7 @@ def main():
                                    butce_var=lambda: time.time() - BASLANGIC < 11 * 60 and gunluk_istek(durum) < GEMINI_GUNLUK - 60,
                                    sayac=lambda: gunluk_istek(durum, 1), log=log)
             if kota:
-                durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=60)).isoformat()
+                durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=GEMINI_BEKLE_DK)).isoformat()
         except Exception as e:
             log(f"Çeviri hatası: {e}")
 
@@ -1637,7 +1639,7 @@ def main():
             _gm = gemini_model(os.environ.get("GEMINI_API_KEY", "")) if os.environ.get("GEMINI_API_KEY") and not (tarih_coz(durum.get("_gemini_bekle")) and tarih_coz(durum.get("_gemini_bekle")) > SIMDI) else None
             if haber_yaz.yaz(KOK, os.environ.get("GEMINI_API_KEY", ""), _gm, kaynaklar, SIMDI, log=log, sayac=lambda: gunluk_istek(durum, 1),
                              butce=lambda: time.time() - BASLANGIC < CALISMA_SURESI and gunluk_istek(durum) < GEMINI_GUNLUK - 60) == -1:
-                durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=60)).isoformat()
+                durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=GEMINI_BEKLE_DK)).isoformat()
         except Exception as e:
             log(f"Haber metni hatası: {e}")
         # Tarafların açıklamaları: silahlı örgütlerin Telegram açıklamaları, kendi dilimizle (yalnızca sitede)
@@ -1648,7 +1650,7 @@ def main():
             if aciklamalar.guncelle(KOK, tut, kaynaklar, SIMDI, os.environ.get("GEMINI_API_KEY", "") or "yok",
                                     _gm or os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite",
                                     log=log, sayac=lambda: gunluk_istek(durum, 1)) == -1:
-                durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=60)).isoformat()
+                durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=GEMINI_BEKLE_DK)).isoformat()
         except Exception as e:
             log(f"Açıklamalar hatası: {e}")
         # Analiz arşivi: düşünce kuruluşları ve yayınların analiz yazıları (aylarca saklanır)
@@ -1667,7 +1669,7 @@ def main():
             KOK, kaynaklar, anahtar if not (bekle and bekle > SIMDI) and gunluk_istek(durum) < GEMINI_GUNLUK else "", model, SIMDI,
             sure_var=lambda: time.time() - BASLANGIC < 12 * 60, log=log)
         if kota:
-            durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=60)).isoformat()
+            durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=GEMINI_BEKLE_DK)).isoformat()
     except Exception as e:
         log(f"Almanak hatası: {e}")
     # Almanak (geçmiş): geriye dönük taramanın özetinden 7 Ekim 2023'ten bu yana haftalık, aylık, yıllık bültenler
@@ -1678,7 +1680,7 @@ def main():
         if istek:
             gunluk_istek(durum, istek)
         if kota:
-            durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=60)).isoformat()
+            durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=GEMINI_BEKLE_DK)).isoformat()
     except Exception as e:
         log(f"Almanak (geçmiş) hatası: {e}")
     try:
