@@ -133,6 +133,14 @@ def _veri():
     return OL, meta, etiket, oku("data/olay-spot.json", {}) or {}
 
 
+def olay_adres(o):
+    """taslak4.js olayAdres ile aynı: olayın kendi sayfası, yoksa ilk haberinin sayfası (h/<kimlik>.html her zaman var)."""
+    s_ = o.get("sayfa") or ""
+    if s_.startswith("h/"):
+        return s_
+    return f'h/{o["haberler"][0]}.html' if o.get("haberler") else "gundem.html"
+
+
 def on_ciz_parcalari():
     try:
         OL, meta, bolgeO, SPOT = _veri()
@@ -143,17 +151,66 @@ def on_ciz_parcalari():
     if OL:
         m = OL[0]
         sp = (SPOT.get(m["id"]) or {}).get("tr")
-        p["manset"] = (f'<div class="t4-manset-m"><span class="t4-yer">{E(bolgeO(m))}</span><a href="{E(m.get("sayfa"))}"><h1>{E(m["baslik"])}</h1></a>'
+        p["manset"] = (f'<div class="t4-manset-m"><span class="t4-yer">{E(bolgeO(m))}</span><a href="{E(olay_adres(m))}"><h1>{E(m["baslik"])}</h1></a>'
                        + (f'<p class="t4-spot">{E(sp)}</p>' if sp else "") + f'<p class="t4-meta">Alboroto · {E(meta(m.get("kaynaklar")))}</p></div>')
-        p["dortlu"] = "".join(f'<a href="{E(o.get("sayfa"))}"><span class="t4-yer">{E(bolgeO(o))}</span><span class="t4-baslik">{E(o["baslik"])}</span>'
+        p["dortlu"] = "".join(f'<a href="{E(olay_adres(o))}"><span class="t4-yer">{E(bolgeO(o))}</span><span class="t4-baslik">{E(o["baslik"])}</span>'
                               f'<span class="t4-meta">{E(meta(o.get("kaynaklar")))}</span></a>' for o in OL[1:5])
-        p["gundem"] = "".join(f'<a class="t4-kart" href="{E(o.get("sayfa"))}"><div><span class="t4-yer">{E(bolgeO(o))}</span><span class="t4-baslik">{E(o["baslik"])}</span>'
+        p["gundem"] = "".join(f'<a class="t4-kart" href="{E(olay_adres(o))}"><div><span class="t4-yer">{E(bolgeO(o))}</span><span class="t4-baslik">{E(o["baslik"])}</span>'
                               + (f'<span class="t4-ozet">{E((SPOT.get(o["id"]) or {}).get("tr"))}</span>' if (SPOT.get(o["id"]) or {}).get("tr") else "")
                               + f'<span class="t4-meta">{E(meta(o.get("kaynaklar")))}</span></div></a>' for o in OL[:40])
     dos = ((oku("data/dosyalar-site.json", {}) or {}).get("dosyalar") or [])
     p["dosyalar"] = "".join(f'<a class="t4-kart" href="d/{E(x["id"])}.html"><span class="t4-suruyor">Sürüyor</span><span class="t4-baslik">{E(x["ad"])}</span>'
                             + (f'<ul class="t4-dos-son"><li><span>{E(x.get("son_b"))}</span></li></ul>' if x.get("son_b") else "") + "</a>" for x in dos)
     return p
+
+
+# ---------------------------------------------------------------- canlı takip dosyaları (site/takip.json): d/<kimlik>.html
+AY_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+AY_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def _tarih(t, en=False):
+    try:
+        d = dt.date.fromisoformat(str(t)[:10])
+    except ValueError:
+        return str(t or "")
+    return f"{d.day} {(AY_EN if en else AY_TR)[d.month - 1]} {d.year}"
+
+
+def takip_sayfalari(kaynak, bas_koy):
+    """Elle takip edilen dosyalar (site/takip.json) için taslak4 kabuğunda bir sayfa: özet ve tarih sırasıyla gelişmeler,
+    her gelişmenin kaynakları. Sayfa d/ altında durduğu için göreli adresler <base href="../"> ile köke bağlanır."""
+    T = oku("site/takip.json", {}) or {}
+    cikti = []
+    for x in T.get("dosyalar", []):
+        if not x.get("id") or not x.get("gelismeler"):
+            continue
+        ad = f'd/{x["id"]}.html'
+        G = sorted(x["gelismeler"], key=lambda g: str(g.get("t")), reverse=True)
+
+        def dil(en):
+            li = []
+            for g in G:
+                m = g.get("me" if en else "m") or []
+                w = " · ".join(f'<a href="{E(k.get("u"))}" target="_blank" rel="noopener">{E(k.get("ad"))}</a>' for k in (g.get("w") or []) if k.get("u"))
+                li.append(f'<li><time datetime="{E(str(g.get("t"))[:10])}">{E(_tarih(g.get("t"), en))}</time>'
+                          f'<h2>{E(g.get("be" if en else "b") or g.get("b"))}</h2>'
+                          + "".join(f"<p>{E(p_)}</p>" for p_ in m)
+                          + (f'<p class="t4-takip-kaynak">{"Sources" if en else "Kaynaklar"}: {w}</p>' if w else "") + "</li>")
+            oz = x.get("ozet_en" if en else "ozet") or ""
+            return (f'<div class="t4-dil-{"en" if en else "tr"}" lang="{"en" if en else "tr"}">'
+                    + (f'<p class="t4-takip-ozet">{E(oz)}</p>' if oz else "")
+                    + f'<ol class="t4-takip-liste">{"".join(li)}</ol></div>')
+        bas = bas_koy(kaynak, bas_blok(ad, x.get("ad") or x["id"], (x.get("ozet") or "")[:200]))
+        bas = bas.replace("<head>", '<head>\n<base href="../">', 1).replace('<body class="t4">', '<body class="t4" data-sayfa="dosya">', 1)
+        ana = (f'<main class="t4-sayfa t4-bolum-sayfa">\n  <section class="t4-bolum t4-solbas" aria-labelledby="t4SayfaBas">\n'
+               f'    <header class="t4-bas"><i class="t4-serit kirmizi"></i><span class="t4-canli" data-tr="Canlı takip" data-en="Live coverage">Canlı takip</span>'
+               f'<h1 id="t4SayfaBas" data-tr="{E(x.get("ad"))}" data-en="{E(x.get("ad_en") or x.get("ad"))}">{E(x.get("ad"))}</h1>'
+               f'<nav><a href="dosyalar.html" data-tr="Bütün dosyalar" data-en="All stories">Bütün dosyalar</a></nav></header>\n'
+               f'    <div class="t4-kart t4-takip">{dil(False)}{dil(True)}</div>\n  </section>\n</main>')
+        bas = re.sub(r'<main class="t4-sayfa">.*?</main>', lambda _m: ana, bas, count=1, flags=re.S)
+        cikti.append((ad, _menu_isaretle(bas, "dosyalar.html")))
+    return cikti
 
 
 # ---------------------------------------------------------------- üretim
@@ -202,7 +259,9 @@ def uret():
                f'    {kutu.replace("{on}", on)}\n  </section>\n</main>')
         s = re.sub(r'<main class="t4-sayfa">.*?</main>', lambda _m: ana, s, count=1, flags=re.S)
         yaz.append((ad, _menu_isaretle(s, ad)))
+    yaz += takip_sayfalari(kaynak, bas_koy)
     for ad, s in yaz:
+        os.makedirs(os.path.dirname(os.path.join(KOK, ad)) or KOK, exist_ok=True)
         open(os.path.join(KOK, ad), "w", encoding="utf-8").write(s)
     print(f"Bölüm sayfaları: {', '.join(a for a, _ in yaz)} (ön çizim: {', '.join(k for k, v in P.items() if v) or 'yok'})")
 

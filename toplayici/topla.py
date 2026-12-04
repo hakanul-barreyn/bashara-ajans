@@ -1240,6 +1240,32 @@ def main():
         if h.get("dil") == "tr" and not h.get("baslik_tr") and h.get("baslik_orj"):
             h["baslik_tr"] = ekler.guvenli(temiz(h["baslik_orj"], 200))
             h["baslik_kaba"] = True
+    # Elle yapılan başlık çevirileri (toplayici/elle_ceviri.json): yapay zekâ çalışmadığında başlığı eksik haberlere
+    try:
+        _elle = json.load(open(os.path.join(KOK, "toplayici", "elle_ceviri.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        _elle = {}
+    _elle_n = 0
+    for _hid, _c in _elle.items():
+        h = eski.get(_hid)
+        if not h or _hid.startswith("_") or not isinstance(_c, list):
+            continue
+        _tr = ekler.guvenli(_c[0]) if _c and _c[0] else None
+        _en = ekler.guvenli(_c[1]) if len(_c) > 1 and _c[1] else None
+        if _tr and not h.get("baslik_tr"):
+            h["baslik_tr"], h["baslik_kaba"], _elle_n = _tr[:220], True, _elle_n + 1
+        if _en and not h.get("baslik_en"):
+            h["baslik_en"] = _en[:220]
+    if _elle_n:
+        log(f"Elle çeviri: {_elle_n} başlık")
+    # API kesintisinde (kredi bitmesi, kota) denenip çevrilemeyen haberler bir daha denenmiyordu: bir kez sıfırla
+    if durum.get("_deneme_sifir") != "2026-12-04":
+        for h in eski.values():
+            if not h.get("baslik_tr"):
+                h.pop("baslik_deneme", None)
+            if not h.get("ozet_tr"):
+                h.pop("deneme", None)
+        durum["_deneme_sifir"] = "2026-12-04"
     # Gemini kotası beklemedeyken başlık çevirisi durmasın: Claude ile (model=None → Gemini denenmez, doğrudan Claude).
     # Yoksa akıştaki yeni haberlerin Türkçe başlığı olmaz, site ve brifing boş kalır.
     import yz as _yzm   # main() içinde ileride yerel "import yz" var; aynı adı burada kullanmak UnboundLocalError verir
@@ -1320,8 +1346,9 @@ def main():
                     break
                 if kod != 200:
                     log(f"Gemini hatası: {kod}")
-                    for h in parti:
-                        h["deneme"] = h.get("deneme", 0) + 1
+                    if kod not in (0, 400, 401, 402, 403, 429, 500, 502, 503, 504):   # servis kesintisi haberin suçu değil: yeniden denensin
+                        for h in parti:
+                            h["deneme"] = h.get("deneme", 0) + 1
                     continue
                 cevap = {str(c.get("id")): c for c in sonuc if isinstance(c, dict)}
                 for h in parti:

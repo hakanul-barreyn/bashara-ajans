@@ -1126,9 +1126,17 @@ def yaz(kok, haberler, kaynaklar, simdi, log=print):
             digerler.append((o, hedef))
         if len(digerler) >= 12:
             break
+    # olayın sayfası: akışta duran ilk haberinin sayfası; akıştan düşmüşse diskte hâlâ duran sayfası (SAKLA_GUN boyunca kalır).
+    # Yoksa olay kartı eski arşiv sayfasına gidiyordu.
+    disk = set(os.listdir(d))
+    def _hedef(hid):
+        if hid in sayfa_var:
+            return dosya_adi(kok, hid)
+        ad = dosya_adi(kok, hid)
+        return ad if ad in disk else (f"{hid}.html" if f"{hid}.html" in disk else None)
     sayfa_hedef = {}
     for o in tum.values():
-        h0 = next((dosya_adi(kok, x["id"]) for x in o.get("haberler", []) if x["id"] in sayfa_var), None)
+        h0 = next((a for a in (_hedef(x["id"]) for x in o.get("haberler", [])) if a), None)
         if h0:
             sayfa_hedef[o["id"]] = h0
     def _basliklar(o, hidx):

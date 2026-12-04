@@ -1,19 +1,19 @@
 name: Görsel bankası (Commons fotoğrafları, uydu, konum haritaları)
 
-# Üç saatte bir: sıradaki yerler için Commons'tan açık lisanslı fotoğraf adayı toplar, Gemini denetiminden geçenleri
+# Günde iki kez (Gemini kotası korunsun): sıradaki yerler için Commons'tan açık lisanslı fotoğraf adayı toplar, Gemini denetiminden geçenleri
 # bankaya ekler; uydu kesitlerini ve dosya fotoğraflarını bankaya bağlar; eksik konum haritalarını çizer.
 # "gorsel" dalının banka/ klasörüne yazar; toplayıcı ve hızlı yayın her yayında bu dalı data/gorsel klasörüne koyar.
 # Kurallar ve sözlük: toplayici/gorsel_banka.py, site/gorsel-yerler.json. Bir görseli çıkarmak: kimliğini toplayici/banka-red.json'a yazın.
 
 on:
   schedule:
-    - cron: "53 */3 * * *"
+    - cron: "53 5,17 * * *"
   workflow_dispatch:
     inputs:
       deneme:
         description: "Bu çalıştırmada en çok kaç aday denetlensin"
         required: false
-        default: "24"
+        default: "16"
 
 permissions:
   contents: write
@@ -40,7 +40,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          BANKA_DENEME: ${{ inputs.deneme || '24' }}
+          BANKA_DENEME: ${{ inputs.deneme || '16' }}
         run: python toplayici/gorsel_banka.py cikti .
       - name: Kaydet
         env:

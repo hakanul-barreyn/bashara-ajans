@@ -92,6 +92,9 @@ def baslik_cevir(anahtar, modeller, haberler, butce_var, sayac, log=print):
                 break
         if durum == 429:
             return toplam, True
+        if durum != 200:   # servis hatası (kredi, kota, sunucu): başlıklar sonraki çalıştırmada yeniden denenir
+            log(f"Başlık çevirisi: servis hatası {durum}")
+            break
         cevap = {str(c.get("id")): c for c in (sonuc or []) if isinstance(c, dict)} if isinstance(sonuc, list) else {}
         for h in parti:
             c = cevap.get(h["id"]) or {}

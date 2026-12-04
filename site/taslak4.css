@@ -399,3 +399,13 @@ a:hover>.t4-baslik,a:hover .t4-baslik{text-decoration:underline;text-decoration-
 @media (min-width:760px) and (max-width:1099px){.t4-bd-izgara{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.t4-bd-ana{grid-column:1/-1}}
 .t4-bd-ana{display:flex;flex-direction:column;gap:20px;min-width:0}
 .t4-bd-yerel{padding-top:16px;border-top:1px solid var(--cizgi)}
+/* canlı takip dosyası sayfası (d/<kimlik>.html, bolum_sayfalari.takip_sayfalari): iki dil sayfada, okurun dili görünür */
+html[lang="en"] .t4-dil-tr,html:not([lang="en"]) .t4-dil-en{display:none}
+.t4-takip{padding:24px 26px}
+.t4-takip-ozet{margin:0 0 22px;font:400 1.08rem/1.6 var(--serif);color:var(--ikincil);max-width:70ch}
+.t4-takip-liste{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid #efd7d4;display:flex;flex-direction:column;gap:26px}
+.t4-takip-liste time{display:block;font:700 .74rem var(--sans);letter-spacing:.04em;color:var(--kirmizi)}
+.t4-takip-liste h2{margin:4px 0 8px;font:600 1.22rem/1.3 var(--serif)}
+.t4-takip-liste p{margin:0 0 8px;font:400 1rem/1.6 var(--serif);max-width:70ch}
+.t4-takip-kaynak{font:400 .82rem/1.5 var(--sans)!important;color:var(--soluk)}
+.t4-takip-kaynak a{text-decoration:underline;text-underline-offset:2px}
