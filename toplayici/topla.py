@@ -1293,8 +1293,8 @@ def main():
         if model and not (tarih_coz(durum.get("_gemini_bekle")) and tarih_coz(durum.get("_gemini_bekle")) > SIMDI):
             try:
                 n, kota = diller.baslik_cevir(anahtar, [model] + [m for m in modeller if m != model][:2], eski,
-                                              butce_var=lambda: time.time() - BASLANGIC < CALISMA_SURESI and gunluk_istek(durum) < GEMINI_GUNLUK - 60,
-                                              sayac=lambda: gunluk_istek(durum, 1), log=log)
+                                              butce_var=lambda: time.time() - BASLANGIC < CALISMA_SURESI and gunluk_istek(durum) < GEMINI_GUNLUK + 150,
+                                              sayac=lambda: gunluk_istek(durum, 1), log=log)   # başlık çevirisi sitede görünen kısım ve ucuz (istek başına 60 başlık): ayrı, geniş pay
                 if kota:
                     durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=GEMINI_BEKLE_DK)).isoformat()
             except Exception as e:
