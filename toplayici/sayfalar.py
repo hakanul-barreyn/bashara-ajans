@@ -1136,9 +1136,13 @@ def yaz(kok, haberler, kaynaklar, simdi, log=print):
             return dosya_adi(kok, hid)
         ad = dosya_adi(kok, hid)
         return ad if ad in disk else (f"{hid}.html" if f"{hid}.html" in disk else None)
+    # Bir haberin sayfası, haberin girdiği EN SON olayın başlığıyla yazılır (olay_of). Haber birkaç günün olayında bulunabilir;
+    # olaya, başlığı kendisi olan bir sayfa seçilir. Önceden ilk üyenin sayfası alınıyordu ve o sayfa başka bir olayın
+    # başlığını taşıyabiliyordu (Aralık 2026: "Sivil Savunma" kartı yağmur haberine gidiyordu).
     sayfa_hedef = {}
     for o in tum.values():
-        h0 = next((a for a in (_hedef(x["id"]) for x in o.get("haberler", [])) if a), None)
+        uyeler = [x["id"] for x in o.get("haberler", [])]
+        h0 = next((a for a in (_hedef(i) for i in uyeler if (olay_of.get(i) or {}).get("id") == o["id"]) if a), None)
         if h0:
             sayfa_hedef[o["id"]] = h0
     def _basliklar(o, hidx):

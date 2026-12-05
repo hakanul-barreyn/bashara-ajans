@@ -577,7 +577,7 @@
     var tum = Object.keys(HABER).map(function (i) { return HABER[i]; }).filter(function (h) { return cevrili(h) && onde(h.kaynak) && h.ilgili !== false; })
       .sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
     DUNYA.forEach(function (g) {
-      var hs = tum.filter(function (h) { var k = K[h.kaynak] || {}; return g[3] ? g[3].indexOf(k.ulke) >= 0 && (g[3].length > 1 || k.bolge === g[3][0]) : k.bolge === "Afrika" && k.ulke !== "Mısır"; });   // Batı ülkelerinde yalnız o ülkenin kendi basını (Londra'daki Arapça yayınlar Meşrik'te)
+      var hs = tum.filter(function (h) { var k = K[h.kaynak] || {}; return g[3] ? g[3].indexOf(k.ulke) >= 0 && (g[3].length > 1 || (k.bolge === g[3][0] && ["ar", "fa", "he", "tr"].indexOf(k.dil) < 0)) : k.bolge === "Afrika" && k.ulke !== "Mısır"; });   // Batı ülkelerinde yalnız o ülkenin kendi basını (Londra'daki Arapça yayınlar Meşrik'te)
       if (!hs.length) return;
       var gor = {}, ilk = [], kalan = [];
       hs.forEach(function (h) { (gor[h.kaynak] ? kalan : ilk).push(h); gor[h.kaynak] = 1; });
