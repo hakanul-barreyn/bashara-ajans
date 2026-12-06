@@ -1,8 +1,9 @@
-name: Dosya paneli
+name: Yazı işleri paneli
 
-# panel/ değişince Cloudflare Worker'ı (panel.alborotonews.com) yeniden dağıtır.
-# Gerekli gizliler: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, PANEL_GH_TOKEN (yalnızca bu depoya içerik yazma yetkili
-# ince ayarlı GitHub anahtarı), PANEL_ACCESS_TEAM (xxx.cloudflareaccess.com), PANEL_ACCESS_AUD (Access uygulamasının AUD etiketi).
+# panel/ değişince Cloudflare Worker'ı (panel.alborotonews.com) yeniden dağıtır. Kurulum: panel/KURULUM.md
+# Gerekli gizliler: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, PANEL_GH_TOKEN, PANEL_ACCESS_TEAM, PANEL_ACCESS_AUD,
+# PANEL_GIZLI (en az 32 karakter rastgele), PANEL_YONETICI_EPOSTA. Telegram bildirimi isteğe bağlı: TG_TOKEN ve TG_SOHBET
+# Cloudflare panelinden Worker'a gizli değişken olarak eklenir.
 # Gizliler eksikse iş hata vermeden durur.
 
 on:
@@ -23,11 +24,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      CF_VAR: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && secrets.PANEL_GH_TOKEN != '' && secrets.PANEL_ACCESS_TEAM != '' && secrets.PANEL_ACCESS_AUD != '' }}
+      CF_VAR: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && secrets.PANEL_GH_TOKEN != '' && secrets.PANEL_ACCESS_TEAM != '' && secrets.PANEL_ACCESS_AUD != '' && secrets.PANEL_GIZLI != '' && secrets.PANEL_YONETICI_EPOSTA != '' }}
     steps:
       - name: Gizliler
         if: env.CF_VAR != 'true'
-        run: echo "::notice::Panel dağıtılmadı; CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, PANEL_GH_TOKEN, PANEL_ACCESS_TEAM ve PANEL_ACCESS_AUD gizlilerinin hepsi gerekli."
+        run: echo "::notice::Panel dağıtılmadı; CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, PANEL_GH_TOKEN, PANEL_ACCESS_TEAM, PANEL_ACCESS_AUD, PANEL_GIZLI ve PANEL_YONETICI_EPOSTA gizlilerinin hepsi gerekli (panel/KURULUM.md)."
       - uses: actions/checkout@v4
         if: env.CF_VAR == 'true'
       - name: Dağıt
@@ -41,7 +42,11 @@ jobs:
             GH_TOKEN
             ACCESS_TEAM
             ACCESS_AUD
+            PANEL_GIZLI
+            YONETICI_EPOSTA
         env:
           GH_TOKEN: ${{ secrets.PANEL_GH_TOKEN }}
           ACCESS_TEAM: ${{ secrets.PANEL_ACCESS_TEAM }}
           ACCESS_AUD: ${{ secrets.PANEL_ACCESS_AUD }}
+          PANEL_GIZLI: ${{ secrets.PANEL_GIZLI }}
+          YONETICI_EPOSTA: ${{ secrets.PANEL_YONETICI_EPOSTA }}

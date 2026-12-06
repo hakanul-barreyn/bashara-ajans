@@ -1,10 +1,18 @@
-# Alboroto dosya paneli: panel.alborotonews.com
-# Dağıtım: .github/workflows/panel.yml (CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID ve PANEL_* gizlileri gerekir).
+# Alboroto yazı işleri paneli: panel.alborotonews.com
+# Dağıtım: .github/workflows/panel.yml. Kurulum adımları: panel/KURULUM.md
 name = "alboroto-panel"
 main = "worker.js"
 compatibility_date = "2025-06-01"
 workers_dev = false
 routes = [{ pattern = "panel.alborotonews.com", custom_domain = true }]
 
+# arayüz dosyaları metin olarak gömülür
+[[rules]]
+type = "Text"
+globs = ["**/*.txt"]
+fallthrough = false
+
 [vars]
 GH_REPO = "hakanul-barreyn/bashara-ajans"
+PANEL_REPO = "hakanul-barreyn/alboroto-panel"
+SITE = "https://alborotonews.com"

@@ -234,6 +234,12 @@ def manset():
     print("Manşet:", (m["aj"].get("tr") or "")[:60] + " | " + (m["jp"].get("tr") or "")[:60] if m else "eşleşme yok, Gündem'in ilk olayı")
 
 
+def panel():
+    """Yazı işleri paneli: yayındaki yazılar, elle karşılaştırma/manşet, onaylı fotoğraflar (toplayici/panel_uygula.py)."""
+    import panel_uygula
+    panel_uygula.uygula(KOK)
+
+
 def bolumler():
     """Ana sayfa (index.html) ve bölüm sayfaları taslak4.html'den (toplayici/bolum_sayfalari.py)."""
     import bolum_sayfalari as bs
@@ -242,7 +248,7 @@ def bolumler():
 
 
 if __name__ == "__main__":
-    for f in (spotlar, manset, bolumler, on_ciz, surumle):   # önce sayfalar ve ön çizim, sonra sürüm (sürüm bütün HTML'lere)
+    for f in (spotlar, manset, panel, bolumler, on_ciz, surumle):   # önce sayfalar ve ön çizim, sonra sürüm (sürüm bütün HTML'lere)
         try:
             f()
         except Exception as e:   # noqa: BLE001

@@ -69,7 +69,7 @@ def _kelimeler(s):
     return out
 
 
-def sec(haberler, olaylar, simdi=None, kaynak_ad=None):
+def sec(haberler, olaylar, simdi=None, kaynak_ad=None, red=frozenset()):
     simdi = simdi or dt.datetime.now(dt.timezone.utc)
     alt = simdi - dt.timedelta(hours=PENCERE_SAAT)
     havuz = []
@@ -98,6 +98,8 @@ def sec(haberler, olaylar, simdi=None, kaynak_ad=None):
     for ha, ta, Wa in aj:
         for hj, tj, Wj in jp:
             if abs((ta - tj).total_seconds()) > ARALIK_SAAT * 3600:
+                continue
+            if ha["id"] + "|" + hj["id"] in red:   # panelde editörün reddettiği eşleşme
                 continue
             ortak = Wa & Wj
             if len(ortak) < 2:
@@ -137,7 +139,8 @@ def yaz(kok):
     if not H:   # yerelde yalnız ilk listeler olabilir
         H = (oku("data/haberler-ilk.json", {}) or {}).get("haberler", []) + (oku("data/haberler-akis.json", {}) or {}).get("haberler", [])
     O = (oku("data/gundem.json", {}) or {}).get("olaylar", [])
-    m = sec(H, O)
+    red = set(oku("data/panel/manset-red.json", []) or [])
+    m = sec(H, O, red)
     yol = os.path.join(kok, "data", "manset.json")
     if m:
         json.dump(m, open(yol, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

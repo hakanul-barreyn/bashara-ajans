@@ -24,6 +24,17 @@ jobs:
       url: ${{ steps.yayin.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Panel verisi
+        # Yazı işleri paneli (panel.alborotonews.com) verisini GİZLİ depodan okur: taslaklar herkese açık site deposuna hiç girmez.
+        # PANEL_OKU_TOKEN: yalnız hakanul-barreyn/alboroto-panel deposunu okuyabilen ince ayarlı anahtar. Yoksa adım boş geçer.
+        env:
+          PANEL_OKU: ${{ secrets.PANEL_OKU_TOKEN }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/panel-veri"
+          if [ -n "$PANEL_OKU" ]; then
+            git clone -q --depth 1 "https://x-access-token:${PANEL_OKU}@github.com/hakanul-barreyn/alboroto-panel.git" "$RUNNER_TEMP/panel-klon" \
+              && cp -r "$RUNNER_TEMP/panel-klon/." "$RUNNER_TEMP/panel-veri/" && rm -rf "$RUNNER_TEMP/panel-veri/.git" "$RUNNER_TEMP/panel-klon" || echo "::warning::Panel deposu okunamadı"
+          fi
       - name: Son veriyi al
         run: |
           mkdir -p data
@@ -31,8 +42,12 @@ jobs:
           rm -rf h && (cp -r data/h h || true)
           mkdir -p data/gorsel && (git fetch -q --depth 1 origin gorsel && git archive FETCH_HEAD | tar -x -C data/gorsel) || true
           (git fetch -q --depth 1 origin metin-sayim && git show FETCH_HEAD:metin-ozet.json > data/metin-ozet.json) || true
+          # yazı işleri paneli (panel.alborotonews.com): yazılar, karşılaştırmalar, fotoğraf onayları; panel_uygula.py uygular
+          rm -rf data/panel && mkdir -p data/panel && cp -r "$RUNNER_TEMP/panel-veri/." data/panel/ 2>/dev/null || true   # panel_uygula.py işini bitirince siler
       - name: Yayına hazırla (sürüm, ön çizim)
-        run: python3 toplayici/yayin_hazirla.py . || true
+        run: |
+          python3 toplayici/yayin_hazirla.py . || true
+          rm -rf data/panel   # gizli panel verisi (taslaklar) asla yayına çıkmaz
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

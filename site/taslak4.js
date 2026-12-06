@@ -341,19 +341,22 @@
     var m = el("div", "t4-manset-m");
     var b = (o && bolgeO(o)) || bolgeOf(metin), ust = el("div", "t4-ust-et");
     if (b) ust.appendChild(el("span", "t4-yer", bolgeAd(b)));
-    if (!o) ust.appendChild(el("span", "t4-iki-k", M.aj.ad + " · " + saat(M.aj.tarih)));   // manşetteki başlık Al Jazeera'nın
+    if (!o) ust.appendChild(el("span", "t4-iki-k", M.aj.ad + " · " + saat(M.aj.tarih)));   // manşetteki başlık ilk yayının
     m.appendChild(ust);
     var a = el("a"); a.href = o ? olayAdres(o) : "h/" + M.aj.id + ".html";
     a.appendChild(el("h1", null, o ? obas(o) : bas(M.aj))); m.appendChild(a);
     var iki = el("div", "t4-iki");
-    [M.aj, M.jp].forEach(function (h, i) {
-      if (!o && i === 0) return;   // olay yoksa Al Jazeera'nın başlığı zaten manşette
+    var S = M.elle && M.satirlar ? M.satirlar : [M.aj, M.jp];   // elle karşılaştırma (panel): iki-dört yayın
+    S.forEach(function (h, i) {
+      if (!o && i === 0) return;   // olay yoksa ilk başlık zaten manşette
       var r = el("a", "t4-iki-s"); r.href = "h/" + h.id + ".html";
       r.append(el("span", "t4-iki-k", h.ad), el("span", "t4-iki-b", bas(h)), el("span", "t4-iki-z", saat(h.tarih)));
       iki.appendChild(r);
     });
     m.appendChild(iki);
-    var alt = el("p", "t4-meta"); alt.textContent = t("İki yayın, aynı konu · ", "Two outlets, one story · ") + "Al Jazeera " + saat(M.aj.tarih) + " · Jerusalem Post " + saat(M.jp.tarih);
+    var alt = el("p", "t4-meta");
+    if (M.elle) alt.textContent = (EN ? (M.not_en || M.not) : M.not) || t(S.length + " yayın, aynı konu", S.length + " outlets, one story");
+    else alt.textContent = t("İki yayın, aynı konu · ", "Two outlets, one story · ") + "Al Jazeera " + saat(M.aj.tarih) + " · Jerusalem Post " + saat(M.jp.tarih);
     if (o) { var kn = el("a", "t4-kim", t("Kim nasıl yazdı →", "Who wrote what →")); kn.href = olayAdres(o); alt.append(" · ", kn); }
     m.appendChild(alt);
     kok.appendChild(m);
