@@ -16,6 +16,8 @@
     s.credentials = "same-origin";
     return fetch("/api/" + yol, s).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (v) {
+        if (r.status === 401 && v.giris) { hesapGiris(v.saglayicilar || []); throw new Error("Giriş gerekli"); }
+        if (r.status === 403 && v.kayitsiz) { kayitsizCiz(v.hata); throw new Error(v.hata); }
         if (r.status === 401 && v.iki_asama) { girisCiz(); throw new Error("Oturum süresi doldu, yeniden doğrula."); }
         if (!r.ok) throw new Error(v.hata || ("Hata " + r.status));
         return v;
@@ -50,6 +52,25 @@
       if (satirlar.every(function (x) { return /^[-*]\s/.test(x); })) { var ul = el("ul"); satirlar.forEach(function (x) { var li = el("li"); satirIci(li, x.replace(/^[-*]\s+/, "")); ul.appendChild(li); }); hedef.appendChild(ul); return; }
       var p = el("p"); satirlar.forEach(function (x, i) { if (i) p.appendChild(el("br")); satirIci(p, x); }); hedef.appendChild(p);
     });
+  }
+
+  // ------------------------------------------------------------ giriş: hesap (Google / GitHub)
+  var HATA = { durum: "Giriş yarıda kaldı ya da süresi doldu. Yeniden dene.", saglayici: "Hesap doğrulanamadı. E-posta adresinin onaylı olduğundan emin ol." };
+  function hesapGiris(L) {
+    document.getElementById("sekme").hidden = true; document.getElementById("kim").textContent = "";
+    ana.textContent = ""; var k = el("div", "kutu giris"); ana.appendChild(k);
+    k.appendChild(el("h1", null, "Yazı işleri paneline giriş"));
+    var h = new URLSearchParams(location.search).get("hata"); if (h && HATA[h]) k.appendChild(el("p", "not", HATA[h]));
+    k.appendChild(el("p", null, "Yöneticinin panele eklediği e-posta adresinin bağlı olduğu hesapla gir. Ardından telefonundaki doğrulama uygulamasından 6 haneli kod istenecek."));
+    var AD = { google: "Google ile gir", github: "GitHub ile gir" };
+    L.forEach(function (p) { var a = el("a", "d" + (p === "google" ? "" : " ik"), AD[p]); a.href = "/giris/" + p; a.style.textAlign = "center"; a.style.textDecoration = "none"; a.style.display = "block"; k.appendChild(a); });
+    if (!L.length) k.appendChild(el("p", "not", "Giriş yolu henüz kurulmamış (panel/KURULUM.md)."));
+  }
+  function kayitsizCiz(m) {
+    document.getElementById("sekme").hidden = true;
+    ana.textContent = ""; var k = el("div", "kutu giris"); ana.appendChild(k);
+    k.append(el("h1", null, "Bu hesap kayıtlı değil"), el("p", null, m));
+    var a = el("a", "d ik", "Başka bir hesapla gir"); a.href = "/"; a.style.textAlign = "center"; a.style.textDecoration = "none"; k.appendChild(a);
   }
 
   // ------------------------------------------------------------ giriş: iki aşamalı doğrulama
@@ -304,7 +325,7 @@
   function kisilerCiz() {
     return api("kisiler").then(function (v) {
       var k = kutu("Kişiler");
-      k.appendChild(el("p", "not", "E-posta adresi panelde saklanmaz; yalnız geri çevrilemeyen bir özeti tutulur. Yeni kişiyi ekledikten sonra adresini Cloudflare Access'teki izin listesine de eklemen gerekir."));
+      k.appendChild(el("p", "not", "E-posta adresi panelde saklanmaz; yalnız geri çevrilemeyen bir özeti tutulur. Eklediğin kişi, bu adresin bağlı olduğu Google ya da GitHub hesabıyla girer."));
       var e = alan("E-posta", "", "email"), r = alan("Rumuz (sitede ve kayıtta görünür)", ""), rl = secim("Rol", ROL_AD, "yazar");
       var s = el("div", "sira"); s.append(e, r, rl, dugme("Ekle", "yesil", function () { return api("kisi", { islem: "ekle", eposta: e.girdi.value, rumuz: r.girdi.value, rol: rl.girdi.value }).then(function () { bilgi("Eklendi"); kisilerCiz(); }); }));
       k.appendChild(s);
@@ -339,9 +360,9 @@
     return api("ben").then(function (v) {
       BEN = v; var kim = document.getElementById("kim"); kim.textContent = v.rumuz + " · " + v.rol_ad + " ";
       if (!v.oturum) { girisCiz(); return; }
-      kim.appendChild(dugme("Çıkış", "ik kucuk", function () { return api("cikis", {}).then(function () { location.href = "/cdn-cgi/access/logout"; }); }));
+      kim.appendChild(dugme("Çıkış", "ik kucuk", function () { return api("cikis", {}).then(function () { location.href = "/"; }); }));
       git((location.hash || "").slice(1) || "yazilar");
-    }).catch(function (e) { kutu("Giriş yapılamadı").appendChild(el("p", null, e.message)); });
+    }).catch(function (e) { if (!/Giriş gerekli|kayıtlı değil/.test(e.message)) kutu("Giriş yapılamadı").appendChild(el("p", null, e.message)); });
   }
   window.addEventListener("hashchange", function () { var h = (location.hash || "").slice(1); if (BEN && BEN.oturum && h && h !== SEKME) git(h); });
   basla();

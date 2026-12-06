@@ -1,9 +1,9 @@
-// Panel kimlik katmanı. Üç kapı üst üste:
-//  1. Cloudflare Access (izinli e-posta + tek kullanımlık kod). Worker Access'in imzalı jetonunu ayrıca doğrular.
+// Panel kimlik katmanı (girişin kendisi giris.js'te: Google ya da GitHub hesabı). Kapılar:
+//  1. Doğrulanmış e-posta (Google/GitHub).
 //  2. Kişi listesi: e-posta panelde hiç saklanmaz; PANEL_GIZLI ile HMAC'i alınır, kisiler.json bu özetle tutulur.
-//     Listede olmayan biri Access'i geçse bile içeri giremez.
+//     Listede olmayan biri Google/GitHub girişini geçse bile içeri giremez.
 //  3. İki aşamalı doğrulama (TOTP, Google Authenticator / Aegis vb.). Gizli anahtar AES-GCM ile şifreli saklanır.
-// Başarılı girişten sonra 12 saatlik imzalı oturum çerezi (ab_ot) verilir; Access kimliğine bağlıdır.
+// Başarılı girişten sonra 12 saatlik imzalı oturum çerezi (ab_ot) verilir; kimlik çerezine (ab_kim) bağlıdır.
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
@@ -11,37 +11,7 @@ const dec = new TextDecoder();
 export function b64url(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), (c) => c.charCodeAt(0)); }
 export function b64urlYaz(b) { let t = ""; const u = new Uint8Array(b); for (let i = 0; i < u.length; i++) t += String.fromCharCode(u[i]); return btoa(t).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
 
-// ---------------------------------------------------------------- 1. Access jetonu
-let ANAHTARLAR = null, ANAHTAR_ZAMAN = 0;
-export async function accessEposta(istek, env, getir = fetch) {
-  if (!env.ACCESS_TEAM || !env.ACCESS_AUD) return null;
-  let jeton = istek.headers.get("Cf-Access-Jwt-Assertion");
-  if (!jeton) { const m = (istek.headers.get("Cookie") || "").match(/(?:^|;\s*)CF_Authorization=([^;]+)/); jeton = m && m[1]; }
-  if (!jeton) return null;
-  const p = jeton.split(".");
-  if (p.length !== 3) return null;
-  let bas, yuk;
-  try { bas = JSON.parse(dec.decode(b64url(p[0]))); yuk = JSON.parse(dec.decode(b64url(p[1]))); } catch (e) { return null; }
-  if (bas.alg !== "RS256") return null;
-  const takim = String(env.ACCESS_TEAM).replace(/^https?:\/\//, "").replace(/\/$/, "");
-  if (yuk.iss !== "https://" + takim) return null;
-  const aud = Array.isArray(yuk.aud) ? yuk.aud : [yuk.aud];
-  if (!aud.includes(env.ACCESS_AUD)) return null;
-  const simdi = Date.now() / 1000;
-  if (!yuk.exp || yuk.exp < simdi || (yuk.nbf && yuk.nbf > simdi + 60)) return null;
-  if (!ANAHTARLAR || Date.now() - ANAHTAR_ZAMAN > 3600e3 || !ANAHTARLAR.some((k) => k.kid === bas.kid)) {
-    const r = await getir("https://" + takim + "/cdn-cgi/access/certs");
-    if (!r.ok) return null;
-    ANAHTARLAR = (await r.json()).keys || []; ANAHTAR_ZAMAN = Date.now();
-  }
-  const jwk = ANAHTARLAR.find((k) => k.kid === bas.kid);
-  if (!jwk) return null;
-  const anahtar = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-  const tamam = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", anahtar, b64url(p[2]), enc.encode(p[0] + "." + p[1]));
-  return tamam && yuk.email ? String(yuk.email).trim().toLowerCase() : null;
-}
-
-// ---------------------------------------------------------------- 2. özet ve anahtarlar
+// ---------------------------------------------------------------- özet ve anahtarlar
 async function hmacAnahtar(gizli, amac) {
   return crypto.subtle.importKey("raw", enc.encode(amac + ":" + gizli), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 }
@@ -67,7 +37,7 @@ export async function coz(env, kapali) {
   try { return dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64url(iv) }, await aesAnahtar(env), b64url(s))); } catch (e) { return null; }
 }
 
-// ---------------------------------------------------------------- 3. TOTP (RFC 6238: SHA-1, 30 sn, 6 hane)
+// ---------------------------------------------------------------- TOTP (RFC 6238: SHA-1, 30 sn, 6 hane)
 const B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 export function b32Yaz(b) {
   let bit = 0, deger = 0, t = "";

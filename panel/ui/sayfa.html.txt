@@ -18,8 +18,8 @@ h1{font:800 1.4rem/1.2 Georgia,serif;margin:0}h2{font:800 1.1rem/1.3 system-ui,s
 label{display:grid;gap:4px;font-size:.78rem;font-weight:600;color:var(--s)}
 input,textarea,select{font:inherit;font-size:.95rem;color:var(--m);background:var(--zemin);border:1px solid var(--c);border-radius:8px;padding:9px 11px;width:100%;min-width:0}
 textarea{min-height:90px;resize:vertical;line-height:1.6}textarea.govde{min-height:380px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem}
-button.d{font:700 .86rem/1 system-ui,sans-serif;border:1px solid var(--m);background:var(--m);color:var(--kart);border-radius:999px;padding:10px 16px;cursor:pointer;min-height:40px}
-button.d.ik{background:transparent;color:var(--m)}button.d.yesil{background:var(--y);border-color:var(--y);color:#fff}button.d.tehlike{background:transparent;border-color:var(--r);color:var(--r)}
+button.d,a.d{font:700 .86rem/1 system-ui,sans-serif;border:1px solid var(--m);background:var(--m);color:var(--kart);border-radius:999px;padding:10px 16px;cursor:pointer;min-height:40px}
+button.d.ik,a.d.ik{background:transparent;color:var(--m)}button.d.yesil{background:var(--y);border-color:var(--y);color:#fff}button.d.tehlike{background:transparent;border-color:var(--r);color:var(--r)}
 button.d.kucuk{padding:6px 11px;min-height:32px;font-size:.78rem}
 button:disabled{opacity:.5;cursor:wait}:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 .kutu>button.d,.kutu>span>button.d{justify-self:start}

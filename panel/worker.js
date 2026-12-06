@@ -1,16 +1,19 @@
 // Alboroto yazı işleri paneli: panel.alborotonews.com (Cloudflare Worker). Kod açık; güvenlik anahtarların gizliliğine dayanır.
 //
-// Kapılar (kimlik.js): Cloudflare Access → kişi listesi (e-posta özeti) → iki aşamalı doğrulama (TOTP) → 12 saatlik oturum.
+// Kapılar: Google ya da GitHub hesabıyla giriş (giris.js) → kişi listesi (e-posta özeti) → iki aşamalı doğrulama (TOTP,
+// kimlik.js) → 12 saatlik oturum. Cloudflare Access gerekmez.
 // Roller: yazar (kendi taslakları), editor (yayın, fotoğraf onayı, karşılaştırma, dosyalar), yonetici (+ kişiler).
 // Yazma: yalnız GİZLİ panel deposuna (PANEL_REPO) JSON. Site deposu herkese açık olduğu için taslaklar oraya yazılmaz; yayın
 // sırasında iş akışı gizli depoyu okur, yayındaki yazıları siteye basar (toplayici/panel_uygula.py) ve gerisini atar.
 // Panel e-posta saklamaz; kayıtta rumuz durur.
 //
-// Ortam (gizli): GH_TOKEN, ACCESS_TEAM, ACCESS_AUD, PANEL_GIZLI (en az 32 karakter rastgele), YONETICI_EPOSTA (ilk yönetici).
+// Ortam (gizli): GH_TOKEN, PANEL_GIZLI (en az 32 karakter rastgele), YONETICI_EPOSTA (ilk yönetici),
+// GOOGLE_CLIENT_ID + GOOGLE_CLIENT_SECRET ve/veya GITHUB_CLIENT_ID + GITHUB_CLIENT_SECRET.
 // İsteğe bağlı: TG_TOKEN + TG_SOHBET (yeni girişte Telegram bildirimi). wrangler.toml: GH_REPO, PANEL_REPO, SITE.
 
 import * as K from "./kimlik.js";
 import * as G from "./github.js";
+import * as GR from "./giris.js";
 import SAYFA from "./ui/sayfa.html.txt";
 import ISTEMCI from "./ui/istemci.js.txt";
 
@@ -24,7 +27,11 @@ const GUVENLIK = {
   "Strict-Transport-Security": "max-age=31536000",
   "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
 };
-function yanit(govde, kod, tur, ek = {}) { return new Response(govde, { status: kod, headers: { "Content-Type": tur, ...GUVENLIK, ...ek } }); }
+function yanit(govde, kod, tur, ek = {}) {
+  const h = new Headers({ "Content-Type": tur, ...GUVENLIK });
+  for (const [a, v] of Object.entries(ek)) (Array.isArray(v) ? v : [v]).forEach((x) => h.append(a, x));
+  return new Response(govde, { status: kod, headers: h });
+}
 const json = (v, kod = 200, ek = {}) => yanit(JSON.stringify(v), kod, "application/json; charset=utf-8", ek);
 class Hata extends Error { constructor(m, kod = 400) { super(m); this.kod = kod; } }
 
@@ -55,11 +62,10 @@ function adres(s) {
 const kimlikUret = () => crypto.randomUUID().replace(/-/g, "").slice(0, 12);
 
 // ---------------------------------------------------------------- kişiler
-async function kisiBul(env, eposta) {
-  const ozet = await K.epostaOzeti(env, eposta);
+async function kisiBul(env, ozet) {
   const liste = await G.oku(env, "kisiler.json", "panel", {}, 5000);
   let kisi = liste[ozet];
-  if (!kisi && env.YONETICI_EPOSTA && eposta === String(env.YONETICI_EPOSTA).trim().toLowerCase())
+  if (!kisi && env.YONETICI_EPOSTA && ozet === (await K.epostaOzeti(env, env.YONETICI_EPOSTA)))
     kisi = { rumuz: "yönetici", rol: "yonetici", durum: "aktif", ilk: true };
   if (!kisi || kisi.durum !== "aktif") return null;
   return { ozet, ...kisi };
@@ -358,15 +364,26 @@ export default {
     const yazma = istek.method !== "GET" && istek.method !== "HEAD";
     try {
       if (!env.PANEL_GIZLI || String(env.PANEL_GIZLI).length < 32 || !env.PANEL_REPO) return yanit("Panel kurulumu eksik.", 503, "text/plain; charset=utf-8");
-      const eposta = await K.accessEposta(istek, env);
-      if (!eposta) return yanit("Giriş gerekli.", 403, "text/plain; charset=utf-8");
+      // giriş: /giris/google, /giris/github ve dönüşleri (kimlik gerektirmez; IP başına dakikada 20 deneme)
+      const gm = url.pathname.match(/^\/giris\/(google|github)(\/donus)?$/);
+      if (gm && istek.method === "GET") {
+        if (!hizSiniri("ip:" + (istek.headers.get("CF-Connecting-IP") || "?"), true)) return yanit("Çok fazla deneme. Bir dakika bekle.", 429, "text/plain; charset=utf-8");
+        if (!gm[2]) return (await GR.baslat(env, gm[1], url.origin)) || yanit("Bu giriş yolu kurulmamış.", 404, "text/plain; charset=utf-8");
+        return (await GR.donus(env, gm[1], url, istek)).yanit;
+      }
       if (url.pathname === "/" && istek.method === "GET") return yanit(SAYFA, 200, "text/html; charset=utf-8");
       if (url.pathname === "/istemci.js" && istek.method === "GET") return yanit(ISTEMCI, 200, "text/javascript; charset=utf-8");
       if (!url.pathname.startsWith("/api/")) return yanit("Bulunamadı", 404, "text/plain; charset=utf-8");
+      const yol0 = url.pathname.slice(5);
       if (yazma && (istek.headers.get("Origin") !== url.origin || !(istek.headers.get("Content-Type") || "").startsWith("application/json")))
         return json({ hata: "Geçersiz istek" }, 400);
-      const kisi = await kisiBul(env, eposta);
-      if (!kisi) return json({ hata: "Bu adres panelde kayıtlı değil. Yöneticinden seni eklemesini iste." }, 403);
+      const kimlik = await GR.kimlikOku(env, istek);
+      if (!kimlik) {
+        if (yol0 === "cikis" && yazma) return json({ tamam: true }, 200, { "Set-Cookie": GR.kimlikSil() });
+        return json({ hata: "Giriş gerekli", giris: true, saglayicilar: GR.saglayicilar(env) }, 401);
+      }
+      const kisi = await kisiBul(env, kimlik);
+      if (!kisi) return json({ hata: "Bu hesap panelde kayıtlı değil. Yöneticinden, giriş yaptığın e-posta adresini eklemesini iste.", kayitsiz: true }, 403, { "Set-Cookie": GR.kimlikSil() });
       if (!hizSiniri(kisi.ozet, yazma)) return json({ hata: "Çok hızlı istek. Bir dakika bekle." }, 429);
       const g = yazma ? await istek.json().catch(() => { throw new Hata("Geçersiz istek"); }) : {};
       if (g && typeof g !== "object") throw new Hata("Geçersiz istek");
@@ -377,7 +394,7 @@ export default {
       if (yol === "ben") return json({ rumuz: kisi.rumuz, rol: kisi.rol, rol_ad: ROL_AD[kisi.rol], iki_asama: !!kisi.totp, kurulum: !!kisi.totp_bekleyen, oturum });
       if (yol === "totp/kur" && yazma) return json(await totpKur(env, kisi));
       if (yol === "totp/giris" && yazma) return json({ tamam: true }, 200, { "Set-Cookie": await totpGiris(env, kisi, g.kod, istek) });
-      if (yol === "cikis" && yazma) return json({ tamam: true }, 200, { "Set-Cookie": K.oturumCerezi("", true) });
+      if (yol === "cikis" && yazma) return json({ tamam: true }, 200, { "Set-Cookie": GR.kimlikSil() });
       if (!oturum) return json({ hata: "İki aşamalı doğrulama gerekli", iki_asama: true }, 401);
 
       if (yol === "yazilar" && !yazma) return json({ yazilar: await yazilar(env, kisi) });

@@ -1,8 +1,8 @@
 name: Yazı işleri paneli
 
 # panel/ değişince Cloudflare Worker'ı (panel.alborotonews.com) yeniden dağıtır. Kurulum: panel/KURULUM.md
-# Gerekli gizliler: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, PANEL_GH_TOKEN, PANEL_ACCESS_TEAM, PANEL_ACCESS_AUD,
-# PANEL_GIZLI (en az 32 karakter rastgele), PANEL_YONETICI_EPOSTA. Telegram bildirimi isteğe bağlı: TG_TOKEN ve TG_SOHBET
+# Gerekli gizliler: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, PANEL_GH_TOKEN, PANEL_GIZLI (en az 32 karakter rastgele),
+# PANEL_YONETICI_EPOSTA; giriş için PANEL_GOOGLE_CLIENT_ID/SECRET ve/veya PANEL_GITHUB_CLIENT_ID/SECRET. Telegram bildirimi isteğe bağlı: TG_TOKEN ve TG_SOHBET
 # Cloudflare panelinden Worker'a gizli değişken olarak eklenir.
 # Gizliler eksikse iş hata vermeden durur.
 
@@ -24,11 +24,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      CF_VAR: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && secrets.PANEL_GH_TOKEN != '' && secrets.PANEL_ACCESS_TEAM != '' && secrets.PANEL_ACCESS_AUD != '' && secrets.PANEL_GIZLI != '' && secrets.PANEL_YONETICI_EPOSTA != '' }}
+      CF_VAR: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && secrets.PANEL_GH_TOKEN != '' && secrets.PANEL_GIZLI != '' && secrets.PANEL_YONETICI_EPOSTA != '' }}
     steps:
       - name: Gizliler
         if: env.CF_VAR != 'true'
-        run: echo "::notice::Panel dağıtılmadı; CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, PANEL_GH_TOKEN, PANEL_ACCESS_TEAM, PANEL_ACCESS_AUD, PANEL_GIZLI ve PANEL_YONETICI_EPOSTA gizlilerinin hepsi gerekli (panel/KURULUM.md)."
+        run: echo "::notice::Panel dağıtılmadı; CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, PANEL_GH_TOKEN, PANEL_GIZLI ve PANEL_YONETICI_EPOSTA gerekli (panel/KURULUM.md)."
       - uses: actions/checkout@v4
         if: env.CF_VAR == 'true'
       - name: Dağıt
@@ -40,13 +40,26 @@ jobs:
           workingDirectory: panel
           secrets: |
             GH_TOKEN
-            ACCESS_TEAM
-            ACCESS_AUD
             PANEL_GIZLI
             YONETICI_EPOSTA
         env:
           GH_TOKEN: ${{ secrets.PANEL_GH_TOKEN }}
-          ACCESS_TEAM: ${{ secrets.PANEL_ACCESS_TEAM }}
-          ACCESS_AUD: ${{ secrets.PANEL_ACCESS_AUD }}
           PANEL_GIZLI: ${{ secrets.PANEL_GIZLI }}
           YONETICI_EPOSTA: ${{ secrets.PANEL_YONETICI_EPOSTA }}
+      - name: Giriş yolları (Google, GitHub; hangisi girildiyse)
+        if: env.CF_VAR == 'true'
+        working-directory: panel
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GOOGLE_CLIENT_ID: ${{ secrets.PANEL_GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.PANEL_GOOGLE_CLIENT_SECRET }}
+          GITHUB_CLIENT_ID: ${{ secrets.PANEL_GITHUB_CLIENT_ID }}
+          GITHUB_CLIENT_SECRET: ${{ secrets.PANEL_GITHUB_CLIENT_SECRET }}
+        run: |
+          n=0
+          for ad in GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET GITHUB_CLIENT_ID GITHUB_CLIENT_SECRET; do
+            deger="${!ad}"
+            if [ -n "$deger" ]; then printf '%s' "$deger" | npx --yes wrangler@3 secret put "$ad" >/dev/null && n=$((n+1)); fi
+          done
+          [ "$n" -ge 2 ] || echo "::warning::Hiç giriş yolu yok: PANEL_GOOGLE_CLIENT_ID/SECRET ya da PANEL_GITHUB_CLIENT_ID/SECRET gizlilerinden en az bir çift gerekli."

@@ -7,8 +7,8 @@ Panel `panel.alborotonews.com` adresinde çalışır. Claude aboneliğinden bağ
 
 Panelin kodu açık; güvenlik kodun gizliliğine değil, aşağıdaki kapılara ve gizli anahtarlara dayanır.
 
-1. **Cloudflare Access:** Adres izin listesinde değilse sayfa hiç açılmaz. Girişte e-postaya tek kullanımlık kod gelir.
-2. **Kişi listesi:** Access'i geçen biri panelde kayıtlı değilse yine giremez. E-posta adresleri hiçbir yerde
+1. **Hesapla giriş:** Kişi Google ya da GitHub hesabıyla girer; panel yalnız sağlayıcının onayladığı e-posta adresini kabul eder.
+2. **Kişi listesi:** Giriş yapan hesap panelde kayıtlı değilse içeri giremez. E-posta adresleri hiçbir yerde
    saklanmaz; yalnız geri çevrilemeyen bir özeti tutulur.
 3. **İki aşamalı doğrulama:** Her kişi telefonundaki doğrulama uygulamasıyla (Google Authenticator, Aegis vb.)
    6 haneli kod girer. 15 dakikada 6 hatalı kod girilirse hesap kilitlenir. Oturum 12 saat sürer.
@@ -61,21 +61,26 @@ Site deposunun (`bashara-ajans`) ana dalını korumak için Settings → Rules �
 
 Böylece panel anahtarı sızsa bile site koduna yazamaz.
 
-### 3. Cloudflare Access
+### 3. Giriş yolları (en az birini kur; ikisi de ücretsiz, kart istemez)
 
-Cloudflare panelinde: Zero Trust → Access → Applications → **Add an application** → Self-hosted.
+**GitHub ile giriş (5 dakika):** github.com/settings/developers → **OAuth Apps** → New OAuth App.
 
-- Application domain: `panel.alborotonews.com`
-- Policy: Action **Allow**, Include → **Emails** → panele girecek herkesin adresi. Gmail, Outlook gibi herhangi bir
-  alan olabilir.
-- Login methods: **One-time PIN**. İstersen GitHub ya da Google girişini de ekleyebilirsin.
+- Application name: `Alboroto panel`
+- Homepage URL: `https://panel.alborotonews.com`
+- Authorization callback URL: `https://panel.alborotonews.com/giris/github/donus`
 
-Uygulamayı kaydettikten sonra iki değeri not et:
+Kaydet. Çıkan **Client ID**'yi not et, sonra "Generate a new client secret" ile **Client secret** üret ve onu da not et.
 
-- **AUD etiketi** (Overview sayfasında)
-- **Takım alan adı** (`xxx.cloudflareaccess.com`)
+**Google ile giriş (10 dakika):** console.cloud.google.com → yeni proje (`alboroto-panel`).
 
-Yeni bir kişiyi panele eklediğinde adresini buradaki listeye de eklemeyi unutma.
+1. "APIs & Services" → **OAuth consent screen**: User type **External**, uygulama adı `Alboroto panel`, destek e-postası
+   olarak kendi adresin. Kapsam olarak yalnız `email` ve `openid` seç. Kaydet ve "Publish app" de.
+2. "Credentials" → Create credentials → **OAuth client ID**:
+   - Tür: Web application
+   - Authorized redirect URI: `https://panel.alborotonews.com/giris/google/donus`
+3. Çıkan **Client ID** ve **Client secret**'ı not et.
+
+Dış yazarların çoğunun bir Google hesabı olduğu için Google girişini kurmanı öneririm.
 
 ### 4. Cloudflare API anahtarı
 
@@ -91,8 +96,8 @@ My Profile → API Tokens → Create token → "Edit Cloudflare Workers" şablon
 | `CLOUDFLARE_ACCOUNT_ID` | hesap kimliği |
 | `PANEL_GH_TOKEN` | 2a'daki anahtar |
 | `PANEL_OKU_TOKEN` | 2b'deki anahtar |
-| `PANEL_ACCESS_TEAM` | `xxx.cloudflareaccess.com` |
-| `PANEL_ACCESS_AUD` | AUD etiketi |
+| `PANEL_GITHUB_CLIENT_ID` ve `PANEL_GITHUB_CLIENT_SECRET` | GitHub OAuth uygulamasının değerleri |
+| `PANEL_GOOGLE_CLIENT_ID` ve `PANEL_GOOGLE_CLIENT_SECRET` | Google OAuth değerleri |
 | `PANEL_GIZLI` | en az 32 karakterlik rastgele dizi (bir parola yöneticisiyle üret, kimseyle paylaşma) |
 | `PANEL_YONETICI_EPOSTA` | kendi e-posta adresin (ilk girişte yönetici olarak tanınırsın) |
 
@@ -102,9 +107,10 @@ My Profile → API Tokens → Create token → "Edit Cloudflare Workers" şablon
 
 Actions → **Yazı işleri paneli** → Run workflow. Bitince `panel.alborotonews.com` adresini aç:
 
-1. E-postana gelen kodu gir (Access).
+1. "Google ile gir" ya da "GitHub ile gir" de; `PANEL_YONETICI_EPOSTA`'ya yazdığın adresin hesabını seç.
 2. "Kurulumu başlat" de, anahtarı doğrulama uygulamana ekle, 6 haneli kodu yaz.
-3. Kişiler sekmesinden ekibi ekle: e-posta, rumuz, rol.
+3. Kişiler sekmesinden ekibi ekle: e-posta, rumuz, rol. Eklenen kişi o e-postanın bağlı olduğu Google ya da GitHub
+   hesabıyla girer.
 
 ### İsteğe bağlı: Telegram bildirimi
 
