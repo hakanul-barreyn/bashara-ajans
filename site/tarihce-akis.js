@@ -22,7 +22,7 @@
   function D2(o, k) { return EN && o[k + "_en"] ? o[k + "_en"] : o[k]; }
 
   Promise.all([
-    fetch("site/tarihce-akis.json?v=21").then(function (r) { return r.json(); }),
+    fetch("site/tarihce-akis.json?v=22").then(function (r) { return r.json(); }),
     fetch("site/donum.json?v=21").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita.json?v=3").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita-genis.json?v=3").then(function (r) { return r.json(); }),
@@ -232,7 +232,7 @@
       var k = el("article", "ta-kart izle" + (o.yan ? " sag" : "") + (gz ? " gazete" : "") + (o.buyuk ? " buyuk" : ""));
       k.dataset.yil = yil(v.tarih);
       if (typeof gz === "string") k.appendChild(el("p", "ta-manset", EN && o.gazete_en ? o.gazete_en : gz));
-      k.appendChild(el("time", "ta-tarih", tarihAd(v.tarih)));
+      k.appendChild(el("time", "ta-tarih", Q("tarih_ad") || tarihAd(v.tarih)));   // tarih_ad: "MÖ 587" gibi elle yazılmış tarih
       k.appendChild(vurgula(el("h3"), N(Q("baslik")), EN ? o.vurgu_en : o.vurgu));
       var gs = gorseller(o, o.ref ? v : null);
       var metin = N(Q("metin")) || "";
@@ -1053,7 +1053,7 @@
     n.append(ust, cetvel, mobil);
     var simdiYil = null, simdiAkis = null;
     NH.guncelle = function (t, k) {
-      if (t && t !== simdiYil) { simdiYil = t; yilE.textContent = myil.textContent = t; imlec.style.top = yuzde(t); }
+      if (t && t !== simdiYil) { simdiYil = t; yilE.textContent = myil.textContent = t < 0 ? (EN ? -t + " BCE" : "MÖ " + -t) : t; imlec.style.top = yuzde(t); }
       if (k && k !== simdiAkis) {
         simdiAkis = k;
         var ai = L.findIndex(function (a) { return a.anahtar === k; }), a = L[ai];

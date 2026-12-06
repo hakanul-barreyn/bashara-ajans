@@ -163,6 +163,114 @@
    "olaylar": [
     {
      "yeni": true,
+     "tarih": "-587",
+     "sira": "0000-1",
+     "tarih_ad": "MÖ 587/586",
+     "tarih_ad_en": "587/586 BCE",
+     "baslik": "Babil sürgünü",
+     "baslik_en": "The Babylonian exile",
+     "metin": "Babil Kralı II. Nebukadnezar Kudüs’ü kuşatıp aldı, kenti ve Birinci Mabet’i yıktı; Yahuda’nın önde gelenleri Babil’e sürüldü. İlk sürgün kafilesi MÖ 597’de gitmişti. Pers Kralı Kiros MÖ 539’da Babil’i alınca sürgünlere dönüş izni verdi; dönenler mabedi yeniden kurdu (İkinci Mabet, MÖ 516 dolayı). İbranicede “şivat Siyon”, yani Siyon’a dönüş, bu dönüşün adıdır. “Babil ırmakları kıyısında oturup Siyon’u andıkça ağladık” diye başlayan 137. Mezmur sonraki bütün sürgünlerin dili oldu.",
+     "metin_en": "Nebuchadnezzar II of Babylon besieged and took Jerusalem, destroying the city and the First Temple; Judah’s leading families were deported to Babylon. A first group had been carried off in 597 BCE. When the Persian king Cyrus took Babylon in 539 BCE he let the exiles return, and those who went back rebuilt the Temple (the Second Temple, around 516 BCE). In Hebrew this return is called “shivat Zion”, the return to Zion. Psalm 137, which opens “By the rivers of Babylon, there we sat down, yea, we wept, when we remembered Zion”, became the language of every later exile.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "2. Krallar 24–25; Ezra 1",
+       "ad_en": "2 Kings 24–25; Ezra 1",
+       "tur": "birincil"
+      },
+      {
+       "ad": "Rainer Albertz, Israel in Exile: The History and Literature of the Sixth Century B.C.E. (Society of Biblical Literature, 2003)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "0070",
+     "tarih_ad": "MS 70 ve 135",
+     "tarih_ad_en": "70 and 135 CE",
+     "baslik": "Roma sürgünü",
+     "baslik_en": "The Roman exile",
+     "metin": "Roma’ya karşı büyük ayaklanma (66–73) MS 70’te Kudüs’ün düşmesiyle bitti: Titus’un ordusu İkinci Mabet’i yaktı, kentin büyük kısmını yıktı. Bar Kohba ayaklanması (132–135) bastırılınca İmparator Hadrianus Kudüs’ü Aelia Capitolina adıyla bir Roma kolonisine çevirdi ve Yahudilerin kente girmesini yasakladı; eyaletin adı Judaea’dan Syria Palaestina’ya değişti. Yahudi geleneği bunu “Roma sürgünü” olarak andı. Tarihçiler toplu bir sürgünden çok savaş, köleleştirme ve göçle büyüyen bir dağılmadan söz eder: diaspora zaten vardı, Celile’de Yahudi nüfusu yüzyıllarca sürdü. Mabedin yıkılışı her yıl Tişa be-Av orucuyla anılır.",
+     "metin_en": "The great revolt against Rome (66–73) ended with the fall of Jerusalem in 70 CE: Titus’s army burned the Second Temple and destroyed much of the city. After the Bar Kokhba revolt (132–135) was crushed, Emperor Hadrian refounded Jerusalem as the Roman colony of Aelia Capitolina and barred Jews from entering it; the province’s name changed from Judaea to Syria Palaestina. Jewish tradition remembered this as the “Roman exile”. Historians speak less of a mass deportation than of a dispersal driven by war, enslavement and migration: a diaspora already existed, and Jewish communities in Galilee lasted for centuries. The Temple’s destruction is mourned every year with the fast of Tisha B’Av.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Josephus, Yahudi Savaşı",
+       "ad_en": "Josephus, The Jewish War",
+       "tur": "birincil"
+      },
+      {
+       "ad": "Cassius Dio, Roma Tarihi 69.12–14",
+       "ad_en": "Cassius Dio, Roman History 69.12–14",
+       "tur": "birincil"
+      },
+      {
+       "ad": "Martin Goodman, Rome and Jerusalem: The Clash of Ancient Civilizations (Allen Lane, 2007)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1099-07-15",
+     "baslik": "Haçlılar Kudüs’ü aldı",
+     "baslik_en": "The Crusaders take Jerusalem",
+     "metin": "Papa II. Urbanus’un 1095’teki çağrısıyla yola çıkan haçlılar 1096’da Ren boyunda Speyer, Worms ve Mainz’deki Yahudi cemaatlerine saldırdı; binlerce kişi öldürüldü. Haçlı ordusu 15 Temmuz 1099’da Kudüs’e girdi. Kentteki Müslümanlar ve Yahudiler öldürüldü; Şamlı tarihçi İbnü’l-Kalânisî Yahudilerin sığındığı sinagogun yakıldığını yazar. Haçlılar Kudüs Krallığı’nı kurdu ve Yahudilerle Müslümanların kentte oturmasını yasakladı.",
+     "metin_en": "Setting out after Pope Urban II’s call of 1095, crusaders attacked the Jewish communities of Speyer, Worms and Mainz on the Rhine in 1096; thousands were killed. The crusader army entered Jerusalem on 15 July 1099. The city’s Muslims and Jews were killed; the Damascene chronicler Ibn al-Qalanisi records that the synagogue where Jews had taken refuge was burned. The crusaders founded the Kingdom of Jerusalem and barred Jews and Muslims from living in the city.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "İbnü’l-Kalânisî, Zeylü Târîhi Dımaşk",
+       "ad_en": "Ibn al-Qalanisi, Dhayl Tarikh Dimashq",
+       "tur": "birincil"
+      },
+      {
+       "ad": "Robert Chazan, European Jewry and the First Crusade (University of California Press, 1987)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Carole Hillenbrand, The Crusades: Islamic Perspectives (Edinburgh University Press, 1999)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1187-10-02",
+     "baslik": "Selahaddin Kudüs’ü geri aldı",
+     "baslik_en": "Saladin retakes Jerusalem",
+     "metin": "Selahaddin Eyyubi 4 Temmuz 1187’de Hıttin’de haçlı ordusunu yendi; 2 Ekim’de kısa bir kuşatmanın ardından Kudüs’ü anlaşmayla teslim aldı. Latinler fidye ödeyerek kentten ayrıldı, 1099’dakine benzer bir kırım olmadı. Selahaddin Yahudilerin Kudüs’e yeniden yerleşmesine izin verdi; şair Yehuda el-Harizi bunu övgüyle andı. Üçüncü Haçlı Seferi (1189–1192) Akka’yı geri aldı ama Kudüs’e giremedi.",
+     "metin_en": "Saladin defeated the crusader army at Hattin on 4 July 1187 and, after a short siege, took Jerusalem by agreement on 2 October. The Latins left the city on payment of a ransom; there was no massacre like that of 1099. Saladin allowed Jews to resettle in Jerusalem, and the poet Judah al-Harizi praised him for it. The Third Crusade (1189–1192) recovered Acre but never reached Jerusalem.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Carole Hillenbrand, The Crusades: Islamic Perspectives (Edinburgh University Press, 1999)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Thomas Asbridge, The Crusades: The War for the Holy Land (Simon & Schuster, 2010)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1291-05-18",
+     "baslik": "Akka’nın düşüşü",
+     "baslik_en": "The fall of Acre",
+     "metin": "Memlük Sultanı el-Eşref Halil kuşattığı Akka’yı 18 Mayıs 1291’de aldı; Sur, Sayda, Hayfa ve Beyrut yaz bitmeden teslim oldu. Doğu Akdeniz kıyısında iki yüzyıla yakın süren haçlı varlığı böylece sona erdi. Memlükler haçlılar geri dönüp üs kurmasın diye kıyı kalelerini yıktı. Bölge 1516’da Osmanlı’ya geçene kadar Memlük yönetiminde kaldı.",
+     "metin_en": "The Mamluk sultan al-Ashraf Khalil took besieged Acre on 18 May 1291; Tyre, Sidon, Haifa and Beirut surrendered before the summer was out. Nearly two centuries of crusader presence on the eastern Mediterranean coast came to an end. The Mamluks razed the coastal fortresses so that the crusaders could not return and use them as bases. The region stayed under Mamluk rule until it passed to the Ottomans in 1516.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Thomas Asbridge, The Crusades: The War for the Holy Land (Simon & Schuster, 2010)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
      "tarih": "1492-03",
      "baslik": "Sürgün ve Osmanlı’ya sığınma",
      "baslik_en": "Expulsion and refuge in the Ottoman lands",
@@ -1183,7 +1291,8 @@
       }
      ]
     }
-   ]
+   ],
+   "acilis": "1492"
   },
   {
    "anahtar": "osmanli",
