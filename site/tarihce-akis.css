@@ -289,6 +289,8 @@
 .h-gol path{fill:#8ccbe0;stroke:none}
 .h-kat.osmanli path{fill:#c9a25a;fill-opacity:.42;stroke:none;mix-blend-mode:multiply}
 .h-kat.osmanli.genis path{fill:#b3863a;fill-opacity:.5}
+.h-kat.bagli path{fill:#b3863a;fill-opacity:.22;stroke:#8a6424;stroke-width:1.2;stroke-dasharray:4 3}
+.h-kat.ingiliz path{fill:#9c3b32;fill-opacity:.14;stroke:none}
 .h-kat.misir path{fill:#0b0d0c;fill-opacity:.35;stroke:none}
 .h-kat.sinir path{fill:none;stroke:rgba(255,255,255,.7);stroke-width:.9}
 .h-kat.sinir.genis path{stroke:rgba(255,255,255,.75);stroke-width:1}

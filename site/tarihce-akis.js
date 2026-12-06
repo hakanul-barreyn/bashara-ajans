@@ -22,10 +22,10 @@
   function D2(o, k) { return EN && o[k + "_en"] ? o[k + "_en"] : o[k]; }
 
   Promise.all([
-    fetch("site/tarihce-akis.json?v=22").then(function (r) { return r.json(); }),
+    fetch("site/tarihce-akis.json?v=23").then(function (r) { return r.json(); }),
     fetch("site/donum.json?v=21").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita.json?v=3").then(function (r) { return r.json(); }),
-    fetch("site/tarihce-harita-genis.json?v=3").then(function (r) { return r.json(); }),
+    fetch("site/tarihce-harita-genis.json?v=4").then(function (r) { return r.json(); }),
     fetch("data/gorsel/tarihce/kapak.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
     fetch("data/gorsel/kapak/kapak.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
     fetch("data/gorsel/uydu/uydu.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
@@ -933,7 +933,11 @@
         var ar2 = svg("image", { href: "data/gorsel/arazi/tarihce-arazi-genis.jpg", x: 0, y: 0, width: H2.w, height: H2.h, preserveAspectRatio: "none", "class": "h-arazi" });
         ar2.addEventListener("error", function () { ar2.remove(); }); s.appendChild(ar2);
         var gl = svg("g", { "class": "h-gol" }); H2.gol.forEach(function (d) { gl.appendChild(svg("path", { d: d })); }); s.appendChild(gl);
-        if (var_("osm1914")) yol(H2.osmanli1914, "osmanli genis", "kara");
+        if (var_("osm1914")) {
+          yol(H2.osmanli1914, "osmanli genis", "kara");
+          if (H2.semmar) yol(H2.semmar, "bagli genis", "kara", true);           // Cebel-i Şammar: Osmanlı'ya bağlı emirlik
+          if (H2.ulke.EGY) yol(H2.ulke.EGY, "ingiliz genis", "kara", true);     // Mısır: İngiliz işgali (1882)
+        }
         if (var_("sykes")) {
           var sy = svg("g", { "class": "h-kat sykes", "clip-path": "url(#" + u + "kara)" });
           ["b", "a", "kahve", "mavi", "kirmizi"].forEach(function (z) { var g = svg("g", { "class": "z-" + z }); H2.sykes[z].forEach(function (d) { g.appendChild(svg("path", { d: d })); }); sy.appendChild(g); });
@@ -969,9 +973,12 @@
           yazi(et2, E.hicaz[0], E.hicaz[1], "orta", EN ? "HEJAZ" : "HİCAZ");
           yazi(et2, H2.demiryolu_et[0], H2.demiryolu_et[1], "kucuk", EN ? "Hejaz Railway" : "Hicaz Demiryolu");
           yazi(et2, E.misir[0], E.misir[1], "orta soluk", EN ? "EGYPT\n(British occupation)" : "MISIR\n(İngiliz işgali)");
-          yazi(et2, E.necd[0], E.necd[1], "orta soluk", EN ? "NAJD" : "NECİD");
+          yazi(et2, E.necd[0], E.necd[1], "orta soluk", EN ? "NAJD\n(Saudi emirate)" : "NECİD\n(Suudi Emirliği)");
+          if (E.semmar) yazi(et2, E.semmar[0], E.semmar[1], "orta", EN ? "JABAL SHAMMAR\n(Rashidis, Ottoman vassal)" : "CEBEL-İ ŞAMMAR\n(Reşidîler, Osmanlı’ya bağlı)");
+          if (E.rusya) yazi(et2, E.rusya[0], E.rusya[1], "orta soluk", EN ? "RUSSIAN EMPIRE" : "RUS İMPARATORLUĞU");
+          if (E.kuveyt) yazi(et2, E.kuveyt[0], E.kuveyt[1], "kucuk", EN ? "Kuwait\n(British protection)" : "Kuveyt\n(İngiliz himayesi)");
         }
-        if (!kesit) yazi(et2, E.iran[0], E.iran[1], "orta soluk", EN ? "PERSIA" : "İRAN");
+        if (!kesit) yazi(et2, E.iran[0], E.iran[1], "orta soluk", var_("osmG") ? (EN ? "PERSIA\n(Qajar state)" : "İRAN\n(Kaçar Devleti)") : (EN ? "PERSIA" : "İRAN"));
         if (var_("sykesT")) [["mavi", "MAVİ BÖLGE\nFransız yönetimi", "BLUE ZONE\nFrench rule"], ["a", "A\nFransız nüfuzu", "A\nFrench influence"], ["b", "B\nİngiliz nüfuzu", "B\nBritish influence"],
           ["kirmizi", "KIRMIZI BÖLGE\nİngiliz yönetimi", "RED ZONE\nBritish rule"], ["kahve", "KAHVERENGİ\nuluslararası", "BROWN\ninternational"]].forEach(function (z) {
           yazi(et2, E[z[0]][0], E[z[0]][1], "bolgeZ", EN ? z[2] : z[1]);
@@ -1005,7 +1012,9 @@
         if (var_("t57")) ek(33.85, 29.2, "", "Mısır’a döndü\nMart 1957", "returned to Egypt\nMarch 1957");
         if (var_("t82")) ek(33.85, 29.2, "", "Mısır’a döndü\nNisan 1982", "returned to Egypt\nApril 1982");
         var AD2 = { "İstanbul": "Istanbul", "Halep": "Aleppo", "Şam": "Damascus", "Beyrut": "Beirut", "Kudüs": "Jerusalem", "Hayfa": "Haifa", "Bağdat": "Baghdad", "Musul": "Mosul", "Kerkük": "Kirkuk", "Kahire": "Cairo", "Medine": "Medina", "Akabe": "Aqaba" };
-        H2.sehir.forEach(function (c) {
+        var SEH = var_("osmG") && H2.sehir1914 ? H2.sehir.concat(H2.sehir1914) : H2.sehir;   // 1914 haritasında istasyonlar ve Arabistan kentleri de
+        AD2.Hail = "Ha’il"; AD2.Riyad = "Riyadh"; AD2.Kuveyt = "Kuwait"; AD2.Maan = "Ma’an"; AD2["Tebük"] = "Tabuk"; AD2.Dera = "Daraa"; AD2.Tebriz = "Tabriz";
+        SEH.forEach(function (c) {
           if (kesit === "misir" && ["Hayfa", "Beyrut", "Amman"].indexOf(c[0]) >= 0) return;
           kare(et2, c[1], c[2], 2.8);
           var sol = ["Kudüs", "Hayfa", "Beyrut"].indexOf(c[0]) >= 0;   // kalabalık kıyıda ad noktanın soluna
