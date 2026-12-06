@@ -1,0 +1,218 @@
+{
+ "guncellendi": "2026-12-06T16:27:54.368626Z",
+ "durumlar": {
+  "duvar": 355,
+  "ok": 19070,
+  "kisa": 5180,
+  "http": 2208,
+  "robots": 175,
+  "hata": 143
+ },
+ "gruplar": {
+  "bolge": {
+   "haber": 13638,
+   "govde_fail": 63.0,
+   "govde_fail_ga": [
+    62.0,
+    64.0
+   ],
+   "baslikta_yok_govdede_var_ga": [
+    56.1,
+    60.5
+   ],
+   "giris_fail": 54.6,
+   "baslikta_yok_govdede_var": 58.3,
+   "baslik_failsiz_n": 1864,
+   "atif": {
+    "ordu": 45.8,
+    "filistin_yetkili": 14.2,
+    "israil_yetkili": 22.6,
+    "tanik": 9.8,
+    "bakanlik": 23.5,
+    "bm": 25.7
+   },
+   "niteleme_bakanlikla": 6.0,
+   "baglam": {
+    "abluka": 10.2,
+    "isgal": 42.6,
+    "yerlesim": 16.1,
+    "soykirim": 20.5,
+    "yedi_ekim": 19.9,
+    "apartheid": 1.0,
+    "nekbe": 2.4
+   },
+   "olum_govde_n": 9262
+  },
+  "hepsi": {
+   "haber": 19000,
+   "govde_fail": 64.6,
+   "govde_fail_ga": [
+    63.8,
+    65.4
+   ],
+   "baslikta_yok_govdede_var_ga": [
+    56.6,
+    59.9
+   ],
+   "giris_fail": 55.9,
+   "baslikta_yok_govdede_var": 58.3,
+   "baslik_failsiz_n": 3368,
+   "atif": {
+    "ordu": 46.4,
+    "filistin_yetkili": 12.5,
+    "israil_yetkili": 24.7,
+    "tanik": 10.2,
+    "bakanlik": 23.0,
+    "bm": 27.0
+   },
+   "niteleme_bakanlikla": 10.1,
+   "baglam": {
+    "abluka": 9.5,
+    "isgal": 34.7,
+    "yerlesim": 15.0,
+    "soykirim": 17.4,
+    "yedi_ekim": 20.7,
+    "apartheid": 1.1,
+    "nekbe": 2.6
+   },
+   "olum_govde_n": 13114
+  },
+  "bati_ana": {
+   "haber": 1659,
+   "govde_fail": 70.8,
+   "govde_fail_ga": [
+    68.4,
+    73.1
+   ],
+   "baslikta_yok_govdede_var_ga": [
+    55.5,
+    63.1
+   ],
+   "giris_fail": 60.4,
+   "baslikta_yok_govdede_var": 59.3,
+   "baslik_failsiz_n": 639,
+   "atif": {
+    "israil_yetkili": 33.6,
+    "ordu": 48.6,
+    "tanik": 15.3,
+    "bakanlik": 29.3,
+    "filistin_yetkili": 9.8,
+    "bm": 30.4
+   },
+   "niteleme_bakanlikla": 24.5,
+   "baglam": {
+    "isgal": 15.7,
+    "abluka": 6.0,
+    "yerlesim": 12.7,
+    "yedi_ekim": 27.1,
+    "nekbe": 2.0,
+    "soykirim": 8.3,
+    "apartheid": 1.0
+   },
+   "olum_govde_n": 1398
+  },
+  "diger": {
+   "haber": 1556,
+   "govde_fail": 76.3,
+   "govde_fail_ga": [
+    73.8,
+    78.6
+   ],
+   "baslikta_yok_govdede_var_ga": [
+    56.6,
+    66.0
+   ],
+   "giris_fail": 62.5,
+   "baslikta_yok_govdede_var": 61.4,
+   "baslik_failsiz_n": 404,
+   "atif": {
+    "tanik": 11.4,
+    "israil_yetkili": 31.8,
+    "bakanlik": 25.6,
+    "filistin_yetkili": 11.0,
+    "ordu": 49.0,
+    "bm": 35.5
+   },
+   "niteleme_bakanlikla": 25.9,
+   "baglam": {
+    "yedi_ekim": 22.3,
+    "nekbe": 2.5,
+    "abluka": 9.6,
+    "isgal": 17.4,
+    "yerlesim": 11.1,
+    "soykirim": 7.1,
+    "apartheid": 1.5
+   },
+   "olum_govde_n": 1207
+  },
+  "israil": {
+   "haber": 1221,
+   "govde_fail": 34.0,
+   "govde_fail_ga": [
+    29.8,
+    38.5
+   ],
+   "baslikta_yok_govdede_var_ga": [
+    28.1,
+    48.6
+   ],
+   "giris_fail": 39.1,
+   "baslikta_yok_govdede_var": 37.8,
+   "baslik_failsiz_n": 82,
+   "atif": {
+    "israil_yetkili": 25.2,
+    "ordu": 40.4,
+    "filistin_yetkili": 5.7,
+    "bakanlik": 2.9,
+    "tanik": 5.2,
+    "bm": 10.0
+   },
+   "niteleme_bakanlikla": 28.6,
+   "baglam": {
+    "nekbe": 2.7,
+    "isgal": 3.4,
+    "yerlesim": 8.0,
+    "yedi_ekim": 14.7,
+    "abluka": 2.3,
+    "apartheid": 0.8,
+    "soykirim": 3.1
+   },
+   "olum_govde_n": 456
+  },
+  "bati_muhalif": {
+   "haber": 926,
+   "govde_fail": 71.8,
+   "govde_fail_ga": [
+    68.6,
+    74.8
+   ],
+   "baslikta_yok_govdede_var_ga": [
+    52.5,
+    62.4
+   ],
+   "giris_fail": 60.8,
+   "baslikta_yok_govdede_var": 57.5,
+   "baslik_failsiz_n": 379,
+   "atif": {
+    "ordu": 54.9,
+    "bakanlik": 26.5,
+    "israil_yetkili": 26.8,
+    "tanik": 12.6,
+    "bm": 44.2,
+    "filistin_yetkili": 4.2
+   },
+   "niteleme_bakanlikla": 6.9,
+   "baglam": {
+    "yedi_ekim": 27.0,
+    "yerlesim": 19.5,
+    "soykirim": 25.1,
+    "isgal": 23.9,
+    "abluka": 14.1,
+    "nekbe": 5.7,
+    "apartheid": 3.2
+   },
+   "olum_govde_n": 791
+  }
+ },
+ "not": "Metin saklanmadan ölçüldü; yüzdeler: haber başına (atıf, bağlam) ya da ölüm geçen haberler içinde (fail)."
+}
