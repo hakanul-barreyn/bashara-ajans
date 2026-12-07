@@ -49,6 +49,9 @@ for ad, t, tr, en in SECIM:
         print("yok:", t); continue
     md = ii.get("extmetadata") or {}
     g = lambda k: temiz((md.get(k) or {}).get("value"))   # noqa: E731
+    lis = g("LicenseShortName")
+    if not lis or re.search(r"fair use|non-free|all rights", lis, re.I):   # lisansı bilinmeyen ya da özgür olmayan dosya kullanılmaz
+        print("lisans uygun değil:", t, lis or "?"); continue
     uz = ".jpg" if "jpeg" in (ii.get("thumbmime") or ii.get("mime") or "jpeg") else os.path.splitext(urllib.parse.urlparse(url).path)[1]
     import time
     veri = None

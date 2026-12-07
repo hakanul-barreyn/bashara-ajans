@@ -29,7 +29,7 @@ LD_KURUM = {"@context": "https://schema.org", "@graph": [
      "inLanguage": ["tr", "en"], "publisher": {"@id": SITE + "#kurum"}}]}
 
 # Bölüm başlıklarının altındaki Arapça ad (tarihçedeki gibi; ekran okuyucudan gizli)
-AR_BAS = {"gundem": "أهم الأخبار", "dosyalar": "ملفات مفتوحة", "gorus": "رأي وتحليل", "bolgeler": "المناطق", "karsilastirma": "من كتب ماذا",
+AR_BAS = {"gundem": "أهم الأخبار", "dosyalar": "تطورات", "gorus": "رأي وتحليل", "bolgeler": "المناطق", "karsilastirma": "من كتب ماذا",
           "dunya": "الصحافة العالمية", "bm": "الأمم المتحدة هذا الأسبوع", "insan": "إنسان", "kultur": "التراث"}
 
 # ad, data-sayfa, başlık (title), açıklama, sayfa başlığı TR/EN, giriş TR/EN, şerit rengi, içerik kutusu
@@ -39,9 +39,9 @@ SAYFALAR = [
      ("Gündem", "Top stories"), ("Dünya basınının son iki günde en çok yazdığı olaylar. Her olayın kendi sayfasında kimin nasıl yazdığı yan yana.",
                                  "The events the world's press covered most in the last two days. Each event page compares who wrote what."),
      "", '<div class="t4-mozaik uc" id="t4GundemListe">{on}</div>'),
-    ("dosyalar.html", "dosyalar", "Süren dosyalar: Gazze ateşkesi, Batı Şeria, Lübnan, İran ve bölgede süren olaylar",
+    ("dosyalar.html", "dosyalar", "Gelişmeler: Gazze ateşkesi, Batı Şeria, Lübnan, İran ve bölgede süren olaylar",
      "Haftalardır süren olayların gelişme sırası: her dosyada son gelişmeler, olay ağacı ve kaynaklar.",
-     ("Süren dosyalar", "Ongoing stories"), ("Haftalardır süren olaylar, gelişme sırasıyla. Her dosyanın kendi sayfasında olay ağacı ve kaynaklar var.",
+     ("Gelişmeler", "Developments"), ("Haftalardır süren olaylar, gelişme sırasıyla. Her dosyanın kendi sayfasında olay ağacı ve kaynaklar var.",
                                              "Stories that have been running for weeks, in order. Each has its own page with the story tree and sources."),
      "kirmizi", '<div class="t4-mozaik uc t4-dosyalar" id="t4Dosyalar">{on}</div>'),
     ("gorus.html", "gorus", "Görüş ve analiz: bölge basını ve düşünce kuruluşlarından yorumlar, Türkçe",

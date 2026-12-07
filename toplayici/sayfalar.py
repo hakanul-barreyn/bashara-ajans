@@ -1007,7 +1007,7 @@ def sayfa(h, k, M, site, surum, dg=None, olay=None, kmap=None, sayfa_var=(), fot
     <a class="mk-k-marka" href="../" aria-label="{_e(M["ad"])} ana sayfa"><svg class="mk-k-amblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="../site/amblem.svg#a"/></svg><span>ALBOROTO</span></a>
     <div class="mk-k-sag"><a class="mk-k-dugme" href="?lang=en" data-dil-gec>EN</a><a class="mk-k-dugme" href="../arsiv.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Ara</span></a></div>
   </div>
-  <nav class="mk-k-serit" aria-label="Bölümler"><a href="../gundem.html">Gündem</a><a href="../dosyalar.html">Süren dosyalar</a><a href="../gorus.html">Görüş</a><a href="../yazilar.html">Yazılar</a><a href="../bolgeler.html">Bölgeler</a><a href="../dunya-basini.html">Dünya basını</a><a href="../karsilastirmalar.html">Karşılaştırmalar</a><a href="../tarihce.html">Tarihçe</a><a href="../raporlar.html">Raporlar</a><a href="../kaynaklar.html">Kaynaklar</a></nav>
+  <nav class="mk-k-serit" aria-label="Bölümler"><a href="../gundem.html">Gündem</a><a href="../dosyalar.html">Gelişmeler</a><a href="../gorus.html">Görüş</a><a href="../yazilar.html">Yazılar</a><a href="../bolgeler.html">Bölgeler</a><a href="../dunya-basini.html">Dünya basını</a><a href="../karsilastirmalar.html">Karşılaştırmalar</a><a href="../tarihce.html">Tarihçe</a><a href="../raporlar.html">Raporlar</a><a href="../kaynaklar.html">Kaynaklar</a></nav>
 </header>
 <div class="mk-sayfa">
   <article class="mk-makale" data-sonraki="{_e(sonraki)}" data-baslik="{_e(baslik_sekme)} | {_e(M["ad"])}">{makale}</article>
