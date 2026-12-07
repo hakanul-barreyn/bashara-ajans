@@ -3,7 +3,7 @@ name: tarihce-gorsel
 on:
   workflow_dispatch:
   push:
-    paths: [".github/workflows/tarihce-gorsel.yml", "toplayici/tarihce_gorsel.json", "toplayici/dosya_foto.json", "toplayici/kapak_indir.py"]
+    paths: [".github/workflows/tarihce-gorsel.yml", "toplayici/tarihce_gorsel.json", "toplayici/dosya_foto.json", "toplayici/kapak_indir.py", "toplayici/turas_gorsel.json"]
 permissions:
   contents: write
 concurrency:
@@ -22,6 +22,8 @@ jobs:
           ls -la cikti/tarihce
           # dosya kapakları (ana sayfadaki "Takip edilen dosyalar" ve /d/ dizini)
           rm -rf cikti/dosya-foto && python toplayici/kapak_indir.py cikti/dosya-foto toplayici/dosya_foto.json && ls -la cikti/dosya-foto
+          # El-Turas kartları (kultur.html)
+          rm -rf cikti/turas && python toplayici/kapak_indir.py cikti/turas toplayici/turas_gorsel.json && ls -la cikti/turas
       - run: |
           cd cikti && git init -q -b gorsel && git add -A
           git -c user.name="zbs-gorsel" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Tarihçe görselleri"

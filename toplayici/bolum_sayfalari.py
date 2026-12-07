@@ -77,7 +77,7 @@ SAYFALAR = [
      "Filistin sanatı, mirası ve edebiyatı ile bölgenin kültür gündemi; UNESCO kararları, sergiler, filmler, kitaplar.",
      ("El-Turas", "Al-Turath"), ("Filistin sanatı, mirası, edebiyatı ve bölgenin kültür gündemi.",
                                                "Palestinian art, heritage and literature, and the region's cultural agenda."),
-     "kisa", '<div class="t4-kultur" id="t4Kultur"></div><div class="tr-kalici" id="turas"></div><script src="site/sayfa-turas.js?v=1" defer></script>'),
+     "kisa", '<div class="t4-kultur" id="t4Kultur"></div><div class="tr-kalici" id="turas"></div><script src="site/sayfa-turas.js?v=2" defer></script>'),
 ]
 
 

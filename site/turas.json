@@ -40,7 +40,8 @@
      "ad": "Museums Association, Şubat 2026",
      "url": "https://www.museumsassociation.org/museums-journal/analysis/2026/02/will-there-be-a-place-for-culture-in-the-reconstruction-of-gaza/"
     }
-   ]
+   ],
+   "id": "omari"
   },
   {
    "ad": "Aziz Porfiryus Kilisesi",
@@ -63,7 +64,8 @@
      "ad": "The Art Newspaper (BM raporu), Haziran 2025",
      "url": "https://www.theartnewspaper.com/2025/06/17/israeli-attacks-on-palestinian-heritage-amount-to-war-crimes-un-report-finds"
     }
-   ]
+   ],
+   "id": "porfiryus"
   },
   {
    "ad": "Paşa Sarayı (Kasr el-Paşa) Müzesi",
@@ -86,7 +88,8 @@
      "ad": "Museums Association, Şubat 2026",
      "url": "https://www.museumsassociation.org/museums-journal/analysis/2026/02/will-there-be-a-place-for-culture-in-the-reconstruction-of-gaza/"
     }
-   ]
+   ],
+   "id": "pasa"
   },
   {
    "ad": "Gazze Merkez Arşivi",
@@ -109,7 +112,8 @@
      "ad": "The New Arab, Aralık 2023",
      "url": "https://www.newarab.com/analysis/how-israels-war-erasing-gazas-history-and-culture"
     }
-   ]
+   ],
+   "id": "arsiv"
   },
   {
    "ad": "Reşad eş-Şevva Kültür Merkezi",
@@ -132,7 +136,8 @@
      "ad": "Irish Times, Aralık 2023",
      "url": "https://www.irishtimes.com/world/middle-east/2023/12/07/much-of-gazas-cultural-heritage-has-been-destroyed-or-damaged-by-israeli-attacks"
     }
-   ]
+   ],
+   "id": "sevva"
   },
   {
    "ad": "Anthedon Limanı",
@@ -155,7 +160,8 @@
      "ad": "The New Arab",
      "url": "https://newarab.com/features/year-saw-cultural-devastation-gaza?amp=1"
     }
-   ]
+   ],
+   "id": "anthedon"
   },
   {
    "ad": "Aziz Hilarion Manastırı / Tel Ümmü Amr",
@@ -178,7 +184,8 @@
      "ad": "The Star (AP), Mart 2026",
      "url": "https://www.thestar.com.my/lifestyle/culture/2026/03/02/palestinians-look-to-salvage-gaza039s-history-from-the-ruins-of-war"
     }
-   ]
+   ],
+   "id": "hilarion"
   }
  ],
  "gelenek": [
@@ -198,7 +205,8 @@
      "ad": "Al Jazeera, Aralık 2021",
      "url": "https://aljazeera.com/news/2021/12/16/palestinian-embroidery-added-to-unesco-cultural-heritage-list"
     }
-   ]
+   ],
+   "id": "tatriz"
   },
   {
    "ad": "Hikaye: kadınların masalı",
@@ -212,7 +220,8 @@
      "ad": "UNESCO, Filistin Hikayesi",
      "url": "https://ich.unesco.org/fr/video/41740"
     }
-   ]
+   ],
+   "id": "hikaye"
   },
   {
    "ad": "Debke",
@@ -226,7 +235,8 @@
      "ad": "UNESCO karar 18.COM 8.B.3",
      "url": "https://ich.unesco.org/en/decisions/18.COM/8.B.3"
     }
-   ]
+   ],
+   "id": "debke"
   },
   {
    "ad": "Nablus sabunu",
@@ -244,7 +254,8 @@
      "ad": "Malay Mail (AFP), Aralık 2024",
      "url": "https://malaymail.com/news/life/2024/12/16/find-out-the-secret-of-nablus-soap-as-palestinians-celebrate-unesco-recognition-of-centuries-old-tradition-as-cultural-treasure/159980"
     }
-   ]
+   ],
+   "id": "sabun"
   }
  ],
  "gelenek_not": {
@@ -278,7 +289,8 @@
      "ad": "Poets.org",
      "url": "https://poets.org/index%2Ephp/poet/mahmoud-darwish"
     }
-   ]
+   ],
+   "id": "dervis"
   },
   {
    "ad": "Gassan Kenefani",
@@ -292,7 +304,8 @@
      "ad": "DAWN",
      "url": "https://dawnmena.org/?p=220493"
     }
-   ]
+   ],
+   "id": "kenefani"
   },
   {
    "ad": "Rifat el-Arir",
@@ -314,7 +327,8 @@
      "ad": "Common Dreams",
      "url": "https://commondreams.org/opinion/refaat-alareer-poet-gaza"
     }
-   ]
+   ],
+   "id": "arir"
   },
   {
    "ad": "Hiba Ebu Nada",
@@ -332,7 +346,8 @@
      "ad": "Slate.fr",
      "url": "https://www.slate.fr/monde/poetes-palestiniens-voix-nation-recit-identite-culture-politique-poesie-ecrivains-litterature-arabe-mots-gaza-guerre-israel-mahmoud-darwich-refaat-alareer-mosab-abu-toha"
     }
-   ]
+   ],
+   "id": "abunada"
   }
  ],
  "edebiyat_not": {
@@ -354,7 +369,14 @@
    "yer_en": "Bethlehem",
    "yil": 2012,
    "metin": "Filistin’in Dünya Mirası Listesi’ne giren ilk alanı.",
-   "metin_en": "Palestine’s first site on the World Heritage List."
+   "metin_en": "Palestine’s first site on the World Heritage List.",
+   "id": "beytullahim",
+   "kaynak": [
+    {
+     "ad": "UNESCO Dünya Mirası Listesi, Filistin",
+     "url": "https://whc.unesco.org/es/list/&lother=es&iso=ps&order=country"
+    }
+   ]
   },
   {
    "ad": "Zeytin ve bağlar ülkesi: Battir kültürel peyzajı",
@@ -364,7 +386,14 @@
    "yer_en": "South of Jerusalem",
    "yil": 2014,
    "metin": "Taş setli bahçeleri ve sulama kanallarıyla bir köy peyzajı.",
-   "metin_en": "A village landscape of stone terraces and irrigation channels."
+   "metin_en": "A village landscape of stone terraces and irrigation channels.",
+   "id": "battir",
+   "kaynak": [
+    {
+     "ad": "UNESCO Dünya Mirası Listesi, Filistin",
+     "url": "https://whc.unesco.org/es/list/&lother=es&iso=ps&order=country"
+    }
+   ]
   },
   {
    "ad": "El-Halil eski şehri",
@@ -374,7 +403,14 @@
    "yer_en": "Hebron",
    "yil": 2017,
    "metin": "Memlük dönemi şehir dokusu ve İbrahim Camii (Harem-i İbrahimî).",
-   "metin_en": "A Mamluk-era townscape around the Ibrahimi Mosque."
+   "metin_en": "A Mamluk-era townscape around the Ibrahimi Mosque.",
+   "id": "halil",
+   "kaynak": [
+    {
+     "ad": "UNESCO Dünya Mirası Listesi, Filistin",
+     "url": "https://whc.unesco.org/es/list/&lother=es&iso=ps&order=country"
+    }
+   ]
   },
   {
    "ad": "Kadim Eriha / Tel es-Sultan",
@@ -384,7 +420,18 @@
    "yer_en": "Jericho",
    "yil": 2023,
    "metin": "UNESCO’ya göre dünyanın bilinen en eski surlu şehri.",
-   "metin_en": "Described by UNESCO as the oldest fortified city in the world."
+   "metin_en": "Described by UNESCO as the oldest fortified city in the world.",
+   "id": "eriha",
+   "kaynak": [
+    {
+     "ad": "UNESCO Dünya Mirası Listesi, Filistin",
+     "url": "https://whc.unesco.org/es/list/&lother=es&iso=ps&order=country"
+    },
+    {
+     "ad": "Al Jazeera, Eylül 2023",
+     "url": "https://www.aljazeera.com/gallery/2023/9/18/jerichos-tell-es-sultan-added-to-unesco-world-heritage-list"
+    }
+   ]
   },
   {
    "ad": "Aziz Hilarion Manastırı / Tel Ümmü Amr",
@@ -394,7 +441,18 @@
    "yer_en": "Central Gaza",
    "yil": 2024,
    "metin": "Savaş sırasında acil durum usulüyle listeye ve aynı anda Tehlike Altındaki Dünya Mirası Listesi’ne alındı.",
-   "metin_en": "Inscribed during the war by emergency procedure, and simultaneously on the List of World Heritage in Danger."
+   "metin_en": "Inscribed during the war by emergency procedure, and simultaneously on the List of World Heritage in Danger.",
+   "id": "hilarion",
+   "kaynak": [
+    {
+     "ad": "UNESCO Dünya Mirası Listesi, Filistin",
+     "url": "https://whc.unesco.org/es/list/&lother=es&iso=ps&order=country"
+    },
+    {
+     "ad": "UNESCO karar 46 COM 8B.44",
+     "url": "https://whc.unesco.org/en/decisions/8636"
+    }
+   ]
   }
  ],
  "dunya_kaynak": [

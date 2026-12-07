@@ -495,3 +495,15 @@ html[lang="en"] .t4-dil-tr,html:not([lang="en"]) .t4-dil-en{display:none}
 .tr-zaman p{margin:0;font-size:.9rem}
 .t4-solbas>.tr-kalici{grid-column:2}
 @media (max-width:900px){.t4-solbas>.tr-kalici{grid-column:auto}}
+.tr-foto{margin:-16px -18px 4px;position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--kagit,#eee)}
+.tr-gelenek .tr-foto{margin-top:-24px}
+.tr-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.tr-foto figcaption{position:absolute;right:0;bottom:0;max-width:100%;padding:3px 8px;font-size:.68rem;line-height:1.35;background:rgba(0,0,0,.55);color:#fff}
+.tr-foto figcaption a{color:inherit;text-decoration:none}
+.tr-desen{display:flex;align-items:center;justify-content:center;background:
+  radial-gradient(circle,var(--kart,#fff) 0 1.6px,transparent 2px) 0 0/16px 16px,
+  linear-gradient(45deg,transparent 35%,var(--vurgu) 35% 65%,transparent 65%) 0 0/16px 16px,
+  linear-gradient(-45deg,transparent 35%,var(--vurgu) 35% 65%,transparent 65%) 0 0/16px 16px,var(--kart,#fff);opacity:.9}
+.tr-desen span{background:var(--kart,#fff);padding:6px 14px;font:700 1.35rem "Reem Kufi","Noto Kufi Arabic",sans-serif;color:var(--vurgu)}
+.tr-kart h3 a{color:inherit;text-decoration:none}
+.tr-kart h3 a:hover{text-decoration:underline}
