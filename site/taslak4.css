@@ -77,7 +77,7 @@
 .t4-bas>.t4-serit{justify-self:start}
 .t4-bas>h1,.t4-bas>h2{grid-column:1}
 .t4-bas>.t4-ar{grid-column:2}
-.t4-solbas>.t4-bas>.t4-ar{grid-column:1/-1;margin-top:-4px}
+.t4-solbas>.t4-bas>.t4-ar,.t4-bas>.t4-ar.alt{grid-column:1/-1;margin-top:-4px}
 /* Bölüm kuşağı: düz renk yerine Filistin nakışından (tatriz) eşkenar dörtgen zinciri; altına Arapça bölüm adı */
 .t4-serit{--k:var(--vurgu);display:block;width:132px;height:12px;border-block:2px solid var(--k);box-sizing:content-box;
   background:radial-gradient(circle,var(--kart,#fff) 0 1.3px,transparent 1.6px) 0 0/12px 12px,
