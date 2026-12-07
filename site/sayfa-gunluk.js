@@ -42,7 +42,7 @@
     }
     ciz();
   }
-  fetch("site/gunluk.json?v=1", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (D) {
+  fetch("site/gunluk.json?v=2", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (D) {
     document.querySelectorAll(".gl-bolum").forEach(function (b) { kur(b, D); });
   }).catch(function () {
     document.querySelectorAll(".gl-tablo").forEach(function (t) { t.textContent = EN ? "Could not load." : "Yüklenemedi."; });
