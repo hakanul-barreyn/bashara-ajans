@@ -780,7 +780,7 @@
     bmCiz(L);
     var nI = seciliKartlar($("t4Insan"), L, INSAN, INSAN_HARIC, N(6, 18), function (b) { var k = (bolgeOf(b) || [])[0]; return ["Gazze", "Batı Şeria", "Kudüs", "Lübnan"].indexOf(k) >= 0; }, SECKI.insan, "insan", N(DESEN.uc, DESEN.ucUzun));
     if (!nI) $("t4Insan").appendChild(el("p", "t4-bos", t("Bugün seçilecek bir insan hikâyesi yok.", "No human stories today.")));
-    var nK = seciliKartlar($("t4Kultur"), L, KULTUR, KULTUR_HARIC, N(5, 18), function (b) { var r = bolgeOf(b); return !!r && /^(Gazze|Kudüs|Batı Şeria|Filistin)$/.test(r[0]); }, SECKI.kultur, "kultur");
+    var nK = seciliKartlar($("t4Kultur"), L, KULTUR, KULTUR_HARIC, N(5, 18), function (b) { var r = bolgeOf(b); return /Filistin|Palestin/i.test(b) || (!!r && /^(Gazze|Kudüs|Batı Şeria)$/.test(r[0])); }, SECKI.kultur, "kultur");
     if (!nK) $("t4Kultur").appendChild(el("p", "t4-bos", t("Bugün kültür haberi yok.", "No culture news today.")));
     kacirmaCiz(L);
   }
