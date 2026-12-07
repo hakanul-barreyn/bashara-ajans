@@ -1,0 +1,414 @@
+{
+ "guncelleme": "2026-12-07",
+ "miras_ozet": {
+  "tr": "UNESCO, uydu görüntüleri ve ateşkesten sonra yaptığı yerinde incelemelerle 24 Mart 2026 itibarıyla Gazze’de 7 Ekim 2023’ten beri zarar gören 164 kültür varlığını doğruladı: 14 dinî yapı, tarihî ya da sanatsal değeri olan 128 bina, 3 taşınır kültür varlığı deposu, 9 anıt, 2 müze ve 8 arkeolojik alan. UNESCO’nun hasarın sorumlusunu belirleme yetkisi yok.",
+  "en": "Using satellite imagery and, after the ceasefire, on-site checks, UNESCO had verified damage to 164 cultural sites in Gaza since 7 October 2023 as of 24 March 2026: 14 religious sites, 128 buildings of historical or artistic interest, 3 depositories of movable cultural property, 9 monuments, 2 museums and 8 archaeological sites. UNESCO has no mandate to assign responsibility for the damage.",
+  "kaynak": [
+   {
+    "ad": "UNESCO ön hasar tespiti, 25 Mart 2026",
+    "url": "https://www.un.org/unispal/document/unesco-impact-on-cultural-heritage-in-gaza-strip-palestine-preliminary-damage-assessment/"
+   },
+   {
+    "ad": "AP (Yahoo), Şubat 2026",
+    "url": "https://www.yahoo.com/news/articles/palestinians-look-salvage-gazas-history-043057788.html"
+   }
+  ]
+ },
+ "miras": [
+  {
+   "ad": "Büyük Ömerî Camii",
+   "ad_en": "Great Omari Mosque",
+   "ar": "الجامع العمري الكبير",
+   "yer": "Gazze Şehri, eski şehir",
+   "yer_en": "Gaza City, old city",
+   "donem": "7. yüzyıl; bugünkü yapı Haçlı kilisesinden, 1187’de camiye çevrildi",
+   "donem_en": "7th century; the present building is a Crusader church converted into a mosque in 1187",
+   "durum": "yikildi",
+   "tarih": "Aralık 2023",
+   "metin": "Gazze’nin en büyük ve en eski camisi. Haçlıların 12. yüzyılda Vaftizci Yahya Katedrali olarak yaptığı bina Selahaddin döneminde camiye çevrilmişti. 13. yüzyıldan kalma kütüphanesinde nadir el yazmaları vardı. Aralık 2023’teki hava saldırılarında büyük ölçüde yıkıldı; minaresinin bir kısmı ayakta kaldı. Ateşkesten sonra cemaat harabede cuma namazı kılmaya başladı.",
+   "metin_en": "Gaza’s largest and oldest mosque. Built by the Crusaders in the 12th century as the Cathedral of St John the Baptist, it was converted into a mosque under Salah al-Din. Its 13th-century library held rare manuscripts. It was largely destroyed by airstrikes in December 2023; part of the minaret still stands. After the ceasefire, worshippers began holding Friday prayers in the ruins.",
+   "kaynak": [
+    {
+     "ad": "Middle East Eye",
+     "url": "https://www.middleeasteye.net/news/year-israel-has-destroyed-much-gazas-religious-and-cultural-heritage"
+    },
+    {
+     "ad": "Jordan Times (Filistin Çalışmaları Enstitüsü)",
+     "url": "https://jordantimes.com/node/377540"
+    },
+    {
+     "ad": "Museums Association, Şubat 2026",
+     "url": "https://www.museumsassociation.org/museums-journal/analysis/2026/02/will-there-be-a-place-for-culture-in-the-reconstruction-of-gaza/"
+    }
+   ]
+  },
+  {
+   "ad": "Aziz Porfiryus Kilisesi",
+   "ad_en": "Church of Saint Porphyrius",
+   "ar": "كنيسة القديس برفيريوس",
+   "yer": "Gazze Şehri, Zeytun",
+   "yer_en": "Gaza City, Zeitoun",
+   "donem": "5. yüzyıl (Gazze Piskoposu Porfiryus’un mezarı)",
+   "donem_en": "5th century (tomb of Bishop Porphyrius of Gaza)",
+   "durum": "hasarli",
+   "tarih": "19 Ekim 2023",
+   "metin": "Dünyanın en eski üçüncü kilisesi olarak bilinir; Gazze’nin Rum Ortodoks cemaatinin merkezi ve savaşta sığınak. 19 Ekim 2023’te kilise yerleşkesindeki bir binaya yapılan saldırıda aralarında çocukların da bulunduğu 19 kişi öldü.",
+   "metin_en": "Believed to be the third-oldest church in the world; the centre of Gaza’s Greek Orthodox community and a shelter during the war. On 19 October 2023 a strike on a building in the church compound killed 19 people, including children.",
+   "kaynak": [
+    {
+     "ad": "Jordan Times",
+     "url": "https://jordantimes.com/news/local/cultural-damage-assessment-war-torn-gaza"
+    },
+    {
+     "ad": "The Art Newspaper (BM raporu), Haziran 2025",
+     "url": "https://www.theartnewspaper.com/2025/06/17/israeli-attacks-on-palestinian-heritage-amount-to-war-crimes-un-report-finds"
+    }
+   ]
+  },
+  {
+   "ad": "Paşa Sarayı (Kasr el-Paşa) Müzesi",
+   "ad_en": "Pasha’s Palace (Qasr al-Basha) Museum",
+   "ar": "قصر الباشا",
+   "yer": "Gazze Şehri, eski şehir",
+   "yer_en": "Gaza City, old city",
+   "donem": "13. yüzyıl ortası, Memlük",
+   "donem_en": "Mid-13th century, Mamluk",
+   "durum": "hasarli",
+   "tarih": "Aralık 2023",
+   "metin": "Memlüklerin 13. yüzyılda yaptığı iki katlı kale-köşk, son yıllarda arkeoloji müzesiydi. Yanındaki el yazması merkezi, Ömerî Camii kütüphanesindeki eserleri koruyup dijitalleştiriyordu. Aralık 2023’teki saldırıda duvarları, avlusu ve bahçeleri zarar gördü.",
+   "metin_en": "A two-storey fort built by the Mamluks in the 13th century, lately an archaeological museum. The manuscripts centre beside it preserved and digitised works from the Omari Mosque library. Its walls, courtyard and gardens were damaged in a December 2023 strike.",
+   "kaynak": [
+    {
+     "ad": "Jordan Times",
+     "url": "https://jordantimes.com/news/local/cultural-damage-assessment-war-torn-gaza"
+    },
+    {
+     "ad": "Museums Association, Şubat 2026",
+     "url": "https://www.museumsassociation.org/museums-journal/analysis/2026/02/will-there-be-a-place-for-culture-in-the-reconstruction-of-gaza/"
+    }
+   ]
+  },
+  {
+   "ad": "Gazze Merkez Arşivi",
+   "ad_en": "Central Archives of Gaza City",
+   "ar": "أرشيف غزة المركزي",
+   "yer": "Gazze Şehri, belediye binası",
+   "yer_en": "Gaza City, municipal building",
+   "donem": "150 yıllık belge",
+   "donem_en": "150 years of records",
+   "durum": "yikildi",
+   "tarih": "Kasım 2023",
+   "metin": "Belediye binasında saklanan arşivde Gazze’nin 150 yılı vardı: tarihî binaların planları, kentin imar kayıtları, tanınmış isimlerin el yazısıyla belgeler. Gazze Belediye Başkanı Kasım 2023’ün sonunda arşivin bombardımanla yok olduğunu açıkladı.",
+   "metin_en": "The archive kept in the municipal building held 150 years of Gaza: plans of historic buildings, records of the city’s development, documents in the handwriting of well-known figures. The mayor of Gaza announced in late November 2023 that it had been destroyed by bombardment.",
+   "kaynak": [
+    {
+     "ad": "Middle East Eye",
+     "url": "https://www.middleeasteye.net/news/israel-palestine-war-israeli-forces-destroy-central-archive-gaza-city"
+    },
+    {
+     "ad": "The New Arab, Aralık 2023",
+     "url": "https://www.newarab.com/analysis/how-israels-war-erasing-gazas-history-and-culture"
+    }
+   ]
+  },
+  {
+   "ad": "Reşad eş-Şevva Kültür Merkezi",
+   "ad_en": "Rashad al-Shawwa Cultural Centre",
+   "ar": "مركز رشاد الشوا الثقافي",
+   "yer": "Gazze Şehri",
+   "yer_en": "Gaza City",
+   "donem": "1985",
+   "donem_en": "1985",
+   "durum": "yikildi",
+   "tarih": "Kasım 2023",
+   "metin": "1985’te açılan merkezde bir tiyatro ve yaklaşık 20 bin kitaplık bir kütüphane vardı; Gazze’nin düşünce ve kültür etkinliklerinin merkeziydi. Kasım 2023’te yıkıldı.",
+   "metin_en": "Opened in 1985, the centre had a theatre and a library of about 20,000 books; it was a hub of Gaza’s intellectual and cultural life. It was destroyed in November 2023.",
+   "kaynak": [
+    {
+     "ad": "The New Arab, Aralık 2023",
+     "url": "https://www.newarab.com/analysis/how-israels-war-erasing-gazas-history-and-culture"
+    },
+    {
+     "ad": "Irish Times, Aralık 2023",
+     "url": "https://www.irishtimes.com/world/middle-east/2023/12/07/much-of-gazas-cultural-heritage-has-been-destroyed-or-damaged-by-israeli-attacks"
+    }
+   ]
+  },
+  {
+   "ad": "Anthedon Limanı",
+   "ad_en": "Anthedon Harbour",
+   "ar": "ميناء الأنثيدون",
+   "yer": "Şati kampı, Gazze Şehri",
+   "yer_en": "Al-Shati camp, Gaza City",
+   "donem": "MÖ 800’den",
+   "donem_en": "From 800 BC",
+   "durum": "hasarli",
+   "tarih": "2023",
+   "metin": "Gazze’nin bilinen ilk limanı; UNESCO’nun geçici listesindeki arkeolojik alan. UNESCO’nun hasar listesinde ilk sırada.",
+   "metin_en": "Gaza’s first known seaport and an archaeological site on UNESCO’s tentative list. It is first on UNESCO’s list of damaged sites.",
+   "kaynak": [
+    {
+     "ad": "UNESCO ön hasar tespiti",
+     "url": "https://www.un.org/unispal/document/unesco-impact-on-cultural-heritage-in-gaza-strip-palestine-preliminary-damage-assessment/"
+    },
+    {
+     "ad": "The New Arab",
+     "url": "https://newarab.com/features/year-saw-cultural-devastation-gaza?amp=1"
+    }
+   ]
+  },
+  {
+   "ad": "Aziz Hilarion Manastırı / Tel Ümmü Amr",
+   "ad_en": "Saint Hilarion Monastery / Tell Umm Amer",
+   "ar": "دير القديس هيلاريون / تل أم عامر",
+   "yer": "Nuseyrat yakını, orta Gazze",
+   "yer_en": "Near Nuseirat, central Gaza",
+   "donem": "4. yüzyıl",
+   "donem_en": "4th century",
+   "durum": "tehlike",
+   "tarih": "Temmuz 2024",
+   "metin": "Kutsal Topraklar’daki ilk manastır topluluğunun yeri: iki kilise, vaftiz salonu, mezarlık ve mozaikler. Savaş sürerken, Temmuz 2024’te acil durum usulüyle hem Dünya Mirası Listesi’ne hem Tehlike Altındaki Dünya Mirası Listesi’ne alındı. UNESCO alanda hasar kanıtı bulmadığını açıkladı.",
+   "metin_en": "Home of the first monastic community in the Holy Land: two churches, a baptism hall, a cemetery and mosaics. In July 2024, during the war, it was inscribed by emergency procedure on both the World Heritage List and the List of World Heritage in Danger. UNESCO said it found no evidence of damage at the site.",
+   "kaynak": [
+    {
+     "ad": "BM / UNESCO, 26 Temmuz 2024",
+     "url": "https://www.un.org/unispal/document/unesco-26jul24"
+    },
+    {
+     "ad": "The Star (AP), Mart 2026",
+     "url": "https://www.thestar.com.my/lifestyle/culture/2026/03/02/palestinians-look-to-salvage-gaza039s-history-from-the-ruins-of-war"
+    }
+   ]
+  }
+ ],
+ "gelenek": [
+  {
+   "ad": "Tatriz: Filistin nakışı",
+   "ad_en": "Tatreez: Palestinian embroidery",
+   "ar": "التطريز",
+   "yil": 2021,
+   "metin": "Köy kadınlarının giysisi uzun bir elbise (sevb), şalvar, ceket, başlık ve örtüden oluşur. Sevbin göğsü, kolları ve manşetleri ipek iplikle yün, keten ya da pamuk üzerine işlenir. Kuş, ağaç ve çiçek motiflerinin rengi ve düzeni kadının hangi bölgeden geldiğini, evli olup olmadığını gösterir. Kadınlar birbirlerinin evinde, kızlarıyla birlikte işler; gelenek anneden kıza geçer. Bu sayfadaki kuşaklar tatrizdeki eşkenar dörtgen zincirinden alındı.",
+   "metin_en": "Women’s village clothing consists of a long dress (thob), trousers, a jacket, a headdress and a veil. The chest, sleeves and cuffs of the thob are embroidered in silk thread on wool, linen or cotton. The colours and arrangement of the birds, trees and flowers show which region a woman comes from and whether she is married. Women embroider together in each other’s homes, with their daughters; the craft passes from mother to daughter. The bands on this page are taken from the diamond chain of tatreez.",
+   "kaynak": [
+    {
+     "ad": "UNESCO Somut Olmayan Kültürel Miras",
+     "url": "https://ich.unesco.org/en/RL/the-art-of-embroidery-in-palestine-practices-skills-knowledge-and-rituals-01722"
+    },
+    {
+     "ad": "Al Jazeera, Aralık 2021",
+     "url": "https://aljazeera.com/news/2021/12/16/palestinian-embroidery-added-to-unesco-cultural-heritage-list"
+    }
+   ]
+  },
+  {
+   "ad": "Hikaye: kadınların masalı",
+   "ad_en": "Hikaye: women’s tales",
+   "ar": "الحكاية",
+   "yil": 2008,
+   "metin": "Filistin lehçeleriyle, kadınların kadınlara, çoğunlukla kış gecelerinde anlattığı masallar. UNESCO’nun listesine Filistin’den giren ilk gelenek.",
+   "metin_en": "Tales told in Palestinian dialects by women to women, mostly on winter nights. The first tradition from Palestine to enter UNESCO’s list.",
+   "kaynak": [
+    {
+     "ad": "UNESCO, Filistin Hikayesi",
+     "url": "https://ich.unesco.org/fr/video/41740"
+    }
+   ]
+  },
+  {
+   "ad": "Debke",
+   "ad_en": "Dabkeh",
+   "ar": "الدبكة",
+   "yil": 2023,
+   "metin": "Düğünlerde ve aile kutlamalarında el ele, omuz omuza, ayak vuruşlarıyla oynanan halk dansı. UNESCO kaydına göre kültürel kimliği ifade etmenin ve toplumsal bağları güçlendirmenin yolu; adaylık önerisi debke ekiplerinin eğitmen ve dansçılarından geldi.",
+   "metin_en": "A folk dance performed hand in hand and shoulder to shoulder, with stamping feet, at weddings and family celebrations. UNESCO’s file calls it a way of expressing cultural identity and strengthening social ties; the nomination came from the trainers and dancers of dabkeh troupes.",
+   "kaynak": [
+    {
+     "ad": "UNESCO karar 18.COM 8.B.3",
+     "url": "https://ich.unesco.org/en/decisions/18.COM/8.B.3"
+    }
+   ]
+  },
+  {
+   "ad": "Nablus sabunu",
+   "ad_en": "Nabulsi soap",
+   "ar": "الصابون النابلسي",
+   "yil": 2024,
+   "metin": "Üç yerel malzemeyle yapılır: zeytinyağı, su ve kül suyu. Ustalar sabunu zeytin hasadından sonra kaynatır, kalıbı elle keser, her kalıba ailenin damgasını basar ve bir yıl dinlendirir.",
+   "metin_en": "Made from three local ingredients: olive oil, water and lye. Makers boil the soap after the olive harvest, cut the block by hand, stamp each bar with the family’s seal and let it cure for a year.",
+   "kaynak": [
+    {
+     "ad": "UNESCO, Nablus sabunu",
+     "url": "https://ich.unesco.org/en/RL/tradition-of-nabulsi-soap-making-in-palestine-02112?RL=02112"
+    },
+    {
+     "ad": "Malay Mail (AFP), Aralık 2024",
+     "url": "https://malaymail.com/news/life/2024/12/16/find-out-the-secret-of-nablus-soap-as-palestinians-celebrate-unesco-recognition-of-centuries-old-tradition-as-cultural-treasure/159980"
+    }
+   ]
+  }
+ ],
+ "gelenek_not": {
+  "tr": "Filistin’in UNESCO listesinde dokuz unsuru var. Arap hat sanatı (2021), hurma (2022) ve maden kakmacılığı (2023) öteki Arap ülkeleriyle ortak kayıtlar.",
+  "en": "Palestine has nine elements on UNESCO’s lists. Arabic calligraphy (2021), the date palm (2022) and metal engraving (2023) are joint inscriptions with other Arab states.",
+  "kaynak": [
+   {
+    "ad": "UNESCO, Filistin Devleti",
+    "url": "https://ich.unesco.org/en/state/state-of-palestine-PS?cp=PS&topic=en-state"
+   }
+  ]
+ },
+ "edebiyat": [
+  {
+   "ad": "Mahmud Derviş",
+   "ad_en": "Mahmoud Darwish",
+   "ar": "محمود درويش",
+   "yillar": "1941–2008",
+   "metin": "13 Mart 1941’de Akka yakınındaki Birve köyünde doğdu; köy Nekbe’de yıkıldı ve aile “mevcut olmayanlar” sayıldı. İlk şiir kitabı Zeytin Yaprakları 1964’te Beyrut’ta çıktı. 1960’larda şiir okuduğu ve izinsiz köy köy dolaştığı için hapsedildi. Yirmi altı yıl Beyrut ile Paris arasında sürgünde yaşadı; Oslo’ya karşı çıkarak 1993’te FKÖ yürütme kurulundan istifa etti. 9 Ağustos 2008’de Houston’da kalp ameliyatı sonrası öldü; on binlerin katıldığı törenle Ramallah’ta toprağa verildi.",
+   "metin_en": "Born on 13 March 1941 in the village of al-Birwa near Acre; the village was razed in the Nakba and the family was declared “present-absent”. His first collection, Leaves of Olives, came out in Beirut in 1964. In the 1960s he was jailed for reciting poetry and travelling between villages without a permit. He lived in exile for twenty-six years between Beirut and Paris and resigned from the PLO Executive Committee in 1993 in opposition to Oslo. He died in Houston on 9 August 2008 after heart surgery and was buried in Ramallah at a funeral attended by tens of thousands.",
+   "kaynak": [
+    {
+     "ad": "PalQuest (Filistin Çalışmaları Enstitüsü)",
+     "url": "https://www.palquest.org/en/overallchronology?nid=6550"
+    },
+    {
+     "ad": "Poetry Foundation",
+     "url": "https://www.poetryfoundation.org/poems-and-poets/poets/detail/mahmoud-darwish"
+    },
+    {
+     "ad": "Poets.org",
+     "url": "https://poets.org/index%2Ephp/poet/mahmoud-darwish"
+    }
+   ]
+  },
+  {
+   "ad": "Gassan Kenefani",
+   "ad_en": "Ghassan Kanafani",
+   "ar": "غسان كنفاني",
+   "yillar": "1936–1972",
+   "metin": "Romancı, öykücü ve gazeteci; “direniş edebiyatı” (edeb el-mukavemet) kavramını o yerleştirdi. “Siyasi tutumum romancı oluşumdan doğuyor” diyordu. 1972’de Beyrut’ta arabasına İsrail istihbaratı Mossad’ın yerleştirdiği bombayla 36 yaşında öldürüldü; 17 yaşındaki yeğeni Lemis de onunla öldü.",
+   "metin_en": "Novelist, short-story writer and journalist who established the idea of “resistance literature” (adab al-muqawama). “My political position springs from my being a novelist,” he said. In 1972, aged 36, he was killed in Beirut by a bomb planted in his car by Israel’s Mossad; his 17-year-old niece Lamees was killed with him.",
+   "kaynak": [
+    {
+     "ad": "DAWN",
+     "url": "https://dawnmena.org/?p=220493"
+    }
+   ]
+  },
+  {
+   "ad": "Rifat el-Arir",
+   "ad_en": "Refaat Alareer",
+   "ar": "رفعت العرعير",
+   "yillar": "1979–2023",
+   "metin": "23 Eylül 1979’da Gazze Şehri’nde doğdu; İslam Üniversitesi’nde İngiliz edebiyatı hocası, genç Gazzeli yazarların topluluğu We Are Not Numbers’ın kurucularındandı. 6 Aralık 2023’te kız kardeşinin evine yapılan hedefli hava saldırısında kardeşi, kız kardeşi ve kız kardeşinin dört çocuğuyla birlikte öldürüldü. 2011’de yazdığı “If I Must Die” (Ölmem gerekirse) şiiri ölümünden sonra 40’tan fazla dile çevrildi; yazıları 2024’te aynı adla kitaplaştı.",
+   "metin_en": "Born in Gaza City on 23 September 1979, he taught English literature at the Islamic University and co-founded We Are Not Numbers, a collective of young Gaza writers. On 6 December 2023 he was killed in a targeted airstrike on his sister’s home, together with his brother, his sister and her four children. His 2011 poem “If I Must Die” was translated into more than 40 languages after his death; his writings were published under the same title in 2024.",
+   "kaynak": [
+    {
+     "ad": "Poets.org",
+     "url": "https://poets.org/index%2Ephp/poet/refaat-alareer"
+    },
+    {
+     "ad": "Literary Hub",
+     "url": "https://lithub.com/looking-back-at-the-long-year-in-gaza/"
+    },
+    {
+     "ad": "Common Dreams",
+     "url": "https://commondreams.org/opinion/refaat-alareer-poet-gaza"
+    }
+   ]
+  },
+  {
+   "ad": "Hiba Ebu Nada",
+   "ad_en": "Hiba Abu Nada",
+   "ar": "هبة أبو ندى",
+   "yillar": "† 2023",
+   "metin": "Şair, romancı ve öğretmen; Oksijen Ölüler İçin Değil romanının yazarı. 20 Ekim 2023’te Han Yunus’taki evine düzenlenen hava saldırısında ailesiyle birlikte öldürüldü. 32 yaşındaydı.",
+   "metin_en": "Poet, novelist and teacher, author of the novel Oxygen Is Not for the Dead. She was killed with her family in an airstrike on their home in Khan Younis on 20 October 2023. She was 32.",
+   "kaynak": [
+    {
+     "ad": "Literary Hub",
+     "url": "https://lithub.com/these-are-the-poets-and-writers-who-have-been-killed-in-gaza/"
+    },
+    {
+     "ad": "Slate.fr",
+     "url": "https://www.slate.fr/monde/poetes-palestiniens-voix-nation-recit-identite-culture-politique-poesie-ecrivains-litterature-arabe-mots-gaza-guerre-israel-mahmoud-darwich-refaat-alareer-mosab-abu-toha"
+    }
+   ]
+  }
+ ],
+ "edebiyat_not": {
+  "tr": "PEN International, 7 Ekim 2023’ten beri Gazze’de öldürülen yazarların kaydını tutuyor.",
+  "en": "PEN International keeps a record of writers killed in Gaza since 7 October 2023.",
+  "kaynak": [
+   {
+    "ad": "PEN International",
+    "url": "https://www.pen-international.org/war-on-writers-gaza-cases-"
+   }
+  ]
+ },
+ "dunya": [
+  {
+   "ad": "İsa’nın doğduğu yer: Doğuş Kilisesi ve Hac Yolu",
+   "ad_en": "Birthplace of Jesus: Church of the Nativity and the Pilgrimage Route",
+   "ar": "مهد السيد المسيح: كنيسة المهد ومسار الحجاج",
+   "yer": "Beytüllahim",
+   "yer_en": "Bethlehem",
+   "yil": 2012,
+   "metin": "Filistin’in Dünya Mirası Listesi’ne giren ilk alanı.",
+   "metin_en": "Palestine’s first site on the World Heritage List."
+  },
+  {
+   "ad": "Zeytin ve bağlar ülkesi: Battir kültürel peyzajı",
+   "ad_en": "Land of Olives and Vines: Cultural Landscape of Battir",
+   "ar": "فلسطين أرض الزيتون والعنب: بتير",
+   "yer": "Kudüs’ün güneyi",
+   "yer_en": "South of Jerusalem",
+   "yil": 2014,
+   "metin": "Taş setli bahçeleri ve sulama kanallarıyla bir köy peyzajı.",
+   "metin_en": "A village landscape of stone terraces and irrigation channels."
+  },
+  {
+   "ad": "El-Halil eski şehri",
+   "ad_en": "Hebron/Al-Khalil Old Town",
+   "ar": "البلدة القديمة في الخليل",
+   "yer": "El-Halil",
+   "yer_en": "Hebron",
+   "yil": 2017,
+   "metin": "Memlük dönemi şehir dokusu ve İbrahim Camii (Harem-i İbrahimî).",
+   "metin_en": "A Mamluk-era townscape around the Ibrahimi Mosque."
+  },
+  {
+   "ad": "Kadim Eriha / Tel es-Sultan",
+   "ad_en": "Ancient Jericho/Tell es-Sultan",
+   "ar": "أريحا القديمة / تل السلطان",
+   "yer": "Eriha",
+   "yer_en": "Jericho",
+   "yil": 2023,
+   "metin": "UNESCO’ya göre dünyanın bilinen en eski surlu şehri.",
+   "metin_en": "Described by UNESCO as the oldest fortified city in the world."
+  },
+  {
+   "ad": "Aziz Hilarion Manastırı / Tel Ümmü Amr",
+   "ad_en": "Saint Hilarion Monastery/Tell Umm Amer",
+   "ar": "دير القديس هيلاريون / تل أم عامر",
+   "yer": "Orta Gazze",
+   "yer_en": "Central Gaza",
+   "yil": 2024,
+   "metin": "Savaş sırasında acil durum usulüyle listeye ve aynı anda Tehlike Altındaki Dünya Mirası Listesi’ne alındı.",
+   "metin_en": "Inscribed during the war by emergency procedure, and simultaneously on the List of World Heritage in Danger."
+  }
+ ],
+ "dunya_kaynak": [
+  {
+   "ad": "UNESCO Dünya Mirası Merkezi, Filistin",
+   "url": "https://whc.unesco.org/es/list/&lother=es&iso=ps&order=country"
+  },
+  {
+   "ad": "Al Jazeera, Eylül 2023",
+   "url": "https://www.aljazeera.com/gallery/2023/9/18/jerichos-tell-es-sultan-added-to-unesco-world-heritage-list"
+  },
+  {
+   "ad": "UNESCO karar 46 COM 8B.44",
+   "url": "https://whc.unesco.org/en/decisions/8636"
+  }
+ ]
+}

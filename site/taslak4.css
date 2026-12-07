@@ -464,3 +464,34 @@ html[lang="en"] .t4-dil-tr,html:not([lang="en"]) .t4-dil-en{display:none}
 .t4-kars-ust{display:block;font:500 .72rem/1.3 var(--sans);color:#6f7772;margin-bottom:2px}.t4-kars-ust b{color:var(--kamp);font-weight:800}
 .t4-kars-b{font-size:.95rem;line-height:1.4}
 
+
+/* El-Turas kalıcı bölümleri (site/sayfa-turas.js) */
+.tr-kalici{display:flex;flex-direction:column;gap:48px;margin-top:48px}
+.tr-bolum{display:flex;flex-direction:column;gap:14px}
+.tr-bolum .t4-bas{margin-bottom:4px}
+.tr-bolum .t4-bas-not{max-width:72ch}
+.tr-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.tr-izgara.iki{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+@media (max-width:520px){.tr-izgara,.tr-izgara.iki{grid-template-columns:1fr}}
+.tr-kart{display:flex;flex-direction:column;gap:8px;padding:16px 18px 14px;background:var(--kart,#fff);border-top:4px solid var(--vurgu);min-width:0}
+.tr-kart h3{margin:0;font:600 1.18rem/1.2 var(--serif);text-wrap:balance}
+.tr-kart p{margin:0;font-size:.92rem;line-height:1.55}
+.tr-yikildi{border-top-color:var(--kirmizi)}
+.tr-tehlike{border-top-color:#b07a1f}
+.tr-ust{display:flex;justify-content:space-between;gap:10px;font:600 .7rem var(--mono,monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--soluk)}
+.tr-yikildi .tr-durum{color:var(--kirmizi)}
+.tr-arad{font:700 1.02rem/1.3 "Reem Kufi","Noto Kufi Arabic","Geeza Pro",sans-serif!important;color:var(--vurgu);text-align:left}
+.tr-yer{color:var(--soluk);font-size:.82rem!important}
+.tr-kay{font-size:.76rem!important;color:var(--soluk);margin-top:auto!important;padding-top:6px}
+.tr-kay a{color:inherit}
+.tr-not{font-size:.9rem;color:var(--soluk);max-width:72ch;margin:0}
+.tr-yazar-bas{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.tr-gelenek{border-top:0;background:var(--kart,#fff) linear-gradient(45deg,transparent 35%,var(--vurgu) 35% 65%,transparent 65%) 0 0/12px 12px repeat-x,var(--kart,#fff);padding-top:24px}
+.tr-zaman{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-left:3px solid var(--vurgu)}
+.tr-zaman li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:12px 0 12px 16px;position:relative}
+.tr-zaman li::before{content:"";position:absolute;left:-8px;top:18px;width:13px;height:13px;background:var(--vurgu);transform:rotate(45deg)}
+.tr-zaman-yil{font:700 1.05rem var(--mono,monospace);color:var(--vurgu)}
+.tr-zaman h3{margin:0 0 4px;font:600 1.08rem/1.25 var(--serif)}
+.tr-zaman p{margin:0;font-size:.9rem}
+.t4-solbas>.tr-kalici{grid-column:2}
+@media (max-width:900px){.t4-solbas>.tr-kalici{grid-column:auto}}
