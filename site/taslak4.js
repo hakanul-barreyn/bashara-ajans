@@ -700,7 +700,7 @@
   var INSAN = rx("hikâye|hikaye|portre|anlatıyor|anlattı|tanıklık|hayatta kalma|geçim|balıkçı|çiftçi|\\b<düğün\\b>|yaşam mücadelesi|\\b<annesi\\b>|kız kardeş|nişanlı|yetim|otizm|öğretmen", "i");
   var INSAN_HARIC = /İHA|füze|operasyon|bakan|ordu|hava saldırı|savaş uçağı|kınadı|tehdit|Hizbullah|Husi|Netanyahu|Trump|Eisenkot|açıklama|açıkladı|IDF|komutan|Son dakika|Acil/i;
   var KULTUR = rx("kültür|\\b<sanat\\b>|sanatı|sanatçı|sanatsal|festival|\\b<film|sinema|şiir|\\b<şair|müze|\\b<sergi|\\b<kitab|\\b<roman\\b>|romanı|müzik|şarkı|nakış|UNESCO|miras|\\b<simit|tiyatro|ressam|edebiyat|belgesel|tatreez|dabke|kaligrafi", "i");
-  var KULTUR_HARIC = /savaş|saldırı|ordu|bakan|idam|seçim|mitingde|Eurovision Şarkı Yarışması'nda/i;
+  var KULTUR_HARIC = /savaş|saldırı|ordu|bakan|idam|seçim|mitingde|Eurovision Şarkı Yarışması'nda|doyur|bağış|yardım|kampanya|çağrı|sesini|ünlü|yıldız|oyuncu|aktör|aktris|Hollywood/i;
   var SECKI = { insan: [], kultur: [] };
   function seckiKart(x, w) { return seckiKartF(x, x.g && kutu(x.g, t("Görsel: ", "Image: ") + ((K[x.k] || {}).ad || ""), w)); }
   function seckiKartF(x, f) {

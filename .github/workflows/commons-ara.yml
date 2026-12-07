@@ -1,23 +1,23 @@
-# Dosya kapakları için Commons aday araması (elle). Sonuç "commons-aday" dalına yazılır.
+# Commons aday görselleri: toplayici/turas_ara.json sorgularının küçüklerini "gorsel" dalının aday/ klasörüne yazar (seçim için).
 name: commons-ara
 on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: gunluk-gorsel
+  cancel-in-progress: false
 jobs:
   ara:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install -q pillow
-      - run: python toplayici/commons_ara.py cikti toplayici/commons_sorgu.json
-        env:
-          EN_ESKI: "2021"
       - run: |
-          cd cikti && git init -q -b commons-aday && git add -A
+          mkdir cikti
+          if git fetch -q --depth 1 origin gorsel 2>/dev/null; then git archive FETCH_HEAD | tar -x -C cikti; fi
+          rm -rf cikti/aday && python toplayici/commons_ara.py cikti/aday toplayici/turas_ara.json
+      - run: |
+          cd cikti && git init -q -b gorsel && git add -A
           git -c user.name="zbs-gorsel" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Commons adayları"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:commons-aday
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:gorsel
