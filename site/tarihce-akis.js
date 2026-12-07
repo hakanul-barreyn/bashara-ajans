@@ -22,7 +22,7 @@
   function D2(o, k) { return EN && o[k + "_en"] ? o[k + "_en"] : o[k]; }
 
   Promise.all([
-    fetch("site/tarihce-akis.json?v=23").then(function (r) { return r.json(); }),
+    fetch("site/tarihce-akis.json?v=24").then(function (r) { return r.json(); }),
     fetch("site/donum.json?v=21").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita.json?v=3").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita-genis.json?v=4").then(function (r) { return r.json(); }),
@@ -230,7 +230,7 @@
       var Q = function (k) { return (EN && (o[k + "_en"] || v[k + "_en"])) || o[k] || v[k]; };
       var gz = o.gazete;
       var k = el("article", "ta-kart izle" + (o.yan ? " sag" : "") + (gz ? " gazete" : "") + (o.buyuk ? " buyuk" : ""));
-      k.dataset.yil = yil(v.tarih);
+      if (v.tarih) k.dataset.yil = yil(v.tarih);   // tarihsiz kart ("Musa dönemi"): yıl sayacına dokunmaz
       if (typeof gz === "string") k.appendChild(el("p", "ta-manset", EN && o.gazete_en ? o.gazete_en : gz));
       k.appendChild(el("time", "ta-tarih", Q("tarih_ad") || tarihAd(v.tarih)));   // tarih_ad: "MÖ 587" gibi elle yazılmış tarih
       k.appendChild(vurgula(el("h3"), N(Q("baslik")), EN ? o.vurgu_en : o.vurgu));
