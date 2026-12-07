@@ -55,3 +55,10 @@ jobs:
           path: .
       - id: yayin
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # Pages bazen yeni yüklenen paketi hemen göremiyor ("No artifacts named github-pages"); bekleyip bir kez daha dene
+      - if: steps.yayin.outcome == 'failure'
+        run: sleep 45
+      - id: yayin2
+        if: steps.yayin.outcome == 'failure'
+        uses: actions/deploy-pages@v4

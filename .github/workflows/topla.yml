@@ -150,6 +150,13 @@ jobs:
 
       - id: yayin
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # Pages bazen yeni yüklenen paketi hemen göremiyor ("No artifacts named github-pages"); bekleyip bir kez daha dene
+      - if: steps.yayin.outcome == 'failure'
+        run: sleep 45
+      - id: yayin2
+        if: steps.yayin.outcome == 'failure'
+        uses: actions/deploy-pages@v4
 
       # Aralık 2026'ya kadar her çalıştırma 15 dakika dolunca bir sonrakini kendisi başlatıyordu. Saatlik düzende
       # buna gerek yok: zamanlayıcı (cron) saatte bir başlatır; elle ya da koda gönderimle başlatmak her zaman mümkün.
