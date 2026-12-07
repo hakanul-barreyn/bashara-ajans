@@ -5574,14 +5574,18 @@
     {
      "yeni": true,
      "tarih": "2023-10-17",
-     "baslik": "Ehli Arap Hastanesi’ndeki patlama",
-     "baslik_en": "The explosion at al-Ahli Arab Hospital",
-     "metin": "17 Ekim akşamı Gazze Şehri’ndeki Ehli Arap (Baptist) Hastanesi’nin avlusunda, buraya sığınmış yerinden edilmiş insanların arasında bir patlama oldu. Gazze Sağlık Bakanlığı 471 ölü bildirdi; ABD istihbaratının gizli olmayan tahmini 100 ile 300 arasındaydı. Filistinli yetkililer İsrail hava saldırısını, İsrail ordusu ise İslami Cihad’ın yanlış ateşlenen roketini sorumlu tuttu. Human Rights Watch Kasım’da yayımladığı incelemede kanıtların, Filistinli grupların sık kullandığı türden roket motorlu bir mühimmatı gösterdiğini, ama roketi kimin attığını belirlemek için tam bir soruşturma gerektiğini yazdı. Forensic Architecture gibi başka incelemeler İsrail’in açıklamasını sorguladı. Olay, savaşın bilgi cephesindeki ilk büyük tartışmasıydı.",
-     "metin_en": "On the evening of 17 October an explosion struck the courtyard of al-Ahli Arab (Baptist) Hospital in Gaza City, among displaced people sheltering there. The Gaza Health Ministry reported 471 killed; an unclassified US intelligence estimate put the toll at 100 to 300. Palestinian officials blamed an Israeli airstrike, while the Israeli army blamed a misfired Islamic Jihad rocket. In a November review, Human Rights Watch found that the evidence pointed to a rocket-propelled munition of the kind commonly used by Palestinian groups, but said a full investigation was needed to determine who fired it. Other reviews, such as Forensic Architecture’s, questioned Israel’s account. The incident was the war’s first major dispute on the information front.",
+     "baslik": "Ehli Arap Hastanesi",
+     "baslik_en": "Al-Ahli Arab Hospital",
+     "metin": "17 Ekim akşamı Gazze Şehri’ndeki Ehli Arap (Baptist) Hastanesi’nin avlusu, buraya sığınmış yerinden edilmiş insanların arasında vuruldu. Gazze Sağlık Bakanlığı 471 kişinin öldüğünü bildirdi. Saldırıdan dakikalar sonra Başbakan Netanyahu’nun dijital danışmanı Hananya Naftali, X’te “İsrail Hava Kuvvetleri Gazze’de bir hastanenin içindeki Hamas üssünü vurdu” diye yazdı. Saatler içinde paylaşımı sildi ve özür diledi; İsrail ordusu ardından patlamayı İslami Cihad’ın yanlış ateşlenen roketine bağladı. Patlamanın kaynağı bağımsız bir soruşturmayla hiçbir zaman kesinleşmedi.",
+     "metin_en": "On the evening of 17 October the courtyard of al-Ahli Arab (Baptist) Hospital in Gaza City was hit among displaced people sheltering there. The Gaza Health Ministry reported 471 killed. Minutes after the strike, Hananya Naftali, Prime Minister Netanyahu’s digital adviser, wrote on X: “Israeli Air Force struck a Hamas terrorist base inside a hospital in Gaza.” Within hours he deleted the post and apologised; the Israeli army then attributed the explosion to a misfired Islamic Jihad rocket. The source of the explosion was never settled by an independent investigation.",
      "kaynaklar": [
       {
-       "ad": "Human Rights Watch, 26 Kasım 2023",
-       "url": "https://www.hrw.org/news/2023/11/26/gaza-findings-october-17-al-ahli-hospital-explosion"
+       "ad": "Al Jazeera, 18 Ekim 2023",
+       "url": "https://www.aljazeera.com/news/2023/10/18/what-is-israels-narrative-on-the-gaza-hospital-explosion"
+      },
+      {
+       "ad": "PolitiFact, 19 Ekim 2023",
+       "url": "https://www.politifact.com/article/2023/oct/19/explaining-a-deleted-x-post-that-said-israel-is-re"
       }
      ],
      "kaynakca": []
