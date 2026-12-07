@@ -1,0 +1,527 @@
+{
+ "guncelleme": "2026-12-07",
+ "bolgeler": {
+  "kuzey": [
+   "Kuzey Gazze",
+   "North Gaza"
+  ],
+  "gazze": [
+   "Gazze Şehri",
+   "Gaza City"
+  ],
+  "orta": [
+   "Orta Gazze",
+   "Central Gaza"
+  ],
+  "hanyunus": [
+   "Han Yunus",
+   "Khan Younis"
+  ],
+  "refah": [
+   "Refah",
+   "Rafah"
+  ]
+ },
+ "turler": {
+  "tahliye": [
+   "Tahliye yolu",
+   "Evacuation route"
+  ],
+  "hastane": [
+   "Hastane",
+   "Hospital"
+  ],
+  "kamp": [
+   "Mülteci kampı",
+   "Refugee camp"
+  ],
+  "okul": [
+   "Okul sığınağı",
+   "School shelter"
+  ],
+  "yardim": [
+   "Yardım kuyruğu",
+   "Aid queue"
+  ],
+  "cadir": [
+   "Çadır kampı",
+   "Tent camp"
+  ],
+  "esir": [
+   "Esir kurtarma",
+   "Hostage rescue"
+  ],
+  "guvenli": [
+   "“Güvenli bölge”",
+   "“Safe zone”"
+  ],
+  "konut": [
+   "Konut",
+   "Residential"
+  ],
+  "tanksavar": [
+   "Tanksavar füzesi",
+   "Anti-tank missile"
+  ],
+  "pusu": [
+   "Pusu",
+   "Ambush"
+  ],
+  "kaza": [
+   "Kaza / kendi ateşi",
+   "Accident / own fire"
+  ],
+  "bina": [
+   "Bina çökmesi",
+   "Building collapse"
+  ],
+  "patlayici": [
+   "Patlayıcı",
+   "Explosive device"
+  ],
+  "sifir": [
+   "Sıfır mesafe",
+   "Zero distance"
+  ]
+ },
+ "toplu": [
+  {
+   "tarih": "2023-10-13",
+   "yer": "Selahaddin Caddesi, Kuveyt Kavşağı",
+   "yer_en": "Salah al-Din Street, Kuwait Junction",
+   "bolge": "gazze",
+   "tur": "tahliye",
+   "olu": 70,
+   "olu_metin": "70",
+   "olu_metin_en": "70",
+   "ozet": "Ordunun güvenli güzergâh olarak gösterdiği yolda güneye giden araçlar vuruldu; 200’den fazla yaralı.",
+   "ozet_en": "Vehicles heading south on the route the army had named as safe were hit; more than 200 wounded.",
+   "kaynaklar": [
+    {
+     "ad": "The Public Source",
+     "url": "https://thepublicsource.org/israeli-responsibility-convoy-airstrikes-salah-al-din-street"
+    },
+    {
+     "ad": "Al Jazeera",
+     "url": "https://www.aljazeera.com/features/2023/10/20/a-fateful-decision-israeli-bombing-a-young-mother-killed-fleeing-gaza"
+    }
+   ],
+   "kaynak_sayi": "Gazze Sağlık Bakanlığı",
+   "kaynak_sayi_en": "Gaza Health Ministry"
+  },
+  {
+   "tarih": "2023-10-17",
+   "yer": "Ehli Arap Hastanesi",
+   "yer_en": "Al-Ahli Arab Hospital",
+   "bolge": "gazze",
+   "tur": "hastane",
+   "olu": 471,
+   "olu_metin": "471",
+   "olu_metin_en": "471",
+   "ozet": "Hastane avlusunda sığınanların arasında patlama. Kaynağı bağımsız bir soruşturmayla kesinleşmedi.",
+   "ozet_en": "Explosion among people sheltering in the hospital courtyard. Its source was never settled by an independent investigation.",
+   "kaynaklar": [
+    {
+     "ad": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2023/10/18/what-is-israels-narrative-on-the-gaza-hospital-explosion"
+    }
+   ],
+   "kaynak_sayi": "Gazze Sağlık Bakanlığı",
+   "kaynak_sayi_en": "Gaza Health Ministry"
+  },
+  {
+   "tarih": "2023-10-31",
+   "yer": "Cebaliye kampı",
+   "yer_en": "Jabalia camp",
+   "bolge": "kuzey",
+   "tur": "kamp",
+   "olu": 126,
+   "olu_metin": "en az 126 sivil",
+   "olu_metin_en": "at least 126 civilians",
+   "ozet": "Kampın merkezine iki hava saldırısı; ölenlerin 69’u çocuk. Ordu bir Kassam komutanını hedef aldığını söyledi.",
+   "ozet_en": "Two airstrikes on the centre of the camp; 69 of the dead were children. The army said it targeted a Qassam commander.",
+   "kaynaklar": [
+    {
+     "ad": "Airwars, ISPT0783",
+     "url": "https://airwars.org/civilian-casualties/ispt0783-october-31-2023/"
+    }
+   ],
+   "kaynak_sayi": "Airwars",
+   "kaynak_sayi_en": "Airwars"
+  },
+  {
+   "tarih": "2023-11-18",
+   "yer": "el-Fahura Okulu, Cebaliye",
+   "yer_en": "Al-Fakhoura School, Jabalia",
+   "bolge": "kuzey",
+   "tur": "okul",
+   "olu": 24,
+   "olu_metin": "24–50+",
+   "olu_metin_en": "24–50+",
+   "ozet": "Yaklaşık 7 bin kişinin sığındığı UNRWA okulu. UNRWA en az 24, Sağlık Bakanlığı en az 50 ölü bildirdi.",
+   "ozet_en": "UNRWA school sheltering about 7,000 people. UNRWA reported at least 24 dead, the Health Ministry at least 50.",
+   "kaynaklar": [
+    {
+     "ad": "UNRWA (ReliefWeb)",
+     "url": "https://reliefweb.int/report/occupied-palestinian-territory/gaza-strip-unrwa-schools-sheltering-displaced-people-constantly-hit-enar"
+    },
+    {
+     "ad": "Airwars, ISPT1198",
+     "url": "https://airwars.org/civilian-casualties/ispt1198-november-18-2023/"
+    }
+   ],
+   "kaynak_sayi": "UNRWA / Gazze Sağlık Bakanlığı",
+   "kaynak_sayi_en": "UNRWA / Gaza Health Ministry"
+  },
+  {
+   "tarih": "2023-12-24",
+   "yer": "Mağazi kampı",
+   "yer_en": "Maghazi camp",
+   "bolge": "orta",
+   "tur": "kamp",
+   "olu": 70,
+   "olu_metin": "70–86",
+   "olu_metin_en": "70–86",
+   "ozet": "Noel arifesi gecesi konut meydanı vuruldu. Ordu yanlış mühimmat kullanıldığını kabul etti.",
+   "ozet_en": "A residential square was hit on Christmas Eve. The army admitted the wrong munition was used.",
+   "kaynaklar": [
+    {
+     "ad": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2023/12/28/israel-says-improper-munitions-cause-of-high-death-toll-in-maghazi-attack"
+    }
+   ],
+   "kaynak_sayi": "Gazze Sağlık Bakanlığı / BM",
+   "kaynak_sayi_en": "Gaza Health Ministry / UN"
+  },
+  {
+   "tarih": "2024-02-29",
+   "yer": "Nablusi Kavşağı",
+   "yer_en": "Nabulsi Roundabout",
+   "bolge": "gazze",
+   "tur": "yardim",
+   "olu": 112,
+   "olu_metin": "en az 112",
+   "olu_metin_en": "at least 112",
+   "ozet": "Un konvoyunun etrafındaki kalabalığa ateş açıldı; yaklaşık 760 yaralı, çoğu kurşun yarası.",
+   "ozet_en": "Troops opened fire on a crowd around a flour convoy; about 760 wounded, most with gunshot wounds.",
+   "kaynaklar": [
+    {
+     "ad": "BM uzmanları",
+     "url": "https://www.un.org/unispal/document/un-experts-condemn-flour-massacre-5mar24"
+    },
+    {
+     "ad": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2024/3/2/un-reports-large-number-of-gunshot-wounds-following-flour-massacre"
+    }
+   ],
+   "kaynak_sayi": "Gazze Sağlık Bakanlığı",
+   "kaynak_sayi_en": "Gaza Health Ministry"
+  },
+  {
+   "tarih": "2024-05-26",
+   "yer": "Tel es-Sultan, Kuveyt Barış Kampı",
+   "yer_en": "Tel al-Sultan, Kuwaiti Peace Camp",
+   "bolge": "refah",
+   "tur": "cadir",
+   "olu": 45,
+   "olu_metin": "en az 45",
+   "olu_metin_en": "at least 45",
+   "ozet": "Adalet Divanı’nın durdurma emrinden iki gün sonra; çıkan yangın çadırları sardı. Kamp tahliye bölgesinin dışındaydı.",
+   "ozet_en": "Two days after the ICJ order to halt; the fire spread through the tents. The camp was outside the evacuation zone.",
+   "kaynaklar": [
+    {
+     "ad": "NPR",
+     "url": "https://www.npr.org/2024/05/27/nx-s1-4982690/rafah-encampment-israeli-airstrike-hamas"
+    }
+   ],
+   "kaynak_sayi": "Gazze Sağlık Bakanlığı / Filistin Kızılayı",
+   "kaynak_sayi_en": "Gaza Health Ministry / Palestine Red Crescent"
+  },
+  {
+   "tarih": "2024-06-08",
+   "yer": "Nuseyrat kampı",
+   "yer_en": "Nuseirat camp",
+   "bolge": "orta",
+   "tur": "esir",
+   "olu": 274,
+   "olu_metin": "274",
+   "olu_metin_en": "274",
+   "ozet": "Dört esiri kurtarma operasyonu sırasında pazar saatinde kampa hava ve kara ateşi; ölenlerin 64’ü çocuk.",
+   "ozet_en": "Air and ground fire on the camp at market time during the rescue of four hostages; 64 of the dead were children.",
+   "kaynaklar": [
+    {
+     "ad": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2024/6/11/nuseirat-anatomy-of-israels-massacre-in-gaza"
+    }
+   ],
+   "kaynak_sayi": "Gazze Sağlık Bakanlığı",
+   "kaynak_sayi_en": "Gaza Health Ministry"
+  },
+  {
+   "tarih": "2024-07-13",
+   "yer": "Mevasi",
+   "yer_en": "Al-Mawasi",
+   "bolge": "hanyunus",
+   "tur": "guvenli",
+   "olu": 90,
+   "olu_metin": "en az 90",
+   "olu_metin_en": "at least 90",
+   "ozet": "Ordunun “insani bölge” ilan ettiği yerde çadırlar ağır bombalarla vuruldu; hedef Muhammed Dayf’ti.",
+   "ozet_en": "Tents in the zone the army had declared “humanitarian” were hit with heavy bombs; the target was Mohammed Deif.",
+   "kaynaklar": [
+    {
+     "ad": "Reuters (CBC)",
+     "url": "https://www.cbc.ca/lite/story/1.7262955"
+    }
+   ],
+   "kaynak_sayi": "Gazze Sağlık Bakanlığı",
+   "kaynak_sayi_en": "Gaza Health Ministry"
+  },
+  {
+   "tarih": "2024-08-10",
+   "yer": "Tabiin Okulu, Deric",
+   "yer_en": "Al-Tabi’in School, Daraj",
+   "bolge": "gazze",
+   "tur": "okul",
+   "olu": 90,
+   "olu_metin": "90–100+",
+   "olu_metin_en": "90–100+",
+   "ozet": "Sığınak okul ve mescide sabah namazında üç füze. Ordu 19 savaşçı öldürdüğünü söyledi.",
+   "ozet_en": "Three missiles hit the shelter school and mosque at dawn prayers. The army said it killed 19 fighters.",
+   "kaynaklar": [
+    {
+     "ad": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2024/8/10/israel-strike-on-gaza-school-kills-more-than-100"
+    }
+   ],
+   "kaynak_sayi": "Gazze Sivil Savunması",
+   "kaynak_sayi_en": "Gaza Civil Defence"
+  },
+  {
+   "tarih": "2024-10-29",
+   "yer": "Beyt Lahiya, Ebu Nasr binası",
+   "yer_en": "Beit Lahia, Abu Nasr building",
+   "bolge": "kuzey",
+   "tur": "konut",
+   "olu": 93,
+   "olu_metin": "93 (+40 kayıp)",
+   "olu_metin_en": "93 (+40 missing)",
+   "ozet": "Kuzey kuşatması sırasında yaklaşık 200 kişinin sığındığı beş katlı bina yıkıldı; ölenlerin 25’i çocuk.",
+   "ozet_en": "During the northern siege, a five-storey building sheltering about 200 people collapsed; 25 of the dead were children.",
+   "kaynaklar": [
+    {
+     "ad": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2024/10/30/israel-bombs-gazas-beit-lahiya-a-day-after-killing-ninety-three-in-one-strike"
+    }
+   ],
+   "kaynak_sayi": "Gazze Hükümet Medya Ofisi",
+   "kaynak_sayi_en": "Gaza Government Media Office"
+  },
+  {
+   "tarih": "2025-04-03",
+   "yer": "Dar el-Erkam Okulu, Tuffah",
+   "yer_en": "Dar al-Arqam School, Tuffah",
+   "bolge": "gazze",
+   "tur": "okul",
+   "olu": 29,
+   "olu_metin": "29–31",
+   "olu_metin_en": "29–31",
+   "ozet": "Abluka sırasında sığınak okula en az dört füze; 14 çocuk, 5 kadın.",
+   "ozet_en": "At least four missiles on a shelter school during the blockade; 14 children, 5 women.",
+   "kaynaklar": [
+    {
+     "ad": "CBS News",
+     "url": "https://www.cbsnews.com/amp/news/israel-gaza-hamas-war-idf-school-strike-palestinians-deaths-children"
+    }
+   ],
+   "kaynak_sayi": "Hükümet Medya Ofisi / Sivil Savunma",
+   "kaynak_sayi_en": "Government Media Office / Civil Defence"
+  },
+  {
+   "tarih": "2025-08-25",
+   "yer": "Nasır Hastanesi",
+   "yer_en": "Nasser Hospital",
+   "bolge": "hanyunus",
+   "tur": "hastane",
+   "olu": 21,
+   "olu_metin": "21",
+   "olu_metin_en": "21",
+   "ozet": "Dördüncü kata art arda iki saldırı; ikinci füze kurtarıcılar gelince düştü. Beş gazeteci öldü.",
+   "ozet_en": "Two strikes in succession on the fourth floor; the second hit as rescuers arrived. Five journalists were killed.",
+   "kaynaklar": [
+    {
+     "ad": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2025/8/25/israel-bombs-hospital-kills-journalists-medics-dozens-more-across-gaza"
+    },
+    {
+     "ad": "NPR",
+     "url": "https://www.npr.org/2025/08/25/nx-s1-5515630/israel-gaza-journalists-killed-hospital"
+    }
+   ],
+   "kaynak_sayi": "Gazze Sağlık Bakanlığı",
+   "kaynak_sayi_en": "Gaza Health Ministry"
+  }
+ ],
+ "asker": [
+  {
+   "tarih": "2023-10-31",
+   "yer": "Kuzey Gazze",
+   "yer_en": "Northern Gaza",
+   "bolge": "kuzey",
+   "tur": "tanksavar",
+   "olu": 11,
+   "olu_metin": "11",
+   "olu_metin_en": "11",
+   "ozet": "Givati Tugayı’nın Namer zırhlısı tanksavar füzesiyle vuruldu; dört asker yaralandı.",
+   "ozet_en": "A Givati Brigade Namer APC was hit by an anti-tank missile; four soldiers wounded.",
+   "kaynaklar": [
+    {
+     "ad": "Ynet",
+     "url": "https://www.ynetnews.com/article/h1duphgqt"
+    },
+    {
+     "ad": "CNN",
+     "url": "https://amp.cnn.com/cnn/2024/01/23/middleeast/gaza-israeli-soldiers-deaths-intl-hnk/index.html"
+    }
+   ]
+  },
+  {
+   "tarih": "2023-12-12",
+   "yer": "Şucaiye, Kasbah",
+   "yer_en": "Shujaiya, Kasbah",
+   "bolge": "gazze",
+   "tur": "pusu",
+   "olu": 9,
+   "olu_metin": "9",
+   "olu_metin_en": "9",
+   "ozet": "Golani birliği ve onu kurtarmaya gelen iki kuvvet pusuya düştü; bir albay ve bir tabur komutanı öldü.",
+   "ozet_en": "A Golani unit and two forces sent to rescue it were ambushed; a colonel and a battalion commander were killed.",
+   "kaynaklar": [
+    {
+     "ad": "Times of Israel",
+     "url": "https://www.timesofisrael.com/the-best-of-the-best-officers-soldiers-killed-in-deadly-gaza-ambush-laid-to-rest/"
+    },
+    {
+     "ad": "AP (PBS)",
+     "url": "https://www.pbs.org/newshour/world/israeli-military-says-9-soldiers-killed-amid-heavy-fighting-with-hamas-in-gaza-city"
+    }
+   ]
+  },
+  {
+   "tarih": "2024-01-08",
+   "yer": "Bureyc kampı",
+   "yer_en": "Bureij camp",
+   "bolge": "orta",
+   "tur": "kaza",
+   "olu": 6,
+   "olu_metin": "6",
+   "olu_metin_en": "6",
+   "ozet": "Tünel yıkımı için kurulan patlayıcılar erken patladı; ordunun soruşturmasına göre bir tank mermisi elektrik direğine isabet edip fitili ateşledi.",
+   "ozet_en": "Explosives rigged to demolish a tunnel went off early; the army’s inquiry said a tank shell hit a power pole and set off the fuse.",
+   "kaynaklar": [
+    {
+     "ad": "Times of Israel",
+     "url": "https://www.timesofisrael.com/blast-fighting-kills-nine-troops-in-gaza-as-idf-expands-ground-push-south/"
+    },
+    {
+     "ad": "NBC News",
+     "url": "https://www.nbcnews.com/news/world/israel-hamas-war-friendly-fire-incidents-gaza-soldiers-killed-rcna135089"
+    }
+   ]
+  },
+  {
+   "tarih": "2024-01-22",
+   "yer": "Mağazi yakını, sınıra 600 m",
+   "yer_en": "Near Maghazi, 600 m from the border",
+   "bolge": "orta",
+   "tur": "bina",
+   "olu": 21,
+   "olu_metin": "21",
+   "olu_metin_en": "21",
+   "ozet": "Yedek askerler sınırdaki evleri yıkmak için mayın döşerken tanka RPG atıldı, iki bina üzerlerine çöktü.",
+   "ozet_en": "As reservists rigged border houses for demolition, an RPG hit a tank and two buildings collapsed on them.",
+   "kaynaklar": [
+    {
+     "ad": "NPR",
+     "url": "https://www.npr.org/2024/01/23/1226305928/israel-military-deadliest-gaza-hamas-war"
+    }
+   ]
+  },
+  {
+   "tarih": "2024-06-08",
+   "yer": "Nuseyrat kampı",
+   "yer_en": "Nuseirat camp",
+   "bolge": "orta",
+   "tur": "esir",
+   "olu": 1,
+   "olu_metin": "1",
+   "olu_metin_en": "1",
+   "ozet": "Esir kurtarma operasyonunda bir özel kuvvet subayı öldü.",
+   "ozet_en": "A special forces officer was killed in the hostage rescue.",
+   "kaynaklar": [
+    {
+     "ad": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2024/6/11/nuseirat-anatomy-of-israels-massacre-in-gaza"
+    }
+   ]
+  },
+  {
+   "tarih": "2024-06-15",
+   "yer": "Refah, Tel es-Sultan",
+   "yer_en": "Rafah, Tel al-Sultan",
+   "bolge": "refah",
+   "tur": "patlayici",
+   "olu": 8,
+   "olu_metin": "8",
+   "olu_metin_en": "8",
+   "ozet": "Konvoydaki Namer zırhlısı patlamayla parçalandı; taşıdığı patlayıcılar ikinci patlamaya yol açtı.",
+   "ozet_en": "A Namer APC in a convoy was destroyed by a blast; explosives it carried caused a second explosion.",
+   "kaynaklar": [
+    {
+     "ad": "NPR",
+     "url": "https://www.npr.org/2024/06/15/nx-s1-5007398/israeli-soldiers-killed-gaza"
+    }
+   ]
+  },
+  {
+   "tarih": "2025-06-24",
+   "yer": "Han Yunus",
+   "yer_en": "Khan Younis",
+   "bolge": "hanyunus",
+   "tur": "sifir",
+   "olu": 7,
+   "olu_metin": "7",
+   "olu_metin_en": "7",
+   "ozet": "Bir savaşçı Puma zırhlısına tırmanıp patlayıcıyı açık komutan kapağından içeri attı; araç yandı.",
+   "ozet_en": "A fighter climbed onto a Puma and threw the charge in through the open commander’s hatch; the vehicle burned.",
+   "kaynaklar": [
+    {
+     "ad": "Ynet",
+     "url": "https://www.ynetnews.com/article/rktexctngl"
+    },
+    {
+     "ad": "JNS",
+     "url": "https://www.jns.org/israel-news/seven-soldiers-kia-in-gaza-bringing-idf-wartime-toll-to-878"
+    }
+   ]
+  },
+  {
+   "tarih": "2025-07-07",
+   "yer": "Beyt Hanun",
+   "yer_en": "Beit Hanoun",
+   "bolge": "kuzey",
+   "tur": "patlayici",
+   "olu": 5,
+   "olu_metin": "5",
+   "olu_metin_en": "5",
+   "ozet": "Yaya ilerleyen Netzah Yehuda askerleri art arda patlayan üç bombanın arasında kaldı; 14 yaralı.",
+   "ozet_en": "Netzah Yehuda soldiers on foot were caught between three bombs exploding in succession; 14 wounded.",
+   "kaynaklar": [
+    {
+     "ad": "Times of Israel",
+     "url": "https://www.timesofisrael.com/5-idf-soldiers-killed-14-injured-by-roadside-bomb-in-northern-gaza/"
+    }
+   ]
+  }
+ ]
+}
