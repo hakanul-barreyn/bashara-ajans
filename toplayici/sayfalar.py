@@ -1169,6 +1169,11 @@ def yaz(kok, haberler, kaynaklar, simdi, log=print):
                     ks.append(x.get("k"))
             if len(ks) < 2:
                 continue
+            # Türkiye'deki yayınların kendi aralarında yazdığı olay gündeme çıkmaz (iç gündem siteyi şişiriyordu):
+            # en az bir başka kamptan (arka plan yayınları sayılmaz) yayın gerekir.
+            onde_k = [kmap.get(i) or {} for i in ks]
+            if not any(k and not k.get("geri") and k.get("ulke") != "Türkiye" for k in onde_k):
+                continue
             gorsel = next((hidx[x["id"]].get("gorsel") for x in o["haberler"] if x["id"] in hidx and hidx[x["id"]].get("gorsel")
                            and not hidx[x["id"]].get("gnews") and not (kmap.get(hidx[x["id"]].get("kaynak")) or {}).get("hassas")), None)
             gk = next((hidx[x["id"]].get("kaynak") for x in o["haberler"] if x["id"] in hidx and hidx[x["id"]].get("gorsel") == gorsel), None) if gorsel else None

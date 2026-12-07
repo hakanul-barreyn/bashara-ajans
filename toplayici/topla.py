@@ -83,6 +83,29 @@ BASLANGIC = time.time()
 SIMDI = dt.datetime.now(dt.timezone.utc)
 
 
+
+# Türkiye'deki yayınlar için çekirdek konu: başlıkta bunlardan biri yoksa haber konu dışı sayılır.
+# (Genel sözlükteki "göçmen", "Irak", "Mısır" gibi sözcükler Türk iç gündemini ve futbolu da içeri alıyordu.)
+TR_CEKIRDEK = re.compile(r"filistin|gazze|batı şeria|kudüs|aksa|i̇srail|israil|siyonist|hamas|hizbullah|lübnan|husi|yemen|"
+                         r"(?<![a-zçğıöşü])i̇?ran(?![a-zçğıöşü])|tahran|suriye|refah|han yunus|cenin|nablus|unrwa|netanyahu|"
+                         r"yerleşimci|soykırım|sumud|ramallah|beyrut")
+TR_KUME_TAVAN = 40   # olay kümelemesine giren Türkiye yayını haberi en çok bu kadar (260'lık bütçenin tamamını yiyordu)
+
+
+def kume_adaylari(haberler, kmap):
+    """Olay kümelemesine gidecek haberler: ilgisizler, arka plan (geri) yayınlar dışarıda; Türkiye yayınları tavanlı."""
+    L, tr = [], 0
+    for h in sorted(haberler, key=lambda h: h.get("tarih") or "", reverse=True):
+        k = kmap.get(h.get("kaynak")) or {}
+        if k.get("geri") or not h.get("ilgili"):
+            continue
+        if k.get("ulke") == "Türkiye":
+            tr += 1
+            if tr > TR_KUME_TAVAN:
+                continue
+        L.append(h)
+    return L
+
 def log(*a):
     print(*a, flush=True)
 
@@ -1164,6 +1187,8 @@ def main():
         k = kmap.get(h["kaynak"])
         if not k:
             continue
+        if k.get("ulke") == "Türkiye" and not h.get("elle_ilgili"):   # Türk siteleri her konuda yazar: başlıkta bölge yoksa konu dışı
+            h["ilgili"] = bool(TR_CEKIRDEK.search(str(h.get("baslik_orj") or "").lower()))
         if not h.get("ilgili") and any(y in h["url"] for y in k.get("ilgili_yolu", [])):
             h["ilgili"] = True
         if not h.get("nitelik") and analiz_mi(h["url"], k):
@@ -1209,6 +1234,8 @@ def main():
                 "oncelik": bool(k.get("oncelik")) or None,
                 "resmi_grup": k.get("resmi_grup"),
             }
+            if k.get("ulke") == "Türkiye":   # Türk siteleri iç gündemi de yazar; yalnızca başlığında bölge geçen haber ilgili
+                eski[hid]["ilgili"] = bool(TR_CEKIRDEK.search(str(o["baslik"]).lower()))
             if k.get("dusunce"):   # düşünce kuruluşu her konuda yazar: bölge adı geçmiyorsa konu dışı
                 import analizler
                 eski[hid]["ilgili"] = bool(analizler.CEKIRDEK.search((o["baslik"] + " " + o.get("giris", "")).lower()))
@@ -1410,7 +1437,7 @@ def main():
         if model and not (bekle and bekle > SIMDI) and (not son_olay or SIMDI - son_olay >= dt.timedelta(minutes=55) or durum.get("_olay_surum") != 8) \
                 and time.time() - BASLANGIC < CALISMA_SURESI:
             gunluk_istek(durum, 1)
-            sonuc = ekler.olaylari_kumele(anahtar, model, list(eski.values()), SIMDI)
+            sonuc = ekler.olaylari_kumele(anahtar, model, kume_adaylari(eski.values(), kmap), SIMDI)
             if isinstance(sonuc, list):
                 try:
                     if gunluk_istek(durum) < GEMINI_GUNLUK - 30 and diller.olay_cevir(anahtar, model, sonuc, lambda: gunluk_istek(durum, 1), log=log):
