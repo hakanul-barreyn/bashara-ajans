@@ -28,6 +28,10 @@ LD_KURUM = {"@context": "https://schema.org", "@graph": [
     {"@type": "WebSite", "@id": SITE + "#site", "name": "Alboroto", "alternateName": ["Alboroto News", "Alboroto Haber"], "url": SITE,
      "inLanguage": ["tr", "en"], "publisher": {"@id": SITE + "#kurum"}}]}
 
+# Bölüm başlıklarının altındaki Arapça ad (tarihçedeki gibi; ekran okuyucudan gizli)
+AR_BAS = {"gundem": "أهم الأخبار", "dosyalar": "ملفات مفتوحة", "gorus": "رأي وتحليل", "bolgeler": "المناطق", "karsilastirma": "من كتب ماذا",
+          "dunya": "الصحافة العالمية", "bm": "الأمم المتحدة هذا الأسبوع", "insan": "إنسان", "kultur": "التراث"}
+
 # ad, data-sayfa, başlık (title), açıklama, sayfa başlığı TR/EN, giriş TR/EN, şerit rengi, içerik kutusu
 SAYFALAR = [
     ("gundem.html", "gundem", "Gündem: dünya basınının bugün en çok yazdığı Filistin ve bölge haberleri",
@@ -64,14 +68,14 @@ SAYFALAR = [
      ("BM'de bu hafta", "UN this week"), ("Genel Kurul ve Güvenlik Konseyi oylamaları, BM kuruluşlarının raporları ve açıklamaları. Türkiye'de Türkçe izlenemeyen gündem, tek sayfada.",
                                           "General Assembly and Security Council votes, UN agency reports and statements, in one place."),
      "", '<div class="t4-bm" id="t4Bm"></div>'),
-    ("insan.html", "insan", "İnsan hikâyeleri: Gazze, Batı Şeria, Kudüs ve Lübnan'dan hayatlar",
+    ("insan.html", "insan", "İnsan: Gazze, Batı Şeria, Kudüs ve Lübnan'dan hayatlar",
      "Rakamların arkasındaki hayatlar: Filistin ve bölgeden insan hikâyeleri, dünya basınından seçilmiş.",
-     ("İnsan hikâyeleri", "Human stories"), ("Rakamların arkasındaki hayatlar: Filistin ve bölgeden, editör seçkisiyle.",
+     ("İnsan", "People"), ("Rakamların arkasındaki hayatlar: Filistin ve bölgeden, editör seçkisiyle.",
                                              "The lives behind the numbers, from Palestine and the region, selected by our editors."),
      "kisa", '<div class="t4-mozaik uc" id="t4Insan"></div>'),
-    ("kultur.html", "kultur", "Kültür ve sanat: Filistin sanatı, mirası, edebiyatı",
+    ("kultur.html", "kultur", "El-Turas: Filistin sanatı, mirası, edebiyatı",
      "Filistin sanatı, mirası ve edebiyatı ile bölgenin kültür gündemi; UNESCO kararları, sergiler, filmler, kitaplar.",
-     ("Kültür ve sanat", "Culture and arts"), ("Filistin sanatı, mirası, edebiyatı ve bölgenin kültür gündemi.",
+     ("El-Turas", "Al-Turath"), ("Filistin sanatı, mirası, edebiyatı ve bölgenin kültür gündemi.",
                                                "Palestinian art, heritage and literature, and the region's cultural agenda."),
      "kisa", '<div class="t4-kultur" id="t4Kultur"></div>'),
 ]
@@ -277,8 +281,9 @@ def uret():
         s = s.replace('<body class="t4">', f'<body class="t4" data-sayfa="{kod}">', 1)
         on = P.get("gundem" if kod == "gundem" else "dosyalar" if kod == "dosyalar" else "", "")
         sinif = "t4-bolum" if kod == "bolgeler" else "t4-bolum t4-solbas"
+        ar = f'<span class="t4-ar" lang="ar" dir="rtl" aria-hidden="true">{AR_BAS[kod]}</span>' if kod in AR_BAS else ""
         ana = (f'<main class="t4-sayfa t4-bolum-sayfa">\n  <section class="{sinif}" aria-labelledby="t4SayfaBas">\n'
-               f'    <header class="t4-bas"><i class="t4-serit {renk}"></i><h1 id="t4SayfaBas" data-tr="{E(h_tr)}" data-en="{E(h_en)}">{E(h_tr)}</h1>'
+               f'    <header class="t4-bas"><i class="t4-serit {renk}"></i><h1 id="t4SayfaBas" data-tr="{E(h_tr)}" data-en="{E(h_en)}">{E(h_tr)}</h1>{ar}'
                f'<p class="t4-bas-not" data-tr="{E(g_tr)}" data-en="{E(g_en)}">{E(g_tr)}</p></header>\n'
                f'    {kutu.replace("{on}", on)}\n  </section>\n</main>')
         s = re.sub(r'<main class="t4-sayfa">.*?</main>', lambda _m: ana, s, count=1, flags=re.S)

@@ -145,29 +145,36 @@ Return ONLY a JSON array: [{"id": "...", "baslik": "...", "not": "...", "yorumla
 """
 
 
-def olay_cevir(anahtar, model, olaylar, sayac, log=print):
-    """Olay kümelerinin başlık, not ve yorumlarını çevirir (yerinde). Döndürür: 429 alındı mı"""
+def olay_cevir(anahtar, model, olaylar, sayac, log=print, parti=4):
+    """Olay kümelerinin başlık, not ve yorumlarını çevirir (yerinde). Döndürür: 429 alındı mı.
+    Olaylar küçük partilerle gönderilir: tek istekte 14 olayın bütün yorumları yanıtı kesip JSON'u bozuyordu."""
     for kod, ad in DILLER.items():
-        girdi = [{"id": o["id"], "baslik": o.get("baslik", ""), "not": o.get("not", ""), "yorumlar": o.get("yorumlar") or {}}
-                 for o in olaylar]
-        if not girdi:
-            continue
-        sayac()
-        durum, sonuc = ekler.gemini_cagir(anahtar, model, OLAY_TALIMAT.replace("{DIL}", ad) + "\n\n" + json.dumps(girdi, ensure_ascii=False), zaman=150, gorev="ceviri")
-        if durum == 429:
-            return True
-        cevap = {str(c.get("id")): c for c in (sonuc or []) if isinstance(c, dict)} if isinstance(sonuc, list) else {}
         n = 0
-        for o in olaylar:
-            c = cevap.get(o["id"])
-            if not c:
+        for i in range(0, len(olaylar), parti):
+            grup = olaylar[i:i + parti]
+            girdi = [{"id": o["id"], "baslik": o.get("baslik", ""), "not": o.get("not", ""), "yorumlar": o.get("yorumlar") or {}} for o in grup]
+            sayac()
+            durum, sonuc = ekler.gemini_cagir(anahtar, model, OLAY_TALIMAT.replace("{DIL}", ad) + "\n\n" + json.dumps(girdi, ensure_ascii=False), zaman=150, gorev="ceviri")
+            if durum == 429:
+                return True
+            if durum != 200:
+                log(f"Olay çevirisi ({ad}): servis hatası {durum}")
                 continue
-            if c.get("baslik"):
-                o["baslik_" + kod] = ekler.guvenli(c["baslik"])[:160]
-            if c.get("not"):
-                o["not_" + kod] = ekler.guvenli(c["not"])[:900]
-            if isinstance(c.get("yorumlar"), dict):
-                o["yorumlar_" + kod] = {i: ekler.guvenli(v)[:260] for i, v in c["yorumlar"].items() if i in (o.get("yorumlar") or {})}
-            n += 1
+            if isinstance(sonuc, dict):   # model diziyi bir anahtarın altına sarabiliyor: {"events": [...]}
+                sonuc = next((v for v in sonuc.values() if isinstance(v, list)), [sonuc] if sonuc.get("id") else [])
+            cevap = {str(c.get("id")): c for c in (sonuc or []) if isinstance(c, dict)} if isinstance(sonuc, list) else {}
+            if not cevap:
+                log(f"Olay çevirisi ({ad}): yanıt okunamadı ({type(sonuc).__name__})")
+            for o in grup:
+                c = cevap.get(str(o["id"]))
+                if not c:
+                    continue
+                if c.get("baslik"):
+                    o["baslik_" + kod] = ekler.guvenli(c["baslik"])[:160]
+                if c.get("not"):
+                    o["not_" + kod] = ekler.guvenli(c["not"])[:900]
+                if isinstance(c.get("yorumlar"), dict):
+                    o["yorumlar_" + kod] = {k: ekler.guvenli(v)[:260] for k, v in c["yorumlar"].items() if k in (o.get("yorumlar") or {})}
+                n += 1
         log(f"Olay çevirisi ({ad}): {n}/{len(olaylar)}")
     return False

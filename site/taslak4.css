@@ -73,9 +73,14 @@
 .t4-sayfa{display:flex;flex-direction:column;gap:44px;padding:24px 0 56px}
 .t4-bolum{max-width:var(--en);width:100%;margin:0 auto;padding:0 var(--kanat-s) 0 var(--kanat)}
 .t4-bas{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
-.t4-serit{display:block;width:130px;height:12px;background:var(--vurgu)}
-.t4-serit.kisa{width:46px}
-.t4-serit.kirmizi{background:var(--kirmizi)}
+/* Bölüm kuşağı: düz renk yerine Filistin nakışından (tatriz) eşkenar dörtgen zinciri; altına Arapça bölüm adı */
+.t4-serit{--k:var(--vurgu);display:block;width:132px;height:12px;border-block:2px solid var(--k);box-sizing:content-box;
+  background:radial-gradient(circle,var(--kart,#fff) 0 1.3px,transparent 1.6px) 0 0/12px 12px,
+    linear-gradient(45deg,transparent 35%,var(--k) 35% 65%,transparent 65%) 0 0/12px 12px,
+    linear-gradient(-45deg,transparent 35%,var(--k) 35% 65%,transparent 65%) 0 0/12px 12px}
+.t4-serit.kisa{width:60px}
+.t4-serit.kirmizi{--k:var(--kirmizi)}
+.t4-ar{display:block;margin-top:-6px;font:700 1.02rem/1.2 "Reem Kufi","Reem Kufi Fun","Noto Kufi Arabic","Geeza Pro",sans-serif;color:var(--vurgu);opacity:.85;text-align:left}
 .t4-bas h2{font:600 1.75rem/1.15 var(--serif)}
 .t4-bas nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:4px;font-size:.88rem;color:var(--ikincil)}
 .t4-bas nav a:hover{color:var(--vurgu);text-decoration:underline}

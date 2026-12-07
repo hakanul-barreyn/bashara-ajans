@@ -112,7 +112,7 @@
   function baslikH(h) {
     var b = temiz(EN ? h.baslik_en : h.baslik_tr);
     if (!b && h.baslik_orj && (EN ? h.dil === "en" : h.dil === "tr")) b = temiz(h.baslik_orj);
-    if (!b && h.baslik_orj && LATIN[h.dil]) b = temiz(h.baslik_orj);
+    if (!b && h.baslik_orj && LATIN[h.dil] && !(EN && h.dil === "tr")) b = temiz(h.baslik_orj);
     if (!b || b.length < 14 || YABANCI.test(b) || FOTO_ALTI.test(b)) return "";
     return b;
   }
@@ -800,7 +800,7 @@
       (r[2] || []).forEach(function (x) { FOTO[x.ad] = x; });
       NOT_ONAY = (r[4] && r[4].not_onay) || {}; SPOT = r[5] || {};
       DOS_L = ((r[1] && r[1].dosyalar) || []).slice().sort(function (p, q) { return (q.sicak || 0) - (p.sicak || 0) || String(q.son).localeCompare(String(p.son)); });
-      OL = (((r[0] && r[0].olaylar) || []).filter(function (o) { return kampSay(o.kaynaklar).n >= 2 && bolgeO(o); })).sort(function (a, b) { return puan(b) - puan(a); });
+      OL = (((r[0] && r[0].olaylar) || []).filter(function (o) { return kampSay(o.kaynaklar).n >= 2 && bolgeO(o) && (!EN || o.baslik_en); })).sort(function (a, b) { return puan(b) - puan(a); });
       mansetCiz(); enCokCiz(); gundemListeCiz();
       if (SAYFA === "karsilastirma") al("data/karsilastirmalar.json").then(karsSayfaCiz, function () { karsSayfaCiz(null); });
       var TAKIP = (((r[3] && r[3].dosyalar) || []).filter(function (x) { return x.gelismeler && x.gelismeler.length && (Date.now() - new Date(takipSon(x))) / 36e5 < 72; }));
