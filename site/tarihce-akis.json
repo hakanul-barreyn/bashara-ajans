@@ -146,40 +146,92 @@
  },
  "akislar": [
   {
-   "anahtar": "siyonizm",
-   "ad": "Siyon’a dönüşten siyasi Siyonizme",
-   "ad_en": "From the return to Zion to political Zionism",
-   "ar": "من العودة إلى صهيون إلى الصهيونية السياسية",
+   "anahtar": "kadim",
+   "ad": "Musa’dan Ömer’e: Mabet, sürgünler, Kudüs",
+   "ad_en": "From Moses to Umar: the Temple, the exiles, Jerusalem",
+   "ar": "من موسى إلى عمر",
    "yillar": [
-    1492,
-    1914
+    -587,
+    638
    ],
-   "renk": "#7d4e57",
-   "gorsel": "gazze-tren-1935",
-   "tez": "Yahudi dualarında ve bayramlarında Siyon’a dönüş yüzyıllardır anıldı. 1492 sürgününden sonra bu özlem Safed’de, Taberiye’de ve 1700’de Kudüs’te küçük göçlere dönüştü. 19. yüzyıl Avrupası’nda Yahudilere eşit yurttaşlık verilip verilmeyeceği tartışılırken (“Yahudi meselesi”) cemaatler ikiye ayrıldı: bir kısmı dönüş dualarını terk etti, bir kısmı dönüşü siyasi bir programa çevirdi. Rusya’daki 1881 pogromlarından sonra ilk göçmenler tarım kolonileri kurdu. 1897’de Basel’de toplanan kongre Filistin’de “kamu hukukuyla güvence altına alınmış bir yurt” istedi. Hamle Avrupa’dan geldi. II. Abdülhamid yönetimi göçü, ziyaret süresini ve toprak satışını sınırlayarak karşılık verdi. Ama yabancı uyruklu göçmenler kapitülasyonlara ve konsoloslarının korumasına dayandı; yasaklar tam işlemedi.",
-   "tez_en": "For centuries Jewish prayers and festivals invoked the return to Zion. After the expulsion of 1492 that longing turned into small migrations to Safed, Tiberias and, in 1700, Jerusalem. As 19th-century Europe debated whether to give Jews equal citizenship (the “Jewish question”), the communities split: some dropped the prayers for return, others turned the return into a political programme. After the Russian pogroms of 1881 the first immigrants founded farming colonies. In 1897 the congress that met in Basel demanded “a home in Palestine secured under public law”. The first move came from Europe. Abdülhamid II’s government answered by restricting immigration, the length of visits and land sales. But immigrants of foreign nationality leaned on the capitulations and their consuls’ protection, and the bans never fully worked.",
-   "gecis": "Savaş geldi; Filistin’in kaderini artık İstanbul değil cephe belirleyecekti.",
-   "gecis_en": "War came; Palestine’s fate would now be decided at the front, not in Istanbul.",
+   "yillar_ad": "Kadim–638",
+   "yillar_ad_en": "Antiquity–638",
+   "renk": "#8b6f47",
+   "tez": "Kur’an’a göre İsrailoğulları Musa’yla Mısır’dan çıktı, ama çölde nimete nankörlük etti ve vaat edilen topraklara girmeyi reddetti; Musa kavminden ayrılmak istedi. Krallık Davud ve Süleyman’la kuruldu, Mabet Süleyman’ın eseriydi. Kur’an bu toprakta iki bozgunculuğu ve iki cezayı haber verir; müfessirler bunları Babil ve Roma yıkımlarına bağladı. Roma’nın 135’te Yahudilere kapattığı Kudüs’ü 638’de Hz. Ömer yeniden açtı.",
+   "tez_en": "According to the Qur’an the Children of Israel left Egypt with Moses, but in the desert they were ungrateful for God’s gifts and refused to enter the promised land; Moses asked to be parted from his people. The kingdom was founded with David and Solomon, and the Temple was Solomon’s work. The Qur’an foretells two corruptions in this land and two punishments; the commentators tied them to the Babylonian and Roman destructions. Jerusalem, closed to Jews by Rome in 135, was reopened by Caliph Umar in 638.",
+   "gecis": "Kudüs dört yüzyıl Müslüman yönetiminde kaldı; ardından doğudan Selçuklular, batıdan haçlılar geldi.",
+   "gecis_en": "Jerusalem stayed under Muslim rule for four centuries; then the Seljuks came from the east and the crusaders from the west.",
    "olaylar": [
     {
      "yeni": true,
      "sira": "0000-0",
      "tarih_ad": "Musa dönemi",
      "tarih_ad_en": "Time of Moses",
-     "baslik": "Denizden geçiş ve Arz-ı Mukaddes’in eşiği",
-     "baslik_en": "The crossing of the sea and the threshold of the Holy Land",
-     "metin": "Kur’an’a göre Allah, Firavun’un baskısı altındaki İsrailoğullarını Musa ile Mısır’dan çıkardı; deniz yarıldı, onlar geçti, Firavun ve ordusu boğuldu (Bakara 50; Şuara 63–66; Tâhâ 77–78). Çölde üzerlerine bulut gölge yaptı, onlara kudret helvası ve bıldırcın indirildi (Bakara 57; A’râf 160), taştan on iki pınar fışkırdı (Bakara 60). Musa onlara Allah’ın yazdığı mukaddes topraklara girmelerini söyledi. Onlar oradaki güçlü kavimden korktu: “Sen ve Rabbin gidin savaşın, biz burada oturuyoruz” dediler (Mâide 21–24). Bu ret üzerine o topraklar kırk yıl onlara haram kılındı ve çöle sürüldüler (Mâide 26).",
-     "metin_en": "According to the Qur’an, God brought the Children of Israel, oppressed by Pharaoh, out of Egypt with Moses; the sea parted, they crossed, and Pharaoh and his army drowned (al-Baqara 50; al-Shu‘ara 63–66; Ta Ha 77–78). In the desert a cloud shaded them, manna and quails were sent down to them (al-Baqara 57; al-A‘raf 160), and twelve springs gushed from a rock (al-Baqara 60). Moses told them to enter the holy land that God had ordained for them. They feared the strong people living there and said: “Go, you and your Lord, and fight; we will sit here” (al-Ma’ida 21–24). After this refusal the land was forbidden to them for forty years and they wandered in the wilderness (al-Ma’ida 26).",
+     "baslik": "Çıkış ve çöl: nimet ve nankörlük",
+     "baslik_en": "Exodus and the desert: blessing and ingratitude",
+     "metin": "Kur’an’a göre Allah, Firavun’un baskısı altındaki İsrailoğullarını Musa ile Mısır’dan çıkardı; deniz yarıldı, onlar geçti, Firavun ve ordusu boğuldu (Bakara 50; Şuara 63–66). Denizi geçer geçmez putlara tapan bir kavim gördüler ve Musa’dan kendilerine de bir ilah yapmasını istediler (A’râf 138). Musa kırk gece için Tur’a çıkınca altından bir buzağıya taptılar (Tâhâ 85–91). Çölde üzerlerine bulut gölge yaptı, kudret helvası ve bıldırcın indirildi (Bakara 57). Ama “tek çeşit yemeğe dayanamayız” deyip yerden biten sebzeyi, soğanı, mercimeği istediler; Musa “daha aşağı olanı daha hayırlı olanla mı değiştirmek istiyorsunuz?” diye karşılık verdi (Bakara 61). Kendilerinden bir inek kesmeleri istendiğinde rengini, yaşını, niteliğini sorup durdular; sonunda kestiler ama “neredeyse yapmayacaklardı” (Bakara 67–71).",
+     "metin_en": "According to the Qur’an, God brought the Children of Israel, oppressed by Pharaoh, out of Egypt with Moses; the sea parted, they crossed, and Pharaoh and his army drowned (al-Baqara 50; al-Shu‘ara 63–66). As soon as they had crossed they saw a people worshipping idols and asked Moses to make them a god as well (al-A‘raf 138). When Moses went up the mountain for forty nights, they worshipped a golden calf (Ta Ha 85–91). In the desert a cloud shaded them and manna and quails were sent down (al-Baqara 57). But they said “we cannot bear one kind of food” and asked for what the earth grows, onions and lentils; Moses answered, “Would you exchange what is better for what is worse?” (al-Baqara 61). When they were told to slaughter a cow, they kept asking about its colour, its age and its kind; in the end they did it, “though they almost did not” (al-Baqara 67–71).",
      "kaynaklar": [],
      "kaynakca": [
       {
-       "ad": "Kur’an-ı Kerim, Bakara 50, 57, 60; A’râf 156, 160; Tâhâ 77–78; Şuara 63–66; Mâide 21–26",
+       "ad": "Kur’an-ı Kerim, Bakara 50, 57, 61, 67–71; A’râf 138; Tâhâ 85–91; Şuara 63–66",
        "tur": "birincil",
-       "ad_en": "The Qur’an, al-Baqara 50, 57, 60; al-A‘raf 156, 160; Ta Ha 77–78; al-Shu‘ara 63–66; al-Ma’ida 21–26"
+       "ad_en": "The Qur’an, al-Baqara 50, 57, 61, 67–71; al-A‘raf 138; Ta Ha 85–91; al-Shu‘ara 63–66"
       },
       {
        "ad": "Servet Zeyrek, “Kur’an-ı Kerim’de Geçen ‘İsrailoğulları’ ve ‘Yahudiler’ Kavramlarının Değerlendirilmesi”, İsrailiyat 9 (2021): 42–74",
        "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "sira": "0000-0b",
+     "tarih_ad": "Musa dönemi",
+     "tarih_ad_en": "Time of Moses",
+     "baslik": "Arz-ı Mukaddes’in reddi: Musa kavminden ayrılmak istiyor",
+     "baslik_en": "Refusing the Holy Land: Moses asks to be parted from his people",
+     "metin": "Musa onlara Allah’ın kendileri için yazdığı mukaddes topraklara girmelerini söyledi. Oradaki güçlü kavimden korktular ve “Sen ve Rabbin gidin savaşın, biz burada oturuyoruz” dediler (Mâide 21–24). Musa şöyle dua etti: “Rabbim, ben kendimden ve kardeşimden başkasına söz geçiremiyorum; bizimle bu yoldan çıkmış kavmin arasını ayır” (Mâide 25). Allah o toprakları onlara kırk yıl haram kıldı; çölde şaşkın dolaşacaklardı (Mâide 26). Tefsirlere göre vaat edilen topraklara Musa’dan sonra, Yuşa önderliğinde çölde yetişen yeni kuşak girdi.",
+     "metin_en": "Moses told them to enter the holy land that God had ordained for them. They feared the strong people living there and said, “Go, you and your Lord, and fight; we will sit here” (al-Ma’ida 21–24). Moses prayed: “My Lord, I have power over none but myself and my brother; so part us from these rebellious people” (al-Ma’ida 25). God forbade them the land for forty years; they would wander bewildered in the desert (al-Ma’ida 26). According to the commentators, the promised land was entered after Moses by the new generation raised in the desert, under Joshua.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Kur’an-ı Kerim, Mâide 20–26",
+       "tur": "birincil",
+       "ad_en": "The Qur’an, al-Ma’ida 20–26"
+      },
+      {
+       "ad": "Taberî, Câmiu’l-beyân, Mâide 21–26’nın tefsiri",
+       "tur": "birincil",
+       "ad_en": "al-Tabari, Jami‘ al-bayan, commentary on al-Ma’ida 21–26"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "sira": "0000-0c",
+     "tarih_ad": "Davud ve Süleyman",
+     "tarih_ad_en": "David and Solomon",
+     "baslik": "Davud, Süleyman ve Mabet",
+     "baslik_en": "David, Solomon and the Temple",
+     "metin": "Kur’an’a göre İsrailoğulları sonraki bir peygamberden kendilerine bir hükümdar istedi; Tâlût kral oldu, Davud Câlût’u öldürdü ve Allah ona hükümranlık ve hikmet verdi (Bakara 246–251). Davud’un oğlu Süleyman’a rüzgâr ve cinler boyun eğdirildi; cinler onun için mabetler, heykeller ve havuz büyüklüğünde çanaklar yaptı (Sebe 12–13). Nesâî’nin rivayet ettiği bir hadise göre Süleyman Beytülmakdis’in inşasını bitirince Allah’tan üç şey istedi. Yahudi geleneği bu yapıyı Birinci Mabet olarak anar ve MÖ 10. yüzyıla yerleştirir; dönemin arkeolojik izleri tartışmalıdır. Kur’an, İsrâ suresinde İsrailoğullarının bu toprakta iki kez bozgunculuk yapacağını ve her seferinde mabede girecek bir güçle cezalandırılacağını bildirir (İsrâ 4–7).",
+     "metin_en": "According to the Qur’an, the Children of Israel asked a later prophet for a king; Saul became king, David killed Goliath, and God gave David kingship and wisdom (al-Baqara 246–251). The wind and the jinn were made subject to David’s son Solomon; the jinn built for him sanctuaries, statues and basins as large as reservoirs (Saba’ 12–13). According to a hadith related by al-Nasa’i, when Solomon finished building Bayt al-Maqdis he asked God for three things. Jewish tradition remembers this building as the First Temple and places it in the 10th century BCE; the archaeological traces of the period are disputed. In the sura al-Isra’ the Qur’an announces that the Children of Israel would twice spread corruption in this land and each time be punished by a power that would enter the sanctuary (al-Isra’ 4–7).",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Kur’an-ı Kerim, Bakara 246–251; Sebe 12–13; İsrâ 1–7",
+       "tur": "birincil",
+       "ad_en": "The Qur’an, al-Baqara 246–251; Saba’ 12–13; al-Isra’ 1–7"
+      },
+      {
+       "ad": "Nesâî, es-Sünen, Mesâcid 6",
+       "tur": "birincil",
+       "ad_en": "al-Nasa’i, al-Sunan, Masajid 6"
+      },
+      {
+       "ad": "Israel Finkelstein ve Neil Asher Silberman, David and Solomon (Free Press, 2006)",
+       "tur": "akademik",
+       "ad_en": "Israel Finkelstein and Neil Asher Silberman, David and Solomon (Free Press, 2006)"
       }
      ]
     },
@@ -191,8 +243,8 @@
      "tarih_ad_en": "587/586 BCE",
      "baslik": "Babil sürgünü",
      "baslik_en": "The Babylonian exile",
-     "metin": "Babil Kralı II. Nebukadnezar Kudüs’ü kuşatıp aldı, kenti ve Birinci Mabet’i yıktı; Yahuda’nın önde gelenleri Babil’e sürüldü. İlk sürgün kafilesi MÖ 597’de gitmişti. Pers Kralı Kiros MÖ 539’da Babil’i alınca sürgünlere dönüş izni verdi; dönenler mabedi yeniden kurdu (İkinci Mabet, MÖ 516 dolayı). İbranicede “şivat Siyon”, yani Siyon’a dönüş, bu dönüşün adıdır. “Babil ırmakları kıyısında oturup Siyon’u andıkça ağladık” diye başlayan 137. Mezmur sonraki bütün sürgünlerin dili oldu.",
-     "metin_en": "Nebuchadnezzar II of Babylon besieged and took Jerusalem, destroying the city and the First Temple; Judah’s leading families were deported to Babylon. A first group had been carried off in 597 BCE. When the Persian king Cyrus took Babylon in 539 BCE he let the exiles return, and those who went back rebuilt the Temple (the Second Temple, around 516 BCE). In Hebrew this return is called “shivat Zion”, the return to Zion. Psalm 137, which opens “By the rivers of Babylon, there we sat down, yea, we wept, when we remembered Zion”, became the language of every later exile.",
+     "metin": "Müfessirlerin çoğu İsrâ suresindeki ilk cezayı Babil’in yıkımıyla ilişkilendirdi. Babil Kralı II. Nebukadnezar Kudüs’ü kuşatıp aldı, kenti ve Birinci Mabet’i yıktı; Yahuda’nın önde gelenleri Babil’e sürüldü. İlk sürgün kafilesi MÖ 597’de gitmişti. Pers Kralı Kiros MÖ 539’da Babil’i alınca sürgünlere dönüş izni verdi; dönenler mabedi yeniden kurdu (İkinci Mabet, MÖ 516 dolayı). İbranicede “şivat Siyon”, yani Siyon’a dönüş, bu dönüşün adıdır. “Babil ırmakları kıyısında oturup Siyon’u andıkça ağladık” diye başlayan 137. Mezmur sonraki bütün sürgünlerin dili oldu.",
+     "metin_en": "Most commentators linked the first punishment in al-Isra’ with the Babylonian destruction. Nebuchadnezzar II of Babylon besieged and took Jerusalem, destroying the city and the First Temple; Judah’s leading families were deported to Babylon. A first group had been carried off in 597 BCE. When the Persian king Cyrus took Babylon in 539 BCE he let the exiles return, and those who went back rebuilt the Temple (the Second Temple, around 516 BCE). In Hebrew this return is called “shivat Zion”, the return to Zion. Psalm 137, which opens “By the rivers of Babylon, there we sat down, yea, we wept, when we remembered Zion”, became the language of every later exile.",
      "kaynaklar": [],
      "kaynakca": [
       {
@@ -213,8 +265,8 @@
      "tarih_ad_en": "70 and 135 CE",
      "baslik": "Roma sürgünü",
      "baslik_en": "The Roman exile",
-     "metin": "Roma’ya karşı büyük ayaklanma (66–73) MS 70’te Kudüs’ün düşmesiyle bitti: Titus’un ordusu İkinci Mabet’i yaktı, kentin büyük kısmını yıktı. Bar Kohba ayaklanması (132–135) bastırılınca İmparator Hadrianus Kudüs’ü Aelia Capitolina adıyla bir Roma kolonisine çevirdi ve Yahudilerin kente girmesini yasakladı; eyaletin adı Judaea’dan Syria Palaestina’ya değişti. Yahudi geleneği bunu “Roma sürgünü” olarak andı. Tarihçiler toplu bir sürgünden çok savaş, köleleştirme ve göçle büyüyen bir dağılmadan söz eder: diaspora zaten vardı, Celile’de Yahudi nüfusu yüzyıllarca sürdü. Mabedin yıkılışı her yıl Tişa be-Av orucuyla anılır.",
-     "metin_en": "The great revolt against Rome (66–73) ended with the fall of Jerusalem in 70 CE: Titus’s army burned the Second Temple and destroyed much of the city. After the Bar Kokhba revolt (132–135) was crushed, Emperor Hadrian refounded Jerusalem as the Roman colony of Aelia Capitolina and barred Jews from entering it; the province’s name changed from Judaea to Syria Palaestina. Jewish tradition remembered this as the “Roman exile”. Historians speak less of a mass deportation than of a dispersal driven by war, enslavement and migration: a diaspora already existed, and Jewish communities in Galilee lasted for centuries. The Temple’s destruction is mourned every year with the fast of Tisha B’Av.",
+     "metin": "İkinci yıkım Roma’dan geldi; bazı müfessirler İsrâ’daki ikinci cezayı buna bağladı. Roma’ya karşı büyük ayaklanma (66–73) MS 70’te Kudüs’ün düşmesiyle bitti: Titus’un ordusu İkinci Mabet’i yaktı, kentin büyük kısmını yıktı. Bar Kohba ayaklanması (132–135) bastırılınca İmparator Hadrianus Kudüs’ü Aelia Capitolina adıyla bir Roma kolonisine çevirdi ve Yahudilerin kente girmesini yasakladı; eyaletin adı Judaea’dan Syria Palaestina’ya değişti. Yahudi geleneği bunu “Roma sürgünü” olarak andı. Tarihçiler toplu bir sürgünden çok savaş, köleleştirme ve göçle büyüyen bir dağılmadan söz eder: diaspora zaten vardı, Celile’de Yahudi nüfusu yüzyıllarca sürdü. Mabedin yıkılışı her yıl Tişa be-Av orucuyla anılır.",
+     "metin_en": "The second destruction came from Rome; some commentators tied the second punishment in al-Isra’ to it. The great revolt against Rome (66–73) ended with the fall of Jerusalem in 70 CE: Titus’s army burned the Second Temple and destroyed much of the city. After the Bar Kokhba revolt (132–135) was crushed, Emperor Hadrian refounded Jerusalem as the Roman colony of Aelia Capitolina and barred Jews from entering it; the province’s name changed from Judaea to Syria Palaestina. Jewish tradition remembered this as the “Roman exile”. Historians speak less of a mass deportation than of a dispersal driven by war, enslavement and migration: a diaspora already existed, and Jewish communities in Galilee lasted for centuries. The Temple’s destruction is mourned every year with the fast of Tisha B’Av.",
      "kaynaklar": [],
      "kaynakca": [
       {
@@ -240,8 +292,8 @@
      "tarih_ad_en": "638",
      "baslik": "Hz. Ömer ve Kudüs’ün yeniden açılması",
      "baslik_en": "Caliph Umar and the reopening of Jerusalem",
-     "metin": "Roma İmparatoru Hadrianus, 135’te Bar Kohba isyanını bastırdıktan sonra Yahudilerin Kudüs’e girmesini yasakladı. Yasak Hristiyan Bizans döneminde de sürdü. 638’de Kudüs Halife Ömer’e teslim oldu. Kahire Genizası’nda bulunan bir Yahudi kroniğine göre Ömer, Yahudilerin şehre yerleşmesine izin verdi: Bizans patriği 50 aileyi kabul ediyordu, Yahudiler 200 aile istiyordu; Ömer 70 ailede karar kıldı ve bu aileler Taberiye’den gelip şehre yerleşti. Taberî’nin aktardığı ahitnamede ise Yahudilerin şehirde oturmaması şartı geçer; bu şart patriğin isteğiydi. Yaklaşık beş asır sonra Yahudiler yeniden Kudüs’te yaşamaya başladı. Bölgenin Arapça konuşan yerli Yahudileri sonraki yüzyıllarda Müstaribler diye anıldı.",
-     "metin_en": "After crushing the Bar Kokhba revolt in 135, the Roman emperor Hadrian barred Jews from entering Jerusalem. The ban continued under Christian Byzantium. In 638 Jerusalem surrendered to Caliph Umar. According to a Jewish chronicle found in the Cairo Geniza, Umar allowed Jews to settle in the city: the Byzantine patriarch would accept 50 families, the Jews asked for 200, and Umar settled on 70, who came from Tiberias and moved in. The covenant transmitted by al-Tabari, by contrast, contains a clause that Jews were not to live in the city; that clause was the patriarch’s demand. After roughly five centuries Jews were living in Jerusalem again. In later centuries the region’s native Arabic-speaking Jews were known as the Musta‘arabim.",
+     "metin": "Kudüs Müslümanların ilk kıblesiydi; Kur’an, Hz. Muhammed’in Mescid-i Haram’dan Mescid-i Aksa’ya gece yolculuğunu anar (İsrâ 1). Roma İmparatoru Hadrianus, 135’te Bar Kohba isyanını bastırdıktan sonra Yahudilerin Kudüs’e girmesini yasakladı. Yasak Hristiyan Bizans döneminde de sürdü. 638’de Kudüs Halife Ömer’e teslim oldu. Kahire Genizası’nda bulunan bir Yahudi kroniğine göre Ömer, Yahudilerin şehre yerleşmesine izin verdi: Bizans patriği 50 aileyi kabul ediyordu, Yahudiler 200 aile istiyordu; Ömer 70 ailede karar kıldı ve bu aileler Taberiye’den gelip şehre yerleşti. Taberî’nin aktardığı ahitnamede ise Yahudilerin şehirde oturmaması şartı geçer; bu şart patriğin isteğiydi. Yaklaşık beş asır sonra Yahudiler yeniden Kudüs’te yaşamaya başladı. Bölgenin Arapça konuşan yerli Yahudileri sonraki yüzyıllarda Müstaribler diye anıldı.",
+     "metin_en": "Jerusalem was the Muslims’ first direction of prayer; the Qur’an recalls the Prophet Muhammad’s night journey from the Sacred Mosque to the Farthest Mosque (al-Isra’ 1). After crushing the Bar Kokhba revolt in 135, the Roman emperor Hadrian barred Jews from entering Jerusalem. The ban continued under Christian Byzantium. In 638 Jerusalem surrendered to Caliph Umar. According to a Jewish chronicle found in the Cairo Geniza, Umar allowed Jews to settle in the city: the Byzantine patriarch would accept 50 families, the Jews asked for 200, and Umar settled on 70, who came from Tiberias and moved in. The covenant transmitted by al-Tabari, by contrast, contains a clause that Jews were not to live in the city; that clause was the patriarch’s demand. After roughly five centuries Jews were living in Jerusalem again. In later centuries the region’s native Arabic-speaking Jews were known as the Musta‘arabim.",
      "kaynaklar": [],
      "kaynakca": [
       {
@@ -254,14 +306,69 @@
        "tur": "akademik"
       }
      ]
+    }
+   ]
+  },
+  {
+   "anahtar": "hacli",
+   "ad": "Selçuklu, haçlılar ve Memlükler",
+   "ad_en": "Seljuks, crusaders and Mamluks",
+   "ar": "السلاجقة والصليبيون والمماليك",
+   "yillar": [
+    1071,
+    1291
+   ],
+   "renk": "#4f5d75",
+   "tez": "Selçuklular 1071’de Anadolu’ya girdi ve Kudüs’e kadar ilerledi; Roma imparatorunun yardım çağrısı üzerine Batı’dan haçlı seferleri başladı. Haçlılar 1099’da Kudüs’ü kana boyadı ve Roma’nın yasağını geri getirdi; 1187’de kenti Selahaddin’e kaybettiler. Moğollar Selçuklu düzenini yıktı, Bağdat’ı yağmaladı. Onları Ayn Câlût’ta durduran Memlükler 1291’de Akka’yla haçlı varlığını da bitirdi.",
+   "tez_en": "The Seljuks entered Anatolia in 1071 and advanced as far as Jerusalem; in answer to the Roman emperor’s call for help, the crusades set out from the West. In 1099 the crusaders drenched Jerusalem in blood and restored Rome’s ban; in 1187 they lost the city to Saladin. The Mongols destroyed the Seljuk order and sacked Baghdad. The Mamluks, who stopped them at Ain Jalut, also ended the crusader presence with Acre in 1291.",
+   "gecis": "Doğu Akdeniz’den çıkarılan haçlılar bundan sonra Balkanlarda yükselen başka bir Müslüman güçle karşılaşacaktı.",
+   "gecis_en": "Driven out of the eastern Mediterranean, the crusaders would next face another rising Muslim power in the Balkans.",
+   "olaylar": [
+    {
+     "yeni": true,
+     "tarih": "1071",
+     "tarih_ad": "1071–1095",
+     "tarih_ad_en": "1071–1095",
+     "baslik": "Selçuklu’nun batıya girişi",
+     "baslik_en": "The Seljuks move west",
+     "metin": "Selçuklular 1071’de Malazgirt’te Roma ordusunu yendi; sonraki yirmi yılda Meşrik, Körfez ve Anadolu’nun büyük bölümüne yerleşti. Selçuklu komutanı Atsız 1073’te Kudüs’ü Fatımîlerden aldı. Toprak kaybeden Roma İmparatoru Aleksios Komnenos, Mart 1095’te Piacenza’daki kilise meclisine elçi gönderip Batı’dan asker istedi. Papa II. Urbanus bunun üzerine Kasım 1095’te Clermont’ta Doğu Hristiyanlarına yardım ve Kudüs için sefer çağrısı yaptı. Haçlı seferleri Selçuklu yayılmasına verilen cevap olarak başladı.",
+     "metin_en": "In 1071 the Seljuks defeated the (Eastern) Roman army at Manzikert; over the next twenty years they settled across the Mashriq, the Gulf and most of Anatolia. The Seljuk commander Atsiz took Jerusalem from the Fatimids in 1073. Having lost territory, the Roman emperor Alexios Komnenos sent envoys to the church council at Piacenza in March 1095 to ask the West for troops. In response Pope Urban II, at Clermont in November 1095, called for an expedition to aid the Eastern Christians and to take Jerusalem. The crusades began as an answer to Seljuk expansion.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Peter Frankopan, The First Crusade: The Call from the East (Bodley Head, 2012)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Carole Hillenbrand, The Crusades: Islamic Perspectives (Edinburgh University Press, 1999)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1096",
+     "tarih_ad": "1096–1291",
+     "tarih_ad_en": "1096–1291",
+     "baslik": "İki yüz yıllık haçlı seferleri",
+     "baslik_en": "Two centuries of crusades",
+     "metin": "Clermont çağrısı Avrupa’da karşılık buldu: iki yüzyıl boyunca Doğu Akdeniz’e sekiz büyük sefer düzenlendi. Kıyıda Urfa, Antakya, Trablus ve Kudüs merkezli haçlı devletleri kuruldu. Seferler yalnız Müslümanları hedef almadı: yola çıkan ilk kafileler 1096’da Ren boyundaki Speyer, Worms ve Mainz’de Yahudi cemaatlerine saldırdı, binlerce kişiyi öldürdü. 1204’te Dördüncü Haçlı Seferi Hristiyan İstanbul’u yağmaladı.",
+     "metin_en": "The call at Clermont found a response in Europe: over two centuries eight major expeditions set out for the eastern Mediterranean. Crusader states were founded on the coast, centred on Edessa, Antioch, Tripoli and Jerusalem. The expeditions did not target Muslims alone: the first bands to set out attacked the Jewish communities of Speyer, Worms and Mainz on the Rhine in 1096 and killed thousands. In 1204 the Fourth Crusade sacked Christian Constantinople.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Thomas Asbridge, The Crusades: The War for the Holy Land (Simon & Schuster, 2010)",
+       "tur": "akademik"
+      }
+     ]
     },
     {
      "yeni": true,
      "tarih": "1099-07-15",
      "baslik": "Haçlılar Kudüs’ü aldı",
      "baslik_en": "The Crusaders take Jerusalem",
-     "metin": "Papa II. Urbanus’un 1095’teki çağrısıyla yola çıkan haçlılar 1096’da Ren boyunda Speyer, Worms ve Mainz’deki Yahudi cemaatlerine saldırdı; binlerce kişi öldürüldü. Haçlı ordusu 15 Temmuz 1099’da Kudüs’e girdi. Kentteki Müslümanlar ve Yahudiler öldürüldü; Şamlı tarihçi İbnü’l-Kalânisî Yahudilerin sığındığı sinagogun yakıldığını yazar. Haçlılar Kudüs Krallığı’nı kurdu ve Yahudilerle Müslümanların kentte oturmasını yasakladı.",
-     "metin_en": "Setting out after Pope Urban II’s call of 1095, crusaders attacked the Jewish communities of Speyer, Worms and Mainz on the Rhine in 1096; thousands were killed. The crusader army entered Jerusalem on 15 July 1099. The city’s Muslims and Jews were killed; the Damascene chronicler Ibn al-Qalanisi records that the synagogue where Jews had taken refuge was burned. The crusaders founded the Kingdom of Jerusalem and barred Jews and Muslims from living in the city.",
+     "metin": "Haçlı ordusu üç yıllık yürüyüşün ardından 15 Temmuz 1099’da Kudüs’e girdi. Kentteki Müslümanlar ve Yahudiler öldürüldü; Şamlı tarihçi İbnü’l-Kalânisî Yahudilerin sığındığı sinagogun yakıldığını yazar. Haçlılar Kudüs Krallığı’nı kurdu ve Yahudilerle Müslümanların kentte oturmasını yasakladı. Roma’nın 135’teki yasağı böylece haçlı eliyle geri geldi.",
+     "metin_en": "After a three-year march the crusader army entered Jerusalem on 15 July 1099. The city’s Muslims and Jews were killed; the Damascene chronicler Ibn al-Qalanisi records that the synagogue where Jews had taken refuge was burned. The crusaders founded the Kingdom of Jerusalem and banned Jews and Muslims from living in the city. Rome’s ban of 135 thus returned at crusader hands.",
      "kaynaklar": [],
      "kaynakca": [
       {
@@ -284,8 +391,8 @@
      "tarih": "1187-10-02",
      "baslik": "Selahaddin Kudüs’ü geri aldı",
      "baslik_en": "Saladin retakes Jerusalem",
-     "metin": "Selahaddin Eyyubi 4 Temmuz 1187’de Hıttin’de haçlı ordusunu yendi; 2 Ekim’de kısa bir kuşatmanın ardından Kudüs’ü anlaşmayla teslim aldı. Latinler fidye ödeyerek kentten ayrıldı, 1099’dakine benzer bir kırım olmadı. Selahaddin, haçlıların kentten uzak tuttuğu Yahudileri Kudüs’e geri çağırdı; ilk gelenler Aşkelon’dandı. Endülüslü şair Yehuda el-Harizi 1216’daki ziyaretinde bu çağrıyı övgüyle kaydetti. Üçüncü Haçlı Seferi (1189–1192) Akka’yı geri aldı ama Kudüs’e giremedi.",
-     "metin_en": "Saladin defeated the crusader army at Hattin on 4 July 1187 and, after a short siege, took Jerusalem by agreement on 2 October. The Latins left the city on payment of a ransom; there was no massacre like that of 1099. Saladin invited the Jews whom the crusaders had kept out of the city back to Jerusalem; the first to come were from Ashkelon. The Andalusian poet Judah al-Harizi recorded the invitation with praise during his visit in 1216. The Third Crusade (1189–1192) recovered Acre but never reached Jerusalem.",
+     "metin": "Haçlı devletlerine karşı cevap Musul’dan ve Halep’ten geldi: İmadeddin Zengî 1144’te Urfa’yı aldı, oğlu Nureddin Suriye’yi ve Mısır’ı birleştirmeye girişti, işi Selahaddin tamamladı. Selahaddin Eyyubi 4 Temmuz 1187’de Hıttin’de haçlı ordusunu yendi; 2 Ekim’de kısa bir kuşatmanın ardından Kudüs’ü anlaşmayla teslim aldı. Latinler fidye ödeyerek kentten ayrıldı, 1099’dakine benzer bir kırım olmadı. Selahaddin, haçlıların kentten uzak tuttuğu Yahudileri Kudüs’e geri çağırdı; ilk gelenler Aşkelon’dandı. Endülüslü şair Yehuda el-Harizi 1216’daki ziyaretinde bu çağrıyı övgüyle kaydetti. Üçüncü Haçlı Seferi (1189–1192) Akka’yı geri aldı ama Kudüs’e giremedi.",
+     "metin_en": "The answer to the crusader states came from Mosul and Aleppo: Imad al-Din Zengi took Edessa in 1144, his son Nur al-Din set out to unite Syria and Egypt, and Saladin completed the task. Saladin defeated the crusader army at Hattin on 4 July 1187 and, after a short siege, took Jerusalem by agreement on 2 October. The Latins left the city on payment of a ransom; there was no massacre like that of 1099. Saladin invited the Jews whom the crusaders had kept out of the city back to Jerusalem; the first to come were from Ashkelon. The Andalusian poet Judah al-Harizi recorded the invitation with praise during his visit in 1216. The Third Crusade (1189–1192) recovered Acre but never reached Jerusalem.",
      "kaynaklar": [],
      "kaynakca": [
       {
@@ -300,70 +407,238 @@
     },
     {
      "yeni": true,
-     "tarih": "1291-05-18",
-     "baslik": "Akka’nın düşüşü",
-     "baslik_en": "The fall of Acre",
-     "metin": "Memlük Sultanı el-Eşref Halil kuşattığı Akka’yı 18 Mayıs 1291’de aldı; Sur, Sayda, Hayfa ve Beyrut yaz bitmeden teslim oldu. Doğu Akdeniz kıyısında iki yüzyıla yakın süren haçlı varlığı böylece sona erdi. Memlükler haçlılar geri dönüp üs kurmasın diye kıyı kalelerini yıktı. Bölge 1516’da Osmanlı’ya geçene kadar Memlük yönetiminde kaldı.",
-     "metin_en": "The Mamluk sultan al-Ashraf Khalil took besieged Acre on 18 May 1291; Tyre, Sidon, Haifa and Beirut surrendered before the summer was out. Nearly two centuries of crusader presence on the eastern Mediterranean coast came to an end. The Mamluks razed the coastal fortresses so that the crusaders could not return and use them as bases. The region stayed under Mamluk rule until it passed to the Ottomans in 1516.",
+     "tarih": "1243",
+     "tarih_ad": "1141–1260",
+     "tarih_ad_en": "1141–1260",
+     "baslik": "Moğollar ve Selçuklu’nun çöküşü",
+     "baslik_en": "The Mongols and the fall of the Seljuks",
+     "metin": "Büyük Selçuklu Devleti 1141’de Katvan’da Karahıtaylara yenildi. 1153’te ayaklanan Oğuz boyları Sultan Sencer’i esir aldı. Sencer 1157’de ölünce Horasan elden çıktı; Irak’taki kol atabeylerin gölgesinde sürdü ve 1194’te Harezmşahlara yenilip sona erdi. Anadolu Selçukluları ayakta kalmıştı. Moğollar 1243’te Kösedağ’da Anadolu Selçuklu ordusunu yendi ve devleti tâbi kıldı. 1258’de Bağdat’ı yağmalayıp Abbâsî halifesini öldürdüler. Haçlıların kıyıda, Moğolların içerideki baskısıyla Selçuklu düzeni çözüldü. Moğol ilerleyişini 1260’ta Filistin’de Ayn Câlût’ta Mısır Memlükleri durdurdu.",
+     "metin_en": "The Great Seljuk state was defeated by the Kara Khitai at Qatwan in 1141. In 1153 rebellious Oghuz tribes captured Sultan Sanjar. When Sanjar died in 1157 Khorasan was lost; the Iraqi branch survived in the shadow of its atabegs until it was defeated by the Khwarazmshahs in 1194. The Seljuks of Anatolia were still standing. In 1243 the Mongols defeated the Anatolian Seljuk army at Köse Dağ and made the state a vassal. In 1258 they sacked Baghdad and killed the Abbasid caliph. Under crusader pressure on the coast and Mongol pressure inland, the Seljuk order came apart. The Mongol advance was stopped in Palestine in 1260 by the Mamluks of Egypt at Ain Jalut.",
      "kaynaklar": [],
      "kaynakca": [
       {
-       "ad": "Thomas Asbridge, The Crusades: The War for the Holy Land (Simon & Schuster, 2010)",
+       "ad": "Peter Jackson, The Mongols and the Islamic World (Yale University Press, 2017)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "A. C. S. Peacock, The Great Seljuk Empire (Edinburgh University Press, 2015)",
        "tur": "akademik"
       }
      ]
     },
     {
      "yeni": true,
-     "tarih": "1453",
-     "baslik": "Fetih ve Romaniotlar",
-     "baslik_en": "The conquest and the Romaniotes",
-     "metin": "II. Mehmed İstanbul’u fethettikten sonra Bizans’ın Rumca konuşan Yahudilerini, Romaniotları, Anadolu ve Balkan kentlerinden zorunlu iskânla İstanbul’a yerleştirdi. Kırk yıl sonra İspanya’dan sürülen Sefaradlar da Osmanlı’ya sığındı. Roma 135’te Kudüs’ün kapısını Yahudilere kapatmıştı; 638’de Ömer, 1187’de Selahaddin açtı. Osmanlı da 1516’dan sonra Safed’i ve Taberiye’yi Sefarad sürgünlerine açacaktı. Bu, Müslüman bir devletin himayesinde dinî bir dönüştü; 1880’lerde başlayan siyasi Siyonizmle aynı şey değildi.",
-     "metin_en": "After conquering Constantinople, Mehmed II resettled the Greek-speaking Jews of Byzantium, the Romaniotes, from towns in Anatolia and the Balkans to Istanbul by forced settlement. Forty years later the Sephardim expelled from Spain also found refuge in the Ottoman lands. Rome had shut the gates of Jerusalem to Jews in 135; Umar opened them in 638 and Saladin in 1187. After 1516 the Ottomans would open Safed and Tiberias to the Sephardi exiles. This was a religious return under the protection of a Muslim state; it was not the same thing as the political Zionism that began in the 1880s.",
+     "tarih": "1260",
+     "tarih_ad": "1260–1291",
+     "tarih_ad_en": "1260–1291",
+     "baslik": "Ayn Câlût’tan Akka’ya: Memlükler",
+     "baslik_en": "From Ain Jalut to Acre: the Mamluks",
+     "metin": "Moğolları durduran Memlükler haçlıların da sonunu getirdi. Baybars 1261’de Bağdat’tan kaçan bir Abbâsî’yi Kahire’de halife ilan etti; halifelik 1517’ye kadar Memlük himayesinde sürdü. Baybars ve Kalavun kıyıdaki haçlı kalelerini birer birer aldı. Sultan el-Eşref Halil 18 Mayıs 1291’de Akka’yı aldı; Sur, Sayda, Hayfa ve Beyrut yaz bitmeden teslim oldu. Memlükler haçlılar geri dönüp üs kurmasın diye kıyı kalelerini yıktı. Doğu Akdeniz’de iki yüzyıla yakın süren haçlı varlığı sona erdi; Filistin 1516’ya kadar Memlük yönetiminde kaldı.",
+     "metin_en": "The Mamluks who had stopped the Mongols also brought the crusades to an end. In 1261 Baybars proclaimed an Abbasid who had fled Baghdad caliph in Cairo; the caliphate survived under Mamluk protection until 1517. Baybars and Qalawun took the crusader castles on the coast one by one. Sultan al-Ashraf Khalil took Acre on 18 May 1291; Tyre, Sidon, Haifa and Beirut surrendered before the summer was out. The Mamluks razed the coastal fortresses so that the crusaders could not return and use them as bases. Nearly two centuries of crusader presence in the eastern Mediterranean were over; Palestine stayed under Mamluk rule until 1516.",
      "kaynaklar": [],
      "kaynakca": [
+      {
+       "ad": "Norman Housley, The Later Crusades, 1274–1580 (Oxford University Press, 1992)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Thomas Asbridge, The Crusades: The War for the Holy Land (Simon & Schuster, 2010)",
+       "tur": "akademik"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anahtar": "fetih",
+   "ad": "Osmanlı Balkanlardan Kahire’ye",
+   "ad_en": "The Ottomans from the Balkans to Cairo",
+   "ar": "العثمانيون من البلقان إلى القاهرة",
+   "yillar": [
+    1389,
+    1517
+   ],
+   "renk": "#5b6b2e",
+   "tez": "Haçlı seferlerinin son halkası Balkanlarda kırıldı: Anadolu Selçuklularının dağılmasından çıkan bir uç beyliği olan Osmanlı, Niğbolu’da ve Varna’da haçlı ordularını yendi, 1453’te Roma’nın son başkentini aldı. Ama Endülüs düşerken Osmanlı ile Memlükler birbiriyle savaşıyordu. Doğudan Safevî tehdidi gelince Selim babasını tahttan indirdi, Memlükleri yıktı ve 1517’de Mekke, Medine ve Kudüs’ün sahibi oldu.",
+   "tez_en": "The last link of the crusades broke in the Balkans: the Ottomans, a frontier principality born of the Anatolian Seljuk break-up, defeated the crusader armies at Nicopolis and Varna and in 1453 took Rome’s last capital. Yet as al-Andalus fell, the Ottomans and the Mamluks were at war with each other. When the Safavid threat rose in the east, Selim deposed his father, destroyed the Mamluks and in 1517 became master of Mecca, Medina and Jerusalem.",
+   "gecis": "Filistin dört yüz yıl sürecek Osmanlı yönetimine girdi; imparatorluk zirvesindeyken içeriden aşınmaya başlayacaktı.",
+   "gecis_en": "Palestine entered four centuries of Ottoman rule; at its height the empire would begin to wear away from within.",
+   "olaylar": [
+    {
+     "yeni": true,
+     "tarih": "1389",
+     "tarih_ad": "1389–1448",
+     "tarih_ad_en": "1389–1448",
+     "baslik": "Osmanlı ve son haçlı seferleri",
+     "baslik_en": "The Ottomans and the last crusades",
+     "metin": "Anadolu Selçuklu düzeni Moğol baskısıyla dağılınca uçlarda beylikler kuruldu; Osmanlı bunlardan biriydi. Balkanlara geçen Osmanlı haçlı ordularını orada karşıladı: 1389 Kosova, 1396 Niğbolu, 1444 Varna, 1448 İkinci Kosova. Niğbolu ve Varna papalığın çağrısıyla haçlı seferi olarak düzenlenmişti; ikisi de yenildi. Bundan sonra hiçbir haçlı ordusu Doğu Akdeniz’e ulaşamadı.",
+     "metin_en": "When Mongol pressure broke up the Anatolian Seljuk order, frontier principalities arose; the Ottomans were one of them. Crossing into the Balkans, the Ottomans met the crusader armies there: Kosovo 1389, Nicopolis 1396, Varna 1444, the second Kosovo 1448. Nicopolis and Varna were organised as crusades at the papacy’s call, and both were defeated. After that no crusader army reached the eastern Mediterranean.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Norman Housley, The Later Crusades, 1274–1580 (Oxford University Press, 1992)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Halil İnalcık, Osmanlı İmparatorluğu: Klasik Çağ (1300–1600) (YKY, 2003)",
+       "tur": "akademik",
+       "ad_en": "Halil İnalcık, The Ottoman Empire: The Classical Age, 1300–1600 (Weidenfeld & Nicolson, 1973)"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1453-05-29",
+     "baslik": "İstanbul’un fethi: yeni saray ve Romaniotlar",
+     "baslik_en": "The conquest of Constantinople: a new palace and the Romaniotes",
+     "metin": "Roma’nın son başkenti 29 Mayıs 1453’te düştü. II. Mehmed fethe karşı çıkan Vezîriâzam Çandarlı Halil Paşa’yı idam ettirdi; Anadolu kökenli eski ailelerin sarayda ağırlığı azaldı. Sonraki vezîriâzamların çoğu devşirme ya da Balkan aristokrasisi kökenliydi; devlet yönetimi giderek Batı’ya, Rumeli’ye bakan bir kadronun eline geçti. Fatih şehri yeniden doldurmak için Bizans’ın Rumca konuşan Yahudilerini, Romaniotları, Anadolu ve Balkan kentlerinden zorunlu iskânla İstanbul’a yerleştirdi. Roma’nın 135’te Kudüs’ten kovduğu Yahudiler, Roma’yı yıkan devletin başkentinde yeni bir merkez buldu.",
+     "metin_en": "Rome’s last capital fell on 29 May 1453. Mehmed II had the grand vizier Çandarlı Halil Pasha, who had opposed the siege, executed, and the weight of the old Anatolian families at court declined. Most of the grand viziers who followed came from the devşirme or the Balkan aristocracy; government passed increasingly into the hands of a cadre that looked west, towards Rumelia. To repopulate the city Mehmed resettled the Greek-speaking Jews of Byzantium, the Romaniotes, from towns in Anatolia and the Balkans to Istanbul by forced settlement. Jews whom Rome had driven out of Jerusalem in 135 found a new centre in the capital of the state that had destroyed Rome.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Heath W. Lowry, The Nature of the Early Ottoman State (SUNY Press, 2003)",
+       "tur": "akademik"
+      },
       {
        "ad": "Joseph R. Hacker, “Ottoman Policy toward the Jews and Jewish Attitudes toward the Ottomans during the Fifteenth Century”, Benjamin Braude ve Bernard Lewis (der.), Christians and Jews in the Ottoman Empire (Holmes & Meier, 1982)",
        "tur": "akademik",
        "ad_en": "Joseph R. Hacker, “Ottoman Policy toward the Jews and Jewish Attitudes toward the Ottomans during the Fifteenth Century”, in Benjamin Braude and Bernard Lewis (eds.), Christians and Jews in the Ottoman Empire (Holmes & Meier, 1982)"
       },
       {
-       "ad": "Avigdor Levy, The Sephardim in the Ottoman Empire (Darwin Press, 1992)",
+       "ad": "Halil İnalcık, Osmanlı İmparatorluğu: Klasik Çağ (1300–1600) (YKY, 2003)",
+       "tur": "akademik",
+       "ad_en": "Halil İnalcık, The Ottoman Empire: The Classical Age, 1300–1600 (Weidenfeld & Nicolson, 1973)"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1485",
+     "tarih_ad": "1485–1492",
+     "tarih_ad_en": "1485–1492",
+     "baslik": "Endülüs düşerken: Kemal Reis ve Sefarad sürgünü",
+     "baslik_en": "As al-Andalus fell: Kemal Reis and the Sephardi expulsion",
+     "metin": "Batı Akdeniz’de ise Müslümanlar geri çekiliyordu. Gırnata’daki Benî Ahmer (Nasrî) emirliği Kastilya ve Aragon karşısında son savaşını verirken Osmanlı ile Memlükler 1485–1491’de Çukurova ve Toroslar için birbiriyle savaşıyordu. Gırnata İstanbul’a da Kahire’ye de yardım için elçi gönderdi. II. Bayezid, Kemal Reis’i bir filoyla Batı Akdeniz’e yolladı; Osmanlı’nın oraya ilk çıkışıydı. Gırnata 2 Ocak 1492’de teslim oldu. 31 Mart 1492’de Elhamra Fermanı Yahudilere iki yol bıraktı: vaftiz ya da sürgün. Kemal Reis 1495’e kadar İspanya kıyılarına baskın yaptı, Müslümanları ve sürülen Yahudileri Kuzey Afrika’ya ve Osmanlı topraklarına taşıdı; Bayezid Sefaradları Selanik’e, İstanbul’a ve öteki kentlere yerleştirdi. İspanya’da kalan Müslümanları zorla vaftiz (1499–1502), Alpujarras isyanının kanla bastırılması (1568–1571) ve Moriskoların sürgünü (1609–1614) bekliyordu.",
+     "metin_en": "In the western Mediterranean, meanwhile, the Muslims were in retreat. While the Nasrid emirate of Granada fought its last war against Castile and Aragon, the Ottomans and the Mamluks were fighting each other in 1485–1491 over Cilicia and the Taurus. Granada sent envoys asking for help to both Istanbul and Cairo. Bayezid II sent Kemal Reis with a fleet to the western Mediterranean, the Ottomans’ first venture there. Granada surrendered on 2 January 1492. On 31 March 1492 the Alhambra Decree left the Jews two choices: baptism or exile. Until 1495 Kemal Reis raided the Spanish coast and carried Muslims and expelled Jews to North Africa and the Ottoman lands; Bayezid settled the Sephardim in Salonica, Istanbul and other cities. The Muslims who stayed in Spain faced forced baptism (1499–1502), the bloody suppression of the Alpujarras revolt (1568–1571) and the expulsion of the Moriscos (1609–1614).",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Andrew C. Hess, The Forgotten Frontier: A History of the Sixteenth-Century Ibero-African Frontier (University of Chicago Press, 1978)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "L. P. Harvey, Muslims in Spain, 1500 to 1614 (University of Chicago Press, 2005)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Esther Benbassa and Aron Rodrigue, Sephardi Jewry: A History of the Judeo-Spanish Community, 14th–20th Centuries (University of California Press, 2000)",
        "tur": "akademik"
       }
      ]
     },
     {
      "yeni": true,
-     "tarih": "1492-03",
-     "baslik": "Sürgün ve Osmanlı’ya sığınma",
-     "baslik_en": "Expulsion and refuge in the Ottoman lands",
-     "metin": "İspanya’nın Katolik hükümdarları 31 Mart 1492’de Elhamra Fermanı’yla Yahudilere iki yol bıraktı: vaftiz ya da sürgün. Gidenlerin önemli bir kısmı Osmanlı limanlarına geldi; II. Bayezid onları Selanik, İstanbul ve öteki kentlere yerleştirdi. Portekiz 1497’de Yahudileri toplu olarak vaftiz ettirdi. “Converso”, İbranice adıyla “anusim” denen bu zorla Hristiyanlaştırılanların bir bölümü sonraki on yıllarda Osmanlı topraklarına kaçıp yeniden Yahudiliğe döndü. Sürgün, kurtuluşun yaklaştığı beklentisini de güçlendirdi: Kudüs’te yaşayan kabalacı Abraham ben Eliezer ha-Levi kurtuluşun yakın olduğunu yazdı.",
-     "metin_en": "On 31 March 1492 Spain’s Catholic monarchs, by the Alhambra Decree, left the Jews two choices: baptism or exile. Many of those who left reached Ottoman ports, and Bayezid II settled them in Salonica, Istanbul and other cities. In 1497 Portugal had its Jews baptised en masse. Some of these forced converts, known as “conversos” or in Hebrew “anusim”, fled to Ottoman lands over the following decades and returned to Judaism. The expulsion also sharpened the expectation that redemption was near: Abraham ben Eliezer ha-Levi, a kabbalist living in Jerusalem, wrote that it was close at hand.",
+     "tarih": "1491",
+     "tarih_ad": "1491–1514",
+     "tarih_ad_en": "1491–1514",
+     "baslik": "Yirmi beş yıllık doğu barışı ve Selim’in tahta çıkışı",
+     "baslik_en": "Twenty-five years of peace in the east and Selim’s accession",
+     "metin": "1491 barışından sonra Osmanlı ile Memlükler arasında 25 yıl savaş olmadı; Bayezid’in savaşları Batı’da, Venedik’le geçti. 1511’de Anadolu’da Safevî yanlısı Şahkulu isyanı çıktı; Rumeli’ye bakan saray kadrosu bu tehdide geç ve zayıf cevap verdi. 1512’de şehzade Selim, yeniçerilerin desteğiyle babası II. Bayezid’i tahttan indirdi. Bir şehzadenin yeniçerilerle babasını tahttan indirmesi Osmanlı’da ilk oldu. Selim ilk yıllarını doğuya, Safevîlere karşı geçirdi: 1514’te Çaldıran’da Şah İsmail’i yendi.",
+     "metin_en": "After the peace of 1491 there was no war between the Ottomans and the Mamluks for 25 years; Bayezid’s wars were fought in the west, against Venice. In 1511 the pro-Safavid Şahkulu revolt broke out in Anatolia, and the Rumelia-facing palace cadre answered it late and weakly. In 1512 Prince Selim, backed by the Janissaries, deposed his father Bayezid II. It was the first time an Ottoman prince had unseated his father with the Janissaries. Selim spent his first years in the east, against the Safavids: in 1514 he defeated Shah Ismail at Chaldiran.",
      "kaynaklar": [],
      "kaynakca": [
       {
-       "ad": "Esther Benbassa and Aron Rodrigue, Sephardi Jewry: A History of the Judeo-Spanish Community, 14th–20th Centuries (University of California Press, 2000)",
-       "tur": "akademik"
-      },
-      {
-       "ad": "Avigdor Levy (der.), The Jews of the Ottoman Empire (Darwin Press, 1994), giriş",
-       "tur": "akademik",
-       "ad_en": "Avigdor Levy (ed.), The Jews of the Ottoman Empire (Darwin Press, 1994), introduction"
-      },
-      {
-       "ad": "Gershom Scholem, Major Trends in Jewish Mysticism (Schocken, 1941)",
+       "ad": "Feridun M. Emecen, Zamanın İskenderi, Şarkın Fatihi: Yavuz Sultan Selim (Yitik Hazine, 2010)",
        "tur": "akademik"
       }
      ]
     },
+    {
+     "yeni": true,
+     "tarih": "1516",
+     "tarih_ad": "1516–1517",
+     "tarih_ad_en": "1516–1517",
+     "baslik": "Mercidâbık, Ridâniye ve Kahire sokakları",
+     "baslik_en": "Marj Dabiq, Ridaniya and the streets of Cairo",
+     "metin": "Çaldıran’dan sonra Selim, 1515’te Turnadağ’da Memlüklere bağlı Dulkadir beyliğini aldı. Memlüklerin Safevîlerle yakınlaşmasından endişe ederek 1516’da Memlük topraklarına yürüdü. 24 Ağustos 1516’da Halep yakınlarında Mercidâbık’ta Memlük Sultanı Kansu Gavri’nin ordusunu yendi; Gavri savaş alanında öldü. Şam ve Kudüs aynı yıl savaşsız Osmanlı’ya geçti. 22 Ocak 1517’de Kahire önlerinde Ridâniye’de yeni Sultan Tomanbay yenildi. Osmanlı’nın topu ve tüfekli piyadesi Memlük süvarisine üstün geldi. Kahire’de günlerce sokak çatışması oldu; Memlük müneccimi İbn Zünbül bu çatışmalara tanık olup yazdı. Tomanbay Nisan 1517’de yakalanıp Kahire’de Bâbüzzüveyle’de asıldı. Son Abbâsî halifesi el-Mütevekkil İstanbul’a götürüldü; Selim, Mekke ve Medine’nin hizmetkârı anlamına gelen Hâdimü’l-Haremeyn unvanını aldı.",
+     "metin_en": "After Chaldiran, Selim took the Dulkadir principality, a Mamluk vassal, at Turnadağ in 1515. Worried by the Mamluks’ rapprochement with the Safavids, he marched into Mamluk territory in 1516. On 24 August 1516, at Marj Dabiq near Aleppo, he defeated the army of the Mamluk sultan Qansuh al-Ghawri, who died on the battlefield. Damascus and Jerusalem passed to the Ottomans without a fight the same year. On 22 January 1517 the new sultan Tumanbay was defeated at Ridaniya outside Cairo. Ottoman cannon and musket-armed infantry prevailed over the Mamluk cavalry. Street fighting in Cairo went on for days; the Mamluk astrologer Ibn Zunbul witnessed it and wrote it down. Tumanbay was captured in April 1517 and hanged at Bab Zuwayla in Cairo. The last Abbasid caliph, al-Mutawakkil, was taken to Istanbul; Selim assumed the title Khadim al-Haramayn, servant of Mecca and Medina.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "İbn Zünbül, Fethu Mısr",
+       "tur": "birincil",
+       "ad_en": "Ibn Zunbul, Fath Misr"
+      },
+      {
+       "ad": "İbn İyâs, Bedâiu’z-zuhûr",
+       "tur": "birincil",
+       "ad_en": "Ibn Iyas, Bada’i‘ al-zuhur"
+      },
+      {
+       "ad": "David Ayalon, Gunpowder and Firearms in the Mamluk Kingdom (Vallentine Mitchell, 1956)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1517",
+     "tarih_ad": "1517–1811",
+     "tarih_ad_en": "1517–1811",
+     "baslik": "Osmanlı Mısırı: Memlük haneleri sürüyor",
+     "baslik_en": "Ottoman Egypt: the Mamluk households live on",
+     "metin": "Osmanlı, Mısır’ı tımarlı bir eyalete çeviremedi. Mısır salyaneli eyalet oldu: toprak sipahilere dağıtılmadı, vergi toplanıp yıllık olarak İstanbul’a gönderildi. Seferin Kahire’ye uzatılmasından önce Vezîriâzam Yûnus Paşa, Mısır’ın çok geniş olduğunu, zaptının ve denetiminin çok güç olacağını söylemişti. Selim onu ilk beylerbeyi yaptı. Yûnus Paşa görevlilerin yolsuzluklarını önleyemeyince 31 Ağustos 1517’de yerine Osmanlı’ya geçmiş Memlük emiri Hayır Bey getirildi. Bu atamaya karşı çıkan Yûnus Paşa 13 Eylül’de Bilbîs’te idam edildi. 1525’te Vezîriâzam İbrahim Paşa Mısır Kanunnamesi’ni çıkardı. Memlük askerî sınıfı yok edilmedi: Kafkasya’dan köle alıp yetiştiren Memlük haneleri sürdü ve 18. yüzyılda eyaletin fiilî yöneticisi oldu. 1811’de Kavalalı Mehmed Ali Paşa onları tasfiye edene kadar sürdüler.",
+     "metin_en": "The Ottomans could not turn Egypt into a timar province. Egypt became a salyane province: land was not distributed to sipahis, and taxes were collected and sent to Istanbul as an annual remittance. Before the campaign was extended to Cairo, the grand vizier Yunus Pasha had warned that Egypt was vast and would be very hard to hold and control. Selim made him its first governor. When Yunus Pasha failed to curb his officials’ abuses, he was replaced on 31 August 1517 by Khayr Bey, a Mamluk emir who had gone over to the Ottomans. Yunus Pasha, who objected to the appointment, was executed at Bilbays on 13 September. In 1525 the grand vizier Ibrahim Pasha issued the Law Code of Egypt. The Mamluk military class was not destroyed: Mamluk households, buying and training slaves from the Caucasus, lived on and in the 18th century became the province’s de facto rulers. They lasted until Mehmed Ali Pasha eliminated them in 1811.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Jane Hathaway, The Politics of Households in Ottoman Egypt: The Rise of the Qazdağlıs (Cambridge University Press, 1997)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Michael Winter, Egyptian Society under Ottoman Rule, 1517–1798 (Routledge, 1992)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Hoca Sâdeddin, Tâcü’t-tevârîh, II, 344",
+       "tur": "birincil",
+       "ad_en": "Hoca Sadeddin, Tacü’t-tevarih, II, 344"
+      },
+      {
+       "ad": "Celâlzâde Mustafa Çelebi, Selimnâme",
+       "tur": "birincil",
+       "ad_en": "Celalzade Mustafa Çelebi, Selimname"
+      },
+      {
+       "ad": "“Yûnus Paşa”, TDV İslâm Ansiklopedisi",
+       "tur": "akademik"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anahtar": "cozulme",
+   "ad": "Osmanlı Filistini ve içten çözülme",
+   "ad_en": "Ottoman Palestine and the unravelling within",
+   "ar": "فلسطين العثمانية والتفكك من الداخل",
+   "yillar": [
+    1538,
+    1797
+   ],
+   "renk": "#8a6d3b",
+   "tez": "1517’den sonra Osmanlı; Mekke, Medine ve Kudüs’ün hâkimi, Doğu Akdeniz’in vergisini toplayan, bölgede rakipsiz bir güçtü. Bu düzen Filistin’e Sefarad sürgünlerini getirdi: Safed bir ilim kenti oldu, Taberiye yeniden kurulmaya çalışıldı. Ama ordusunu ve maliyesini taşıyan düzen içeriden aşındı; devlet her krize bir yamayla cevap verdi: maaşlı asker, iltizam, ayanlar. Yahudi dünyasında ise sürgünün sona ereceği beklentisi Sabatay Sevi’yle patladı ve söndü; Filistin’e bundan sonra küçük, dindar kafileler geldi.",
+   "tez_en": "After 1517 the Ottoman state was master of Mecca, Medina and Jerusalem, collected the taxes of the eastern Mediterranean and had no rival in the region. That order brought the Sephardi exiles to Palestine: Safed became a city of scholars and an attempt was made to rebuild Tiberias. But the order that carried the army and the finances wore away from within; the state answered each crisis with a patch: salaried troops, tax farming, the provincial notables. In the Jewish world, meanwhile, the expectation that exile would end exploded with Sabbatai Zevi and died away; after that only small, pious groups came to Palestine.",
+   "gecis": "Zayıflayan imparatorluğun kapısına 1798’de Napolyon dayandı; bundan sonra bölgenin kaderinde Avrupa söz sahibi olacaktı.",
+   "gecis_en": "In 1798 Napoleon arrived at the weakened empire’s door; from then on Europe would have a say in the region’s fate.",
+   "olaylar": [
     {
      "yeni": true,
      "tarih": "1538",
      "baslik": "Safed: sürgünlerin bilgin kenti",
      "baslik_en": "Safed: the exiles’ city of scholars",
-     "metin": "Celile’deki Safed, 16. yüzyılda Osmanlı yönetiminde yün dokumacılığıyla büyüdü ve Sefarad sürgünlerinin toplandığı yer oldu. Haham Yakov Berab 1538’de, Mesih’in gelişine hazırlık sayılan hahamlık atamasını (semiha) yeniden başlatmaya kalktı; Kudüs hahamlarının itirazıyla girişim söndü. Yosef Karo Yahudi hukukunun temel derlemesi Şulhan Aruh’u Safed’de yazdı (Venedik, 1565). Kabala da burada yeni bir biçim aldı: Moşe Kordovero’dan sonra 1570’te gelen İzak Luria, 1572’deki ölümüne dek sürgünü ve kurtuluşu evrensel bir onarım (tikkun) olarak yorumlayan öğretisini kurdu. Bu öğreti bir asır sonra Sabatay Sevi hareketinin zemini oldu.",
-     "metin_en": "Safed in the Galilee grew under Ottoman rule in the 16th century through wool weaving and became the gathering place of the Sephardi exiles. In 1538 Rabbi Jacob Berab tried to revive rabbinic ordination (semikhah), seen as a preparation for the Messiah’s coming; the attempt died out after the Jerusalem rabbis objected. Joseph Karo wrote the Shulchan Arukh, the standard code of Jewish law, in Safed (Venice, 1565). Kabbalah took a new form there too: after Moses Cordovero, Isaac Luria, who arrived in 1570, built until his death in 1572 a teaching that read exile and redemption as a cosmic repair (tikkun). A century later that teaching became the ground of the Sabbatai Zevi movement.",
+     "metin": "1517’den sonra Filistin, sürgünlere açık bir Osmanlı eyaletiydi. Sefaradların bir kısmı İstanbul ve Selanik’te kalmadı, Celile’ye yöneldi; sürgün, kurtuluşun yaklaştığı beklentisini de güçlendirmişti. Celile’deki Safed, 16. yüzyılda Osmanlı yönetiminde yün dokumacılığıyla büyüdü ve Sefarad sürgünlerinin toplandığı yer oldu. Haham Yakov Berab 1538’de, Mesih’in gelişine hazırlık sayılan hahamlık atamasını (semiha) yeniden başlatmaya kalktı; Kudüs hahamlarının itirazıyla girişim söndü. Yosef Karo Yahudi hukukunun temel derlemesi Şulhan Aruh’u Safed’de yazdı (Venedik, 1565). Kabala da burada yeni bir biçim aldı: Moşe Kordovero’dan sonra 1570’te gelen İzak Luria, 1572’deki ölümüne dek sürgünü ve kurtuluşu evrensel bir onarım (tikkun) olarak yorumlayan öğretisini kurdu. Bu öğreti bir asır sonra Sabatay Sevi hareketinin zemini oldu.",
+     "metin_en": "After 1517 Palestine was an Ottoman province open to the exiles. Some of the Sephardim did not stay in Istanbul and Salonica but headed for the Galilee; the expulsion had also sharpened the expectation that redemption was near. Safed in the Galilee grew under Ottoman rule in the 16th century through wool weaving and became the gathering place of the Sephardi exiles. In 1538 Rabbi Jacob Berab tried to revive rabbinic ordination (semikhah), seen as a preparation for the Messiah’s coming; the attempt died out after the Jerusalem rabbis objected. Joseph Karo wrote the Shulchan Arukh, the standard code of Jewish law, in Safed (Venice, 1565). Kabbalah took a new form there too: after Moses Cordovero, Isaac Luria, who arrived in 1570, built until his death in 1572 a teaching that read exile and redemption as a cosmic repair (tikkun). A century later that teaching became the ground of the Sabbatai Zevi movement.",
      "kaynaklar": [],
      "kaynakca": [
       {
@@ -386,8 +661,8 @@
      "tarih": "1561",
      "baslik": "Taberiye’yi yeniden kurma girişimi",
      "baslik_en": "The attempt to rebuild Tiberias",
-     "metin": "Portekiz’den kaçan converso bankacı Dona Gracia Mendes Nasi ile yeğeni Yosef Nasi, İstanbul’da Kanuni Süleyman’ın sarayına yakın bir aileydi. Yosef 1561’de padişahtan Taberiye ile yedi köy üzerinde yetki aldı. 1564-65 kışında kentin harap surları yeniden örüldü, ipek için dut ağaçları dikildi, zanaatkârlar çağrıldı. Yahudilerin Filistin’de bir kenti padişahın izniyle ve kendi paralarıyla yeniden kurmayı denediği ilk örnek budur. Ama büyük bir göç getirmedi ve Nasi ailesinden sonra söndü.",
-     "metin_en": "Doña Gracia Mendes Nasi, a converso banker who had fled Portugal, and her nephew Joseph Nasi were a family close to Suleiman the Magnificent’s court in Istanbul. In 1561 Joseph obtained from the sultan authority over Tiberias and seven villages. In the winter of 1564–65 the town’s ruined walls were rebuilt, mulberry trees were planted for silk and craftsmen were invited. It was the first time Jews tried to rebuild a town in Palestine with the sultan’s permission and their own money. But it brought no large immigration and faded after the Nasi family.",
+     "metin": "Safed’in yanında bir kent de yeniden kurulmaya çalışıldı. Portekiz’den kaçan converso bankacı Dona Gracia Mendes Nasi ile yeğeni Yosef Nasi, İstanbul’da Kanuni Süleyman’ın sarayına yakın bir aileydi. Yosef 1561’de padişahtan Taberiye ile yedi köy üzerinde yetki aldı. 1564-65 kışında kentin harap surları yeniden örüldü, ipek için dut ağaçları dikildi, zanaatkârlar çağrıldı. Yahudilerin Filistin’de bir kenti padişahın izniyle ve kendi paralarıyla yeniden kurmayı denediği ilk örnek budur. Ama büyük bir göç getirmedi ve Nasi ailesinden sonra söndü.",
+     "metin_en": "Alongside Safed, an attempt was made to rebuild a town as well. Doña Gracia Mendes Nasi, a converso banker who had fled Portugal, and her nephew Joseph Nasi were a family close to Suleiman the Magnificent’s court in Istanbul. In 1561 Joseph obtained from the sultan authority over Tiberias and seven villages. In the winter of 1564–65 the town’s ruined walls were rebuilt, mulberry trees were planted for silk and craftsmen were invited. It was the first time Jews tried to rebuild a town in Palestine with the sultan’s permission and their own money. But it brought no large immigration and faded after the Nasi family.",
      "kaynaklar": [],
      "kaynakca": [
       {
@@ -406,11 +681,57 @@
     },
     {
      "yeni": true,
+     "tarih": "1593",
+     "tarih_ad": "1593–1606",
+     "tarih_ad_en": "1593–1606",
+     "baslik": "Uzun Savaş, Haçova ve yeniçeriler",
+     "baslik_en": "The Long War, Mezőkeresztes and the Janissaries",
+     "metin": "Filistin’deki bu sakin yüzyıl, imparatorluğun batı sınırında sertleşen savaşlarla aynı zamana denk geldi. Habsburglarla on üç yıl süren Uzun Savaş’ta Osmanlı ordusu tüfekli Avrupa piyadesiyle karşılaştı. Seksen yıl önce Ridâniye’de Osmanlı’nın tüfeği Memlük süvarisini yenmişti; şimdi tüfek karşısında zorlanan Osmanlı süvarisiydi. Habsburglar Haçova’da Osmanlı’yı araba tabyaları ve siperler arkasında, mızraklı ve tüfekli piyadeyle karşıladı: mızrak duvarı süvari hücumunu durdururken tüfekliler ateş ediyordu. 26 Ekim 1596’daki Haçova Meydan Savaşı son anda kazanıldı, ama savaş boyunca ordunun bel kemiği olan tımarlı sipahinin ve cebelülerin ateşli silahlı piyade karşısında yetersiz kaldığı görüldü. Devlet buna yeni bir tımarlı piyade kurarak değil, maaşlı askeri çoğaltarak cevap verdi. Yeniçeri sayısı 1484’te 7.841 iken 1609’da 37.627’ye çıktı; yaklaşık beş kat. Tımarlı sipahi devlete nakit maliyeti olmayan bir askerdi; yeniçeri ise üç ayda bir maaş alıyordu.",
+     "metin_en": "This quiet century in Palestine coincided with hardening wars on the empire’s western frontier. In the thirteen-year Long War with the Habsburgs the Ottoman army came up against European musket-armed infantry. Eighty years earlier at Ridaniya Ottoman muskets had beaten the Mamluk cavalry; now it was the Ottoman cavalry that struggled against the musket. At Mezőkeresztes the Habsburgs met the Ottomans behind wagon forts and trenches with pike-and-shot infantry: the wall of pikes stopped the cavalry charge while the musketeers fired. The battle of 26 October 1596 was won at the last moment, but the war as a whole showed that the timar-holding sipahis and their armed retainers, the backbone of the army, could not cope with infantry armed with firearms. The state answered not by creating a new timar infantry but by multiplying salaried troops. The number of Janissaries rose from 7,841 in 1484 to 37,627 in 1609, roughly fivefold. A timar sipahi cost the state no cash; a Janissary drew pay every three months.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Halil İnalcık, “Military and Fiscal Transformation in the Ottoman Empire, 1600–1700”, Archivum Ottomanicum 6 (1980)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Rhoads Murphey, Ottoman Warfare, 1500–1700 (Routledge, 1999)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Feridun Emecen, “Haçova Meydan Savaşı”, TDV İslâm Ansiklopedisi",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1596",
+     "tarih_ad": "1585–1808",
+     "tarih_ad_en": "1585–1808",
+     "baslik": "Nakit krizi, iltizam ve ayanlar",
+     "baslik_en": "Cash crisis, tax farming and the provincial notables",
+     "metin": "Maaşlı ordu nakit demekti; 16. yüzyıl sonunda fiyatlar hızla yükseldi. Barkan bunu Amerika’dan gelen gümüşe bağladı. Pamuk ise ağırlığı paranın değerinin düşürülmesine ve nüfus artışına verir. 1585–1586’da akçenin gümüşü azaltıldı, 1589’da maaşını değersiz parayla alan yeniçeriler ayaklandı. Devlet gelirini artırmak için vergi toplama hakkını açık artırmayla satmaya başladı (iltizam). 1695’te bu hak ömür boyu satıldı (malikâne). Tımar sistemiyle reayayı doğrudan koruyan, şikâyet dilekçesini padişaha kadar ulaştıran düzen çözüldü. Yerine vergiyi toplayan yerel ayanlara dayanan bir devlet çıktı. 1808 Sened-i İttifak’la padişah ayanların haklarını yazılı olarak tanıdı.",
+     "metin_en": "A salaried army meant cash, and at the end of the 16th century prices rose fast. Barkan linked this to silver arriving from the Americas; Pamuk puts more weight on debasement of the coinage and population growth. In 1585–1586 the silver content of the akçe was cut, and in 1589 Janissaries paid in debased coin rioted. To raise revenue the state began auctioning the right to collect taxes (iltizam); from 1695 that right was sold for life (malikane). The order in which the timar system protected the peasantry directly and carried their petitions up to the sultan came apart. In its place came a state resting on local notables, the ayan, who collected the taxes. With the Deed of Alliance of 1808 the sultan recognised the notables’ rights in writing.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Şevket Pamuk, A Monetary History of the Ottoman Empire (Cambridge University Press, 2000)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Ariel Salzmann, “An Ancien Régime Revisited”, Politics & Society 21 (1993)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
      "tarih": "1665-05",
      "baslik": "Gazzeli Natan ve Sabatay Sevi",
      "baslik_en": "Nathan of Gaza and Sabbatai Zevi",
-     "metin": "İzmirli Sabatay Sevi, Mayıs 1665’te Gazze’de genç kabalacı Natan’ın onu kurtarıcı ilan etmesiyle bütün Yahudi dünyasını sarsan bir hareketin merkezine geçti. Natan, Luria kabalasının diliyle sürgünün bittiğini ve dağınık Yahudilerin Siyon’a toplanacağını yazdı. Amsterdam’dan Yemen’e cemaatler oruç tuttu; bazı aileler mallarını satıp yola çıkmaya hazırlandı. Osmanlı yönetimi Sevi’yi 1666’da tutuklayıp Edirne’ye götürdü. Sevi Eylül 1666’da IV. Mehmed’in huzurunda Müslüman olduğunu ilan etti ve Aziz Mehmed Efendi adını aldı. Bu geçiş içten değildi: Sevi gizlice Yahudi ritüellerini ve kurtarıcılık iddiasını sürdürdü; bu yüzden 1673’te Arnavutluk kıyısındaki Ülgün’e sürüldü ve 1676’da orada öldü. Onu izleyerek görünüşte Müslüman olanlar, özellikle 1683’te Selanik’te topluca geçen yüzlerce aile, kendi içinde evlenen ve gizli dua geleneğini koruyan ayrı bir topluluk oldu: Osmanlıların “Dönme” dediği Sabetaycılar. Dönme ailelerinin bir kısmı 19. yüzyıl sonunda Selanik’in ticaret ve eğitim hayatında öne çıktı; bazıları İttihat ve Terakki’yi destekledi. Ama Dönmelerin Siyonist hareketle bir bağı yoktu. “Osmanlı devletini içeriden ele geçirdikleri” iddiası belgelere dayanmaz; Marc David Baer bu iddiayı sonradan üretilmiş bir komplo anlatısı olarak inceler. Hareketin çöküşü, Yahudi dünyasında dönüşü Tanrı’nın işine bırakan geleneksel çizgiyi güçlendirdi.",
-     "metin_en": "In May 1665 Sabbatai Zevi of Izmir became the centre of a movement that shook the whole Jewish world when the young kabbalist Nathan of Gaza proclaimed him redeemer. Nathan wrote, in the language of Lurianic Kabbalah, that the exile was over and that the scattered Jews would be gathered to Zion. From Amsterdam to Yemen communities fasted; some families sold their property and prepared to set out. The Ottoman authorities arrested Zevi in 1666 and took him to Edirne. In September 1666, before Mehmed IV, he declared himself a Muslim and took the name Aziz Mehmed Efendi. The conversion was not sincere: Zevi secretly kept up Jewish rituals and his messianic claim, and for this he was exiled in 1673 to Ulcinj on the Albanian coast, where he died in 1676. Those who followed him into outward Islam, above all the several hundred families who converted together in Salonica in 1683, became a separate community that married among themselves and kept a secret liturgy: the Sabbateans the Ottomans called “Dönme”. In the late 19th century some Dönme families became prominent in Salonica’s trade and education, and some supported the Committee of Union and Progress. But the Dönme had no link to the Zionist movement. The claim that they “took over the Ottoman state from within” has no documentary basis; Marc David Baer examines it as a conspiracy narrative produced later. The movement’s collapse strengthened the traditional line in the Jewish world that left the return to God.",
+     "metin": "Safed’de doğan Luria kabalası sürgünün sona ereceği beklentisini bir asır içinde bütün Yahudi dünyasına yaydı. İzmirli Sabatay Sevi, Mayıs 1665’te Gazze’de genç kabalacı Natan’ın onu kurtarıcı ilan etmesiyle bütün Yahudi dünyasını sarsan bir hareketin merkezine geçti. Natan, Luria kabalasının diliyle sürgünün bittiğini ve dağınık Yahudilerin Siyon’a toplanacağını yazdı. Amsterdam’dan Yemen’e cemaatler oruç tuttu; bazı aileler mallarını satıp yola çıkmaya hazırlandı. Osmanlı yönetimi Sevi’yi 1666’da tutuklayıp Edirne’ye götürdü. Sevi Eylül 1666’da IV. Mehmed’in huzurunda Müslüman olduğunu ilan etti ve Aziz Mehmed Efendi adını aldı. Bu geçiş içten değildi: Sevi gizlice Yahudi ritüellerini ve kurtarıcılık iddiasını sürdürdü; bu yüzden 1673’te Arnavutluk kıyısındaki Ülgün’e sürüldü ve 1676’da orada öldü. Onu izleyerek görünüşte Müslüman olanlar, özellikle 1683’te Selanik’te topluca geçen yüzlerce aile, kendi içinde evlenen ve gizli dua geleneğini koruyan ayrı bir topluluk oldu: Osmanlıların “Dönme” dediği Sabetaycılar. Dönme ailelerinin bir kısmı 19. yüzyıl sonunda Selanik’in ticaret ve eğitim hayatında öne çıktı; bazıları İttihat ve Terakki’yi destekledi. Ama Dönmelerin Siyonist hareketle bir bağı yoktu. “Osmanlı devletini içeriden ele geçirdikleri” iddiası belgelere dayanmaz; Marc David Baer bu iddiayı sonradan üretilmiş bir komplo anlatısı olarak inceler. Hareketin çöküşü, Yahudi dünyasında dönüşü Tanrı’nın işine bırakan geleneksel çizgiyi güçlendirdi.",
+     "metin_en": "Within a century the Lurianic Kabbalah born in Safed had spread the expectation of exile’s end through the whole Jewish world. In May 1665 Sabbatai Zevi of Izmir became the centre of a movement that shook the whole Jewish world when the young kabbalist Nathan of Gaza proclaimed him redeemer. Nathan wrote, in the language of Lurianic Kabbalah, that the exile was over and that the scattered Jews would be gathered to Zion. From Amsterdam to Yemen communities fasted; some families sold their property and prepared to set out. The Ottoman authorities arrested Zevi in 1666 and took him to Edirne. In September 1666, before Mehmed IV, he declared himself a Muslim and took the name Aziz Mehmed Efendi. The conversion was not sincere: Zevi secretly kept up Jewish rituals and his messianic claim, and for this he was exiled in 1673 to Ulcinj on the Albanian coast, where he died in 1676. Those who followed him into outward Islam, above all the several hundred families who converted together in Salonica in 1683, became a separate community that married among themselves and kept a secret liturgy: the Sabbateans the Ottomans called “Dönme”. In the late 19th century some Dönme families became prominent in Salonica’s trade and education, and some supported the Committee of Union and Progress. But the Dönme had no link to the Zionist movement. The claim that they “took over the Ottoman state from within” has no documentary basis; Marc David Baer examines it as a conspiracy narrative produced later. The movement’s collapse strengthened the traditional line in the Jewish world that left the return to God.",
      "vurgu": [
       "Bu geçiş içten değildi"
      ],
@@ -434,8 +755,8 @@
      "tarih": "1700-10",
      "baslik": "Yehuda HeHasid’in kafilesi ve “Hurva”",
      "baslik_en": "Judah he-Hasid’s caravan and the “Hurva”",
-     "metin": "Polonyalı vaiz Yehuda HeHasid, Mesih’i Kutsal Topraklar’da beklemek için yüzlerce kişilik bir kafileyle yola çıktı; kafile Ekim 1700’de Kudüs’e vardı. HeHasid birkaç gün sonra öldü. Aşkenaz topluluk sinagog yapmak için Arap alacaklılardan borç aldı, ödeyemedi; alacaklılar 1720’de yapıyı ateşe verdi. Kalıntı yüzyılı aşkın süre “Hurva” (yıkıntı) diye anıldı ve Aşkenazlar uzun yıllar Kudüs’e yerleşemedi. Sinagog ancak 1864’te yeniden açıldı.",
-     "metin_en": "The Polish preacher Judah he-Hasid set out with a caravan of several hundred people to await the Messiah in the Holy Land; they reached Jerusalem in October 1700. Judah died a few days later. The Ashkenazi community borrowed from Arab creditors to build a synagogue and could not repay; in 1720 the creditors set the building on fire. For more than a century the ruin was known as the “Hurva” (ruin), and for many years Ashkenazim could not settle in Jerusalem. The synagogue reopened only in 1864.",
+     "metin": "Sabatay Sevi’nin çöküşünden sonra da Mesih’i Kutsal Topraklar’da bekleme isteği sönmedi. Polonyalı vaiz Yehuda HeHasid, Mesih’i Kutsal Topraklar’da beklemek için yüzlerce kişilik bir kafileyle yola çıktı; kafile Ekim 1700’de Kudüs’e vardı. HeHasid birkaç gün sonra öldü. Aşkenaz topluluk sinagog yapmak için Arap alacaklılardan borç aldı, ödeyemedi; alacaklılar 1720’de yapıyı ateşe verdi. Kalıntı yüzyılı aşkın süre “Hurva” (yıkıntı) diye anıldı ve Aşkenazlar uzun yıllar Kudüs’e yerleşemedi. Sinagog ancak 1864’te yeniden açıldı.",
+     "metin_en": "Even after Sabbatai Zevi’s collapse, the wish to await the Messiah in the Holy Land did not die out. The Polish preacher Judah he-Hasid set out with a caravan of several hundred people to await the Messiah in the Holy Land; they reached Jerusalem in October 1700. Judah died a few days later. The Ashkenazi community borrowed from Arab creditors to build a synagogue and could not repay; in 1720 the creditors set the building on fire. For more than a century the ruin was known as the “Hurva” (ruin), and for many years Ashkenazim could not settle in Jerusalem. The synagogue reopened only in 1864.",
      "kaynaklar": [],
      "kaynakca": [
       {
@@ -459,6 +780,61 @@
       },
       {
        "ad": "Arie Morgenstern, Hastening Redemption: Messianism and the Resettlement of the Land of Israel (Oxford University Press, 2006)",
+       "tur": "akademik"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anahtar": "avrupa",
+   "ad": "Avrupa kapıda: Mehmed Ali’den 93 Harbi’ne",
+   "ad_en": "Europe at the door: from Mehmed Ali to the war of 1877–78",
+   "ar": "أوروبا على الأبواب",
+   "yillar": [
+    1798,
+    1880
+   ],
+   "renk": "#3f6e6a",
+   "tez": "Napolyon’un 1798 Mısır seferi bölgeyi Avrupa’nın rekabet alanına çevirdi. Mehmed Ali Mısır’da yeni bir devlet kurup Filistin’i aldı; İstanbul, Yeniçeri Ocağı’nı kaldırarak ve Tanzimat’la merkezi yeniden kurmaya girişti. Reformun parası borçla bulundu. Avrupa konsolosları Kudüs’e yerleşti, evanjelikler Yahudilerin “dönüşünü” dış politikaya taşıdı, Avrupa Yahudileri ilk ortak diplomasisini kurdu. Yeni toprak kanunu Filistin toprağını alınıp satılır kıldı. Osmanlı 1881’de alacaklılarına bağlandığında Filistin’de ilk tarım okulu ve ilk Yahudi köyü kurulmuştu.",
+   "tez_en": "Napoleon’s Egyptian expedition of 1798 turned the region into an arena of European rivalry. Mehmed Ali built a new state in Egypt and took Palestine; Istanbul set out to rebuild the centre by abolishing the Janissaries and through the Tanzimat. The reforms were paid for with debt. European consuls settled in Jerusalem, evangelicals carried the “restoration” of the Jews into foreign policy, and European Jews mounted their first joint diplomacy. A new land law made Palestinian land something to be bought and sold. By the time the Ottoman state was bound to its creditors in 1881, the first agricultural school and the first Jewish village had been founded in Palestine.",
+   "gecis": "1881’de İstanbul alacaklılarına bağlandı, 1882’de Mısır İngiliz işgaline girdi; aynı yıl Rusya’daki pogromlardan kaçan ilk Siyonist göçmenler Yafa’ya indi.",
+   "gecis_en": "In 1881 Istanbul was bound to its creditors, and in 1882 Egypt fell under British occupation; that same year the first Zionist immigrants, fleeing pogroms in Russia, landed at Jaffa.",
+   "olaylar": [
+    {
+     "yeni": true,
+     "tarih": "1798",
+     "tarih_ad": "1798–1841",
+     "tarih_ad_en": "1798–1841",
+     "baslik": "Napolyon ve Kavalalı Mehmed Ali Paşa",
+     "baslik_en": "Napoleon and Mehmed Ali Pasha",
+     "metin": "Napolyon 1798’de Mısır’a çıktı. Memlük ordusunu Ehramlar’da yendi, ama 1801’de İngiliz ve Osmanlı kuvvetleri karşısında çekildi. Boşlukta Osmanlı’nın Arnavut birliklerinden Mehmed Ali öne çıktı ve 1805’te Mısır valisi oldu. Ayan çağının en güçlü taşra gücü oydu: valiliğini İstanbul’dan önce Kahire’nin ulema ve eşrafı istedi. 1811’de Kahire Kalesi’ne davet ettiği Memlük beylerini öldürttü. Avrupa usulü zorunlu askerlik, fabrikalar ve pamuk tarımıyla yeni bir devlet kurdu. 1831’de Suriye ve Filistin’i aldı, 1834 Filistin köylü isyanını bastırdı. 1840 Londra Antlaşması’yla Avrupa güçleri onu geri çekilmeye zorladı; karşılığında Mısır, onun ailesine bırakıldı.",
+     "metin_en": "Napoleon landed in Egypt in 1798. He defeated the Mamluk army at the Pyramids but withdrew in 1801 before British and Ottoman forces. In the vacuum Mehmed Ali, from the Ottomans’ Albanian contingents, came to the fore and became governor of Egypt in 1805. He was the strongest provincial power of the age of the notables: Cairo’s ulema and notables asked for his governorship before Istanbul granted it. In 1811 he had the Mamluk beys he had invited to the Cairo Citadel killed. With European-style conscription, factories and cotton farming he built a new state. In 1831 he took Syria and Palestine and in 1834 crushed the Palestinian peasant revolt. Under the London treaty of 1840 the European powers forced him to withdraw; in return Egypt was left to his family.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Khaled Fahmy, All the Pasha’s Men: Mehmed Ali, His Army and the Making of Modern Egypt (Cambridge University Press, 1997)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1826",
+     "tarih_ad": "1826–1839",
+     "tarih_ad_en": "1826–1839",
+     "baslik": "Merkezin yeniden kuruluşu",
+     "baslik_en": "The rebuilding of the centre",
+     "metin": "Mehmed Ali’nin Avrupa usulü ordusu 1825’te Mora’da yeniçerilerin yapamadığını yapınca II. Mahmud 1826’da Yeniçeri Ocağı’nı kaldırdı; ayanları da yıllara yayılan seferler ve idamlarla tasfiye etti (Tepedelenli Ali Paşa, 1822). Yenilgiler bundan sonra geldi: Mısır ordusu 1832’de Konya’da, 1839’da Nizip’te Osmanlı’yı yendi. Nizip’ten dört ay sonra ilan edilen Tanzimat Fermanı can, mal ve namus güvencesi, düzenli vergi ve düzenli askerlik ilan etti. Ferman, Mehmed Ali’ye karşı İngiltere’nin desteğini kazanmanın da yoluydu. İltizamın yerine merkezden atanan memurlarla vergi toplanması denendi. Avrupa usulü merkezî bir bürokrasi kuruldu. Bu yeniden kuruluş 1877–78 savaşına kadar sürdü.",
+     "metin_en": "When Mehmed Ali’s European-style army achieved in the Morea in 1825 what the Janissaries had not, Mahmud II abolished the Janissary corps in 1826; he eliminated the notables too, through campaigns and executions spread over years (Ali Pasha of Tepelena, 1822). The defeats came after: the Egyptian army beat the Ottomans at Konya in 1832 and at Nizip in 1839. Proclaimed four months after Nizip, the Tanzimat Edict promised security of life, property and honour, regular taxation and regular conscription. The edict was also a way of winning Britain’s support against Mehmed Ali. Tax collection by officials appointed from the centre was tried in place of tax farming, and a European-style central bureaucracy was built. This rebuilding lasted until the war of 1877–78.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Donald Quataert, The Ottoman Empire, 1700–1922 (Cambridge University Press, 2005)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Carter V. Findley, Bureaucratic Reform in the Ottoman Empire (Princeton University Press, 1980)",
        "tur": "akademik"
       }
      ]
@@ -487,8 +863,8 @@
      "tarih": "1838",
      "baslik": "İngiltere’nin Kudüs konsolosluğu ve Hristiyan “dönüş” düşüncesi",
      "baslik_en": "Britain’s Jerusalem consulate and the Christian idea of “restoration”",
-     "metin": "İngiltere 1838’de Kudüs’te bir yardımcı konsolosluk açtı; ertesi yıl konsolosa Yahudilere koruma sağlaması talimatı verildi. Bu adımın arkasında evanjelik çevrelerin milenyumcu inancı vardı: Yahudilerin Filistin’e dönüşü, İsa’nın ikinci gelişinin ön koşulu sayılıyordu. Lord Shaftesbury bu düşünceyi Dışişleri Bakanı Palmerston’a taşıdı. Yahudilerin kendi siyasi hareketinden yarım yüzyıl önce, “Yahudilerin dönüşü” böylece bir Avrupa dış politika diline girdi. Bu çizgi Laurence Oliphant’ın 1879 teklifine ve sonra İngiliz siyasetine uzandı.",
-     "metin_en": "In 1838 Britain opened a vice-consulate in Jerusalem; the following year the consul was instructed to afford protection to Jews. Behind the step lay the millenarian belief of evangelical circles that the return of the Jews to Palestine was a precondition of Christ’s second coming. Lord Shaftesbury carried the idea to the Foreign Secretary, Palmerston. Half a century before the Jews’ own political movement, the “restoration of the Jews” thus entered the language of a European foreign policy. The line ran on to Laurence Oliphant’s proposal of 1879 and later into British policy.",
+     "metin": "Mehmed Ali’nin Filistin’i yönettiği yıllar Avrupa’nın Kudüs’e yerleşmesinin de başlangıcı oldu. İngiltere 1838’de Kudüs’te bir yardımcı konsolosluk açtı; ertesi yıl konsolosa Yahudilere koruma sağlaması talimatı verildi. Bu adımın arkasında evanjelik çevrelerin milenyumcu inancı vardı: Yahudilerin Filistin’e dönüşü, İsa’nın ikinci gelişinin ön koşulu sayılıyordu. Lord Shaftesbury bu düşünceyi Dışişleri Bakanı Palmerston’a taşıdı. Yahudilerin kendi siyasi hareketinden yarım yüzyıl önce, “Yahudilerin dönüşü” böylece bir Avrupa dış politika diline girdi. Bu çizgi Laurence Oliphant’ın 1879 teklifine ve sonra İngiliz siyasetine uzandı.",
+     "metin_en": "The years of Mehmed Ali’s rule in Palestine also marked the start of Europe’s settling into Jerusalem. In 1838 Britain opened a vice-consulate in Jerusalem; the following year the consul was instructed to afford protection to Jews. Behind the step lay the millenarian belief of evangelical circles that the return of the Jews to Palestine was a precondition of Christ’s second coming. Lord Shaftesbury carried the idea to the Foreign Secretary, Palmerston. Half a century before the Jews’ own political movement, the “restoration of the Jews” thus entered the language of a European foreign policy. The line ran on to Laurence Oliphant’s proposal of 1879 and later into British policy.",
      "kaynaklar": [],
      "kaynakca": [
       {
@@ -664,6 +1040,27 @@
     },
     {
      "yeni": true,
+     "tarih": "1869",
+     "tarih_ad": "1869–1882",
+     "tarih_ad_en": "1869–1882",
+     "baslik": "Süveyş Kanalı ve İngiliz işgali",
+     "baslik_en": "The Suez Canal and the British occupation",
+     "metin": "Napolyon’un seferinden beri Avrupa, Hindistan yolunun geçtiği Mısır’a gözünü dikmişti. Fransız sermayesiyle açılan Süveyş Kanalı (1869) Mısır’ı bu yolun kapısı yaptı. Borç batağındaki Hidiv İsmail 1875’te kanal hisselerini İngiltere’ye sattı. 1876’da Mısır maliyesi Avrupalı alacaklıların denetimine girdi. Ordudaki Urâbî hareketi yabancı denetimine karşı çıkınca İngiltere 1882’de İskenderiye’yi bombaladı ve Tel el-Kebir’den sonra Mısır’ı işgal etti. Mısır kâğıt üzerinde Osmanlı’ya bağlı kaldı. Aynı yıl, Temmuz 1882’de Rus İmparatorluğu’ndan gelen göçmenler Yafa yakınında Rişon LeSiyon’u kurdu; ilk Siyonist yerleşimler başladı.",
+     "metin_en": "Since Napoleon’s expedition Europe had had its eye on Egypt, through which the route to India ran. Opened with French capital, the Suez Canal (1869) made Egypt the gateway of that route. Deep in debt, Khedive Ismail sold his canal shares to Britain in 1875. In 1876 Egypt’s finances came under the control of European creditors. When the Urabi movement in the army opposed foreign control, Britain bombarded Alexandria in 1882 and occupied Egypt after Tel el-Kebir. On paper Egypt remained part of the Ottoman state. That same year, in July 1882, immigrants from the Russian Empire founded Rishon LeZion near Jaffa; the first Zionist settlements had begun.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "Juan R. I. Cole, Colonialism and Revolution in the Middle East: Social and Cultural Origins of Egypt’s ‘Urabi Movement (Princeton University Press, 1993)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Roger Owen, The Middle East in the World Economy, 1800–1914 (Methuen, 1981)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
      "tarih": "1870",
      "baslik": "Mikve İsrail: ilk tarım okulu",
      "baslik_en": "Mikveh Israel: the first agricultural school",
@@ -683,11 +1080,37 @@
     },
     {
      "yeni": true,
+     "tarih": "1876",
+     "tarih_ad": "1854–1881",
+     "tarih_ad_en": "1854–1881",
+     "baslik": "Borç, darbe, 93 Harbi ve Düyûn-ı Umûmiyye",
+     "baslik_en": "Debt, coup, the war of 1877–78 and the Public Debt Administration",
+     "metin": "Tanzimat’ın parası borçla bulundu: Osmanlı 1854’te Kırım Savaşı için ilk dış borcunu aldı, 30 Ekim 1875’te Ramazan Kararnamesi’yle ödemeleri yarıya indirdi. Mısır da Nisan 1876’da temerrüde düştü. Aynı yıllarda Hersek’te (1875) ve Bulgaristan’da (1876) isyanlar çıktı. 30 Mayıs 1876’da Sultan Abdülaziz bir grup vezir ve paşa tarafından tahttan indirildi; 4 Haziran’da Feriye Sarayı’nda öldürüldü, iki bileği makasla kesilmişti. Resmî rapor intihar dedi; 1881’deki Yıldız Mahkemesi ölümü cinayet olarak karara bağladı ve Midhat Paşa dahil sanıkları mahkûm etti. Aynı yıl İstanbul’da toplanan Tersane Konferansı’nda büyük güçlerin elçileri Osmanlı’nın Balkan vilayetlerinin nasıl yönetileceğini konuştu; artık iç siyasette Avrupa elçilikleri belirleyici oldu. 1877–78 Osmanlı-Rus Savaşı (93 Harbi) ağır bir yenilgiyle bitti. 1878 Berlin Antlaşması’yla Kars, Ardahan ve Batum Rusya’ya bırakıldı; Bosna Avusturya’nın, Kıbrıs İngiltere’nin yönetimine geçti. 1881’de Düyûn-ı Umûmiyye kuruldu: devletin gelirlerinin bir kısmı Avrupalı alacaklıların yönetimine verildi.",
+     "metin_en": "The Tanzimat was paid for with debt: the Ottomans took their first foreign loan in 1854 for the Crimean War, and on 30 October 1875 the Decree of Ramadan halved repayments. Egypt defaulted in April 1876. In the same years revolts broke out in Herzegovina (1875) and Bulgaria (1876). On 30 May 1876 Sultan Abdülaziz was deposed by a group of ministers and pashas; on 4 June he was killed at the Feriye Palace, both wrists cut with scissors. The official report called it suicide; the Yıldız tribunal of 1881 ruled it murder and convicted the accused, Midhat Pasha among them. That year, at the Constantinople Conference held in Istanbul, the envoys of the great powers discussed how the Ottoman Balkan provinces should be governed; from now on the European embassies were decisive in domestic politics. The Russo-Ottoman war of 1877–78 ended in heavy defeat. Under the Treaty of Berlin of 1878 Kars, Ardahan and Batumi went to Russia; Bosnia passed under Austrian and Cyprus under British administration. In 1881 the Public Debt Administration was set up and part of the state’s revenues was handed to the management of European creditors.",
+     "kaynaklar": [],
+     "kaynakca": [
+      {
+       "ad": "M. Şükrü Hanioğlu, A Brief History of the Late Ottoman Empire (Princeton University Press, 2008)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Şevket Pamuk, The Ottoman Economy and Its Institutions (Ashgate, 2009)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Yıldız Mahkemesi zabıtları (1881), Osmanlı Arşivi",
+       "tur": "birincil",
+       "ad_en": "Records of the Yıldız tribunal (1881), Ottoman Archives"
+      }
+     ]
+    },
+    {
+     "yeni": true,
      "tarih": "1878",
      "baslik": "Petah Tikva: eski yişuvdan ilk köy",
      "baslik_en": "Petah Tikva: the first village of the old Yishuv",
-     "metin": "Pogromlardan ve Siyonist örgütlerden önce, Kudüs’teki dindar Yahudilerden bir grup halukka bağışına bağımlı hayattan çıkmak istedi. 1878’de Yafa’nın kuzeydoğusunda, Yarkon kıyısındaki Mülâbbis köyünden toprak alıp Petah Tikva’yı kurdular. Sıtma ve kötü hasat yüzünden yerleşim birkaç yıl içinde boşaldı. 1882-83’te ilk göç dalgasıyla gelenler burayı yeniden kurdu. Petah Tikva, Filistin’deki Yahudi tarım yerleşiminin Avrupa’daki Siyonizmden bağımsız bir kökü olduğunu gösterir.",
-     "metin_en": "Before the pogroms and before the Zionist organisations, a group of religious Jews in Jerusalem wanted to escape a life dependent on halukka donations. In 1878 they bought land from the village of Mulabbis on the Yarkon, north-east of Jaffa, and founded Petah Tikva. Malaria and bad harvests emptied the settlement within a few years. Arrivals of the first wave of immigration refounded it in 1882–83. Petah Tikva shows that Jewish farming settlement in Palestine had a root independent of European Zionism.",
+     "metin": "İstanbul alacaklılarının denetimine girerken Filistin’de ilk Yahudi köyü kuruldu. Pogromlardan ve Siyonist örgütlerden önce, Kudüs’teki dindar Yahudilerden bir grup halukka bağışına bağımlı hayattan çıkmak istedi. 1878’de Yafa’nın kuzeydoğusunda, Yarkon kıyısındaki Mülâbbis köyünden toprak alıp Petah Tikva’yı kurdular. Sıtma ve kötü hasat yüzünden yerleşim birkaç yıl içinde boşaldı. 1882-83’te ilk göç dalgasıyla gelenler burayı yeniden kurdu. Petah Tikva, Filistin’deki Yahudi tarım yerleşiminin Avrupa’daki Siyonizmden bağımsız bir kökü olduğunu gösterir.",
+     "metin_en": "As Istanbul came under its creditors’ control, the first Jewish village was founded in Palestine. Before the pogroms and before the Zionist organisations, a group of religious Jews in Jerusalem wanted to escape a life dependent on halukka donations. In 1878 they bought land from the village of Mulabbis on the Yarkon, north-east of Jaffa, and founded Petah Tikva. Malaria and bad harvests emptied the settlement within a few years. Arrivals of the first wave of immigration refounded it in 1882–83. Petah Tikva shows that Jewish farming settlement in Palestine had a root independent of European Zionism.",
      "kaynaklar": [],
      "kaynakca": [
       {
@@ -700,7 +1123,25 @@
        "ad_en": "Neville J. Mandel, The Arabs and Zionism before World War I (University of California Press, 1976), ch. 2"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "anahtar": "siyonizm",
+   "ad": "Siyasi Siyonizm ve Abdülhamid",
+   "ad_en": "Political Zionism and Abdülhamid II",
+   "ar": "الصهيونية السياسية وعبد الحميد",
+   "yillar": [
+    1881,
+    1914
+   ],
+   "renk": "#7d4e57",
+   "gorsel": "gazze-tren-1935",
+   "tez": "Rusya’daki 1881 pogromlarından sonra Filistin’e ilk Siyonist göçmenler geldi ve tarım kolonileri kurdu. Dönüş artık bir dua değil siyasi bir programdı: 1897’de Basel’de toplanan kongre Filistin’de “kamu hukukuyla güvence altına alınmış bir yurt” istedi. Herzl toprağı Osmanlı borçları karşılığında padişahtan almaya çalıştı. II. Abdülhamid yönetimi göçü, ziyaret süresini ve toprak satışını sınırlayarak karşılık verdi; ama yabancı uyruklu göçmenler kapitülasyonlara ve konsoloslarının korumasına dayandı, yasaklar tam işlemedi. II. Meşrutiyet’le açılan basında ve mecliste Filistinliler ilk itirazlarını yükseltti.",
+   "tez_en": "After the Russian pogroms of 1881 the first Zionist immigrants came to Palestine and founded farming colonies. The return was now a political programme rather than a prayer: in 1897 the congress that met in Basel demanded “a home in Palestine secured under public law”. Herzl tried to obtain the land from the sultan in exchange for the Ottoman debt. Abdülhamid II’s government answered by restricting immigration, the length of visits and land sales; but immigrants of foreign nationality leaned on the capitulations and their consuls’ protection, and the bans never fully worked. In the press and parliament opened by the Second Constitutional Era, Palestinians raised their first protests.",
+   "gecis": "Savaş geldi; Filistin’in kaderini artık İstanbul değil cephe belirleyecekti.",
+   "gecis_en": "War came; Palestine’s fate would now be decided at the front, not in Istanbul.",
+   "olaylar": [
     {
      "yeni": true,
      "tarih": "1881",
@@ -1282,10 +1723,10 @@
     {
      "yeni": true,
      "tarih": "1908-07",
-     "baslik": "Meşrutiyet: Osmanlı Yahudilerinin iki yolu",
-     "baslik_en": "The constitution: two paths for Ottoman Jews",
-     "metin": "1908’de Meşrutiyet ilan edildi. Devrimin arkasındaki İttihat ve Terakki Cemiyeti’nin Paris kolunu yöneten Ahmed Rıza bir Auguste Comte pozitivistiydi ve “intizam ve terakki” (düzen ve ilerleme) şiarını savunuyordu. Cemiyet 1908’den sonra güç kazandı; Ocak 1913’teki Bâb-ı Âli Baskını’yla iktidarı tamamen ele geçirdi. Selanik ve İstanbul’un Sefarad Yahudilerinin büyük kısmı yeni rejimi “Osmanlı kardeşliği” diliyle karşıladı; Hahambaşı Haim Nahum Siyonizme mesafeliydi. Filistin’deki Siyonistler ise yeni rejimden kısıtlamaların kalkmasını umdu. TDV İslâm Ansiklopedisi kırmızı tezkerenin kaldırıldığını ve toprak alımının serbest bırakıldığını yazar; Neville Mandel ise kısıtlamaların kâğıt üzerinde sürdüğünü, uygulamanın gevşediğini gösterir. Nisan 1909’da, 31 Mart Vakası’nın ardından II. Abdülhamid tahttan indirildi. Aynı ay Yafa’nın kuzeyindeki kumullarda Ahuzat Bayit derneğinin 66 ailesi arsaları kurayla paylaştı; mahalle 1910’da Tel Aviv adını aldı. Filistin’deki Yahudi nüfusu 1914’e kadar 60 bine yaklaştı.",
-     "metin_en": "The constitution was restored in 1908. Ahmed Rıza, who led the Paris branch of the Committee of Union and Progress behind the revolution, was a follower of Auguste Comte’s positivism and championed the motto “order and progress”. The Committee grew in power after 1908 and took full control of the government with the Raid on the Sublime Porte in January 1913. Most of the Sephardi Jews of Salonica and Istanbul greeted the new regime in the language of “Ottoman brotherhood”; Chief Rabbi Haim Nahum kept his distance from Zionism. The Zionists in Palestine, for their part, hoped the new regime would lift the restrictions. The TDV Encyclopedia of Islam writes that the red permit was abolished and land purchase freed; Neville Mandel shows that the restrictions stayed on paper while enforcement slackened. In April 1909, after the 31 March Incident, Abdülhamid II was deposed. That same month, on the dunes north of Jaffa, the 66 families of the Ahuzat Bayit society divided the plots by lottery; in 1910 the quarter took the name Tel Aviv. The Jewish population of Palestine approached 60,000 by 1914.",
+     "baslik": "II. Meşrutiyet: Osmanlı Yahudilerinin iki yolu",
+     "baslik_en": "The Second Constitutional Era: two paths for Ottoman Jews",
+     "metin": "Temmuz 1908’de II. Meşrutiyet ilan edildi. Devrimin arkasındaki İttihat ve Terakki Cemiyeti’nin Paris kolunu yöneten Ahmed Rıza bir Auguste Comte pozitivistiydi ve “intizam ve terakki” (düzen ve ilerleme) şiarını savunuyordu. Cemiyet 1908’den sonra güç kazandı; Ocak 1913’teki Bâb-ı Âli Baskını’yla iktidarı tamamen ele geçirdi. Selanik ve İstanbul’un Sefarad Yahudilerinin büyük kısmı yeni rejimi “Osmanlı kardeşliği” diliyle karşıladı; Hahambaşı Haim Nahum Siyonizme mesafeliydi. Filistin’deki Siyonistler ise yeni rejimden kısıtlamaların kalkmasını umdu. TDV İslâm Ansiklopedisi kırmızı tezkerenin kaldırıldığını ve toprak alımının serbest bırakıldığını yazar; Neville Mandel ise kısıtlamaların kâğıt üzerinde sürdüğünü, uygulamanın gevşediğini gösterir. Nisan 1909’da, 31 Mart Vakası’nın ardından II. Abdülhamid tahttan indirildi. Aynı ay Yafa’nın kuzeyindeki kumullarda Ahuzat Bayit derneğinin 66 ailesi arsaları kurayla paylaştı; mahalle 1910’da Tel Aviv adını aldı. Filistin’deki Yahudi nüfusu 1914’e kadar 60 bine yaklaştı.",
+     "metin_en": "In July 1908 the Second Constitutional Era began with the restoration of the constitution. Ahmed Rıza, who led the Paris branch of the Committee of Union and Progress behind the revolution, was a follower of Auguste Comte’s positivism and championed the motto “order and progress”. The Committee grew in power after 1908 and took full control of the government with the Raid on the Sublime Porte in January 1913. Most of the Sephardi Jews of Salonica and Istanbul greeted the new regime in the language of “Ottoman brotherhood”; Chief Rabbi Haim Nahum kept his distance from Zionism. The Zionists in Palestine, for their part, hoped the new regime would lift the restrictions. The TDV Encyclopedia of Islam writes that the red permit was abolished and land purchase freed; Neville Mandel shows that the restrictions stayed on paper while enforcement slackened. In April 1909, after the 31 March Incident, Abdülhamid II was deposed. That same month, on the dunes north of Jaffa, the 66 families of the Ahuzat Bayit society divided the plots by lottery; in 1910 the quarter took the name Tel Aviv. The Jewish population of Palestine approached 60,000 by 1914.",
      "vurgu": [
       "Tel Aviv adını aldı"
      ],
@@ -1367,362 +1808,12 @@
      "tarih": "1911-05",
      "baslik": "Arap basınında ve Meclis-i Mebusan’da ilk itirazlar",
      "baslik_en": "The first objections in the Arab press and the Ottoman parliament",
-     "metin": "1908’de Meşrutiyet’in ilanıyla basın ve meclis açıldı, Siyonist toprak alımları açıkça tartışılmaya başladı. Hayfa’da Necib Nassar’ın 1908’de çıkardığı el-Kermil ve Yafa’da İsa el-İsa ile Yusuf el-İsa’nın 1911’de kurduğu Filastin, Sursuk gibi Beyrutlu toprak sahiplerinin köyleri satması ve köylülerin topraktan çıkarılması üzerine yazdı. Mayıs 1911’de Kudüs mebusları Ruhi el-Halidi ve Said el-Hüseyni Siyonizmi Meclis-i Mebusan’da gündeme getirdi. Tarihçenin gazeteler bölümünde Filastin’in 1935 tarihli bir sayısı bütünüyle çevrildi.",
-     "metin_en": "With the restoration of the constitution in 1908 the press and parliament opened up, and Zionist land purchases began to be debated openly. Al-Karmil, launched by Najib Nassar in Haifa in 1908, and Filastin, founded by Issa al-Issa and Yousef al-Issa in Jaffa in 1911, wrote about absentee landowners in Beirut such as the Sursocks selling villages and peasants being evicted. In May 1911 Jerusalem’s deputies Ruhi al-Khalidi and Said al-Husseini raised Zionism in the Ottoman parliament. The newspapers section of this history has a full translation of a 1935 issue of Filastin.",
+     "metin": "1908’de II. Meşrutiyet’in ilanıyla basın ve meclis açıldı, Siyonist toprak alımları açıkça tartışılmaya başladı. Hayfa’da Necib Nassar’ın 1908’de çıkardığı el-Kermil ve Yafa’da İsa el-İsa ile Yusuf el-İsa’nın 1911’de kurduğu Filastin, Sursuk gibi Beyrutlu toprak sahiplerinin köyleri satması ve köylülerin topraktan çıkarılması üzerine yazdı. Mayıs 1911’de Kudüs mebusları Ruhi el-Halidi ve Said el-Hüseyni Siyonizmi Meclis-i Mebusan’da gündeme getirdi. Tarihçenin gazeteler bölümünde Filastin’in 1935 tarihli bir sayısı bütünüyle çevrildi.",
+     "metin_en": "With the Second Constitutional Era in 1908 the press and parliament opened up, and Zionist land purchases began to be debated openly. Al-Karmil, launched by Najib Nassar in Haifa in 1908, and Filastin, founded by Issa al-Issa and Yousef al-Issa in Jaffa in 1911, wrote about absentee landowners in Beirut such as the Sursocks selling villages and peasants being evicted. In May 1911 Jerusalem’s deputies Ruhi al-Khalidi and Said al-Husseini raised Zionism in the Ottoman parliament. The newspapers section of this history has a full translation of a 1935 issue of Filastin.",
      "kaynaklar": [],
      "kaynakca": [
       {
        "ad": "Rashid Khalidi, Palestinian Identity: The Construction of Modern National Consciousness (Columbia University Press, 1997)",
-       "tur": "akademik"
-      }
-     ]
-    }
-   ],
-   "acilis": "1492"
-  },
-  {
-   "anahtar": "sark",
-   "ad": "Selçuklu’dan 93 Harbi’ne",
-   "ad_en": "From the Seljuks to the war of 1877–78",
-   "ar": "من السلاجقة إلى حرب ١٨٧٧",
-   "yillar": [
-    1071,
-    1881
-   ],
-   "renk": "#5b6b2e",
-   "tez": "Haçlı seferleri Selçuklu yayılmasına cevap olarak başladı; onları Memlükler ve Osmanlı bitirdi. 1517’den sonra Osmanlı; Mekke, Medine ve Kudüs’ün hâkimi, Doğu Akdeniz’in vergisini toplayan, bölgede rakipsiz bir güçtü. Ama ordusunu ve maliyesini taşıyan düzen içeriden aşındı. Devlet her krize bir yamayla cevap verdi: maaşlı asker, iltizam, ayanlar, sonunda dış borç. Yamalar bir süre işe yaradı, çözülmeyi durduramadı. 19. yüzyılda bölgeyi Avrupa’ya açan bu oldu.",
-   "tez_en": "The crusades began as an answer to Seljuk expansion; the Mamluks and the Ottomans brought them to an end. After 1517 the Ottoman state was master of Mecca, Medina and Jerusalem, collected the taxes of the eastern Mediterranean and had no rival in the region. But the order that carried its army and its finances wore away from within. The state answered each crisis with a patch: salaried troops, tax farming, the provincial notables, and in the end foreign debt. The patches worked for a while but could not stop the unravelling. That is what opened the region to Europe in the 19th century.",
-   "gecis": "1881’de İstanbul alacaklılarına bağlandı, 1882’de Mısır İngiliz işgaline girdi; aynı yıl Filistin’e ilk Siyonist göçmenler geldi.",
-   "gecis_en": "In 1881 Istanbul was bound to its creditors, and in 1882 Egypt fell under British occupation; that same year the first Zionist immigrants reached Palestine.",
-   "olaylar": [
-    {
-     "yeni": true,
-     "tarih": "1071",
-     "tarih_ad": "1071–1095",
-     "tarih_ad_en": "1071–1095",
-     "baslik": "Selçuklu’nun Konya girişi",
-     "baslik_en": "The Seljuk entry into Anatolia",
-     "metin": "Selçuklular 1071’de Malazgirt’te Roma ordusunu yendi; sonraki yirmi yılda Meşrik, Körfez ve Anadolu’nun büyük bölümüne yerleşti. Selçuklu komutanı Atsız 1073’te Kudüs’ü Fatımîlerden aldı. Toprak kaybeden Roma İmparatoru Aleksios Komnenos, Mart 1095’te Piacenza’daki kilise meclisine elçi gönderip Batı’dan asker istedi. Papa II. Urbanus bunun üzerine Kasım 1095’te Clermont’ta Doğu Hristiyanlarına yardım ve Kudüs için sefer çağrısı yaptı. Haçlı seferleri Selçuklu yayılmasına verilen cevap olarak başladı.",
-     "metin_en": "In 1071 the Seljuks defeated the (Eastern) Roman army at Manzikert; over the next twenty years they settled across the Mashriq, the Gulf and most of Anatolia. The Seljuk commander Atsiz took Jerusalem from the Fatimids in 1073. Having lost territory, the Roman emperor Alexios Komnenos sent envoys to the church council at Piacenza in March 1095 to ask the West for troops. In response Pope Urban II, at Clermont in November 1095, called for an expedition to aid the Eastern Christians and to take Jerusalem. The crusades began as an answer to Seljuk expansion.",
-     "kaynaklar": [],
-     "kaynakca": [
-      {
-       "ad": "Peter Frankopan, The First Crusade: The Call from the East (Bodley Head, 2012)",
-       "tur": "akademik"
-      },
-      {
-       "ad": "Carole Hillenbrand, The Crusades: Islamic Perspectives (Edinburgh University Press, 1999)",
-       "tur": "akademik"
-      }
-     ]
-    },
-    {
-     "yeni": true,
-     "tarih": "1096",
-     "tarih_ad": "1096–1291",
-     "tarih_ad_en": "1096–1291",
-     "baslik": "İki yüz yıllık haçlı seferleri",
-     "baslik_en": "Two centuries of crusades",
-     "metin": "İki yüzyıl boyunca Avrupa’dan Doğu Akdeniz’e sekiz büyük sefer düzenlendi. Haçlılar Kudüs’ü 1099’da aldı, 1187’de Selahaddin’e kaybetti. 1229’da antlaşmayla geri aldılar, 1244’te yine yitirdiler. Kıyıda Antakya, Trablus ve Akka merkezli devletler kurdular. Seferler yalnız Müslümanları hedef almadı: 1096’da Ren boyunda Yahudiler öldürüldü, 1204’te Dördüncü Haçlı Seferi Hristiyan İstanbul’u yağmaladı. Ayrıntılı kartlar: 1099, 1187, 1291.",
-     "metin_en": "Over two centuries eight major expeditions set out from Europe to the eastern Mediterranean. The crusaders took Jerusalem in 1099 and lost it to Saladin in 1187. They regained it by treaty in 1229 and lost it again in 1244. On the coast they founded states centred on Antioch, Tripoli and Acre. The expeditions did not target Muslims alone: Jews were killed along the Rhine in 1096, and in 1204 the Fourth Crusade sacked Christian Constantinople. Detailed cards: 1099, 1187, 1291.",
-     "kaynaklar": [],
-     "kaynakca": [
-      {
-       "ad": "Thomas Asbridge, The Crusades: The War for the Holy Land (Simon & Schuster, 2010)",
-       "tur": "akademik"
-      }
-     ]
-    },
-    {
-     "yeni": true,
-     "tarih": "1243",
-     "tarih_ad": "1141–1260",
-     "tarih_ad_en": "1141–1260",
-     "baslik": "Moğollar ve Selçuklu’nun çöküşü",
-     "baslik_en": "The Mongols and the fall of the Seljuks",
-     "metin": "Büyük Selçuklu Devleti 1141’de Katvan’da Karahıtaylara yenildi. 1153’te ayaklanan Oğuz boyları Sultan Sencer’i esir aldı. Sencer 1157’de ölünce Horasan elden çıktı; Irak’taki kol atabeylerin gölgesinde sürdü ve 1194’te Harezmşahlara yenilip sona erdi. Anadolu Selçukluları ayakta kalmıştı. Moğollar 1243’te Kösedağ’da Anadolu Selçuklu ordusunu yendi ve devleti tâbi kıldı. 1258’de Bağdat’ı yağmalayıp Abbâsî halifesini öldürdüler. Haçlıların kıyıda, Moğolların içerideki baskısıyla Selçuklu düzeni çözüldü. Moğol ilerleyişini 1260’ta Filistin’de Ayn Câlût’ta Mısır Memlükleri durdurdu.",
-     "metin_en": "The Great Seljuk state was defeated by the Kara Khitai at Qatwan in 1141. In 1153 rebellious Oghuz tribes captured Sultan Sanjar. When Sanjar died in 1157 Khorasan was lost; the Iraqi branch survived in the shadow of its atabegs until it was defeated by the Khwarazmshahs in 1194. The Seljuks of Anatolia were still standing. In 1243 the Mongols defeated the Anatolian Seljuk army at Köse Dağ and made the state a vassal. In 1258 they sacked Baghdad and killed the Abbasid caliph. Under crusader pressure on the coast and Mongol pressure inland, the Seljuk order came apart. The Mongol advance was stopped in Palestine in 1260 by the Mamluks of Egypt at Ain Jalut.",
-     "kaynaklar": [],
-     "kaynakca": [
-      {
-       "ad": "Peter Jackson, The Mongols and the Islamic World (Yale University Press, 2017)",
-       "tur": "akademik"
-      },
-      {
-       "ad": "A. C. S. Peacock, The Great Seljuk Empire (Edinburgh University Press, 2015)",
-       "tur": "akademik"
-      }
-     ]
-    },
-    {
-     "yeni": true,
-     "tarih": "1260",
-     "tarih_ad": "1260–1448",
-     "tarih_ad_en": "1260–1448",
-     "baslik": "Memlükler ve Osmanlı: haçlıların sonu",
-     "baslik_en": "The Mamluks and the Ottomans: the end of the crusades",
-     "metin": "Haçlılardan sonra bölgede iki güç yükseldi. Osmanlı, Anadolu Selçuklu düzeni Moğol baskısıyla dağılınca uçlarda kurulan beyliklerden biriydi. Memlükler Baybars ve Kalavun döneminde kıyıdaki haçlı kalelerini birer birer aldı ve 1291’de Akka’yla haçlı varlığını bitirdi. Baybars 1261’de Bağdat’tan kaçan bir Abbâsî’yi Kahire’de halife ilan etti; halifelik 1517’ye kadar Memlük himayesinde sürdü. Osmanlı ise haçlı ordularını Balkanlarda karşıladı: 1389 Kosova, 1396 Niğbolu, 1444 Varna, 1448 İkinci Kosova. Niğbolu ve Varna haçlı seferi olarak düzenlenmişti, ikisi de yenildi. Bundan sonra hiçbir haçlı ordusu Doğu Akdeniz’e ulaşamadı.",
-     "metin_en": "After the crusades two powers rose in the region. The Ottomans were one of the frontier principalities that emerged when Mongol pressure broke up the Anatolian Seljuk order. Under Baybars and Qalawun the Mamluks took the crusader castles on the coast one by one and ended the crusader presence with Acre in 1291. In 1261 Baybars proclaimed an Abbasid who had fled Baghdad caliph in Cairo; the caliphate survived under Mamluk protection until 1517. The Ottomans met the crusader armies in the Balkans: Kosovo 1389, Nicopolis 1396, Varna 1444, the second Kosovo 1448. Nicopolis and Varna were organised as crusades, and both were defeated. After that no crusader army reached the eastern Mediterranean.",
-     "kaynaklar": [],
-     "kaynakca": [
-      {
-       "ad": "Norman Housley, The Later Crusades, 1274–1580 (Oxford University Press, 1992)",
-       "tur": "akademik"
-      },
-      {
-       "ad": "Halil İnalcık, Osmanlı İmparatorluğu: Klasik Çağ (1300–1600) (YKY, 2003)",
-       "tur": "akademik",
-       "ad_en": "Halil İnalcık, The Ottoman Empire: The Classical Age, 1300–1600 (Weidenfeld & Nicolson, 1973)"
-      }
-     ]
-    },
-    {
-     "yeni": true,
-     "tarih": "1453",
-     "tarih_ad": "1453",
-     "tarih_ad_en": "1453",
-     "baslik": "İstanbul ve sarayın yeni kadrosu",
-     "baslik_en": "Constantinople and the palace’s new cadre",
-     "metin": "İstanbul’un fethinden sonra II. Mehmed, fethe karşı çıkan Vezîriâzam Çandarlı Halil Paşa’yı idam ettirdi. Fetret Devri’nden beri zayıflayan Anadolu kökenli eski ailelerin sarayda ağırlığı böylece daha da azaldı. Sonraki vezîriâzamların çoğu devşirme ya da Balkan aristokrasisi kökenliydi. Devlet yönetimi giderek Batı’ya, Rumeli’ye bakan bir kadronun eline geçti.",
-     "metin_en": "After the conquest of Constantinople, Mehmed II had the grand vizier Çandarlı Halil Pasha, who had opposed the siege, executed. The weight at court of the old Anatolian families, already weakened since the Interregnum, fell further. Most of the grand viziers who followed came from the devşirme or from the Balkan aristocracy. Government passed increasingly into the hands of a cadre that looked west, towards Rumelia.",
-     "kaynaklar": [],
-     "kaynakca": [
-      {
-       "ad": "Heath W. Lowry, The Nature of the Early Ottoman State (SUNY Press, 2003)",
-       "tur": "akademik"
-      },
-      {
-       "ad": "Halil İnalcık, Osmanlı İmparatorluğu: Klasik Çağ (1300–1600) (YKY, 2003)",
-       "tur": "akademik",
-       "ad_en": "Halil İnalcık, The Ottoman Empire: The Classical Age, 1300–1600 (Weidenfeld & Nicolson, 1973)"
-      }
-     ]
-    },
-    {
-     "yeni": true,
-     "tarih": "1485",
-     "tarih_ad": "1485–1492",
-     "tarih_ad_en": "1485–1492",
-     "baslik": "Endülüs düşerken iki Müslüman devlet savaşıyordu",
-     "baslik_en": "As al-Andalus fell, two Muslim states were at war",
-     "metin": "Gırnata’daki Benî Ahmer (Nasrî) emirliği Kastilya ve Aragon karşısında son savaşını verirken Osmanlı ile Memlükler 1485–1491’de Çukurova ve Toroslar için savaşıyordu. Gırnata İstanbul’a da Kahire’ye de yardım için elçi gönderdi. II. Bayezid, Kemal Reis’i bir filoyla Batı Akdeniz’e yolladı. Bu, Osmanlı’nın oraya ilk çıkışıydı. Kemal Reis 1495’e kadar İspanya kıyılarına baskın yaptı. Bir kısım Müslümanı ve 1492 kararnamesiyle sürülen Yahudileri Kuzey Afrika’ya ve Osmanlı topraklarına taşıdı. Gırnata 2 Ocak 1492’de teslim oldu. Arkasından zorla vaftiz (1499–1502), Alpujarras isyanının kanla bastırılması (1568–1571) ve Moriskoların sürgünü (1609–1614) geldi.",
-     "metin_en": "While the Nasrid emirate of Granada fought its last war against Castile and Aragon, the Ottomans and the Mamluks were fighting each other in 1485–1491 over Cilicia and the Taurus. Granada sent envoys asking for help to both Istanbul and Cairo. Bayezid II sent Kemal Reis with a fleet to the western Mediterranean, the Ottomans’ first venture there. Until 1495 Kemal Reis raided the Spanish coast. He carried some Muslims, and Jews expelled by the decree of 1492, to North Africa and the Ottoman lands. Granada surrendered on 2 January 1492. Forced baptism (1499–1502), the bloody suppression of the Alpujarras revolt (1568–1571) and the expulsion of the Moriscos (1609–1614) followed.",
-     "kaynaklar": [],
-     "kaynakca": [
-      {
-       "ad": "Andrew C. Hess, The Forgotten Frontier: A History of the Sixteenth-Century Ibero-African Frontier (University of Chicago Press, 1978)",
-       "tur": "akademik"
-      },
-      {
-       "ad": "L. P. Harvey, Muslims in Spain, 1500 to 1614 (University of Chicago Press, 2005)",
-       "tur": "akademik"
-      }
-     ],
-     "ortak": [
-      "siyonizm"
-     ]
-    },
-    {
-     "yeni": true,
-     "tarih": "1491",
-     "tarih_ad": "1491–1514",
-     "tarih_ad_en": "1491–1514",
-     "baslik": "Yirmi beş yıllık doğu barışı ve Selim’in tahta çıkışı",
-     "baslik_en": "Twenty-five years of peace in the east and Selim’s accession",
-     "metin": "1491 barışından sonra Osmanlı ile Memlükler arasında 25 yıl savaş olmadı; Bayezid’in savaşları Batı’da, Venedik’le geçti. 1511’de Anadolu’da Safevî yanlısı Şahkulu isyanı çıktı; Rumeli’ye bakan saray kadrosu bu tehdide geç ve zayıf cevap verdi. 1512’de şehzade Selim, yeniçerilerin desteğiyle babası II. Bayezid’i tahttan indirdi. Bir şehzadenin yeniçerilerle babasını tahttan indirmesi Osmanlı’da ilk oldu. Selim ilk yıllarını doğuya, Safevîlere karşı geçirdi: 1514’te Çaldıran’da Şah İsmail’i yendi.",
-     "metin_en": "After the peace of 1491 there was no war between the Ottomans and the Mamluks for 25 years; Bayezid’s wars were fought in the west, against Venice. In 1511 the pro-Safavid Şahkulu revolt broke out in Anatolia, and the Rumelia-facing palace cadre answered it late and weakly. In 1512 Prince Selim, backed by the Janissaries, deposed his father Bayezid II. It was the first time an Ottoman prince had unseated his father with the Janissaries. Selim spent his first years in the east, against the Safavids: in 1514 he defeated Shah Ismail at Chaldiran.",
-     "kaynaklar": [],
-     "kaynakca": [
-      {
-       "ad": "Feridun M. Emecen, Zamanın İskenderi, Şarkın Fatihi: Yavuz Sultan Selim (Yitik Hazine, 2010)",
-       "tur": "akademik"
-      }
-     ]
-    },
-    {
-     "yeni": true,
-     "tarih": "1516",
-     "tarih_ad": "1516–1517",
-     "tarih_ad_en": "1516–1517",
-     "baslik": "Mercidâbık, Ridâniye ve Kahire sokakları",
-     "baslik_en": "Marj Dabiq, Ridaniya and the streets of Cairo",
-     "metin": "Çaldıran’dan sonra Selim, 1515’te Turnadağ’da Memlüklere bağlı Dulkadir beyliğini aldı. Memlüklerin Safevîlerle yakınlaşmasından endişe ederek 1516’da Memlük topraklarına yürüdü. 24 Ağustos 1516’da Halep yakınlarında Mercidâbık’ta Memlük Sultanı Kansu Gavri’nin ordusunu yendi; Gavri savaş alanında öldü. Şam ve Kudüs aynı yıl savaşsız Osmanlı’ya geçti. 22 Ocak 1517’de Kahire önlerinde Ridâniye’de yeni Sultan Tomanbay yenildi. Osmanlı’nın topu ve tüfekli piyadesi Memlük süvarisine üstün geldi. Kahire’de günlerce sokak çatışması oldu; Memlük müneccimi İbn Zünbül bu çatışmalara tanık olup yazdı. Tomanbay Nisan 1517’de yakalanıp Kahire’de Bâbüzzüveyle’de asıldı. Son Abbâsî halifesi el-Mütevekkil İstanbul’a götürüldü; Selim, Mekke ve Medine’nin hizmetkârı anlamına gelen Hâdimü’l-Haremeyn unvanını aldı.",
-     "metin_en": "After Chaldiran, Selim took the Dulkadir principality, a Mamluk vassal, at Turnadağ in 1515. Worried by the Mamluks’ rapprochement with the Safavids, he marched into Mamluk territory in 1516. On 24 August 1516, at Marj Dabiq near Aleppo, he defeated the army of the Mamluk sultan Qansuh al-Ghawri, who died on the battlefield. Damascus and Jerusalem passed to the Ottomans without a fight the same year. On 22 January 1517 the new sultan Tumanbay was defeated at Ridaniya outside Cairo. Ottoman cannon and musket-armed infantry prevailed over the Mamluk cavalry. Street fighting in Cairo went on for days; the Mamluk astrologer Ibn Zunbul witnessed it and wrote it down. Tumanbay was captured in April 1517 and hanged at Bab Zuwayla in Cairo. The last Abbasid caliph, al-Mutawakkil, was taken to Istanbul; Selim assumed the title Khadim al-Haramayn, servant of Mecca and Medina.",
-     "kaynaklar": [],
-     "kaynakca": [
-      {
-       "ad": "İbn Zünbül, Fethu Mısr",
-       "tur": "birincil",
-       "ad_en": "Ibn Zunbul, Fath Misr"
-      },
-      {
-       "ad": "İbn İyâs, Bedâiu’z-zuhûr",
-       "tur": "birincil",
-       "ad_en": "Ibn Iyas, Bada’i‘ al-zuhur"
-      },
-      {
-       "ad": "David Ayalon, Gunpowder and Firearms in the Mamluk Kingdom (Vallentine Mitchell, 1956)",
-       "tur": "akademik"
-      }
-     ]
-    },
-    {
-     "yeni": true,
-     "tarih": "1517",
-     "tarih_ad": "1517–1811",
-     "tarih_ad_en": "1517–1811",
-     "baslik": "Osmanlı Mısırı: Memlük haneleri sürüyor",
-     "baslik_en": "Ottoman Egypt: the Mamluk households live on",
-     "metin": "Osmanlı, Mısır’ı tımarlı bir eyalete çeviremedi. Mısır salyaneli eyalet oldu: toprak sipahilere dağıtılmadı, vergi toplanıp yıllık olarak İstanbul’a gönderildi. Seferin Kahire’ye uzatılmasından önce Vezîriâzam Yûnus Paşa, Mısır’ın çok geniş olduğunu, zaptının ve denetiminin çok güç olacağını söylemişti. Selim onu ilk beylerbeyi yaptı. Yûnus Paşa görevlilerin yolsuzluklarını önleyemeyince 31 Ağustos 1517’de yerine Osmanlı’ya geçmiş Memlük emiri Hayır Bey getirildi. Bu atamaya karşı çıkan Yûnus Paşa 13 Eylül’de Bilbîs’te idam edildi. 1525’te Vezîriâzam İbrahim Paşa Mısır Kanunnamesi’ni çıkardı. Memlük askerî sınıfı yok edilmedi: Kafkasya’dan köle alıp yetiştiren Memlük haneleri sürdü ve 18. yüzyılda eyaletin fiilî yöneticisi oldu. 1811’de Kavalalı Mehmed Ali Paşa onları tasfiye edene kadar sürdüler.",
-     "metin_en": "The Ottomans could not turn Egypt into a timar province. Egypt became a salyane province: land was not distributed to sipahis, and taxes were collected and sent to Istanbul as an annual remittance. Before the campaign was extended to Cairo, the grand vizier Yunus Pasha had warned that Egypt was vast and would be very hard to hold and control. Selim made him its first governor. When Yunus Pasha failed to curb his officials’ abuses, he was replaced on 31 August 1517 by Khayr Bey, a Mamluk emir who had gone over to the Ottomans. Yunus Pasha, who objected to the appointment, was executed at Bilbays on 13 September. In 1525 the grand vizier Ibrahim Pasha issued the Law Code of Egypt. The Mamluk military class was not destroyed: Mamluk households, buying and training slaves from the Caucasus, lived on and in the 18th century became the province’s de facto rulers. They lasted until Mehmed Ali Pasha eliminated them in 1811.",
-     "kaynaklar": [],
-     "kaynakca": [
-      {
-       "ad": "Jane Hathaway, The Politics of Households in Ottoman Egypt: The Rise of the Qazdağlıs (Cambridge University Press, 1997)",
-       "tur": "akademik"
-      },
-      {
-       "ad": "Michael Winter, Egyptian Society under Ottoman Rule, 1517–1798 (Routledge, 1992)",
-       "tur": "akademik"
-      },
-      {
-       "ad": "Hoca Sâdeddin, Tâcü’t-tevârîh, II, 344",
-       "tur": "birincil",
-       "ad_en": "Hoca Sadeddin, Tacü’t-tevarih, II, 344"
-      },
-      {
-       "ad": "Celâlzâde Mustafa Çelebi, Selimnâme",
-       "tur": "birincil",
-       "ad_en": "Celalzade Mustafa Çelebi, Selimname"
-      },
-      {
-       "ad": "“Yûnus Paşa”, TDV İslâm Ansiklopedisi",
-       "tur": "akademik"
-      }
-     ]
-    },
-    {
-     "yeni": true,
-     "tarih": "1593",
-     "tarih_ad": "1593–1606",
-     "tarih_ad_en": "1593–1606",
-     "baslik": "Uzun Savaş, Haçova ve yeniçeriler",
-     "baslik_en": "The Long War, Mezőkeresztes and the Janissaries",
-     "metin": "Habsburglarla on üç yıl süren Uzun Savaş’ta Osmanlı ordusu tüfekli Avrupa piyadesiyle karşılaştı. Seksen yıl önce Ridâniye’de Osmanlı’nın tüfeği Memlük süvarisini yenmişti; şimdi tüfek karşısında zorlanan Osmanlı süvarisiydi. Habsburglar Haçova’da Osmanlı’yı araba tabyaları ve siperler arkasında, mızraklı ve tüfekli piyadeyle karşıladı: mızrak duvarı süvari hücumunu durdururken tüfekliler ateş ediyordu. 26 Ekim 1596’daki Haçova Meydan Savaşı son anda kazanıldı, ama savaş boyunca ordunun bel kemiği olan tımarlı sipahinin ve cebelülerin ateşli silahlı piyade karşısında yetersiz kaldığı görüldü. Devlet buna yeni bir tımarlı piyade kurarak değil, maaşlı askeri çoğaltarak cevap verdi. Yeniçeri sayısı 1484’te 7.841 iken 1609’da 37.627’ye çıktı; yaklaşık beş kat. Tımarlı sipahi devlete nakit maliyeti olmayan bir askerdi; yeniçeri ise üç ayda bir maaş alıyordu.",
-     "metin_en": "In the thirteen-year Long War with the Habsburgs the Ottoman army came up against European musket-armed infantry. Eighty years earlier at Ridaniya Ottoman muskets had beaten the Mamluk cavalry; now it was the Ottoman cavalry that struggled against the musket. At Mezőkeresztes the Habsburgs met the Ottomans behind wagon forts and trenches with pike-and-shot infantry: the wall of pikes stopped the cavalry charge while the musketeers fired. The battle of 26 October 1596 was won at the last moment, but the war as a whole showed that the timar-holding sipahis and their armed retainers, the backbone of the army, could not cope with infantry armed with firearms. The state answered not by creating a new timar infantry but by multiplying salaried troops. The number of Janissaries rose from 7,841 in 1484 to 37,627 in 1609, roughly fivefold. A timar sipahi cost the state no cash; a Janissary drew pay every three months.",
-     "kaynaklar": [],
-     "kaynakca": [
-      {
-       "ad": "Halil İnalcık, “Military and Fiscal Transformation in the Ottoman Empire, 1600–1700”, Archivum Ottomanicum 6 (1980)",
-       "tur": "akademik"
-      },
-      {
-       "ad": "Rhoads Murphey, Ottoman Warfare, 1500–1700 (Routledge, 1999)",
-       "tur": "akademik"
-      },
-      {
-       "ad": "Feridun Emecen, “Haçova Meydan Savaşı”, TDV İslâm Ansiklopedisi",
-       "tur": "akademik"
-      }
-     ]
-    },
-    {
-     "yeni": true,
-     "tarih": "1596",
-     "tarih_ad": "1585–1808",
-     "tarih_ad_en": "1585–1808",
-     "baslik": "Nakit krizi, iltizam ve ayanlar",
-     "baslik_en": "Cash crisis, tax farming and the provincial notables",
-     "metin": "Maaşlı ordu nakit demekti; 16. yüzyıl sonunda fiyatlar hızla yükseldi. Barkan bunu Amerika’dan gelen gümüşe bağladı. Pamuk ise ağırlığı paranın değerinin düşürülmesine ve nüfus artışına verir. 1585–1586’da akçenin gümüşü azaltıldı, 1589’da maaşını değersiz parayla alan yeniçeriler ayaklandı. Devlet gelirini artırmak için vergi toplama hakkını açık artırmayla satmaya başladı (iltizam). 1695’te bu hak ömür boyu satıldı (malikâne). Tımar sistemiyle reayayı doğrudan koruyan, şikâyet dilekçesini padişaha kadar ulaştıran düzen çözüldü. Yerine vergiyi toplayan yerel ayanlara dayanan bir devlet çıktı. 1808 Sened-i İttifak’la padişah ayanların haklarını yazılı olarak tanıdı.",
-     "metin_en": "A salaried army meant cash, and at the end of the 16th century prices rose fast. Barkan linked this to silver arriving from the Americas; Pamuk puts more weight on debasement of the coinage and population growth. In 1585–1586 the silver content of the akçe was cut, and in 1589 Janissaries paid in debased coin rioted. To raise revenue the state began auctioning the right to collect taxes (iltizam); from 1695 that right was sold for life (malikane). The order in which the timar system protected the peasantry directly and carried their petitions up to the sultan came apart. In its place came a state resting on local notables, the ayan, who collected the taxes. With the Deed of Alliance of 1808 the sultan recognised the notables’ rights in writing.",
-     "kaynaklar": [],
-     "kaynakca": [
-      {
-       "ad": "Şevket Pamuk, A Monetary History of the Ottoman Empire (Cambridge University Press, 2000)",
-       "tur": "akademik"
-      },
-      {
-       "ad": "Ariel Salzmann, “An Ancien Régime Revisited”, Politics & Society 21 (1993)",
-       "tur": "akademik"
-      }
-     ]
-    },
-    {
-     "yeni": true,
-     "tarih": "1798",
-     "tarih_ad": "1798–1841",
-     "tarih_ad_en": "1798–1841",
-     "baslik": "Napolyon ve Kavalalı Mehmed Ali Paşa",
-     "baslik_en": "Napoleon and Mehmed Ali Pasha",
-     "metin": "Napolyon 1798’de Mısır’a çıktı. Memlük ordusunu Ehramlar’da yendi, ama 1801’de İngiliz ve Osmanlı kuvvetleri karşısında çekildi. Boşlukta Osmanlı’nın Arnavut birliklerinden Mehmed Ali öne çıktı ve 1805’te Mısır valisi oldu. Ayan çağının en güçlü taşra gücü oydu: valiliğini İstanbul’dan önce Kahire’nin ulema ve eşrafı istedi. 1811’de Kahire Kalesi’ne davet ettiği Memlük beylerini öldürttü. Avrupa usulü zorunlu askerlik, fabrikalar ve pamuk tarımıyla yeni bir devlet kurdu. 1831’de Suriye ve Filistin’i aldı, 1834 Filistin köylü isyanını bastırdı. 1840 Londra Antlaşması’yla Avrupa güçleri onu geri çekilmeye zorladı; karşılığında Mısır, onun ailesine bırakıldı.",
-     "metin_en": "Napoleon landed in Egypt in 1798. He defeated the Mamluk army at the Pyramids but withdrew in 1801 before British and Ottoman forces. In the vacuum Mehmed Ali, from the Ottomans’ Albanian contingents, came to the fore and became governor of Egypt in 1805. He was the strongest provincial power of the age of the notables: Cairo’s ulema and notables asked for his governorship before Istanbul granted it. In 1811 he had the Mamluk beys he had invited to the Cairo Citadel killed. With European-style conscription, factories and cotton farming he built a new state. In 1831 he took Syria and Palestine and in 1834 crushed the Palestinian peasant revolt. Under the London treaty of 1840 the European powers forced him to withdraw; in return Egypt was left to his family.",
-     "kaynaklar": [],
-     "kaynakca": [
-      {
-       "ad": "Khaled Fahmy, All the Pasha’s Men: Mehmed Ali, His Army and the Making of Modern Egypt (Cambridge University Press, 1997)",
-       "tur": "akademik"
-      }
-     ]
-    },
-    {
-     "yeni": true,
-     "tarih": "1826",
-     "tarih_ad": "1826–1839",
-     "tarih_ad_en": "1826–1839",
-     "baslik": "Merkezin yeniden kuruluşu",
-     "baslik_en": "The rebuilding of the centre",
-     "metin": "Mehmed Ali’nin Avrupa usulü ordusu 1825’te Mora’da yeniçerilerin yapamadığını yapınca II. Mahmud 1826’da Yeniçeri Ocağı’nı kaldırdı; ayanları da yıllara yayılan seferler ve idamlarla tasfiye etti (Tepedelenli Ali Paşa, 1822). Yenilgiler bundan sonra geldi: Mısır ordusu 1832’de Konya’da, 1839’da Nizip’te Osmanlı’yı yendi. Nizip’ten dört ay sonra ilan edilen Tanzimat Fermanı can, mal ve namus güvencesi, düzenli vergi ve düzenli askerlik ilan etti. Ferman, Mehmed Ali’ye karşı İngiltere’nin desteğini kazanmanın da yoluydu. İltizamın yerine merkezden atanan memurlarla vergi toplanması denendi. Avrupa usulü merkezî bir bürokrasi kuruldu. Bu yeniden kuruluş 1877–78 savaşına kadar sürdü.",
-     "metin_en": "When Mehmed Ali’s European-style army achieved in the Morea in 1825 what the Janissaries had not, Mahmud II abolished the Janissary corps in 1826; he eliminated the notables too, through campaigns and executions spread over years (Ali Pasha of Tepelena, 1822). The defeats came after: the Egyptian army beat the Ottomans at Konya in 1832 and at Nizip in 1839. Proclaimed four months after Nizip, the Tanzimat Edict promised security of life, property and honour, regular taxation and regular conscription. The edict was also a way of winning Britain’s support against Mehmed Ali. Tax collection by officials appointed from the centre was tried in place of tax farming, and a European-style central bureaucracy was built. This rebuilding lasted until the war of 1877–78.",
-     "kaynaklar": [],
-     "kaynakca": [
-      {
-       "ad": "Donald Quataert, The Ottoman Empire, 1700–1922 (Cambridge University Press, 2005)",
-       "tur": "akademik"
-      },
-      {
-       "ad": "Carter V. Findley, Bureaucratic Reform in the Ottoman Empire (Princeton University Press, 1980)",
-       "tur": "akademik"
-      }
-     ]
-    },
-    {
-     "yeni": true,
-     "tarih": "1869",
-     "tarih_ad": "1869–1882",
-     "tarih_ad_en": "1869–1882",
-     "baslik": "Süveyş Kanalı ve İngiliz işgali",
-     "baslik_en": "The Suez Canal and the British occupation",
-     "metin": "Napolyon’un seferinden beri Avrupa, Hindistan yolunun geçtiği Mısır’a gözünü dikmişti. Fransız sermayesiyle açılan Süveyş Kanalı (1869) Mısır’ı bu yolun kapısı yaptı. Borç batağındaki Hidiv İsmail 1875’te kanal hisselerini İngiltere’ye sattı. 1876’da Mısır maliyesi Avrupalı alacaklıların denetimine girdi. Ordudaki Urâbî hareketi yabancı denetimine karşı çıkınca İngiltere 1882’de İskenderiye’yi bombaladı ve Tel el-Kebir’den sonra Mısır’ı işgal etti. Mısır kâğıt üzerinde Osmanlı’ya bağlı kaldı. Aynı yıl, Temmuz 1882’de Rus İmparatorluğu’ndan gelen göçmenler Yafa yakınında Rişon LeSiyon’u kurdu; ilk Siyonist yerleşimler başladı.",
-     "metin_en": "Since Napoleon’s expedition Europe had had its eye on Egypt, through which the route to India ran. Opened with French capital, the Suez Canal (1869) made Egypt the gateway of that route. Deep in debt, Khedive Ismail sold his canal shares to Britain in 1875. In 1876 Egypt’s finances came under the control of European creditors. When the Urabi movement in the army opposed foreign control, Britain bombarded Alexandria in 1882 and occupied Egypt after Tel el-Kebir. On paper Egypt remained part of the Ottoman state. That same year, in July 1882, immigrants from the Russian Empire founded Rishon LeZion near Jaffa; the first Zionist settlements had begun.",
-     "kaynaklar": [],
-     "kaynakca": [
-      {
-       "ad": "Juan R. I. Cole, Colonialism and Revolution in the Middle East: Social and Cultural Origins of Egypt’s ‘Urabi Movement (Princeton University Press, 1993)",
-       "tur": "akademik"
-      },
-      {
-       "ad": "Roger Owen, The Middle East in the World Economy, 1800–1914 (Methuen, 1981)",
-       "tur": "akademik"
-      }
-     ]
-    },
-    {
-     "yeni": true,
-     "tarih": "1876",
-     "tarih_ad": "1854–1881",
-     "tarih_ad_en": "1854–1881",
-     "baslik": "Borç, darbe, 93 Harbi ve Düyûn-ı Umûmiyye",
-     "baslik_en": "Debt, coup, the war of 1877–78 and the Public Debt Administration",
-     "metin": "Tanzimat’ın parası borçla bulundu: Osmanlı 1854’te Kırım Savaşı için ilk dış borcunu aldı, 30 Ekim 1875’te Ramazan Kararnamesi’yle ödemeleri yarıya indirdi. Mısır da Nisan 1876’da temerrüde düştü. Aynı yıllarda Hersek’te (1875) ve Bulgaristan’da (1876) isyanlar çıktı. 30 Mayıs 1876’da Sultan Abdülaziz bir grup vezir ve paşa tarafından tahttan indirildi, birkaç gün sonra ölü bulundu. Aynı yıl İstanbul’da toplanan Tersane Konferansı’nda büyük güçlerin elçileri Osmanlı’nın Balkan vilayetlerinin nasıl yönetileceğini konuştu; artık iç siyasette Avrupa elçilikleri belirleyici oldu. 1877–78 Osmanlı-Rus Savaşı (93 Harbi) ağır bir yenilgiyle bitti. 1878 Berlin Antlaşması’yla Kars, Ardahan ve Batum Rusya’ya bırakıldı; Bosna Avusturya’nın, Kıbrıs İngiltere’nin yönetimine geçti. 1881’de Düyûn-ı Umûmiyye kuruldu: devletin gelirlerinin bir kısmı Avrupalı alacaklıların yönetimine verildi.",
-     "metin_en": "The Tanzimat was paid for with debt: the Ottomans took their first foreign loan in 1854 for the Crimean War, and on 30 October 1875 the Decree of Ramadan halved repayments. Egypt defaulted in April 1876. In the same years revolts broke out in Herzegovina (1875) and Bulgaria (1876). On 30 May 1876 Sultan Abdülaziz was deposed by a group of ministers and pashas and was found dead a few days later. That year, at the Constantinople Conference held in Istanbul, the envoys of the great powers discussed how the Ottoman Balkan provinces should be governed; from now on the European embassies were decisive in domestic politics. The Russo-Ottoman war of 1877–78 ended in heavy defeat. Under the Treaty of Berlin of 1878 Kars, Ardahan and Batumi went to Russia; Bosnia passed under Austrian and Cyprus under British administration. In 1881 the Public Debt Administration was set up and part of the state’s revenues was handed to the management of European creditors.",
-     "kaynaklar": [],
-     "kaynakca": [
-      {
-       "ad": "M. Şükrü Hanioğlu, A Brief History of the Late Ottoman Empire (Princeton University Press, 2008)",
-       "tur": "akademik"
-      },
-      {
-       "ad": "Şevket Pamuk, The Ottoman Economy and Its Institutions (Ashgate, 2009)",
        "tur": "akademik"
       }
      ]

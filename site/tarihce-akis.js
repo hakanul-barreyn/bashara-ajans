@@ -22,7 +22,7 @@
   function D2(o, k) { return EN && o[k + "_en"] ? o[k + "_en"] : o[k]; }
 
   Promise.all([
-    fetch("site/tarihce-akis.json?v=24").then(function (r) { return r.json(); }),
+    fetch("site/tarihce-akis.json?v=25").then(function (r) { return r.json(); }),
     fetch("site/donum.json?v=21").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita.json?v=3").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita-genis.json?v=4").then(function (r) { return r.json(); }),
@@ -154,10 +154,11 @@
     // --- akış açılışı: numara, yıllar, ad, tez ve bir görsel ---
     function acilis(a, ai) {
       var ac = el("header", "ta-acilis izle"); ac.id = "akis-" + a.anahtar;
-      boya(ac, a, a.yillar[0]); ac.dataset.yil = a.yillar[0];
+      boya(ac, a, a.yillar[0]); if (!a.yillar_ad) ac.dataset.yil = a.yillar[0];   // yillar_ad: "Musa’dan 638’e" gibi elle yazılmış aralık
+      var YA = a.yillar_ad ? D2(a, "yillar_ad") : a.yillar[0] + "–" + (a.yillar[1] >= 2026 ? "" : a.yillar[1]);
       var m = el("div", "ta-acilis-metin");
       m.appendChild(el("p", "ta-no", String(ai + 1).padStart(2, "0") + " / " + String(A.akislar.length).padStart(2, "0")));
-      var yy = el("p", "ta-yillar"); harfle(yy, a.yillar[0] + "–" + (a.yillar[1] >= 2026 ? "" : a.yillar[1])); m.appendChild(yy);
+      var yy = el("p", "ta-yillar"); harfle(yy, YA); m.appendChild(yy);
       var ad = el("h2", "ta-ad"); harfle(ad, D2(a, "ad")); m.appendChild(ad);
       if (a.alt) m.appendChild(el("p", "ta-alt", D2(a, "alt")));
       m.appendChild(el("p", "ta-ar", a.ar));
@@ -186,7 +187,7 @@
     function gecis(a, ai) {
       var g = el("div", "ta-gecis izle");
       var et = el("p", "ta-gecis-et");
-      et.append(el("span", "ta-gecis-no", String(ai + 1).padStart(2, "0")), document.createTextNode(D2(a, "ad") + " · " + a.yillar[0] + "–" + (a.yillar[1] >= 2026 ? "" : a.yillar[1])));
+      et.append(el("span", "ta-gecis-no", String(ai + 1).padStart(2, "0")), document.createTextNode(D2(a, "ad") + " · " + (a.yillar_ad ? D2(a, "yillar_ad") : a.yillar[0] + "–" + (a.yillar[1] >= 2026 ? "" : a.yillar[1]))));
       g.append(et, el("p", "ta-gecis-soz", D2(a, "gecis")), el("i", "ta-gecis-cizgi"));
       return g;
     }
