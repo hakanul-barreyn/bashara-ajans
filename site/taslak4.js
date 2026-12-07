@@ -128,10 +128,12 @@
     f.appendChild(im); if (atif) f.appendChild(el("figcaption", null, atif)); return f;
   }
   // dosyanın elle seçilmiş fotoğrafı (toplayici/dosya_foto.json)
+  // aynı adla değişen fotoğraf: wsrv.nl ve tarayıcı önbelleği eskisini göstermesin diye Commons sayfasından kısa özet
+  function surumK(x) { var h = 0; x = String(x || ""); for (var i = 0; i < x.length; i++) h = (h * 31 + x.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
   function dosyaFoto(id, w, bolum) {
     var k = FOTO[id]; if (!k) return null; if (bolum) BKUL["d-" + id] = bolum;
     var f = el("figure", "t4-gorsel"), im = el("img"); im.alt = EN ? k.en : k.tr; im.loading = "lazy"; im.decoding = "async";
-    yerel(im, "data/gorsel/dosya-foto/" + k.dosya, w || 900, function () { f.remove(); });
+    yerel(im, "data/gorsel/dosya-foto/" + k.dosya + "?k=" + surumK(k.sayfa || k.dosya), w || 900, function () { f.remove(); });
     f.append(im, el("figcaption", null, t("Dosya fotoğrafı · ", "File photo · ") + String(k.yazar || "").replace(/^(.+?)\s*\1$/, "$1").trim() + (k.lisans ? " · " + k.lisans : "") + " · Wikimedia Commons"));
     return f;
   }
@@ -778,7 +780,7 @@
     bmCiz(L);
     var nI = seciliKartlar($("t4Insan"), L, INSAN, INSAN_HARIC, N(6, 18), function (b) { var k = (bolgeOf(b) || [])[0]; return ["Gazze", "Batı Şeria", "Kudüs", "Lübnan"].indexOf(k) >= 0; }, SECKI.insan, "insan", N(DESEN.uc, DESEN.ucUzun));
     if (!nI) $("t4Insan").appendChild(el("p", "t4-bos", t("Bugün seçilecek bir insan hikâyesi yok.", "No human stories today.")));
-    var nK = seciliKartlar($("t4Kultur"), L, KULTUR, KULTUR_HARIC, N(5, 18), null, SECKI.kultur, "kultur");
+    var nK = seciliKartlar($("t4Kultur"), L, KULTUR, KULTUR_HARIC, N(5, 18), function (b) { var r = bolgeOf(b); return !!r && /^(Gazze|Kudüs|Batı Şeria|Filistin)$/.test(r[0]); }, SECKI.kultur, "kultur");
     if (!nK) $("t4Kultur").appendChild(el("p", "t4-bos", t("Bugün kültür haberi yok.", "No culture news today.")));
     kacirmaCiz(L);
   }

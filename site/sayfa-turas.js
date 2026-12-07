@@ -67,5 +67,6 @@
       d.appendChild(el("p", "tr-yer", s(o, "yer"))); d.appendChild(el("p", null, s(o, "metin"))); li.appendChild(d); ol.appendChild(li);
     });
     b.appendChild(ol); b.appendChild(kaynaklar(D.dunya_kaynak));
+    if (location.hash) { var hedef = document.getElementById(location.hash.slice(1)); if (hedef) hedef.scrollIntoView(); }
   }).catch(function () {});
 })();
