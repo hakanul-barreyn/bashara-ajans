@@ -28,6 +28,8 @@
 .gunler button[aria-pressed="true"] .n{color:var(--k-soluk)}
 .liste{min-width:0;display:flex;flex-direction:column;gap:12px}
 .ust-arac{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tumtr{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.tumtr input{accent-color:var(--yesil,#2b7a57)}
 .ust-arac .ara-kutu{flex:1 1 260px}
 .ust-arac select{font:inherit;font-size:.9rem;padding:10px 12px;border:1px solid var(--cizgi);border-radius:3px;background:var(--yuzey);color:var(--ink)}
 .kayit{background:var(--kart);color:var(--k-ink);box-shadow:var(--golge);border-radius:3px;padding:14px 16px;display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:4px 14px}
@@ -58,11 +60,12 @@
     <div class="ust-arac">
       <div class="ara-kutu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="ara" id="ara" type="search" placeholder="Bu günün haberlerinde ara" aria-label="Ara"></div>
       <select id="konu" aria-label="Konu"><option value="">Tüm konular</option></select>
+      <label class="tumtr" title="Ajans haberini kopyalayan siteler ve kendi muhabiri olmayan Türkiye yayınları varsayılan olarak gizlidir"><input type="checkbox" id="tumtr"> Bütün Türkiye basınını göster</label>
     </div>
     <div class="durum-satir" id="durum">Yükleniyor…</div>
     <div id="kayitlar" class="liste"></div>
   </section>
 </main>
-<script src="site/sayfa-arsiv.js?v=202611081749"></script>
+<script src="site/sayfa-arsiv.js?v=202612081700"></script>
 </body>
 </html>

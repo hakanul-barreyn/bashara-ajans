@@ -2,12 +2,19 @@
 (function(){
   const $=(i)=>document.getElementById(i);
   const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
-  let gun=null, kayitlar=[], ara="", konu="";
+  let gun=null, kayitlar=[], ara="", konu="", tumTR=false, K={};
+  // Türkiye basınından varsayılan olarak kendi muhabiri olan yayınlar ("muhabir"), analiz kurumları ("dusunce") ve
+  // özellikle tutulanlar ("arsivde", ör. Yakın Doğu Haber) görünür; ajans haberini kopyalayan siteler ve ötekiler
+  // "Bütün Türkiye basınını göster" anahtarının arkasında. Türkiye dışı yayınlar (CGTN Türk, BBC Türkçe vb.) hep görünür. Kayıtlar silinmez.
+  const trMi=(k)=>!!k&&((k.kamp||(k.bolge==="Anadolu-Türkiye"?"Türkiye":""))==="Türkiye");
+  const gizli=(x)=>{const k=K[x.kaynak];return trMi(k)&&!k.muhabir&&!k.dusunce&&!k.arsivde;};
+  try{ const b=localStorage.getItem("arsiv-tumTR"); tumTR=b==="1"; }catch(e){}
   const gunAd=(g)=>new Date(g+"T12:00:00Z").toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"short"});
   function ciz(){
     const k=$("kayitlar"); k.innerHTML="";
-    const liste=kayitlar.filter(x=>(!konu||(x.etiket||[]).includes(konu))&&(!ara||[x.baslik_tr,x.ozet_tr,x.kaynak_ad].join(" ").toLocaleLowerCase("tr").includes(ara)));
-    $("durum").textContent=gunAd(gun)+" · "+liste.length+" haber";
+    const gizlenen=tumTR?0:kayitlar.filter(gizli).length;
+    const liste=kayitlar.filter(x=>(tumTR||!gizli(x))&&(!konu||(x.etiket||[]).includes(konu))&&(!ara||[x.baslik_tr,x.ozet_tr,x.kaynak_ad].join(" ").toLocaleLowerCase("tr").includes(ara)));
+    $("durum").textContent=gunAd(gun)+" · "+liste.length+" haber"+(gizlenen?" · Türkiye basınından "+gizlenen+" haber gizli":"");
     liste.forEach(x=>{
       const r=el("article","kayit"); r.id="h-"+x.id;
       r.appendChild(el("div","saat",new Date(x.tarih).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})));
@@ -31,6 +38,9 @@
     [...konular].sort((a,b)=>a.localeCompare(b,"tr")).forEach(t=>{const o=el("option",null,t);o.value=t;s.appendChild(o);});
     s.value=konular.has(onceki)?onceki:""; konu=s.value; ciz();
   }
+  const tk=$("tumtr");
+  if(tk){ tk.checked=tumTR; tk.onchange=()=>{tumTR=tk.checked; try{localStorage.setItem("arsiv-tumTR",tumTR?"1":"0");}catch(e){} ciz();}; }
+  fetch("kaynaklar.json?v=2").then(r=>r.json()).then(L=>{(L||[]).forEach(k=>{K[k.id]=k;}); if(gun) ciz();}).catch(()=>{});
   fetch("data/arsiv/dizin.json?t="+Date.now()).then(r=>r.json()).then(d=>{
     const n=$("gunler");
     if(!d.length){$("durum").textContent="Arşiv henüz boş. İlk özetler yazıldıkça burada birikecek.";return;}
