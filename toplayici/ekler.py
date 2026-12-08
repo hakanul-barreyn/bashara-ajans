@@ -123,7 +123,26 @@ ILGISIZ_RE = re.compile(r"(bağlantılı bir [^.;]{0,40} değil|ilgisi (yok|bulu
                         r"bağlantı(sı)? (yok|kurulmuyor|bulunmuyor)|ilişki(si)? [^.;]{0,40}yer almıyor|doğrudan ilgili değil|konuyla ilgisiz|olayla ilgisiz)", re.I)
 
 
-def olaylari_kumele(anahtar, model, haberler, simdi):
+TR_OLAY_TAVAN = 3   # bir olayda sayılan Türkiye yayını en çok bu kadar (aynı ajans haberini yirmi site birden veriyor)
+
+
+def tr_kirp(ids, kaynak_of, tavan=TR_OLAY_TAVAN):
+    """Türkiye yayınlarından olayı ilk veren `tavan` yayının birer haberini tutar; ötekiler olaydan düşer.
+    kaynak_of(id) → (kaynak kimliği, Türkiye mi) ya da None. ids sırası korunur."""
+    if not kaynak_of:
+        return list(ids)
+    bilgi = {i: kaynak_of(i) for i in ids}
+    secilen, tut = set(), set()
+    for i in sorted((i for i in ids if bilgi[i] and bilgi[i][1]), key=lambda i: bilgi[i][2] if len(bilgi[i]) > 2 else ""):
+        k = bilgi[i][0]
+        if k in secilen or len(secilen) >= tavan:
+            continue
+        secilen.add(k)
+        tut.add(i)
+    return [i for i in ids if not (bilgi[i] and bilgi[i][1]) or i in tut]
+
+
+def olaylari_kumele(anahtar, model, haberler, simdi, tr_mi=None):
     son = [h for h in haberler if h.get("baslik_tr")
            and (simdi - dt.datetime.fromisoformat(h["tarih"])).total_seconds() < 86400]
     son.sort(key=lambda h: h["tarih"], reverse=True)
@@ -145,6 +164,8 @@ def olaylari_kumele(anahtar, model, haberler, simdi):
         yor0 = g.get("yorumlar") if isinstance(g.get("yorumlar"), dict) else {}
         ilgisiz |= {str(i) for i, v in yor0.items() if isinstance(v, str) and ILGISIZ_RE.search(v)}
         ids = [i for i in dict.fromkeys(map(str, g.get("ids") or [])) if i in var and i not in ilgisiz]
+        if tr_mi:
+            ids = tr_kirp(ids, lambda i: (var[i]["kaynak"], tr_mi(var[i]), var[i].get("tarih") or ""))
         kaynaklar = {var[i]["kaynak"] for i in ids}
         if len(kaynaklar) < 2:
             continue

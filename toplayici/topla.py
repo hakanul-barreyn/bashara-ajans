@@ -1437,7 +1437,8 @@ def main():
         if model and not (bekle and bekle > SIMDI) and (not son_olay or SIMDI - son_olay >= dt.timedelta(minutes=55) or durum.get("_olay_surum") != 8) \
                 and time.time() - BASLANGIC < CALISMA_SURESI:
             gunluk_istek(durum, 1)
-            sonuc = ekler.olaylari_kumele(anahtar, model, kume_adaylari(eski.values(), kmap), SIMDI)
+            sonuc = ekler.olaylari_kumele(anahtar, model, kume_adaylari(eski.values(), kmap), SIMDI,
+                                          tr_mi=lambda h: almanak.kamp(kmap.get(h.get("kaynak"))) == "Türkiye")
             if isinstance(sonuc, list):
                 try:
                     if gunluk_istek(durum) < GEMINI_GUNLUK - 30 and diller.olay_cevir(anahtar, model, sonuc, lambda: gunluk_istek(durum, 1), log=log):
@@ -1494,6 +1495,25 @@ def main():
 
     # Dosyalar: süren olayların ağacı (toplayici/dosyalar.py); panel işlemleri "panel" dalından (PANEL_ISLEMLER)
     dosya_d = None
+    # Olay başına Türkiye yayını tavanı için haber → (kaynak, Türkiye mi, tarih): güncel haberler, yoksa son 35 günün olay arşivi
+    try:
+        _kmap_tr = {k["id"]: k for k in kaynaklar}
+        _ark_tr = {}
+        for _y in sorted(glob.glob(os.path.join(KOK, "data", "olay-arsiv", "*.json")))[-35:]:
+            for _o in oku(_y, []):
+                for _x in _o.get("haberler", []):
+                    if isinstance(_x, dict) and _x.get("id") and _x.get("k"):
+                        _ark_tr[_x["id"]] = (_x["k"], _x.get("t") or "")
+
+        def _kaynak_of(hid):
+            h = eski.get(hid)
+            kid, t = (h["kaynak"], h.get("tarih") or "") if h else _ark_tr.get(hid, (None, ""))
+            if not kid or kid not in _kmap_tr:
+                return None
+            return (kid, almanak.kamp(_kmap_tr[kid]) == "Türkiye", t)
+        dosyalar.KAYNAK_OF = _kaynak_of
+    except Exception as e:
+        log(f"Türkiye tavanı kurulamadı: {e}")
     try:
         _db = tarih_coz(durum.get("_gemini_bekle"))
         import yz
