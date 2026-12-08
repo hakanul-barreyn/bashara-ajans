@@ -74,18 +74,18 @@
 .t4-bolum{max-width:var(--en);width:100%;margin:0 auto;padding:0 var(--kanat-s) 0 var(--kanat)}
 .t4-bas{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:baseline;margin-bottom:16px}
 .t4-bas>*{grid-column:1/-1;min-width:0}
-.t4-bas>.t4-serit{justify-self:start}
+.t4-bas>.t4-serit{justify-self:stretch;margin-bottom:2px}
 .t4-bas>h1,.t4-bas>h2{grid-column:1}
 .t4-bas>.t4-ar{grid-column:2}
 .t4-solbas>.t4-bas>.t4-ar,.t4-bas>.t4-ar.alt{grid-column:1/-1;margin-top:-4px}
-/* Bölüm kuşağı: düz renk yerine Filistin nakışından (tatriz) eşkenar dörtgen zinciri; altına Arapça bölüm adı */
-.t4-serit{--k:var(--vurgu);display:block;width:132px;height:12px;border-block:2px solid var(--k);box-sizing:content-box;
-  background:radial-gradient(circle,var(--kart,#fff) 0 1.3px,transparent 1.6px) 0 0/12px 12px,
-    linear-gradient(45deg,transparent 35%,var(--k) 35% 65%,transparent 65%) 0 0/12px 12px,
-    linear-gradient(-45deg,transparent 35%,var(--k) 35% 65%,transparent 65%) 0 0/12px 12px}
-.t4-serit.kisa{width:60px}
+/* Bölüm kuşağı: tatrizin çarpı işi motifi piksel olarak, ardından ince çizgi başlığın boyunca uzanır */
+.t4-serit{--k:var(--vurgu);--m:3;display:flex;align-items:center;gap:12px;width:100%;height:14px}
+.t4-serit::before{content:"";flex:none;width:calc(var(--m) * 22px - 8px);height:14px;background:var(--k);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 7' shape-rendering='crispEdges'%3E%3Crect x='3' y='0' width='1' height='1'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect x='3' y='1' width='1' height='1'/%3E%3Crect x='4' y='1' width='1' height='1'/%3E%3Crect x='1' y='2' width='1' height='1'/%3E%3Crect x='2' y='2' width='1' height='1'/%3E%3Crect x='4' y='2' width='1' height='1'/%3E%3Crect x='5' y='2' width='1' height='1'/%3E%3Crect x='0' y='3' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='5' y='3' width='1' height='1'/%3E%3Crect x='6' y='3' width='1' height='1'/%3E%3Crect x='1' y='4' width='1' height='1'/%3E%3Crect x='2' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='5' y='4' width='1' height='1'/%3E%3Crect x='2' y='5' width='1' height='1'/%3E%3Crect x='3' y='5' width='1' height='1'/%3E%3Crect x='4' y='5' width='1' height='1'/%3E%3Crect x='3' y='6' width='1' height='1'/%3E%3C/svg%3E") 0 50%/22px 14px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 7' shape-rendering='crispEdges'%3E%3Crect x='3' y='0' width='1' height='1'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect x='3' y='1' width='1' height='1'/%3E%3Crect x='4' y='1' width='1' height='1'/%3E%3Crect x='1' y='2' width='1' height='1'/%3E%3Crect x='2' y='2' width='1' height='1'/%3E%3Crect x='4' y='2' width='1' height='1'/%3E%3Crect x='5' y='2' width='1' height='1'/%3E%3Crect x='0' y='3' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='5' y='3' width='1' height='1'/%3E%3Crect x='6' y='3' width='1' height='1'/%3E%3Crect x='1' y='4' width='1' height='1'/%3E%3Crect x='2' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='5' y='4' width='1' height='1'/%3E%3Crect x='2' y='5' width='1' height='1'/%3E%3Crect x='3' y='5' width='1' height='1'/%3E%3Crect x='4' y='5' width='1' height='1'/%3E%3Crect x='3' y='6' width='1' height='1'/%3E%3C/svg%3E") 0 50%/22px 14px repeat-x}
+.t4-serit::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--k),color-mix(in srgb,var(--k) 18%,transparent) 30%,var(--cizgi))}
+.t4-serit.kisa{--m:1}
 .t4-serit.kirmizi{--k:var(--kirmizi)}
-.t4-ar{display:block;margin:0;font:700 1.15rem/1.2 "Reem Kufi","Reem Kufi Fun","Noto Kufi Arabic","Geeza Pro",sans-serif;color:var(--vurgu);opacity:.85;text-align:left}
+.t4-ar{display:block;margin:0;font:500 1.1rem/1.2 "Reem Kufi","Reem Kufi Fun","Noto Kufi Arabic","Geeza Pro",sans-serif;color:var(--vurgu);opacity:.72;text-align:left}
 .t4-bas h2{font:600 1.75rem/1.15 var(--serif)}
 .t4-bas nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:4px;font-size:.88rem;color:var(--ikincil)}
 .t4-bas nav a:hover{color:var(--vurgu);text-decoration:underline}
