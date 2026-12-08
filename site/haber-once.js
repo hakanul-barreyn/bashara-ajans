@@ -265,7 +265,8 @@
     gc.appendChild(raf);
     const kb = el("button", "hb-raf-hepsi", tt("Baştan kaydır ↓", "Swipe from the start ↓")); kb.type = "button"; kb.onclick = () => { akisAc(); requestAnimationFrame(() => c.akisaGec()); };
     gc.appendChild(kb);
-    kok.appendChild(gc);
+    // Haberin haberi sitenin alameti farikası: manşetin hemen altında, gündem listesinden önce durur
+    kok.insertBefore(gc, gb);
     if (/^#[ho]-/.test(location.hash)) acildi = true;   // paylaşılan bir hikâye bağlantısıyla gelen okur doğrudan akışta
     if (/^#[ho]-/.test(location.hash)) acildi = true;   // paylaşılan bir hikâye bağlantısıyla gelen okur doğrudan akışta
     if (!acildi) document.documentElement.classList.add("akis-kapali");

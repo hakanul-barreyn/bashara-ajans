@@ -1517,9 +1517,10 @@
       d.appendChild(rlZemin(x, d)); rlVeri.set(d, { tur: "haber", h: x, k: kx, hikaye }); return d;
     };
     const git = (i) => seri.scrollTo({ left: i * seri.clientWidth, behavior: AZ_HAREKET ? "auto" : "smooth" });
-    kareler.push(kare(h));
+    // Birden çok yayının yazdığı haberde ilk kare karşılaştırma ("haberin haberi"); ardından olay örgüsü, sonra yayınların gönderileri
     const dk = el("div", "rl-kare rl-kars-kare"); dk.appendChild(rlKarsKart(hikaye, h, digerleri, git)); rlVeri.set(dk, { tur: "kars", hikaye }); kareler.push(dk);
     const dO = el("div", "rl-kare rl-kars-kare"); dO.appendChild(rlOrguKart(hikaye, [h].concat(digerleri), git)); rlVeri.set(dO, { tur: "kars", hikaye }); kareler.push(dO);
+    kareler.push(kare(h));
     digerleri.forEach((x) => kareler.push(kare(x)));
     kareler.forEach((d) => seri.appendChild(d));
     const nk = el("div", "rl-noktalar"); kareler.forEach((_, i) => nk.appendChild(el("i", i ? null : "on")));
@@ -1571,7 +1572,7 @@
       const k = kaynaklar[h.kaynak], li = el("li");
       const ust = el("div", "rl-l-ust"); ust.append(el("time", null, saatYaz(h.tarih) + (i ? " · " + sa(Date.parse(h.tarih) - t0) : (EN ? " · first" : " · ilk"))), avatar(k, "kucuk"), adB(k));
       li.append(ust, el("p", "rl-l-baslik", baslikSec(h)));
-      li.onclick = () => { const j = xs.indexOf(h); git(j <= 0 ? 0 : j + 2); };
+      li.onclick = () => { const j = xs.indexOf(h); git(Math.max(0, j) + 2); };
       ol.appendChild(li);
     });
     if (sira.length > 8) ol.appendChild(el("li", "rl-orgu-diger", "+" + (sira.length - 8) + (EN ? " more" : " haber daha")));
@@ -1600,7 +1601,7 @@
       const kp = el("span", "rl-l-kamp"); const i_ = el("i"); i_.style.background = KAMP_RENK[kampAd(k)] || "#6b746f"; kp.append(i_, document.createTextNode(HS.kampYaz(k)));
       ust.append(avatar(k, "kucuk"), adB(k), kp, el("time", null, saatYaz(h.tarih)));
       li.append(ust, el("p", "rl-l-baslik", baslikSec(h)));
-      li.onclick = () => git(i === 0 ? 0 : i + 2);
+      li.onclick = () => git(i + 2);
       ol.appendChild(li);
     });
     c.appendChild(ol);
@@ -1676,7 +1677,7 @@
     anaKartKaydet(h.id);
     kt.style.setProperty("--hesap", HS.renk(k).ana);
     // sağ sütun
-    if (hikaye && hikaye.yayinSayisi > 1) yan.appendChild(rlEylem(SVG.katman, hikaye.yayinSayisi, EN ? "Same story" : "Aynı haber", () => (u._git ? u._git(1) : rlSayfa(hikaye, h))));
+    if (hikaye && hikaye.yayinSayisi > 1) yan.appendChild(rlEylem(SVG.katman, hikaye.yayinSayisi, EN ? "Same story" : "Aynı haber", () => (u._git ? u._git(0) : rlSayfa(hikaye, h))));
     yan.appendChild(rlEylem(SVG.paylas, null, EN ? "Share" : "Paylaş", () => rlPaylas(baslikSec(h), h.url)));
     const git = rlEylem(SVG.git, null, EN ? "Source" : "Kaynak", () => window.open(h.url, "_blank", "noopener"));
     yan.appendChild(git);
