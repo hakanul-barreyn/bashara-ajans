@@ -818,7 +818,7 @@ def sayfalar_yaz(kok, veri, site_adres, surum, d=None, bilgi=None, simdi=None):
         cubuk = "".join(f'<i style="flex:{n};background:{KAMP_RENK.get(k, "#6b746f")}" title="{_e(k)}: {n}"></i>' for k, n in sirali)
         lejant = "".join(f'<li><i style="background:{KAMP_RENK.get(k, "#6b746f")}"></i>{_e(k)} <b>{n}</b> <span>%{round(100 * n / toplam)}</span></li>' for k, n in sirali)
         kim = (f'<section class="br-kim"><h2>Kim anlattı</h2><p class="br-alt">Bu dosyadaki {len(tum_h)} haberin yayın kümelerine dağılımı. '
-               f'Türkiye basınından yalnızca kendi muhabiri olan ajans ve kanallar sayılır, her olayda en çok {ekler.TR_OLAY_TAVAN} tanesi. '
+               f'Türkiye basınından yalnızca kendi muhabiri olan ajans, kanal ve gazeteler sayılır, her olayda en çok {ekler.TR_OLAY_TAVAN} tanesi. '
                f'{dis_yok} olayı ({round(100 * dis_yok / max(1, len(olay_kamp)))}%) izlediğimiz İsrail ve Batı yayınlarından hiçbiri vermedi.</p>'
                f'<div class="br-cubuk">{cubuk}</div><ul class="br-lejant">{lejant}</ul></section>') if tum_h else ""
 
