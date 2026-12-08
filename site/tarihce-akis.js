@@ -138,6 +138,259 @@
     var kl = el("p", "ta-kunyeler"); kl.id = "taKunye"; sonu.appendChild(kl);
     kok.appendChild(sonu);
     kunyeYaz(kl);
+    baskiKur();
+
+    // --- baskı: seçeneklerle sade bir kitapçık kurar, tarayıcının yazdır penceresini açar (PDF olarak da kaydedilir) ---
+    function baskiKur() {
+      var T = EN ? {
+        dugme: "Print or save as PDF", baslik: "Print the history", kapsam: "Currents", hepsi: "All", hicbiri: "None",
+        sira: "Order", tarih: "By date, as on the site", akis: "Current by current", gorsel: "Photographs", var_: "Include", yok: "Text only",
+        kaynak: "Sources", alt: "Under each entry", son: "As endnotes", boyut: "Page", sozluk: "Add the glossary",
+        yaz: "Print", vazgec: "Cancel", hazir: "Preparing…", notlar: "Notes", kunye: "Image credits", sozlukB: "Glossary",
+        icindekiler: "Contents", not_: "Maps, satellite images and comparisons are only on the site.", bio: "Biography", sonuc: "Outcome",
+        okuma: "Reading", belge: "Documents", bos: "Choose at least one current."
+      } : {
+        dugme: "Yazdır ya da PDF kaydet", baslik: "Tarihçeyi yazdır", kapsam: "Akışlar", hepsi: "Hepsi", hicbiri: "Hiçbiri",
+        sira: "Sıralama", tarih: "Tarih sırasıyla, sitedeki gibi", akis: "Akış akış", gorsel: "Fotoğraflar", var_: "Olsun", yok: "Yalnız metin",
+        kaynak: "Kaynaklar", alt: "Her olayın altında", son: "Sonda, notlar hâlinde", boyut: "Sayfa", sozluk: "Sözlüğü ekle",
+        yaz: "Yazdır", vazgec: "Vazgeç", hazir: "Hazırlanıyor…", notlar: "Notlar", kunye: "Görsel künyeleri", sozlukB: "Sözlük",
+        icindekiler: "İçindekiler", not_: "Haritalar, uydu görüntüleri ve karşılaştırmalar yalnızca sitede yer alıyor.", bio: "Biyografi", sonuc: "Sonuç",
+        okuma: "Kaynakça", belge: "Belgeler", bos: "En az bir akış seçin."
+      };
+      var baski = el("div", "ty-baski"); baski.id = "tyBaski"; baski.setAttribute("aria-hidden", "true");
+      document.body.appendChild(baski);
+      var sayfaStil = el("style"); document.head.appendChild(sayfaStil);
+
+      // düğmeler: girişte ve sayfa sonunda
+      [ic, sonu].forEach(function (yer, i) {
+        var b = el("button", "ty-ac" + (i ? " alt" : ""), T.dugme); b.type = "button";
+        b.onclick = panelAc;
+        if (i) yer.insertBefore(b, yer.firstChild); else yer.appendChild(b);
+      });
+
+      var panel = null;
+      function secim(ad, L, ilkDeger) {
+        var f = el("fieldset", "ty-alan"); f.appendChild(el("legend", null, ad));
+        L.forEach(function (x) {
+          var l = el("label", "ty-sec"), r = el("input"); r.type = "radio"; r.name = "ty-" + ad; r.value = x[0]; r.checked = x[0] === ilkDeger;
+          l.append(r, document.createTextNode(" " + x[1])); f.appendChild(l);
+        });
+        return f;
+      }
+      function deger(ad) { var r = panel.querySelector('input[name="ty-' + ad + '"]:checked'); return r ? r.value : null; }
+      function panelAc() {
+        if (!panel) {
+          panel = el("div", "ty-perde"); panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "true"); panel.setAttribute("aria-label", T.baslik);
+          var kutu = el("div", "ty-kutu");
+          kutu.appendChild(el("h2", null, T.baslik));
+          var ak = el("fieldset", "ty-alan ty-akislar"); ak.appendChild(el("legend", null, T.kapsam));
+          var tus = el("p", "ty-tuslar");
+          [[T.hepsi, true], [T.hicbiri, false]].forEach(function (x) {
+            var b = el("button", "ty-kucuk", x[0]); b.type = "button";
+            b.onclick = function () { ak.querySelectorAll("input").forEach(function (c) { c.checked = x[1]; }); };
+            tus.appendChild(b);
+          });
+          ak.appendChild(tus);
+          A.akislar.forEach(function (a, ai) {
+            var l = el("label", "ty-sec"), c = el("input"); c.type = "checkbox"; c.value = a.anahtar; c.checked = true;
+            var YA = a.yillar_ad ? D2(a, "yillar_ad") : a.yillar[0] + "–" + (a.yillar[1] >= 2026 ? "" : a.yillar[1]);
+            var sw = el("i", "ty-renk"); sw.style.background = a.renk;
+            l.append(c, sw, el("span", null, String(ai + 1).padStart(2, "0") + " " + D2(a, "ad")), el("small", null, YA));
+            ak.appendChild(l);
+          });
+          kutu.appendChild(ak);
+          var ikinci = el("div", "ty-ikili");
+          ikinci.append(
+            secim(T.sira, [["tarih", T.tarih], ["akis", T.akis]], "tarih"),
+            secim(T.gorsel, [["var", T.var_], ["yok", T.yok]], "var"),
+            secim(T.kaynak, [["alt", T.alt], ["son", T.son]], "alt"),
+            secim(T.boyut, [["A4", "A4"], ["A5", "A5"], ["letter", "Letter"]], EN ? "letter" : "A4"));
+          kutu.appendChild(ikinci);
+          var sz = el("label", "ty-sec ty-tek"), szc = el("input"); szc.type = "checkbox"; szc.id = "tySozluk"; szc.checked = true;
+          sz.append(szc, document.createTextNode(" " + T.sozluk)); kutu.appendChild(sz);
+          kutu.appendChild(el("p", "ty-not", T.not_));
+          var hata = el("p", "ty-hata"); hata.hidden = true; kutu.appendChild(hata);
+          var alt = el("div", "ty-alt");
+          var vz = el("button", "ty-ikincil", T.vazgec); vz.type = "button"; vz.onclick = panelKapat;
+          var yz = el("button", "ty-birincil", T.yaz); yz.type = "button";
+          yz.onclick = function () {
+            var sec = [].map.call(ak.querySelectorAll("input:checked"), function (c) { return c.value; });
+            if (!sec.length) { hata.textContent = T.bos; hata.hidden = false; return; }
+            hata.hidden = true; yz.disabled = true; yz.textContent = T.hazir;
+            kitapKur({ akislar: sec, sira: deger(T.sira), gorsel: deger(T.gorsel) === "var", kaynak: deger(T.kaynak), boyut: deger(T.boyut), sozluk: szc.checked })
+              .then(function () { panelKapat(); yazdir(); })
+              .finally(function () { yz.disabled = false; yz.textContent = T.yaz; });
+          };
+          alt.append(vz, yz); kutu.appendChild(alt);
+          panel.appendChild(kutu);
+          panel.addEventListener("click", function (e) { if (e.target === panel) panelKapat(); });
+          panel.addEventListener("keydown", function (e) { if (e.key === "Escape") panelKapat(); });
+          document.body.appendChild(panel);
+        }
+        panel.hidden = false; document.documentElement.classList.add("ty-acik");
+        var ilkOdak = panel.querySelector(".ty-birincil"); if (ilkOdak) ilkOdak.focus();
+      }
+      function panelKapat() { if (panel) panel.hidden = true; document.documentElement.classList.remove("ty-acik"); }
+      function yazdir() {
+        document.documentElement.classList.add("ty-basiliyor");
+        setTimeout(function () { window.print(); }, 60);
+      }
+      window.addEventListener("afterprint", function () { document.documentElement.classList.remove("ty-basiliyor"); });
+      // menüden ya da Ctrl+P ile yazdırılırsa: seçeneksiz, fotoğrafsız tam metin
+      window.addEventListener("beforeprint", function () {
+        if (document.documentElement.classList.contains("ty-basiliyor")) return;
+        kitapKur({ akislar: A.akislar.map(function (a) { return a.anahtar; }), sira: "tarih", gorsel: false, kaynak: "alt", boyut: EN ? "letter" : "A4", sozluk: true });
+        document.documentElement.classList.add("ty-basiliyor");
+      });
+
+      function kitapKur(S) {
+        baski.textContent = "";
+        sayfaStil.textContent = "@page{size:" + S.boyut + ";margin:" + (S.boyut === "A5" ? "14mm 13mm 16mm" : "18mm 17mm 20mm") + "}";
+        baski.dataset.boyut = S.boyut;
+        var secili = {}; S.akislar.forEach(function (k) { secili[k] = 1; });
+        var notlar = [], kul = {}, resimler = [];
+        // kapak
+        var kp = el("section", "ty-kapak");
+        kp.append(el("p", "ty-ust", EN ? "Alboroto · Palestine · 1882–2026" : "Alboroto · Filistin · 1882–2026"),
+          el("h1", null, EN ? "Currents of a century" : "Bir yüzyılın akışları"), el("p", "ty-ar", "تيارات قرن"),
+          el("p", "ty-dek", ic.querySelector(".ta-dek").textContent),
+          el("p", "ty-kunye", "alborotonews.com/tarihce.html · " + new Date().toLocaleDateString(YER, { day: "numeric", month: "long", year: "numeric" })));
+        baski.appendChild(kp);
+        // içindekiler
+        var ix = el("section", "ty-icindekiler"); ix.appendChild(el("h2", null, T.icindekiler));
+        var ol = el("ol");
+        A.akislar.forEach(function (a, ai) {
+          if (!secili[a.anahtar]) return;
+          var li = el("li"); li.value = ai + 1;
+          li.append(el("span", null, D2(a, "ad")), el("small", null, a.yillar_ad ? D2(a, "yillar_ad") : a.yillar[0] + "–" + (a.yillar[1] >= 2026 ? "" : a.yillar[1])));
+          ol.appendChild(li);
+        });
+        ix.appendChild(ol); baski.appendChild(ix);
+
+        // sıra
+        var L = sira.filter(function (x) { return secili[x.a.anahtar]; });
+        if (S.sira === "akis") L = L.slice().sort(function (x, y) { return x.ai - y.ai || sira.indexOf(x) - sira.indexOf(y); });
+        var acildi = {}, kalan = {};
+        L.forEach(function (x) { kalan[x.a.anahtar] = (kalan[x.a.anahtar] || 0) + 1; });
+        L.forEach(function (x) {
+          var a = x.a;
+          if (!acildi[a.anahtar]) { acildi[a.anahtar] = 1; baski.appendChild(bolum(a, x.ai, S)); }
+          var e = madde(x.o, a, S, notlar, kul, resimler);
+          if (e) baski.appendChild(e);
+          if (!--kalan[a.anahtar] && a.gecis) {
+            var g = el("p", "ty-gecis", D2(a, "gecis")); baski.appendChild(g);
+          }
+        });
+        // notlar
+        if (S.kaynak === "son" && notlar.length) {
+          var ns = el("section", "ty-notlar"); ns.appendChild(el("h2", null, T.notlar));
+          var nol = el("ol");
+          notlar.forEach(function (n) { var li = el("li"); li.appendChild(el("b", null, n.baslik + ". ")); n.parcalar.forEach(function (p) { li.appendChild(p); }); nol.appendChild(li); });
+          ns.appendChild(nol); baski.appendChild(ns);
+        }
+        // sözlük
+        if (S.sozluk && A.sozluk && A.sozluk.length) {
+          var sz = el("section", "ty-sozluk"); sz.appendChild(el("h2", null, T.sozlukB));
+          var dl = el("dl");
+          A.sozluk.slice().sort(function (x, y) { return D2(x, "ad").localeCompare(D2(y, "ad"), YER); }).forEach(function (t) { dl.append(el("dt", null, D2(t, "ad")), el("dd", null, D2(t, "not"))); });
+          sz.appendChild(dl); baski.appendChild(sz);
+        }
+        // künyeler ve not
+        var son_ = el("section", "ty-son");
+        var kl2 = K.filter(function (k) { return kul[k.ad]; });
+        if (kl2.length) {
+          son_.appendChild(el("h2", null, T.kunye));
+          var p = el("p");
+          kl2.forEach(function (x, i) { p.appendChild(document.createTextNode((i ? " · " : "") + (EN ? x.en : x.tr) + ", " + kredi(x.yazar) + (x.lisans ? ", " + x.lisans : ""))); });
+          son_.appendChild(p);
+        }
+        son_.appendChild(el("p", null, T.not_ + " alborotonews.com/tarihce.html"));
+        baski.appendChild(son_);
+
+        // fotoğraflar yüklenmeden yazdır penceresi açılmasın (en çok 8 saniye)
+        if (!resimler.length) return Promise.resolve();
+        return Promise.race([
+          Promise.all(resimler.map(function (im) { return im.complete ? null : new Promise(function (ok) { im.onload = im.onerror = ok; }); })),
+          new Promise(function (ok) { setTimeout(ok, 8000); })
+        ]);
+      }
+      function bolum(a, ai, S) {
+        var h = el("header", "ty-bolum"); h.style.setProperty("--renk", a.renk);
+        h.append(el("p", "ty-no", String(ai + 1).padStart(2, "0") + " · " + (a.yillar_ad ? D2(a, "yillar_ad") : a.yillar[0] + "–" + (a.yillar[1] >= 2026 ? "" : a.yillar[1]))),
+          el("h2", null, D2(a, "ad")), el("p", "ty-ar", a.ar));
+        if (a.tez) h.appendChild(el("p", "ty-tez", D2(a, "tez")));
+        return h;
+      }
+      function foto(gs, kul, resimler) {
+        var g = gs.filter(function (x) { return x.src; })[0];
+        if (!g) return null;
+        var f = el("figure", "ty-foto"), im = new Image(); im.src = g.src; im.alt = g.yazi || ""; im.decoding = "sync";
+        im.onerror = function () { f.remove(); };
+        f.appendChild(im); resimler.push(im);
+        if (g.yazi || g.kredi) f.appendChild(el("figcaption", null, [g.yazi, g.kredi].filter(Boolean).join(" · ")));
+        if (g.ad) kul[g.ad] = 1;
+        return f;
+      }
+      function kaynakParcalari(ks, kc) {
+        var P = [];
+        (ks || []).filter(function (x) { return x && x.url; }).forEach(function (x) {
+          var s = el("span", "ty-k"); s.append(document.createTextNode((x.ad || "kaynak") + " "), el("span", "ty-url", x.url.replace(/^https?:\/\//, "")));
+          if (P.length) P.push(document.createTextNode(" · ")); P.push(s);
+        });
+        var ak = (kc || []).filter(function (x) { return x.tur !== "birincil"; }), bi = (kc || []).filter(function (x) { return x.tur === "birincil"; });
+        [[ak, T.okuma], [bi, T.belge]].forEach(function (g) {
+          if (!g[0].length) return;
+          if (P.length) P.push(document.createTextNode(". "));
+          P.push(el("b", null, g[1] + ": "));
+          P.push(document.createTextNode(g[0].map(function (x) { return EN && x.ad_en ? x.ad_en : x.ad; }).join("; ")));
+        });
+        return P;
+      }
+      function madde(o, a, S, notlar, kul, resimler) {
+        var v = o.ref ? bul(o.ref) : o;
+        if (!v) return null;
+        var Q = function (k) { return (EN && (o[k + "_en"] || v[k + "_en"])) || o[k] || v[k]; };
+        var m = el("article", "ty-madde"); m.style.setProperty("--renk", a.renk);
+        var baslik;
+        if (o.tur === "alinti") {
+          m.classList.add("alinti");
+          var az = D2(o, "alinti"); if (!az) return null;
+          m.appendChild(el("blockquote", null, "“" + az + "”"));
+          m.appendChild(el("p", "ty-cite", D2(o, "kisi") + " · " + D2(o, "eser")));
+          if (o.metin) m.appendChild(el("p", "ty-metin", D2(o, "metin")));
+          baslik = D2(o, "kisi");
+        } else if (o.tur === "biyografi") {
+          m.classList.add("bio");
+          m.appendChild(el("p", "ty-tarih", T.bio + " · " + (o.yillar || "")));
+          m.appendChild(el("h3", null, EN ? o.kisi_en : o.kisi));
+          if (S.gorsel) { var bf = foto(gorseller(o, null), kul, resimler); if (bf) { bf.classList.add("kucuk"); m.appendChild(bf); } }
+          m.appendChild(el("p", "ty-metin", EN ? o.ozet_en : o.ozet));
+          var ul = el("ul", "ty-satir");
+          (EN && o.satirlar_en ? o.satirlar_en : o.satirlar || []).forEach(function (s) { var li = el("li"); li.append(el("b", null, s[0] + " "), document.createTextNode(N(s[1]))); ul.appendChild(li); });
+          m.appendChild(ul);
+          baslik = EN ? o.kisi_en : o.kisi;
+        } else {
+          m.appendChild(el("p", "ty-tarih", (o.tur === "gazete" ? D2(o, "kunye") + " · " : "") + (Q("tarih_ad") || (v.tarih ? tarihAd(v.tarih) : ""))));
+          baslik = N(Q("baslik"));
+          m.appendChild(el("h3", null, baslik));
+          if (S.gorsel) { var f = foto(gorseller(o, o.ref ? v : null), kul, resimler); if (f) m.appendChild(f); }
+          if (o.tur === "gazete" && Q("alinti")) m.appendChild(el("blockquote", null, "“" + Q("alinti") + "”"));
+          var mt = N(Q("metin")); if (mt) m.appendChild(el("p", "ty-metin", mt));
+          if (o.sonuc) { var sn = el("p", "ty-sonuc"); sn.append(el("b", null, T.sonuc + ": "), document.createTextNode(D2(o, "sonuc"))); m.appendChild(sn); }
+        }
+        var P = kaynakParcalari(o.kaynaklar || (o.ref ? v.kaynaklar : null), o.kaynakca);
+        if (P.length) {
+          if (S.kaynak === "son") {
+            notlar.push({ baslik: baslik || "", parcalar: P });
+            var sup = el("sup", "ty-sup", String(notlar.length));
+            var hedef = m.querySelector("h3") || m.querySelector("blockquote"); if (hedef) hedef.appendChild(sup);
+          } else {
+            var kk = el("p", "ty-kaynak"); P.forEach(function (p) { kk.appendChild(p); }); m.appendChild(kk);
+          }
+        }
+        return m;
+      }
+    }
 
     function boya(e, a, t) {
       if (e.nodeType !== 1) return e;
