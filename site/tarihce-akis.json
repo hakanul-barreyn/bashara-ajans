@@ -2362,20 +2362,12 @@
      ],
      "kaynaklar": [
       {
-       "ad": "Wikipedia: Struma disaster",
-       "url": "https://en.wikipedia.org/wiki/Struma_disaster"
-      },
-      {
        "ad": "USHMM: Voyage of the Struma",
        "url": "https://encyclopedia.ushmm.org/content/en/article/voyage-of-the-struma"
       },
       {
        "ad": "Jewish Virtual Library: Struma",
        "url": "https://www.jewishvirtuallibrary.org/quot-struma-quot-illegal-immigration-ship"
-      },
-      {
-       "ad": "Wikipedia: Demographic history of Palestine",
-       "url": "https://en.wikipedia.org/wiki/Demographic_history_of_Palestine_(region)"
       }
      ]
     }
@@ -2605,8 +2597,8 @@
      "tarih": "1949-02-26",
      "baslik": "Faluca cebi boşaltıldı, köy haritadan silindi",
      "baslik_en": "The Faluja pocket is evacuated and the village erased",
-     "metin": "Ekim 1948’den beri yaklaşık 4.000 Mısır askeri Faluca ile komşu Irak el-Menşiyye köylerinde İsrail kuşatması altındaydı; kuşatılanlar arasında genç bir binbaşı, Cemal Abdünnasır da vardı. 24 Şubat ateşkesi Mısır birliğinin çekilmesini ve iki köyde kalan yaklaşık 3.140 sivilin can ve mal güvenliğini güvenceye aldı. Birlik 26 Şubat’ta çekildi. Ardından İsrail askerleri köylüleri dövdü, soydu ve korkuttu; BM ve Quaker gözlemcileri bunları raporladı. Dışişleri Bakanı Moşe Şaret, ordunun kabine onayı olmadan hareket ettiğini söyleyerek itiraz etti; tarihçi Benny Morris’e göre kararı Ben Gurion onaylamıştı. Son siviller 22 Nisan’da ayrıldı, beş gün sonra Yitzhak Rabin köylerin yıkılmasını emretti. 1945’te 4.670 kişinin yaşadığı Faluca’nın toprakları bugün Kiryat Gat kentinin ve çevresindeki yerleşimlerin altında.",
-     "metin_en": "Since October 1948 some 4,000 Egyptian troops had been besieged by Israeli forces in al-Faluja and neighbouring Iraq al-Manshiyya; among them was a young major, Gamal Abdel Nasser. The 24 February armistice provided for the Egyptian brigade’s withdrawal and guaranteed the safety and property of about 3,140 civilians remaining in the two villages. The brigade left on 26 February. Israeli soldiers then beat, robbed and intimidated the villagers; UN and Quaker observers reported it. Foreign Minister Moshe Sharett protested that the army had acted without cabinet approval; according to historian Benny Morris, Ben-Gurion had approved the decision. The last civilians left on 22 April, and five days later Yitzhak Rabin ordered the villages demolished. The lands of al-Faluja, home to 4,670 people in 1945, now lie under the city of Kiryat Gat and the settlements around it.",
+     "metin": "Ekim 1948’den beri yaklaşık 4.000 Mısır askeri Faluca ile komşu Irak el-Menşiyye köylerinde İsrail kuşatması altındaydı; kuşatılanlar arasında genç bir binbaşı, Cemal Abdünnasır da vardı. 24 Şubat ateşkesi Mısır birliğinin çekilmesini ve iki köyde kalan sivillerin can ve mal güvenliğini güvenceye aldı. BM gözetimindeki tahliye 26 Şubat’ta başladı, 28 Şubat’ta bitti. Ardından İsrail askerleri köylüleri dövdü, soydu ve korkuttu; BM ve Quaker gözlemcileri bunları raporladı. Dışişleri Bakanı Moşe Şaret, ordunun kabine onayı olmadan hareket ettiğini söyleyerek itiraz etti; tarihçi Benny Morris’e göre kararı Ben Gurion onaylamıştı. Son siviller Nisan’da ayrıldı, ardından Yitzhak Rabin köylerin yıkılmasını emretti. 1945’te 4.670 kişinin yaşadığı Faluca’nın toprakları bugün Kiryat Gat kentinin ve çevresindeki yerleşimlerin altında.",
+     "metin_en": "Since October 1948 some 4,000 Egyptian troops had been besieged by Israeli forces in al-Faluja and neighbouring Iraq al-Manshiyya; among them was a young major, Gamal Abdel Nasser. The 24 February armistice provided for the Egyptian brigade’s withdrawal and guaranteed the safety and property of the civilians remaining in the two villages. The UN-supervised evacuation began on 26 February and ended on 28 February. Israeli soldiers then beat, robbed and intimidated the villagers; UN and Quaker observers reported it. Foreign Minister Moshe Sharett protested that the army had acted without cabinet approval; according to historian Benny Morris, Ben-Gurion had approved the decision. The last civilians left in April, after which Yitzhak Rabin ordered the villages demolished. The lands of al-Faluja, home to 4,670 people in 1945, now lie under the city of Kiryat Gat and the settlements around it.",
      "vurgu": [
       "can ve mal güvenliğini güvenceye aldı"
      ],
@@ -2615,8 +2607,12 @@
      ],
      "kaynaklar": [
       {
-       "ad": "Wikipedia: al-Faluja",
-       "url": "https://en.wikipedia.org/wiki/Al-Faluja"
+       "ad": "BM Arabulucu Vekili telgrafı, 1 Mart 1949: Faluca’dan Mısır birliğinin tahliyesi",
+       "url": "https://www.un.org/unispal/document/auto-insert-211653/"
+      },
+      {
+       "ad": "BM fotoğraf arşivi: Faluca tahliyesi, 26 Şubat 1949",
+       "url": "https://dam.media.un.org/archive/-2AM9LOXC9EK0.html"
       }
      ],
      "kaynakca": [
@@ -2725,10 +2721,6 @@
       {
        "ad": "Journal of Palestine Studies",
        "url": "https://digitalprojects.palestine-studies.org/jps/abstract/42335"
-      },
-      {
-       "ad": "Wikipedia: Operation Ben-Ami",
-       "url": "https://en.wikipedia.org/wiki/Operation_Ben-Ami"
       }
      ],
      "kaynakca": [
@@ -2875,10 +2867,6 @@
       {
        "ad": "Aydın 2019 (DergiPark)",
        "url": "https://doi.org/10.32709/akusosbil.472857"
-      },
-      {
-       "ad": "Wikipedia: Hulusi Fuat Tugay",
-       "url": "https://en.wikipedia.org/wiki/Hulusi_Fuat_Tugay"
       }
      ],
      "vurgu": [
@@ -3118,10 +3106,6 @@
      "metin": "Camp David görüşmelerinin ardından Mısır, İsrail’le barış antlaşması imzaladı. Antlaşmaya göre İsrail Sina’dan üç yıl içinde çekilecekti. En büyük Arap ordusu Filistin cephesinden çekilmiş oldu; Mısır Arap Birliği’nden uzaklaştırıldı. Büyükelçiler Şubat 1980’de değiştirildi; Kahire’deki İsrail büyükelçiliği bir Arap başkentinde açılan ilk İsrail büyükelçiliği oldu.",
      "kaynaklar": [
       {
-       "ad": "Wikipedia: Egypt–Israel peace treaty",
-       "url": "https://en.wikipedia.org/wiki/Egypt%E2%80%93Israel_peace_treaty"
-      },
-      {
        "ad": "FRUS 1977–80 IX, Editorial Note 239",
        "url": "https://history.state.gov/historicaldocuments/frus1977-80v09Ed2/d239"
       }
@@ -3161,14 +3145,6 @@
       {
        "ad": "Office of the Historian: The Eisenhower Doctrine, 1957",
        "url": "https://history.state.gov/milestones/1953-1960/eisenhower-doctrine"
-      },
-      {
-       "ad": "Wikipedia: Carter Doctrine",
-       "url": "https://en.wikipedia.org/wiki/Carter_Doctrine"
-      },
-      {
-       "ad": "Wikipedia: Al Udeid Air Base",
-       "url": "https://en.wikipedia.org/wiki/Al_Udeid_Air_Base"
       }
      ]
     },
@@ -3187,16 +3163,8 @@
      ],
      "kaynaklar": [
       {
-       "ad": "Wikipedia: Assassination of Anwar Sadat",
-       "url": "https://en.wikipedia.org/wiki/Assassination_of_Anwar_Sadat"
-      },
-      {
        "ad": "UPI, 6 Ekim 1981: Anwar Sadat assassinated",
        "url": "https://www.upi.com/Archives/1981/10/06/Anwar-Sadat-assassinated/7987171420281/"
-      },
-      {
-       "ad": "Wikipedia: Khalid al-Islambuli",
-       "url": "https://en.wikipedia.org/wiki/Khalid_Al-Islambuli"
       }
      ]
     },
@@ -3665,12 +3633,16 @@
      ],
      "kaynaklar": [
       {
-       "ad": "Wikipedia: Wadie Haddad",
-       "url": "https://en.wikipedia.org/wiki/Wadie_Haddad"
+       "ad": "Interactive Encyclopedia of the Palestine Question (PalQuest): Halk Cephesi",
+       "url": "https://palquest.org/en/node/23332"
       },
       {
-       "ad": "Wikipedia: PFLP – External Operations",
-       "url": "https://en.wikipedia.org/wiki/Popular_Front_for_the_Liberation_of_Palestine_%E2%80%93_External_Operations"
+       "ad": "Jerusalem Post: Ronen Bergman’ın Rise and Kill First kitabı üzerine",
+       "url": "https://www.jpost.com/magazine/under-the-cover-of-night-540437"
+      },
+      {
+       "ad": "Jerusalem Post: Aaron Klein’ın kitabı ve Haddad",
+       "url": "https://jpost.com/Israel/New-book-reveals-Mossad-hit-methods"
       }
      ],
      "kaynakca": [
@@ -3860,10 +3832,6 @@
      ],
      "kaynaklar": [
       {
-       "ad": "Wikipedia: Yasser Arafat International Airport",
-       "url": "https://en.wikipedia.org/wiki/Yasser_Arafat_International_Airport"
-      },
-      {
        "ad": "Al Jazeera: Gaza Airport, the legacy of a Palestinian dream",
        "url": "https://www.aljazeera.com/features/2020/12/27/gaza-airport-the-legacy-of-a-palestinian-dream"
       },
@@ -3936,20 +3904,12 @@
      ],
      "kaynaklar": [
       {
-       "ad": "Wikipedia: Assassination of Rehavam Ze’evi",
-       "url": "https://en.wikipedia.org/wiki/Assassination_of_Rehavam_Ze%27evi"
-      },
-      {
        "ad": "PBS NewsHour, 17 Ekim 2001",
        "url": "https://www.pbs.org/newshour/politics/middle_east-july-dec01-mideast_10-17"
       },
       {
        "ad": "Institute for Palestine Studies, kronoloji: 17 Ekim 2001",
        "url": "https://chronology.palestine-studies.org/node/6236"
-      },
-      {
-       "ad": "Wikipedia: Rehavam Ze’evi",
-       "url": "https://en.wikipedia.org/wiki/Rehavam_Ze%27evi"
       }
      ]
     }
@@ -3979,14 +3939,6 @@
      "metin": "Trablus’taki İbadurrahman cemiyetinden çıkan gençler, Fethi Yeken ve Faysal Mevlevi’nin önderliğinde Müslüman Kardeşler’in Lübnan kolunu kurdu. Mezhep paylaşımına dayalı Lübnan siyasetinde ilk örgütlü Sünni İslamcı hareketti. Hizbullah’tan önce silahlı bir kanadı da oldu: İsrail’in 1982 işgaline karşı Sayda ve çevresinde Fecr Kuvvetleri’ni kurdu, İsrail 2000’de güneyden çekilince bu kanadın etkinliği azaldı. Cemaat 1992’de meclise girdi.",
      "metin_en": "Young members of the ’Ibad al-Rahman society in Tripoli, led by Fathi Yakan and Faysal Mawlawi, founded the Lebanese branch of the Muslim Brotherhood. It was the first organised Sunni Islamist movement in Lebanon’s sectarian politics. It had an armed wing before Hezbollah did: it formed the Fajr Forces around Sidon against Israel’s 1982 invasion, and the wing’s activity declined after Israel left the south in 2000. The group entered parliament in 1992.",
      "kaynaklar": [
-      {
-       "ad": "Wikipedia: Islamic Group (Lebanon)",
-       "url": "https://en.wikipedia.org/wiki/Islamic_Group_(Lebanon)"
-      },
-      {
-       "ad": "Wikipedia: Al-Fajr Forces",
-       "url": "https://en.wikipedia.org/wiki/Al-Fajr_Forces"
-      },
       {
        "ad": "AFPC World Almanac of Islamism: Lebanon",
        "url": "https://almanac.afpc.org/uploads/documents/Lebanon_1.pdf"
@@ -4061,14 +4013,6 @@
       ]
      ],
      "kaynaklar": [
-      {
-       "ad": "Wikipedia: Fathi Yakan",
-       "url": "https://en.wikipedia.org/wiki/Fathi_Yakan"
-      },
-      {
-       "ad": "Wikipedia: Islamic Labor Front",
-       "url": "https://en.wikipedia.org/wiki/Islamic_Labor_Front"
-      },
       {
        "ad": "Radiance Weekly: Dr. Fathi Yakan (1933–2009)",
        "url": "https://radianceweekly.net/dr-fathi-yakan-1933-2009"
@@ -4504,11 +4448,11 @@
     },
     {
      "yeni": true,
-     "tarih": "2018-07-23",
+     "tarih": "2018",
      "baslik": "Ortak Operasyon Odası: sol örgütler Hamas’la aynı komutada",
      "baslik_en": "The Joint Operations Room: left-wing groups under one command with Hamas",
-     "metin": "Gazze’deki silahlı grupların ilk kez 2006’da kurduğu ortak oda, 23 Temmuz 2018’de on iki grupla yeniden örgütlendi. Hamas ve İslami Cihad’ın silahlı kanatlarının yanında FHKC’nin Ebu Ali Mustafa Tugayları, Demokratik Cephe’nin Ulusal Direniş Tugayları ve Fetih’ten kopmuş Aksa Şehitleri Tugayları da aynı komuta altına girdi. Sol örgütler silahlı mücadeleden çekilmedi: oda 7 Ekim saldırısını ve sonraki savaştaki operasyonları da koordine etti.",
-     "metin_en": "The joint room that Gaza’s armed groups first set up in 2006 was reorganised with twelve groups on 23 July 2018. Alongside the armed wings of Hamas and Islamic Jihad, the PFLP’s Abu Ali Mustafa Brigades, the DFLP’s National Resistance Brigades and the Al-Aqsa Martyrs’ Brigades, which had broken away from Fatah, came under the same command. The left-wing groups did not give up armed struggle: the room also coordinated the 7 October attack and operations in the war that followed.",
+     "metin": "Gazze’deki silahlı grupların ortak odası 2018’de, Büyük Dönüş Yürüyüşleri sırasında bugünkü biçimini aldı. Hamas ve İslami Cihad’ın silahlı kanatlarının yanında FHKC’nin Ebu Ali Mustafa Tugayları, Demokratik Cephe’nin Ulusal Direniş Tugayları ve Fetih’ten kopmuş Aksa Şehitleri Tugayları da aynı komuta altına girdi. Sol örgütler silahlı mücadeleden çekilmedi: kanatları 7 Ekim saldırısına katıldı, sonraki savaşta da ortak operasyonlar yürüttü.",
+     "metin_en": "The joint room of Gaza’s armed groups took its present form in 2018, during the Great March of Return. Alongside the armed wings of Hamas and Islamic Jihad, the PFLP’s Abu Ali Mustafa Brigades, the DFLP’s National Resistance Brigades and the Al-Aqsa Martyrs’ Brigades, which had broken away from Fatah, came under the same command. The left-wing groups did not give up armed struggle: their wings took part in the 7 October attack and carried out joint operations in the war that followed.",
      "vurgu": [
       "Sol örgütler silahlı mücadeleden çekilmedi"
      ],
@@ -4520,8 +4464,16 @@
      ],
      "kaynaklar": [
       {
-       "ad": "Wikipedia: Palestinian Joint Operations Room",
-       "url": "https://en.wikipedia.org/wiki/Palestinian_Joint_Operations_Room"
+       "ad": "Palestine Chronicle: Ortak Oda ve “meydanların birliği”",
+       "url": "https://palestinechronicle.com/?p=88394"
+      },
+      {
+       "ad": "The National, 15 Kasım 2023: Gazze’de savaşan gruplar",
+       "url": "https://www.thenationalnews.com/mena/palestine-israel/2023/11/15/hamas-gaza-pij-islamic-jihad-plfp-brigades"
+      },
+      {
+       "ad": "ECFR, Filistin siyaseti haritası: Ulusal Direniş Tugayları",
+       "url": "https://ecfr.eu/special/mapping_palestinian_politics/national_resistance_brigades_dflp"
       }
      ],
      "kaynakca": [
@@ -4697,10 +4649,6 @@
      "metin_en": "The first state to grant Israel de jure recognition was the Soviet Union, on 17 May 1948, followed by Nicaragua, Czechoslovakia, Yugoslavia and Poland. Much of the weaponry that reached Israel in the 1948 war came from Czechoslovakia. US de jure recognition came only after the first Israeli election, on 31 January 1949.",
      "kaynaklar": [
       {
-       "ad": "Wikipedia: International recognition of Israel",
-       "url": "https://en.wikipedia.org/wiki/International_recognition_of_Israel"
-      },
-      {
        "ad": "DocsTeach (US National Archives): De jure recognition of Israel",
        "url": "https://docsteach.org/document/de-jure-recognition-israel/"
       }
@@ -4721,10 +4669,6 @@
       {
        "ad": "Otago Daily Times, 30 Mart 1949: Turkey recognises Israel",
        "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19490330.2.40"
-      },
-      {
-       "ad": "Wikipedia: Israel–Turkey relations",
-       "url": "https://en.wikipedia.org/wiki/Israel%E2%80%93Turkey_relations"
       }
      ]
     },
@@ -4733,16 +4677,20 @@
      "tarih": "1949-05-11",
      "baslik": "İsrail BM’ye üye oldu",
      "baslik_en": "Israel is admitted to the UN",
-     "metin": "BM Genel Kurulu 273 sayılı kararla İsrail’i 37’ye karşı 12 oyla üyeliğe kabul etti. İsrail üyelik başvurusunu ilanın ertesi günü yapmıştı; Güvenlik Konseyi başvuruyu bir yıl bekletti. Kararın metni İsrail’in mültecilerin geri dönüşünü öngören 194 sayılı karara uyacağı beyanına atıf yapıyordu; o geri dönüş hiç gerçekleşmedi.",
-     "metin_en": "By Resolution 273 the UN General Assembly admitted Israel by 37 votes to 12. Israel had applied the day after its proclamation; the Security Council held the application for a year. The resolution referred to Israel’s undertakings to implement Resolution 194, which provided for the return of the refugees; that return never took place.",
+     "metin": "BM Genel Kurulu 273 sayılı kararla İsrail’i 37’ye karşı 12 oyla, 9 çekimserle üyeliğe kabul etti; Türkiye ve İngiltere çekimserler arasındaydı. İsrail’in 1948 sonbaharındaki ilk başvurusu Güvenlik Konseyi’nde gereken çoğunluğu bulamamış, başvuru 1949 baharında yenilenmişti. Karar, mültecilerin geri dönüşünü öngören 194 sayılı kararı anıyor ve İsrail temsilcisinin verdiği güvencelere atıf yapıyordu; o geri dönüş hiç gerçekleşmedi.",
+     "metin_en": "By Resolution 273 the UN General Assembly admitted Israel by 37 votes to 12, with 9 abstentions; Turkey and Britain were among those abstaining. Israel’s first application, in autumn 1948, had failed to win the necessary majority in the Security Council and was renewed in spring 1949. The resolution recalled Resolution 194, which provided for the return of the refugees, and took note of the assurances given by Israel’s representative; that return never took place.",
      "kaynaklar": [
       {
-       "ad": "Wikipedia: International recognition of Israel – United Nations membership",
-       "url": "https://en.wikipedia.org/wiki/International_recognition_of_Israel"
+       "ad": "UNISPAL: Genel Kurul kararı 273 (III)",
+       "url": "https://www.un.org/unispal/document/auto-insert-187677"
       },
       {
-       "ad": "Wikipedia: UN General Assembly Resolution 273",
-       "url": "https://en.wikipedia.org/wiki/United_Nations_General_Assembly_Resolution_273"
+       "ad": "FRUS 1949, cilt VI: Editör notu (oylama)",
+       "url": "https://history.state.gov/historicaldocuments/frus1949v06/d647"
+      },
+      {
+       "ad": "Jewish Virtual Library: Karar 273 (III)",
+       "url": "https://www.jewishvirtuallibrary.org/un-general-assembly-resolution-273-iii-may-1949"
       }
      ]
     },
@@ -4755,8 +4703,16 @@
      "metin_en": "After the Six-Day War the Soviet Union and the Warsaw Pact countries except Romania broke off diplomatic relations with Israel. The bloc that had been first to recognise Israel was, twenty years later, the first to cut ties. Relations were restored only in 1989–1991, as the Eastern Bloc dissolved.",
      "kaynaklar": [
       {
-       "ad": "Wikipedia: International recognition of Israel",
-       "url": "https://en.wikipedia.org/wiki/International_recognition_of_Israel"
+       "ad": "Wilson Center: Altı Gün Savaşı’ndan sonra Polonya’daki siyasi kriz",
+       "url": "https://wilsoncenter.org/blog-post/after-the-six-day-war-political-crisis-poland"
+      },
+      {
+       "ad": "Wilson Center Digital Archive: Çekoslovakya ve Doğu Bloku 1967",
+       "url": "https://digitalarchive.umd.edu/node/99118"
+      },
+      {
+       "ad": "JTA, 1991: Sovyet-İsrail ilişkileri yeniden kuruldu",
+       "url": "https://www.jta.org/archive/restoration-of-soviet-israeli-ties-ends-24-years-of-abnormal-relations"
       }
      ]
     },
@@ -4768,10 +4724,6 @@
      "metin": "THKP-C militanları Mahir Çayan, Hüseyin Cevahir, Ulaş Bardakçı ve arkadaşları, İsrail’in İstanbul Başkonsolosu Efraim Elrom’u 17 Mayıs 1971’de Nişantaşı’ndaki evinden kaçırdı. Örgüt Elrom’un serbest bırakılmasını Deniz Gezmiş ve arkadaşlarının salıverilmesine bağladı. 12 Mart muhtırasının hükümeti talebi reddetti; İstanbul’da sokağa çıkma yasağı ilan edilip ev ev arama yapıldı. Elrom’un cesedi 23 Mayıs sabahı Nişantaşı’nda bir dairede, başına üç kurşun sıkılmış olarak bulundu. Olay, Türkiye’de bir İsrail diplomatına yönelik ilk ölümcül saldırıydı ve sol hareketin tasfiyesinin gerekçelerinden biri oldu.",
      "metin_en": "THKP-C militants Mahir Çayan, Hüseyin Cevahir, Ulaş Bardakçı and others kidnapped Efraim Elrom, Israel’s Consul General in Istanbul, from his home in Nişantaşı on 17 May 1971. The group tied his release to the freeing of Deniz Gezmiş and his comrades. The government installed after the 12 March memorandum refused; a curfew was declared in Istanbul and a house-to-house search began. Elrom’s body was found on the morning of 23 May in a flat in Nişantaşı, shot three times in the head. It was the first deadly attack on an Israeli diplomat in Turkey and became one of the justifications for the crushing of the left.",
      "kaynaklar": [
-      {
-       "ad": "Wikipedia: Assassination of Efraim Elrom",
-       "url": "https://en.wikipedia.org/wiki/Assassination_of_Efraim_Elrom"
-      },
       {
        "ad": "JTA, 24 Mayıs 1971: Israeli leaders shocked, outraged at Elrom’s assassination",
        "url": "https://www.jta.org/archive/israeli-leaders-shocked-outraged-at-elroms-assassination-funeral-arrangements-made"
@@ -4797,10 +4749,6 @@
       {
        "ad": "USIP Iran Primer: Iran and the Palestinians",
        "url": "https://iranprimer.usip.org/resource/iran-and-palestinians"
-      },
-      {
-       "ad": "Wikipedia: Embassy of Israel, Tehran",
-       "url": "https://en.wikipedia.org/wiki/Embassy_of_Israel,_Tehran"
       }
      ]
     },
@@ -4815,10 +4763,6 @@
       {
        "ad": "JTA (2025): In 1982, the shooting of an Israeli diplomat led to war",
        "url": "https://www.jta.org/2025/05/22/israel/in-1982-the-shooting-of-an-israeli-diplomat-led-to-war"
-      },
-      {
-       "ad": "Wikipedia: Shlomo Argov",
-       "url": "https://en.wikipedia.org/wiki/Shlomo_Argov"
       }
      ],
      "ortak": [
@@ -4834,12 +4778,16 @@
      "metin_en": "After the end of the Cold War and the Madrid Conference, China established diplomatic relations with Israel on 24 January 1992; India followed the same year. Both had long stood in the Non-Aligned camp supporting the Palestinian cause. That year many post-Soviet republics and African states also established relations with Israel.",
      "kaynaklar": [
       {
-       "ad": "Wikipedia: 1992 in Israel",
-       "url": "https://en.wikipedia.org/wiki/1992_in_Israel"
+       "ad": "Çin Dışişleri Bakanlığı: Diplomatik ilişki kurulmasına dair ortak bildiri, 24 Ocak 1992",
+       "url": "https://www.fmprc.gov.cn/mfa_eng/gjhdq_665435/2675_665437/2828_663646/2829_663648/200011/t20001115_532908.html"
       },
       {
-       "ad": "Wikipedia: International recognition of Israel",
-       "url": "https://en.wikipedia.org/wiki/International_recognition_of_Israel"
+       "ad": "İsrail Dışişleri: Hindistan’la ilişkilerin 25. yılı (29 Ocak 1992)",
+       "url": "https://embassies.gov.il/MFA/PressRoom/2017/Pages/India-and-Israel-celebrate-25-years-of-diplomatic-relations-29-January-2017.aspx"
+      },
+      {
+       "ad": "Christian Science Monitor, 12 Şubat 1992",
+       "url": "https://www.csmonitor.com/layout/set/amphtml/1992/0212/12011.html"
       }
      ]
     },
@@ -4851,10 +4799,6 @@
      "metin": "İsrail’in Ankara Büyükelçiliği güvenlik şefi Ehud Sadan, Çankaya’da pazardan çıkıp arabasını çalıştırdığı sırada araca yerleştirilen bombayla öldürüldü; aralarında dokuz yaşında bir çocuğun da bulunduğu üç kişi yaralandı. Saldırıyı İslami Cihad, Hizbullah ve «İslami İntikam Örgütü» adlı gruplar üstlendi; İsrail Hizbullah’ı sorumlu tuttu, Hizbullah ilgisini reddetti. Saldırı, İsrail’in Hizbullah lideri Abbas Musavi’yi öldürmesinden üç hafta sonra geldi. Türk mahkemesi 2002’de iki sanığı ölüm cezasına çarptırdı.",
      "metin_en": "Ehud Sadan, security chief at Israel’s embassy in Ankara, was killed in Çankaya by a bomb in his car as he started the engine after shopping at a market; three people were injured, among them a nine-year-old boy. Islamic Jihad, Hezbollah and a group calling itself the Islamic Revenge Organisation claimed responsibility; Israel blamed Hezbollah, which denied involvement. The attack came three weeks after Israel killed Hezbollah leader Abbas Musawi. A Turkish court sentenced two defendants to death in 2002.",
      "kaynaklar": [
-      {
-       "ad": "Wikipedia: Assassination of Ehud Sadan",
-       "url": "https://en.wikipedia.org/wiki/Assassination_of_Ehud_Sadan"
-      },
       {
        "ad": "JTA: Israeli diplomat in Turkey slain in car bombing blamed on Hezbollah",
        "url": "https://www.jta.org/archive/israeli-diplomat-in-turkey-slain-in-car-bombing-blamed-on-hezbollah"
@@ -4870,16 +4814,16 @@
      "tarih": "1992-03-17",
      "baslik": "Buenos Aires’te büyükelçilik bombalandı",
      "baslik_en": "The embassy in Buenos Aires is bombed",
-     "metin": "Buenos Aires’teki İsrail Büyükelçiliği bombalı bir araçla yerle bir edildi; aralarında büyükelçilik çalışanları ve yakındaki bir kilisenin ve huzurevinin sakinleri bulunan 29 kişi öldürüldü, yaklaşık 300 kişi yaralandı. Saldırıyı İslami Cihad Örgütü adıyla Hizbullah’a bağlı bir grup üstlendi. Arjantin Yüksek Mahkemesi 1999’da sorumluluğu Hizbullah’a verdi.",
-     "metin_en": "Israel’s embassy in Buenos Aires was flattened by a car bomb; 29 people were killed, among them embassy staff and residents of a nearby church and old people’s home, and about 300 were injured. A group linked to Hezbollah claimed it under the name Islamic Jihad Organisation. Argentina’s Supreme Court attributed responsibility to Hezbollah in 1999.",
+     "metin": "Buenos Aires’teki İsrail Büyükelçiliği bombalı bir araçla yerle bir edildi; aralarında büyükelçilik çalışanları, komşular ve yoldan geçenler bulunan 29 kişi öldürüldü, 200’den fazla kişi yaralandı. Saldırıyı İslami Cihad Örgütü adıyla Hizbullah’a bağlı bir grup üstlendi; Arjantin Yüksek Mahkemesi de sorumluluğu Hizbullah’a verdi.",
+     "metin_en": "Israel’s embassy in Buenos Aires was flattened by a car bomb; 29 people were killed, among them embassy staff, neighbours and passers-by, and more than 200 were injured. A group linked to Hezbollah claimed it under the name Islamic Jihad Organisation; Argentina’s Supreme Court also attributed responsibility to Hezbollah.",
      "kaynaklar": [
       {
-       "ad": "Wikipedia: 1992 attack on Israeli embassy in Buenos Aires",
-       "url": "https://en.wikipedia.org/wiki/1992_attack_on_Israeli_embassy_in_Buenos_Aires"
+       "ad": "Arjantin Cumhurbaşkanlığı: Büyükelçilik saldırısının kurbanlarını anma",
+       "url": "https://www.casarosada.gob.ar/international/latest-news/50890-day-of-remembrance-and-solidarity-with-the-victims-of-the-israeli-embassy-bombing"
       },
       {
-       "ad": "Wikipedia: List of attacks against Israeli embassies and diplomats",
-       "url": "https://en.wikipedia.org/wiki/List_of_attacks_against_Israeli_embassies_and_diplomats"
+       "ad": "Infobae, 19 Mart 2022: Saldırının ana hatları",
+       "url": "https://www.infobae.com/en/2022/03/19/the-main-keys-to-the-attack-on-the-embassy-on-israel-a-brutal-attack-that-still-remains-unpunished"
       }
      ]
     },
@@ -4894,10 +4838,6 @@
       {
        "ad": "UNISPAL: Israel–PLO Recognition, exchange of letters",
        "url": "https://www.un.org/unispal/?p=205528"
-      },
-      {
-       "ad": "Wikipedia: Israel–PLO letters of recognition",
-       "url": "https://en.wikipedia.org/wiki/Israel%E2%80%93Palestine_Liberation_Organization_letters_of_recognition"
       }
      ],
      "ortak": [
@@ -4921,10 +4861,6 @@
       {
        "ad": "UNISPAL: Treaty of Peace between Jordan and Israel",
        "url": "https://www.un.org/unispal/document/auto-insert-179122/"
-      },
-      {
-       "ad": "Wikipedia: Israel–Jordan peace treaty",
-       "url": "https://en.wikipedia.org/wiki/Israel%E2%80%93Jordan_peace_treaty"
       }
      ]
     },
@@ -4936,10 +4872,6 @@
      "metin": "Moritanya, Mısır ve Ürdün’den sonra İsrail’le tam diplomatik ilişki kuran üçüncü Arap Birliği üyesi oldu. Başkent Nouakchott’taki İsrail büyükelçiliği ülkede hep tartışma konusuydu; 2008’de silahlı kişiler büyükelçiliğe ateş açtı.",
      "metin_en": "Mauritania became the third Arab League member, after Egypt and Jordan, to establish full diplomatic relations with Israel. The Israeli embassy in the capital Nouakchott was always controversial in the country; in 2008 gunmen fired on it.",
      "kaynaklar": [
-      {
-       "ad": "Wikipedia: Israel–Mauritania relations",
-       "url": "https://en.wikipedia.org/wiki/Israel%E2%80%93Mauritania_relations"
-      },
       {
        "ad": "GlobalSecurity: Mauritania and Israel",
        "url": "https://www.globalsecurity.org/military/world/africa/mr-forrel-is.htm"
@@ -4957,10 +4889,6 @@
       {
        "ad": "VOA, 21 Mart 2010: Mauritania affirms break with Israel",
        "url": "https://www.globalsecurity.org/military/library/news/2010/03/mil-100321-voa06.htm"
-      },
-      {
-       "ad": "Wikipedia: Israel–Mauritania relations",
-       "url": "https://en.wikipedia.org/wiki/Israel%E2%80%93Mauritania_relations"
       }
      ]
     },
@@ -5020,10 +4948,6 @@
       {
        "ad": "Brookings",
        "url": "https://www.brookings.edu/articles/gaza-marine-natural-gas-extraction-in-tumultuous-times/"
-      },
-      {
-       "ad": "Wikipedia: Natural gas in the Gaza Strip",
-       "url": "https://en.wikipedia.org/wiki/Natural_gas_in_the_Gaza_Strip"
       }
      ],
      "kaynakca": [
@@ -5036,15 +4960,23 @@
     },
     {
      "yeni": true,
-     "tarih": "2010-12-30",
+     "tarih": "2010-12-29",
      "baslik": "Leviathan bulundu",
      "baslik_en": "Leviathan is found",
-     "metin": "Hayfa açıklarında, 2009’daki Tamar keşfinin ardından, Doğu Akdeniz’in o güne dek bulunan en büyük gaz sahası Leviathan’ın keşfi 30 Aralık 2010’da açıklandı. İsrail gaz ithal eden bir ülkeden ihracatçıya dönüşecekti.",
-     "metin_en": "Off Haifa, after the Tamar find of 2009, the discovery of Leviathan, the largest gas field found in the Eastern Mediterranean up to then, was announced on 30 December 2010. Israel would turn from a gas importer into an exporter.",
+     "metin": "Hayfa açıklarında, 2009’daki Tamar keşfinin ardından, Doğu Akdeniz’in o güne dek bulunan en büyük gaz sahası Leviathan’ın keşfi 29 Aralık 2010’da açıklandı. İsrail gaz ithal eden bir ülkeden ihracatçıya dönüşecekti.",
+     "metin_en": "Off Haifa, after the Tamar find of 2009, the discovery of Leviathan, the largest gas field found in the Eastern Mediterranean up to then, was announced on 29 December 2010. Israel would turn from a gas importer into an exporter.",
      "kaynaklar": [
       {
-       "ad": "Wikipedia: Leviathan gas field",
-       "url": "https://en.wikipedia.org/wiki/Leviathan_gas_field"
+       "ad": "Noble Energy açıklaması, 29 Aralık 2010",
+       "url": "https://prnewswire.com/news-releases/noble-energy-announces-significant-discovery-at-leviathan-offshore-israel-112597299.html"
+      },
+      {
+       "ad": "Washington Institute: İsrail’in gaz keşifleri",
+       "url": "https://www.washingtoninstitute.org/index%2Ephp/policy-analysis/seismic-shift-israels-natural-gas-discoveries"
+      },
+      {
+       "ad": "Al Jazeera, 30 Aralık 2010: Israel confirms major gas find",
+       "url": "https://www.aljazeera.com/amp/economy/2010/12/30/israel-confirms-major-gas-find"
       }
      ]
     },
@@ -5092,8 +5024,16 @@
      ],
      "kaynaklar": [
       {
-       "ad": "Wikipedia: Abraham Accords",
-       "url": "https://en.wikipedia.org/wiki/Abraham_Accords"
+       "ad": "NPR, 15 Eylül 2020: Israel, Bahrain and UAE sign deals",
+       "url": "https://www.npr.org/2020/09/15/913164450/israel-bahrain-and-uae-sign-deals-formalizing-ties-at-white-house"
+      },
+      {
+       "ad": "Carnegie (Diwan), 19 Ekim 2020: Filistin Yönetimi ve anlaşmalar",
+       "url": "https://carnegieendowment.org/middle-east/diwan/2020/10/surviving-the-recent-arab-peace-accords"
+      },
+      {
+       "ad": "Al Jazeera, 11 Eylül 2020: ‘Stab in the back’",
+       "url": "https://www.aljazeera.com/news/2020/09/11/stab-in-the-back-palestinians-condemn-israel-bahrain-deal/"
       }
      ],
      "ortak": [
@@ -5480,10 +5420,6 @@
       "Three separate currents"
      ],
      "kaynaklar": [
-      {
-       "ad": "Wikipedia: Eighth General Conference of Fatah",
-       "url": "https://en.wikipedia.org/wiki/Eighth_General_Conference_of_Fatah"
-      },
       {
        "ad": "Mondoweiss: Inside the historic crossroads facing the Fatah movement",
        "url": "https://mondoweiss.net/2026/05/inside-the-historic-crossroads-facing-the-fatah-movement/"
