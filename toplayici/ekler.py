@@ -132,6 +132,7 @@ def tr_kirp(ids, kaynak_of, tavan=TR_OLAY_TAVAN):
     if not kaynak_of:
         return list(ids)
     bilgi = {i: kaynak_of(i) for i in ids}
+    ids = [i for i in ids if not (bilgi[i] and bilgi[i][1] == "ele")]
     secilen, tut = set(), set()
     for i in sorted((i for i in ids if bilgi[i] and bilgi[i][1]), key=lambda i: bilgi[i][2] if len(bilgi[i]) > 2 else ""):
         k = bilgi[i][0]

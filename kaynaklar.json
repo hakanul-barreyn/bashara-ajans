@@ -1908,6 +1908,7 @@
   "liste": true,
   "notu": "",
   "id": 66,
+  "muhabir": true,
   "telegram": null,
   "besleme": [
    "https://www.aa.com.tr/en/rss/default?cat=world"
@@ -1936,6 +1937,7 @@
   "liste": true,
   "notu": "",
   "id": 67,
+  "muhabir": true,
   "telegram": null,
   "besleme": [
    "https://www.aa.com.tr/en/rss/default?cat=middle-east"
@@ -1964,6 +1966,7 @@
   "liste": true,
   "notu": "",
   "id": 68,
+  "muhabir": true,
   "telegram": null,
   "cizgi": "ad",
   "grup": "Türkiye",
@@ -4503,6 +4506,7 @@
   "liste": false,
   "notu": "",
   "id": 169,
+  "muhabir": true,
   "telegram": null,
   "cizgi": "ad",
   "grup": "Türkiye",
@@ -4528,6 +4532,7 @@
   "liste": false,
   "notu": "",
   "id": 170,
+  "muhabir": true,
   "telegram": null,
   "cizgi": "ad",
   "grup": "Türkiye",
@@ -6199,6 +6204,7 @@
   "liste": false,
   "notu": "Kasım 2026’da Türkiye basını çalışması için eklendi.",
   "id": 236,
+  "muhabir": true,
   "telegram": null,
   "cizgi": null,
   "besleme": [

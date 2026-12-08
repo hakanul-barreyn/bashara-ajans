@@ -92,6 +92,13 @@ TR_CEKIRDEK = re.compile(r"filistin|gazze|batı şeria|kudüs|aksa|i̇srail|isra
 TR_KUME_TAVAN = 40   # olay kümelemesine giren Türkiye yayını haberi en çok bu kadar (260'lık bütçenin tamamını yiyordu)
 
 
+def tr_durum(k):
+    """Olay sayımında Türkiye yayınının yeri: False (Türkiye dışı), True (ajans ya da muhabirli; tavanlı), "ele" (sayılmaz)."""
+    if almanak.kamp(k) != "Türkiye":
+        return False
+    return True if (k or {}).get("muhabir") else "ele"
+
+
 def kume_adaylari(haberler, kmap):
     """Olay kümelemesine gidecek haberler: ilgisizler, arka plan (geri) yayınlar dışarıda; Türkiye yayınları tavanlı."""
     L, tr = [], 0
@@ -99,6 +106,8 @@ def kume_adaylari(haberler, kmap):
         k = kmap.get(h.get("kaynak")) or {}
         if k.get("geri") or not h.get("ilgili"):
             continue
+        if almanak.kamp(k) == "Türkiye" and not k.get("muhabir"):
+            continue   # kendi muhabiri ya da ajansı olmayan Türkiye yayını (ajans haberini kopyalayan siteler) olaylara girmez
         if k.get("ulke") == "Türkiye":
             tr += 1
             if tr > TR_KUME_TAVAN:
@@ -1438,7 +1447,7 @@ def main():
                 and time.time() - BASLANGIC < CALISMA_SURESI:
             gunluk_istek(durum, 1)
             sonuc = ekler.olaylari_kumele(anahtar, model, kume_adaylari(eski.values(), kmap), SIMDI,
-                                          tr_mi=lambda h: almanak.kamp(kmap.get(h.get("kaynak"))) == "Türkiye")
+                                          tr_mi=lambda h: tr_durum(kmap.get(h.get("kaynak"))))
             if isinstance(sonuc, list):
                 try:
                     if gunluk_istek(durum) < GEMINI_GUNLUK - 30 and diller.olay_cevir(anahtar, model, sonuc, lambda: gunluk_istek(durum, 1), log=log):
@@ -1510,7 +1519,7 @@ def main():
             kid, t = (h["kaynak"], h.get("tarih") or "") if h else _ark_tr.get(hid, (None, ""))
             if not kid or kid not in _kmap_tr:
                 return None
-            return (kid, almanak.kamp(_kmap_tr[kid]) == "Türkiye", t)
+            return (kid, tr_durum(_kmap_tr[kid]), t)
         dosyalar.KAYNAK_OF = _kaynak_of
     except Exception as e:
         log(f"Türkiye tavanı kurulamadı: {e}")
@@ -1621,7 +1630,7 @@ def main():
                     return None
                 u = (h or {}).get("url") or x.get("u") or ""
                 g = (h or {}).get("gorsel") if (h or {}).get("gorsel_ok") is True else None
-                return {"y": k.get("ad"), "kamp": almanak.kamp(k), "t": (h or {}).get("tarih") or x.get("t"),
+                return {"y": k.get("ad"), "kamp": almanak.kamp(k), "m": bool(k.get("muhabir")), "t": (h or {}).get("tarih") or x.get("t"),
                         "bo": ((h or {}).get("baslik_orj") or x.get("bo") or "")[:220], "bt": ((h or {}).get("baslik_tr") or x.get("bt") or "")[:220],
                         "u": u if u.startswith("http") and "news.google.com" not in u else None,
                         "a": (h or {}).get("arsiv") or (_wb.get(hid) or {}).get("url"), "g": g if str(g or "").startswith("http") else None,
