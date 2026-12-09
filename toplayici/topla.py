@@ -1686,6 +1686,16 @@ def main():
                 log(f"Dosya sayfaları: {dosyalar.sayfalar_yaz(KOK, dosya_veri, marka.site(), sayfalar.surum(KOK), dosya_d, dosya_bilgi, SIMDI)}")
             except Exception as e:
                 log(f"Dosya sayfaları yazılamadı: {e}")
+        # Alboroto'nun kendi haber metinleri (gündem olayları; Gemini yoksa sayfa kaynak özetlerinden derleme gösterir).
+        # Görsel denetiminden önce ve kendi süre payıyla: tur 9 dakikayı çoktan aşıyor, en sonda kalınca 3 Aralık'tan beri hiç yazılmıyordu.
+        try:
+            import haber_yaz
+            _gm = gemini_model(os.environ.get("GEMINI_API_KEY", "")) if os.environ.get("GEMINI_API_KEY") and not (tarih_coz(durum.get("_gemini_bekle")) and tarih_coz(durum.get("_gemini_bekle")) > SIMDI) else None
+            if haber_yaz.yaz(KOK, os.environ.get("GEMINI_API_KEY", ""), _gm, kaynaklar, SIMDI, log=log, sayac=lambda: gunluk_istek(durum, 1),
+                             butce=lambda: time.time() - BASLANGIC < CALISMA_SURESI + 660 and gunluk_istek(durum) < GEMINI_GUNLUK - 60) == -1:
+                durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=GEMINI_BEKLE_DK)).isoformat()
+        except Exception as e:
+            log(f"Haber metni hatası: {e}")
         try:
             import gorsel_denetim
             _gm = gemini_model(os.environ.get("GEMINI_API_KEY", "")) if os.environ.get("GEMINI_API_KEY") and not (tarih_coz(durum.get("_gemini_bekle")) and tarih_coz(durum.get("_gemini_bekle")) > SIMDI) else None
@@ -1693,15 +1703,6 @@ def main():
             gorsel_denetim.akis_denetle(KOK, os.environ.get("GEMINI_API_KEY", ""), _gm, log=log, sayac=lambda: gunluk_istek(durum, 1))
         except Exception as e:
             log(f"Görsel denetimi hatası: {e}")
-        # Alboroto'nun kendi haber metinleri (gündem olayları; Gemini yoksa sayfa kaynak özetlerinden derleme gösterir)
-        try:
-            import haber_yaz
-            _gm = gemini_model(os.environ.get("GEMINI_API_KEY", "")) if os.environ.get("GEMINI_API_KEY") and not (tarih_coz(durum.get("_gemini_bekle")) and tarih_coz(durum.get("_gemini_bekle")) > SIMDI) else None
-            if haber_yaz.yaz(KOK, os.environ.get("GEMINI_API_KEY", ""), _gm, kaynaklar, SIMDI, log=log, sayac=lambda: gunluk_istek(durum, 1),
-                             butce=lambda: time.time() - BASLANGIC < CALISMA_SURESI and gunluk_istek(durum) < GEMINI_GUNLUK - 60) == -1:
-                durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=GEMINI_BEKLE_DK)).isoformat()
-        except Exception as e:
-            log(f"Haber metni hatası: {e}")
         # Tarafların açıklamaları: silahlı örgütlerin Telegram açıklamaları, kendi dilimizle (yalnızca sitede)
         try:
             import aciklamalar

@@ -48,7 +48,7 @@ Kurallar:
   {"baslik": "...", "spot": "...", "paragraflar": [{"metin": "...", "kaynaklar": [1, 3]}], "baglam": {"metin": "...", "kaynaklar": [2]} }
 """ + turkce_uslup.USLUP
 
-EN_COK_CALISMA = 5      # bir toplama turunda en fazla kaç metin yazılır
+EN_COK_CALISMA = 8      # bir toplama turunda en fazla kaç metin yazılır (tur üç saatte bir)
 EN_AZ_YAYIN = 2         # olayı en az kaç farklı yayın yazmış olmalı
 YENIDEN_YAZ_HABER = 3   # var olan metin ancak en az bu kadar yeni haber gelince ya da
 YENIDEN_YAZ_SAAT = 2    # son yazımın üstünden bu kadar saat geçince yeniden yazılır
