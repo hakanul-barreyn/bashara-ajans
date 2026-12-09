@@ -316,7 +316,7 @@
    "ar": "السلاجقة والصليبيون والمماليك",
    "yillar": [
     1071,
-    1291
+    1387
    ],
    "renk": "#4f5d75",
    "tez": "Selçuklular 1071’de Anadolu’ya girdi ve Kudüs’e kadar ilerledi; Roma imparatorunun yardım çağrısı üzerine Batı’dan haçlı seferleri başladı. Haçlılar 1099’da Kudüs’ü kana boyadı ve Roma’nın yasağını geri getirdi; 1187’de kenti Selahaddin’e kaybettiler. Moğollar Selçuklu düzenini yıktı, Bağdat’ı yağmaladı. Onları Ayn Câlût’ta durduran Memlükler 1291’de Akka’yla haçlı varlığını da bitirdi.",
@@ -428,6 +428,28 @@
     },
     {
      "yeni": true,
+     "tarih": "1250",
+     "tarih_ad": "1250–1260",
+     "tarih_ad_en": "1250–1260",
+     "baslik": "Memlüklerin kuruluşu: kölelikten saltanata",
+     "baslik_en": "The founding of the Mamluk state: from slavery to the sultanate",
+     "metin": "Memlük, Arapçada “sahip olunan” demektir. Eyyûbî sultanı Sâlih Necmeddin Eyyûb, çoğu Türk olan köle çocukları satın alıp asker olarak yetiştirdi; bu birliğe Bahrî memlükleri denir. Fransa Kralı IX. Louis’nin haçlı ordusu Mısır’a çıktığında Nil deltasında onu durduran onlar oldu: Mansûre ve Faraskur’da haçlılar yenildi, kral esir düştü (Nisan 1250).\n\nZaferden hemen sonra Bahrî emirleri yeni sultan Turanşah’ı öldürdü. TDV İslâm Ansiklopedisi’nin ifadesiyle onun ölümüyle Mısır’da Eyyûbîler yıkıldı ve yerine Memlükler adıyla bilinen Türk devleti kuruldu. Sâlih Eyyûb’un dul eşi Şecerüddür seksen gün tahtta kaldıktan sonra yerini emir İzzeddin Aybek’e bıraktı. Aybek 3 Temmuz 1250’de sultan oldu; çoğu tarihçi onu ilk Memlük sultanı sayar.\n\nYeni devletin meşruiyeti on yıl sonra Filistin’de kazanıldı. Sultan Kutuz, 3 Eylül 1260’ta Ayn Câlût’ta Moğolları yendi; yedi hafta sonra, 23 Ekim’de Baybars ve arkadaşları tarafından öldürüldü. Baybars devletin asıl kurucusu sayılır. Memlük tahtına iki yüz altmış yıl boyunca çoğunlukla eski köle askerler çıktı.",
+     "metin_en": "Mamluk is Arabic for “owned”. The Ayyubid sultan al-Salih Najm al-Din Ayyub bought slave boys, most of them Turks, and raised them as soldiers; the corps is known as the Bahri Mamluks. When King Louis IX of France landed in Egypt with a crusader army, it was they who stopped him in the Nile delta: the crusaders were defeated at Mansura and Fariskur and the king was taken prisoner (April 1250).\n\nRight after the victory the Bahri emirs killed the new sultan, Turanshah. In the words of the TDV Encyclopaedia of Islam, with his death the Ayyubids fell in Egypt and the Turkish state known as the Mamluks was founded in their place. Al-Salih Ayyub’s widow Shajar al-Durr held the throne for eighty days and then gave way to the emir Izz al-Din Aybak. Aybak became sultan on 3 July 1250; most historians count him as the first Mamluk sultan.\n\nThe new state won its legitimacy ten years later, in Palestine. Sultan Qutuz defeated the Mongols at Ain Jalut on 3 September 1260; seven weeks later, on 23 October, he was killed by Baybars and his companions. Baybars is counted as the state’s real founder. For two hundred and sixty years the Mamluk throne went mostly to former slave soldiers.",
+     "kaynaklar": [
+      {
+       "ad": "TDV İslâm Ansiklopedisi: Memlükler",
+       "url": "https://islamansiklopedisi.org.tr/memlukler"
+      }
+     ],
+     "kaynakca": [
+      {
+       "ad": "Robert Irwin, The Middle East in the Middle Ages: The Early Mamluk Sultanate 1250–1382 (Croom Helm, 1986)",
+       "tur": "akademik"
+      }
+     ]
+    },
+    {
+     "yeni": true,
      "tarih": "1260",
      "tarih_ad": "1260–1291",
      "tarih_ad_en": "1260–1291",
@@ -446,6 +468,31 @@
        "tur": "akademik"
       }
      ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1387",
+     "tarih_ad": "1387–1388",
+     "tarih_ad_en": "1387–1388",
+     "baslik": "Han Yunus: bir Memlük hanından doğan şehir",
+     "baslik_en": "Khan Yunis: a town born of a Mamluk inn",
+     "metin": "Gazze’nin ikinci büyük şehri adını bir Memlük emirinden alır. Çerkez Memlüklerin ilk sultanı Berkuk’un devadarı (kâtip başı) Emir Yunus bin Abdullah en-Nevruzî, 789/1387’de Kahire ile Şam arasındaki yol üzerinde, Gazze’nin yaklaşık 24 km güneybatısına kireçtaşından bir kervansaray yaptırdı. Kapısındaki kitabe yapıyı ve tarihi kaydeder. Han vakıf olarak kervanları, hacıları ve yolcuları korumak için kurulmuştu: köşelerinde yuvarlak kuleler, altta mallar ve hayvanlar için depolar, üstte odalar, bir de mescit vardı.\n\nHan kurulduğunda çevresinde yerleşim yok denecek kadar azdı. Yakındaki köyü Memlük coğrafyacısı el-Ömerî “es-Silka” diye anar; İbnü’l-Furât köyün handan sonra Han Yunus adını aldığını yazar. Şehir hanın çevresinde, haftalık perşembe pazarıyla büyüdü. Bugün hanın mescidinin minaresi ayakta, yapının büyük bölümü yıkılmış durumda.",
+     "metin_en": "Gaza’s second city is named after a Mamluk emir. Emir Yunus ibn Abdallah al-Nawruzi, dawadar (chief secretary) to Barquq, first sultan of the Circassian Mamluks, had a limestone caravanserai built in 789/1387 on the road between Cairo and Damascus, about 24 km southwest of Gaza. An inscription over its gate records the building and its date. The khan was an endowment meant to protect caravans, pilgrims and travellers: it had round corner towers, storage for goods and animals below, rooms above, and a mosque.\n\nWhen the khan was built there were hardly any dwellings around it. The Mamluk geographer al-Umari calls the nearby village “al-Silqa”; Ibn al-Furat writes that the village took the name Khan Yunis after the khan. The town grew around the khan and its weekly Thursday market. Today the minaret of the khan’s mosque still stands; most of the building has decayed or been demolished.",
+     "kaynaklar": [
+      {
+       "ad": "Archnet: Khan Yunus ibn ‘Abdullah al-Dawadar",
+       "url": "https://archnet.org/sites/3732"
+      },
+      {
+       "ad": "El-Agha: Han Yunus’un tarihi ve coğrafyası",
+       "url": "https://elagha.net/7"
+      },
+      {
+       "ad": "TDV İslâm Ansiklopedisi: Memlükler",
+       "url": "https://islamansiklopedisi.org.tr/memlukler"
+      }
+     ],
+     "kaynakca": []
     }
    ]
   },
