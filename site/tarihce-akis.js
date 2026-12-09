@@ -22,7 +22,7 @@
   function D2(o, k) { return EN && o[k + "_en"] ? o[k + "_en"] : o[k]; }
 
   Promise.all([
-    fetch("site/tarihce-akis.json?v=37").then(function (r) { return r.json(); }),
+    fetch("site/tarihce-akis.json?v=38").then(function (r) { return r.json(); }),
     fetch("site/donum.json?v=21").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita.json?v=3").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita-genis.json?v=4").then(function (r) { return r.json(); }),
@@ -60,14 +60,22 @@
       return { src: "data/gorsel/" + (klasor || "tarihce") + "/" + (k && k.dosya ? k.dosya : ad + ".jpg"), ad: ad,
         yazi: k ? (EN ? k.en : k.tr) : "", kredi: k ? kredi(k.yazar) + (k.lisans ? ", " + k.lisans : "") : "", sayfa: k && k.sayfa };
     }
-    // bir öğenin bütün görselleri: kendi görselleri + donum.json'daki eski görseller
+    // bir öğenin bütün görselleri: kendi görselleri + donum.json'daki eski görseller.
+    // Aynı Commons dosyası iki yoldan gelirse (künye + donum.json) bir kez gösterilir.
+    function dosyaAnahtar(u) {
+      var s = String(u || ""); var i = s.indexOf("File:"); if (i < 0) return "";
+      s = s.slice(i + 5).split(/[?#]/)[0]; try { s = decodeURIComponent(s); } catch (e) {}
+      return s.replace(/_/g, " ").trim().toLowerCase();
+    }
     function gorseller(o, v) {
-      var L = [];
-      if (o.gorsel) L.push(gorsel(o.gorsel, o.gorsel_klasor));
-      (o.gorseller || []).forEach(function (g) { L.push(gorsel(g)); });
+      var L = [], gor = {};
+      function ekle(x, anahtar) { if (anahtar) { if (gor[anahtar]) return; gor[anahtar] = 1; } L.push(x); }
+      function kat(ad, kl) { var x = gorsel(ad, kl); ekle(x, dosyaAnahtar(x.sayfa) || "ad:" + ad); }
+      if (o.gorsel) kat(o.gorsel, o.gorsel_klasor);
+      (o.gorseller || []).forEach(function (g) { kat(g); });
       ((v && v.gorseller) || (v && v.gorsel ? [v.gorsel] : [])).forEach(function (g) {
         if (!g || !g.url) return;
-        L.push({ src: g.url, yazi: (EN ? g.aciklama_en : g.aciklama) || "", kredi: g.atif || "", sayfa: g.sayfa });
+        ekle({ src: g.url, yazi: (EN ? g.aciklama_en : g.aciklama) || "", kredi: g.atif || "", sayfa: g.sayfa }, dosyaAnahtar(g.sayfa) || dosyaAnahtar(g.url) || g.url);
       });
       return L;
     }
@@ -543,16 +551,25 @@
       var kc = kaynakca(o.kaynakca); if (kc) k.appendChild(kc);
       return k;
     }
-    // görseller kırpılmadan: tek görsel kendi oranında, birden çoksa satırlar oranlara göre paylaşılır; "buyuk" ise ilki tam genişlikte
+    // görseller kırpılmaz. Tek görsel kendi oranında. Birden çoksa ilki geniş "vitrin", gerisi
+    // aynı yükseklikte yatay bir şeritte; hepsi ışık kutusunda sırayla açılır.
     function galeri(gs, buyuk) {
       var g = el("div", "ta-galeri" + (gs.length > 1 ? " cok" : "") + (buyuk ? " buyuk" : ""));
+      var serit = gs.length > 1 ? el("div", "ta-g-serit") : null;
+      function sayac() {
+        var n = g.querySelectorAll("figure").length, r = g.querySelector(".ta-g-sayi");
+        if (r) r.textContent = n > 1 ? "1 / " + n : "";
+        if (n < 2) { g.classList.remove("cok"); if (serit && !serit.children.length) serit.remove(); }
+        if (!n) g.remove();
+      }
       gs.forEach(function (x, i) {
-        var f = el("figure", buyuk && i === 0 ? "ilk" : null);
+        var f = el("figure", i === 0 ? "ilk" : null);
         var b = el("button", "ta-g-dugme"); b.type = "button"; b.setAttribute("aria-label", (EN ? "Enlarge: " : "Büyüt: ") + (x.yazi || ""));
         var im = new Image(); im.src = x.src; im.alt = x.yazi || ""; im.loading = "lazy"; im.decoding = "async";
         im.onload = function () { if (im.naturalWidth) f.style.setProperty("--ar", (im.naturalWidth / im.naturalHeight).toFixed(3)); };
-        im.onerror = function () { f.remove(); var kalan = g.querySelectorAll("figure").length; if (!kalan) g.remove(); else if (kalan < 2) g.classList.remove("cok"); };
+        im.onerror = function () { f.remove(); sayac(); };
         b.appendChild(im); b.appendChild(el("span", "ta-g-buyut", "⤢"));
+        if (i === 0 && gs.length > 1) b.appendChild(el("span", "ta-g-sayi", "1 / " + gs.length));
         b.onclick = function () { lb.ac(gs, i); };
         f.appendChild(b);
         var fc = el("figcaption");
@@ -560,8 +577,9 @@
         if (x.kredi) { var a = el("a", "ta-g-kredi", (EN ? "Image: " : "Görsel: ") + x.kredi); if (x.sayfa) dis(a, x.sayfa); fc.appendChild(a); }
         f.appendChild(fc);
         if (x.ad) KUL[x.ad] = 1;
-        g.appendChild(f);
+        (i === 0 || !serit ? g : serit).appendChild(f);
       });
+      if (serit) g.appendChild(serit);
       return g;
     }
     function alinti(o) {

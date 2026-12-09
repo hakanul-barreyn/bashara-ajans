@@ -143,24 +143,36 @@
 .ta-isaret{color:inherit;padding:.02em .18em;margin:0 -.1em;border-radius:.3em .5em .35em .55em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
   background:linear-gradient(100deg,rgba(var(--ta-isaret),0) 0,rgba(var(--ta-isaret),.75) 1.5%,rgba(var(--ta-isaret),.55) 50%,rgba(var(--ta-isaret),.7) 97%,rgba(var(--ta-isaret),0) 100%) 0 62%/calc(clamp(0,(var(--p,1) - .55) * 2.6,1) * 100%) 82% no-repeat}
 
-/* galeri: görseller kırpılmaz; tek görsel kendi oranında, çoklu görselde satırlar oranlara göre paylaşılır */
-.ta-galeri{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 16px}
-.ta-galeri figure{margin:0;flex:var(--ar,1.5) 1 calc(var(--ar,1.5) * 150px);min-width:0;display:flex;flex-direction:column;gap:5px}
-.ta-galeri.cok figure{max-width:calc(var(--ar,1.5) * 360px)}
-.ta-galeri:not(.cok) figure,.ta-galeri.buyuk figure.ilk{flex:1 1 100%;max-width:none;align-items:center}
-.ta-g-dugme{position:relative;display:block;padding:0;border:0;background:var(--ta-zemin2);border-radius:4px;overflow:hidden;cursor:zoom-in;width:100%}
-.ta-galeri:not(.cok) .ta-g-dugme,.ta-galeri.buyuk .ilk .ta-g-dugme{width:auto;max-width:100%}
-.ta-g-dugme img{display:block;width:100%;height:auto;aspect-ratio:var(--ar,auto);clip-path:inset(0 calc((1 - var(--p,1)) * 100%) 0 0);transition:filter .3s}
-.ta-galeri:not(.cok) .ta-g-dugme img{width:auto;max-width:100%;max-height:min(76vh,720px);aspect-ratio:auto}
-.ta-galeri.buyuk .ilk .ta-g-dugme img{width:auto;max-width:100%;max-height:88vh;aspect-ratio:auto}
+/* galeri: görseller kırpılmaz. Tek görsel kendi oranında; çoklu görselde ilki geniş vitrin, gerisi yatay şerit */
+.ta-galeri{display:flex;flex-direction:column;gap:10px;margin:2px 0 16px;min-width:0}
+.ta-galeri figure{margin:0;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ta-galeri figure.ilk{align-items:center}
+.ta-g-dugme{position:relative;display:block;padding:0;border:0;background:var(--ta-zemin2);border-radius:6px;overflow:hidden;cursor:zoom-in;max-width:100%}
+.ta-g-dugme img{display:block;width:auto;max-width:100%;height:auto;max-height:min(76vh,720px);clip-path:inset(0 calc((1 - var(--p,1)) * 100%) 0 0);transition:filter .3s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.ta-galeri.buyuk .ilk .ta-g-dugme img{max-height:88vh}
+/* vitrin: ince bir zemin şeridi üzerinde ortalanır, görsel yanlardan kesilmez */
+.ta-galeri.cok figure.ilk .ta-g-dugme{width:100%;display:grid;place-items:center;background:linear-gradient(180deg,var(--ta-zemin2),color-mix(in srgb,var(--ta-zemin2) 70%,#000 6%));border-radius:8px}
+.ta-galeri.cok figure.ilk .ta-g-dugme img{max-height:min(68vh,620px)}
+.ta-galeri.cok.buyuk figure.ilk .ta-g-dugme img{max-height:min(80vh,760px)}
+.ta-g-sayi{position:absolute;left:10px;bottom:10px;padding:3px 9px;border-radius:999px;background:rgba(20,24,22,.66);color:#fff;font:700 .66rem/1.3 var(--ta-sans);letter-spacing:.08em;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.ta-g-sayi:empty{display:none}
+/* şerit: aynı yükseklikte küçük resimler, yana kayar; yazı genişliği resmi aşmaz */
+.ta-g-serit{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:2px 2px 8px;scrollbar-width:thin}
+.ta-g-serit figure{flex:0 0 auto;scroll-snap-align:start;width:min-content;max-width:80%}
+.ta-g-serit .ta-g-dugme{border-radius:6px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 16px -10px rgba(0,0,0,.35)}
+.ta-g-serit .ta-g-dugme img{height:clamp(110px,22vw,168px);width:auto;max-width:none;max-height:none}
+.ta-g-serit .ta-g-dugme:hover img{transform:scale(1.03)}
+.ta-g-serit figcaption{width:0;min-width:100%;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .ta-g-dugme:hover img,.ta-g-dugme:focus-visible img{filter:brightness(1.05)}
 .ta-g-buyut{position:absolute;right:8px;top:8px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(20,24,22,.62);color:#fff;font:700 16px/1 var(--ta-sans);opacity:0;transition:opacity .2s}
 .ta-g-dugme:hover .ta-g-buyut,.ta-g-dugme:focus-visible .ta-g-buyut{opacity:1}
 @media (hover:none){.ta-g-buyut{opacity:.85}}
 .ta-galeri figcaption{font:500 .72rem/1.4 var(--ta-sans);color:var(--ta-soluk);align-self:stretch}
+.ta-galeri figure.ilk figcaption{max-width:72ch;align-self:center;text-align:center}
 .ta-galeri figcaption span{color:var(--ta-ink2);margin-right:4px}
 .ta-g-kredi{color:var(--ta-soluk);text-decoration:none;white-space:normal}
 .ta-g-kredi[href]:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.ta-g-dugme img{transition:none}.ta-g-serit .ta-g-dugme:hover img{transform:none}}
 
 /* gazete kâğıdı: bazı satırlar dönemin gazetesinden kesilmiş gibi */
 .ta-kart.gazete,.ta-kupur{background-color:var(--ta-gazete);color:var(--ta-gazete-ink);
