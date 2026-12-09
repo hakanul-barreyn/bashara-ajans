@@ -4152,6 +4152,37 @@
      "sonuc_en": "Israel drove the PLO out of Lebanon but became mired in an eighteen-year occupation of South Lebanon, against which Hezbollah was born. The PLO moved its headquarters to Tunis, further than ever from the occupied territories."
     },
     {
+     "tarih": "1985-05-20",
+     "baslik": "Cibril takası: üç asker karşılığında 1.150 tutsak",
+     "baslik_en": "The Jibril exchange: 1,150 prisoners for three soldiers",
+     "metin": "1982 Lübnan savaşında esir düşen üç İsrail askeri, Ahmed Cibril’in Şam merkezli Filistin Kurtuluş Halk Cephesi–Genel Komutanlığı’nın (FHKC-GK) elindeydi. Avusturyalı diplomatların aracılık ettiği pazarlığın sonunda, 20 Mayıs 1985’te Uluslararası Kızılhaç gözetiminde takas yapıldı. Askerler Şam’dan Cenevre’ye uçuruldu; İsrail karşılığında hapishanelerindeki 1.150 Filistinli ve Lübnanlı tutsağı serbest bıraktı. Serbest kalanlar arasında Japon Kızıl Ordusu üyesi Kozo Okamoto da vardı.\n\nÜçe karşı 1.150 oranı İsrail’de sert tartışma yarattı. Takas, daha sonra Şalit (2011) ve 7 Ekim sonrasındaki takaslarda tekrarlanacak bir kalıbın ilk büyük örneğiydi: az sayıda İsrailli esir karşılığında yüzlerce, binlerce tutsak.",
+     "metin_en": "Three Israeli soldiers captured in the 1982 Lebanon war were held by Ahmed Jibril’s Damascus-based Popular Front for the Liberation of Palestine – General Command (PFLP-GC). After bargaining through Austrian diplomats, the exchange took place on 20 May 1985 under the supervision of the International Committee of the Red Cross. The soldiers were flown from Damascus to Geneva; in return Israel freed 1,150 Palestinian and Lebanese prisoners from its jails. Among those released was Kozo Okamoto of the Japanese Red Army.\n\nThe ratio of three to 1,150 caused bitter debate in Israel. The exchange was the first large example of a pattern repeated in the Shalit deal (2011) and after 7 October: a handful of Israeli captives for hundreds, then thousands, of prisoners.",
+     "kaynaklar": [
+      {
+       "ad": "Al Jazeera, “Timeline: Past prisoner swaps”, 18.10.2011",
+       "url": "https://www.aljazeera.com/news/2011/10/18/timeline-past-prisoner-swaps"
+      },
+      {
+       "ad": "ICRC görsel arşivi, “Operation Elisabeth: Geneva, 20th May 1985”",
+       "url": "https://avarchives.icrc.org/Film/28"
+      },
+      {
+       "ad": "Institute for Palestine Studies, kronoloji, 20 Mayıs 1985",
+       "url": "https://chronology.palestine-studies.org/node/13749"
+      },
+      {
+       "ad": "Christian Science Monitor, 22.05.1985",
+       "url": "https://csmonitor.com/1985/0522/oswap.html"
+      },
+      {
+       "ad": "JTA, 21.05.1985",
+       "url": "https://www.jta.org/archive/1100-palestinian-and-other-prisoners-exchanged-for-3-israelis"
+      }
+     ],
+     "yeni": true,
+     "kaynakca": []
+    },
+    {
      "ref": "1982-09-16",
      "kaynakca": [
       {
@@ -5324,6 +5355,35 @@
      "ortak": [
       "tufan"
      ]
+    },
+    {
+     "tarih": "2025-09-21",
+     "tarih_ad": "21–22 Eylül 2025",
+     "tarih_ad_en": "21–22 September 2025",
+     "baslik": "Batı’da tanıma dalgası",
+     "baslik_en": "A wave of recognition in the West",
+     "metin": "21 Eylül 2025’te İngiltere, Kanada, Avustralya ve Portekiz Filistin Devleti’ni tanıdı; Fransa ertesi gün BM Genel Kurulu’nda aynı adımı attı. İngiltere ve Kanada, Filistin’i tanıyan ilk G7 ülkeleri oldu. Bu dalgadan önce Filistin’i 193 BM üyesinden 148’i tanıyordu. Netanyahu Filistin devletinin “asla” kurulmayacağını söyledi.\n\nTanıma sahada hemen bir şey değiştirmedi; Gazze Şehri harekâtı sürüyordu. Ama İsrail’e onlarca yıl diplomatik koruma sağlayan Batı bloğunda ilk görünür çatlaktı.",
+     "metin_en": "On 21 September 2025 the United Kingdom, Canada, Australia and Portugal recognised the State of Palestine; France did the same the next day at the UN General Assembly. The UK and Canada became the first G7 countries to recognise Palestine. Before this wave, 148 of the 193 UN members recognised Palestine. Netanyahu said a Palestinian state would “never” be established.\n\nRecognition changed nothing on the ground at once; the Gaza City offensive was under way. But it was the first visible crack in the Western bloc that had given Israel diplomatic cover for decades.",
+     "kaynaklar": [
+      {
+       "ad": "Al Jazeera, 21.09.2025",
+       "url": "https://www.aljazeera.com/news/2025/9/21/canada-australia-join-uk-in-recognising-palestinian-statehood"
+      },
+      {
+       "ad": "Dawn, 21.09.2025",
+       "url": "https://www.dawn.com/news/1943686"
+      },
+      {
+       "ad": "UNRIC, “Recognition of Palestine: a long history”",
+       "url": "https://unric.org/en/recognition-of-palestine-a-long-history/"
+      },
+      {
+       "ad": "Express Tribune (AA/Reuters), 21.09.2025",
+       "url": "https://tribune.com.pk/story/2568117/uk-canada-and-australia-formally-recognise-palestinian-statehood"
+      }
+     ],
+     "yeni": true,
+     "kaynakca": []
     }
    ]
   },
@@ -5713,8 +5773,8 @@
      "tarih": "2026-11-16",
      "baslik": "Sarı hat bugün: Gazze’nin üçte ikisi kısıtlı",
      "baslik_en": "The yellow line today: two thirds of Gaza restricted",
-     "metin": "Ekim 2025 ateşkesinde İsrail ordusunun çekildiği “sarı hat”ın doğusu Gazze’nin yaklaşık yarısıydı. Hat o günden beri batıya kaydı. İsrail ordusu Mart 2026’da yardım kuruluşlarına, sarı hattın ötesinde insani hareketin orduyla koordinasyona bağlandığı “turuncu” bir bölgenin haritasını gönderdi; beton bloklar yer yer kentlerin içine doğru taşındı. OCHA’nın Kasım 2026 haritasına göre Gazze’nin yaklaşık yüzde 65’i kısıtlı. 2,1 milyon kişi kalan yaklaşık 128 kilometrekarede yaşıyor.",
-     "metin_en": "Under the October 2025 ceasefire the area east of the “yellow line”, to which the Israeli army pulled back, covered about half of Gaza. The line has moved west since. In March 2026 the Israeli army sent aid agencies maps of an “orange” zone beyond the yellow line where humanitarian movement must be coordinated with the army; in places the concrete blocks were moved further into the towns. According to OCHA’s November 2026 map, about 65 per cent of Gaza is restricted. 2.1 million people live in the remaining 128 square kilometres or so.",
+     "metin": "Ekim 2025 ateşkesinde İsrail ordusunun çekildiği “sarı hat”ın doğusu Gazze’nin yaklaşık yarısıydı. Hat o günden beri batıya kaydı. İsrail ordusu Mart 2026’da yardım kuruluşlarına, sarı hattın ötesinde insani hareketin orduyla koordinasyona bağlandığı “turuncu” bir bölgenin haritasını gönderdi; beton bloklar yer yer kentlerin içine doğru taşındı. OCHA’nın Kasım 2026 haritasına göre Gazze’nin yaklaşık yüzde 65’i kısıtlı. 2,1 milyon kişi kalan yaklaşık 128 kilometrekarede yaşıyor.\n\nEkim 2026’da Uluslararası Af Örgütü, Save the Children ve Oxfam dahil 100’ü aşkın kuruluş ateşkesin “yalnızca adında var olduğunu” açıkladı; ateşkesten bu yana öldürülen 1.400’ü aşkın Filistinlinin en az 327’si çocuktu. Gazze Hükümet Medya Ofisi’ne göre ateşkesin ilk 422 gününde 6.600’den fazla ihlal kaydedildi; bu saldırılarda 1.746 Filistinli öldürüldü, 6.300 kişi yaralandı, 225 kişi alıkonuldu.",
+     "metin_en": "Under the October 2025 ceasefire the area east of the “yellow line”, to which the Israeli army pulled back, covered about half of Gaza. The line has moved west since. In March 2026 the Israeli army sent aid agencies maps of an “orange” zone beyond the yellow line where humanitarian movement must be coordinated with the army; in places the concrete blocks were moved further into the towns. According to OCHA’s November 2026 map, about 65 per cent of Gaza is restricted. 2.1 million people live in the remaining 128 square kilometres or so.\n\nIn October 2026 more than 100 organisations, including Amnesty International, Save the Children and Oxfam, said the ceasefire existed “in name only”; at least 327 of the more than 1,400 Palestinians killed since the truce were children. According to the Gaza Government Media Office, more than 6,600 violations were recorded in the first 422 days of the ceasefire; 1,746 Palestinians were killed in these attacks, 6,300 wounded and 225 detained.",
      "vurgu": [
       "Gazze’nin yaklaşık yüzde 65’i kısıtlı"
      ],
@@ -5729,6 +5789,14 @@
       {
        "ad": "Al Jazeera (12 Ekim 2026)",
        "url": "https://aljazeera.com/news/2026/10/12/maps-show-how-israels-yellow-line-keeps-squeezing-palestinians-in-gaza"
+      },
+      {
+       "ad": "Ahram Online, 12.10.2026",
+       "url": "https://english.ahram.org.eg/News/578753.aspx"
+      },
+      {
+       "ad": "Halk TV (Gazze Hükümet Medya Ofisi), Aralık 2026",
+       "url": "https://halktv.com.tr/dunya/israil-422-gunde-1746-filistinliyi-katletti-1062916h"
       }
      ],
      "kaynakca": [
@@ -6440,6 +6508,35 @@
      ]
     },
     {
+     "tarih": "2025-02-22",
+     "tarih_ad": "Ocak–Şubat 2025",
+     "tarih_ad_en": "January–February 2025",
+     "baslik": "Teslim törenleri: sahne, öpücük, ertelenen tahliye",
+     "baslik_en": "The handover ceremonies: a stage, a kiss, a delayed release",
+     "metin": "Ocak 2025 ateşkesinin ilk aşamasında Hamas, İsrailli esirleri Kızılhaç’a gelişigüzel değil, kalabalığın önünde kurulan sahnelerde teslim etti. Esirler maskeli, silahlı savaşçıların arasında sahneye çıkarıldı, ellerine belge ve hediye verildi. 22 Şubat’ta Nuseyrat kampındaki törende Nova festivalinden kaçırılan Omer Shem Tov kalabalığa öpücük gönderdi ve yanındaki iki savaşçının başından öptü. Görüntü İsrail’de ve dünyada geniş yankı uyandırdı.\n\nBM ve Kızılhaç törenleri esirler için zalimce bulduğunu söyledi. Aynı gün İsrail, karşılığında serbest bırakılacak 620 Filistinli tutsağın tahliyesini durdurdu. Başbakanlık açıklaması kararı “esirlerimizi aşağılayan törenlere” ve esirlerin propaganda için kullanılmasına bağladı; tahliye, sonraki esirlerin teslimi “aşağılayıcı törenler olmadan” güvenceye alınana dek ertelendi. Ofer Hapishanesi’nin kapısından çıkan araçlar geri döndü. Hamas kararı ateşkesin açık ihlali saydı. Takaslar bir yandan esirleri ailelerine kavuşturdu, öbür yandan iki tarafın anlatı savaşının sahnesine dönüştü.",
+     "metin_en": "During the first phase of the January 2025 ceasefire, Hamas did not simply hand Israeli captives to the Red Cross; it did so on stages set up before crowds. The captives were brought on stage among masked, armed fighters and handed certificates and gifts. At the ceremony in Nuseirat camp on 22 February, Omer Shem Tov, abducted from the Nova festival, blew kisses to the crowd and kissed two of the fighters beside him on the head. The image drew wide attention in Israel and abroad.\n\nThe UN and the Red Cross said the ceremonies were cruel to the captives. The same day Israel halted the release of the 620 Palestinian prisoners due to be freed in return. The prime minister’s office tied the decision to “ceremonies that demean the dignity of our hostages” and their use for propaganda; the release was put off until the handover of the next captives was assured “without the humiliating ceremonies”. Vehicles that had left the gates of Ofer prison turned back. Hamas called the decision a blatant violation of the ceasefire. The exchanges reunited captives with their families, and at the same time became a stage for the two sides’ war of narratives.",
+     "kaynaklar": [
+      {
+       "ad": "AFP; aktaran Al-Monitor, 22.02.2025",
+       "url": "https://www.al-monitor.com/originals/2025/02/gaza-militants-release-israeli-hostages-some-dazed-others-elated"
+      },
+      {
+       "ad": "CBC (AP), “Israel delays release of Palestinians, claiming ‘humiliating’ handover of hostages”, 23.02.2025",
+       "url": "https://amp.cbc.ca/lite/story/1.7465981"
+      },
+      {
+       "ad": "Al Jazeera, 23.02.2025",
+       "url": "https://www.aljazeera.com/news/2025/2/23/israel-halts-palestinian-prisoners-release-demanding-guarantee-on-captives"
+      },
+      {
+       "ad": "AP; aktaran Manila Bulletin, 23.02.2025",
+       "url": "https://mb.com.ph/2025/2/23/israel-delays-release-of-palestinian-prisoners-citing-humiliating-handovers-of-hostages"
+      }
+     ],
+     "yeni": true,
+     "kaynakca": []
+    },
+    {
      "yeni": true,
      "tarih": "2025-03-18",
      "baslik": "Ateşkesin sonu: abluka ve 18 Mart gecesi",
@@ -6547,8 +6644,8 @@
      "tarih": "2025-07-07",
      "baslik": "Beyt Hanun: “temizlenen” bölgede pusu",
      "baslik_en": "Beit Hanoun: an ambush in a “cleared” area",
-     "metin": "7 Temmuz gecesi saat 10 sularında, savaş boyunca defalarca girilip çıkılan ve sınıra bir buçuk kilometre uzaklıktaki Beyt Hanun’da, Netzah Yehuda Taburu’nun yaya ilerleyen askerleri arka arkaya patlayan üç bombanın arasında kaldı. Ordunun soruşturmasına göre bombalar, ordunun yolu açmak için yaptığı hava ve topçu ateşinin arasında, olaydan 24 saat önce yerleştirilmişti; sekiz ila on iki kişilik bir grup yüksek bir noktadan gözetleyip ateş açtı ve yaralıları tahliye eden ekibi de vurdu. Beş asker öldü, 14’ü yaralandı. İsrail basını, bir yılı aşkın savaştan sonra Beyt Hanun’da hâlâ tünel ve savaşçı bulunmasını sorguladı.",
-     "metin_en": "At about 10 p.m. on 7 July in Beit Hanoun, a mile and a half from the border and entered and left again and again during the war, soldiers of the Netzah Yehuda Battalion advancing on foot were caught between three bombs exploding one after another. According to the army’s inquiry, the bombs had been planted within the previous 24 hours, in between the air and artillery fire laid down to clear the way; a group of eight to twelve men watched from high ground, opened fire and also hit the team evacuating the wounded. Five soldiers were killed and 14 wounded. The Israeli press asked how, after more than a year of war, there were still tunnels and fighters in Beit Hanoun.",
+     "metin": "7 Temmuz gecesi saat 10 sularında, savaş boyunca defalarca girilip çıkılan ve sınıra bir buçuk kilometre uzaklıktaki Beyt Hanun’da, Netzah Yehuda Taburu’nun yaya ilerleyen askerleri arka arkaya patlayan üç bombanın arasında kaldı. Ordunun soruşturmasına göre bombalar, ordunun yolu açmak için yaptığı hava ve topçu ateşinin arasında, olaydan 24 saat önce yerleştirilmişti; sekiz ila on iki kişilik bir grup yüksek bir noktadan gözetleyip ateş açtı ve yaralıları tahliye eden ekibi de vurdu. Beş asker öldü, 14’ü yaralandı. İsrail basını, bir yılı aşkın savaştan sonra Beyt Hanun’da hâlâ tünel ve savaşçı bulunmasını sorguladı. İki gün sonra, 9 Temmuz’da Han Yunus’ta tünelden çıkan savaşçılar, bina yıkan bir iş makinesinin operatörü yedek astsubay Avraham Azulay’ı kaçırmaya çalıştı; Azulay direnince vurularak öldürüldü, saldırganlar silahını alıp çekildi. Hamas’ın askerî kanadının bir yetkilisi kaçırma girişiminde bulunduklarını Al Jazeera’ya doğruladı.",
+     "metin_en": "At about 10 p.m. on 7 July in Beit Hanoun, a mile and a half from the border and entered and left again and again during the war, soldiers of the Netzah Yehuda Battalion advancing on foot were caught between three bombs exploding one after another. According to the army’s inquiry, the bombs had been planted within the previous 24 hours, in between the air and artillery fire laid down to clear the way; a group of eight to twelve men watched from high ground, opened fire and also hit the team evacuating the wounded. Five soldiers were killed and 14 wounded. The Israeli press asked how, after more than a year of war, there were still tunnels and fighters in Beit Hanoun. Two days later, on 9 July in Khan Younis, fighters emerging from a tunnel tried to capture reservist Master Sgt. Avraham Azulay, who was operating an excavator demolishing buildings; when he resisted he was shot dead, and the attackers withdrew with his weapon. A senior official of Hamas’s military wing confirmed to Al Jazeera that they had attempted an abduction.",
      "kaynaklar": [
       {
        "ad": "Times of Israel, 8 Temmuz 2025",
@@ -6557,9 +6654,19 @@
       {
        "ad": "Ynet, ordunun soruşturması",
        "url": "https://www.ynetnews.com/article/h1y9r2qsxl"
+      },
+      {
+       "ad": "FDD’s Long War Journal, 10.07.2025",
+       "url": "https://www.longwarjournal.org/archives/2025/07/terrorists-attempt-to-abduct-idf-soldier-in-gaza.php"
+      },
+      {
+       "ad": "Ynet, 09.07.2025",
+       "url": "https://www.ynetnews.com/article/hycwfr2ble"
       }
      ],
-     "kaynakca": []
+     "kaynakca": [],
+     "tarih_ad": "7–9 Temmuz 2025",
+     "tarih_ad_en": "7–9 July 2025"
     },
     {
      "yeni": true,
@@ -6578,6 +6685,107 @@
        "url": "https://www.aljazeera.com/news/2025/8/25/al-jazeera-journalist-mohammed-salama-among-14-killed-in-israeli-attack"
       }
      ],
+     "kaynakca": []
+    },
+    {
+     "tarih": "2025-08-20",
+     "baslik": "Han Yunus: “yıkılmış” tünelden çıkan baskın",
+     "baslik_en": "Khan Younis: a raid from a “demolished” tunnel",
+     "metin": "20 Ağustos sabahı saat 9 sularında, İsrail ordusunun Han Yunus’u ikiye bölen Magen Oz koridoru üzerinde Kfir Tugayı’nın tuttuğu bir mevzinin yakınında, ordunun yıktığını sandığı bir tünel ağzından 15 ile 20 arası savaşçı çıktı. Ordunun ön soruşturmasına göre grup üç kola ayrıldı; altı kişi askerlerin uyuduğu binaya girdi ve çatışma göğüs göğüse sürdü. Bir asker ağır, iki asker hafif yaralandı. Ordu yaklaşık on savaşçıyı öldürdüğünü, en az sekizinin kaçtığını açıkladı ve baskının asker kaçırma girişimi olduğunu değerlendirdi. İsrail kamu yayıncısı Kan olayı “iki yıllık savaştan sonra görülmemiş” bir saldırı olarak niteledi. Saldırının hedefi, ordunun güvenli saydığı yeni kurulmuş bir mevziydi.",
+     "metin_en": "At about 9 a.m. on 20 August, between 15 and 20 fighters came out of a tunnel shaft the army believed it had destroyed, near a position held by the Kfir Brigade on the Magen Oz corridor that the Israeli army had cut through Khan Younis. According to the army’s initial inquiry, the group split into three squads; six men entered the building where soldiers were sleeping and the fighting was at point-blank range. One soldier was seriously wounded and two lightly. The army said it killed about ten fighters and that at least eight escaped, and assessed the raid as an attempt to capture soldiers. Israel’s public broadcaster Kan called it an attack “unprecedented after two years of war”. The target was a newly built position the army considered secure.",
+     "kaynaklar": [
+      {
+       "ad": "Ynet, ordunun ön soruşturması",
+       "url": "https://www.ynetnews.com/article/b1lg8i4yge"
+      },
+      {
+       "ad": "Ynet, 20.08.2025",
+       "url": "https://www.ynetnews.com/article/ryq11gfmyxg"
+      },
+      {
+       "ad": "Al Jazeera Arapça, 20.08.2025",
+       "url": "https://www.aljazeera.net/news/2025/8/20/%d8%b9%d9%85%d9%84%d9%8a%d8%a9-%d8%ae%d8%a7%d9%86-%d9%8a%d9%88%d9%86%d8%b3-%d8%a7%d9%84%d9%82%d8%b3%d8%a7%d9%85-%d8%a5%d8%b3%d8%b1%d8%a7%d8%a6%d9%8a%d9%84"
+      },
+      {
+       "ad": "Israel Hayom, 20.08.2025",
+       "url": "https://www.israelhayom.com/2025/08/20/surprise-attack-on-idf-post-leaves-3-wounded-abduction-thwarted"
+      },
+      {
+       "ad": "Ahram Online, 22.08.2025",
+       "url": "https://english.ahram.org.eg/News/551673.aspx"
+      }
+     ],
+     "yeni": true,
+     "kaynakca": []
+    },
+    {
+     "tarih": "2025-08-22",
+     "baslik": "Kıtlık resmen doğrulandı",
+     "baslik_en": "Famine officially confirmed",
+     "metin": "22 Ağustos 2025’te BM ve yardım kuruluşlarının desteklediği gıda güvenliği sınıflandırması IPC’nin Kıtlık İnceleme Komitesi, Gazze Şehri’ni kapsayan Gazze vilayetinde kıtlık olduğunu doğruladı. Bu, Ortadoğu’da resmen doğrulanan ilk kıtlıktı. IPC’ye göre Gazze’de yaklaşık 514 bin kişi, yani nüfusun neredeyse dörtte biri, kıtlık koşullarında yaşıyordu; sayının Eylül sonuna kadar 641 bine çıkması ve kıtlığın Deyr el-Belah ile Han Yunus’a yayılması bekleniyordu. Dünya Sağlık Örgütü, 2025’in başından beri yetersiz beslenmeye bağlı 206 ölümü doğrulamıştı.\n\nBM İnsan Hakları Ofisi kıtlığı “İsrail hükümetinin eylemlerinin doğrudan sonucu” olarak niteledi; BM yardım koordinatörü Tom Fletcher, insan eliyle yaratılan bu kıtlığın düzenli yardım akışıyla önlenebileceğini söyledi. İsrail Dışişleri Bakanlığı raporu “Hamas yalanlarına dayanmakla” suçladı, yardımdan sorumlu askerî birim COGAT da tespiti reddetti.",
+     "metin_en": "On 22 August 2025 the Famine Review Committee of the IPC, the food-security classification backed by the UN and aid agencies, confirmed famine in Gaza Governorate, which covers Gaza City. It was the first famine officially confirmed in the Middle East. According to the IPC, about 514,000 people in Gaza, nearly a quarter of the population, were living in famine conditions; the figure was expected to rise to 641,000 by the end of September, with famine spreading to Deir al-Balah and Khan Younis. The World Health Organization had verified 206 deaths from malnutrition since the start of 2025.\n\nThe UN human rights office called the famine “the direct result of actions taken by the Israeli government”; UN aid chief Tom Fletcher said this man-made famine could have been prevented by a steady flow of aid. Israel’s foreign ministry said the report was “based on Hamas lies”, and COGAT, the military body in charge of aid, rejected the finding.",
+     "vurgu": [
+      "Ortadoğu’da resmen doğrulanan ilk kıtlık"
+     ],
+     "vurgu_en": [
+      "the first famine officially confirmed in the Middle East"
+     ],
+     "kaynaklar": [
+      {
+       "ad": "Dünya Sağlık Örgütü (FAO, UNICEF, WFP, WHO ortak açıklaması), 22.08.2025",
+       "url": "https://www.who.int/news/item/22-08-2025-famine-confirmed-for-first-time-in-gaza"
+      },
+      {
+       "ad": "UNICEF, 22.08.2025",
+       "url": "https://www.unicef.org/lac/en/press-releases/famine-confirmed-first-time-gaza-organizations-call-humanitarian-access-curb-malnutrition"
+      },
+      {
+       "ad": "BM Haber (UNISPAL), 22.08.2025",
+       "url": "https://www.un.org/unispal/?p=310526"
+      },
+      {
+       "ad": "Times of Israel, 22.08.2025",
+       "url": "https://www.timesofisrael.com/global-hunger-monitor-declares-famine-in-gaza-for-1st-time-israel-rejects-biased-report/amp/"
+      }
+     ],
+     "kaynakca": [
+      {
+       "ad": "IPC Famine Review Committee, Gaza Strip, Ağustos 2025",
+       "ad_en": "IPC Famine Review Committee Report, Gaza Strip, August 2025",
+       "tur": "birincil"
+      }
+     ],
+     "yeni": true
+    },
+    {
+     "tarih": "2025-09-09",
+     "baslik": "Doha’ya saldırı: müzakere masası hedefte",
+     "baslik_en": "The strike on Doha: the negotiating table as a target",
+     "metin": "9 Eylül 2025’te İsrail savaş uçakları, savaşın başından beri arabulucu olan Katar’ın başkenti Doha’da bir binayı vurdu. Hedef, ABD’nin yeni ateşkes önerisini görüşmek için toplanan Hamas müzakere heyetiydi. Heyetin başındaki Halil el-Hayye sağ kurtuldu; oğlu ve büro müdürü dahil beş Hamas üyesi ile bir Katarlı güvenlik görevlisi öldürüldü. İsrail’in ABD’nin askerî üs bulundurduğu bir Körfez ülkesini vurması, Körfez başkentlerinde sert tepki gördü.\n\nYirmi gün sonra, 29 Eylül’de Netanyahu Beyaz Saray’dan Katar Başbakanı’nı arayarak özür diledi; aynı gün Trump 20 maddelik Gazze planını açıkladı. Trump’ın Katar’a bir daha saldırılmayacağı güvencesi, Hamas’ın sonraki hafta planı kısmen kabul etmesinde rol oynadı.",
+     "metin_en": "On 9 September 2025 Israeli warplanes struck a building in Doha, capital of Qatar, a mediator since the start of the war. The target was the Hamas negotiating team, meeting to discuss a new US ceasefire proposal. The head of the delegation, Khalil al-Hayya, survived; five Hamas members, including his son and his office director, and a Qatari security officer were killed. Israel’s strike on a Gulf state hosting a US military base drew a sharp reaction from Gulf capitals.\n\nTwenty days later, on 29 September, Netanyahu called the Qatari prime minister from the White House to apologise; the same day Trump announced his 20-point Gaza plan. Trump’s assurance that Qatar would not be attacked again played a part in Hamas’s partial acceptance of the plan the following week.",
+     "kaynaklar": [
+      {
+       "ad": "AP; aktaran ABC7, 09.09.2025",
+       "url": "https://abc7chicago.com/amp/post/explosion-heard-qatars-capital-israel-says-targets-hamas-leadership-doha/17778931/"
+      },
+      {
+       "ad": "AP; aktaran CBC, 09.09.2025",
+       "url": "https://www.cbc.ca/lite/story/1.7628782"
+      },
+      {
+       "ad": "NPR, 10.09.2025",
+       "url": "https://www.npr.org/2025/09/10/g-s1-87942/qatar-israeli-strikes-hamas-gaza-ceasefire"
+      },
+      {
+       "ad": "Al Jazeera, “Key moments that led to Trump’s Gaza ceasefire deal announcement”, 09.10.2025",
+       "url": "https://www.aljazeera.com/news/2025/10/9/key-moments-that-led-to-trumps-gaza-ceasefire-deal-announcement"
+      },
+      {
+       "ad": "Reuters; aktaran AOL, “Trusting Trump”, Ekim 2025",
+       "url": "https://www.aol.com/articles/trusting-trump-why-hamas-gambled-171350232.html"
+      }
+     ],
+     "yeni": true,
      "kaynakca": []
     },
     {
@@ -6616,6 +6824,47 @@
        "url": "https://www.aljazeera.com/news/2025/9/16/gaza-city-under-relentless-bombardment-as-israel-launches-ground-invasion"
       }
      ],
+     "kaynakca": []
+    },
+    {
+     "tarih": "2025-12-07",
+     "tarih_ad": "Kasım 2025–Temmuz 2026",
+     "tarih_ad_en": "November 2025–July 2026",
+     "baslik": "İkinci aşama: silah, polis, istikrar gücü",
+     "baslik_en": "Phase two: weapons, police, a stabilisation force",
+     "metin": "Trump planının ikinci aşaması Hamas’ın silahsızlanmasını ve güvenliğin bir Uluslararası İstikrar Gücü ile yeni bir Filistin polisine devrini öngörüyordu. Hamas’ın tutumu adım adım değişti. Aralık 2025’te siyasi büro üyesi Basım Naim, ateşkes süresince silahları “dondurmayı, depolamayı ya da bırakmayı” konuşmaya hazır olduklarını söyledi. Hareket daha sonra silahları on yıla kadar bırakabileceğini, ama bunu Filistin devletine yönelik bir müzakereye bağladığını açıkladı. Temmuz 2026’da İsrail saldırıları durdurup çekilirse silah bırakacağını duyurdu; ağır silahları devletin kurulmasına bağladı.\n\nMısır’ın arabuluculuğunda Hamas ve Fetih, yarısı Mısır’da eğitilecek, yarısı Gazze’nin mevcut polisinden gelecek yaklaşık 10 bin kişilik bir polis gücünde anlaştı. İstikrar gücünün Mısır komutasında kurulması öngörülüyor, asker gönderebilecek ülkeler arasında Türkiye de sayılıyordu. İsrail Gazze’de Türk askeri bulunmasını kabul etmeyeceğini, Filistin Yönetimi’nin ya da Hamas’ın da bir rol almasına karşı olduğunu açıkladı.",
+     "metin_en": "Phase two of the Trump plan envisaged Hamas’s disarmament and the transfer of security to an International Stabilisation Force and a new Palestinian police. Hamas’s position shifted step by step. In December 2025 politburo member Basem Naim said the movement was ready to discuss “freezing, storing or laying down” its weapons for the duration of the truce. It later said it could lay down its weapons for up to ten years, but tied this to negotiations on a Palestinian state. In July 2026 it announced that it would disarm if Israel stopped its attacks and withdrew, tying heavy weapons to the establishment of the state.\n\nThrough Egyptian mediation, Hamas and Fatah agreed on a police force of about 10,000, half trained in Egypt and half drawn from Gaza’s existing police. The stabilisation force was to be set up under Egyptian command, with Turkey among the countries that might send troops. Israel said it would not accept Turkish soldiers in Gaza and opposed any role for the Palestinian Authority or Hamas.",
+     "kaynaklar": [
+      {
+       "ad": "AP; aktaran Times of Israel, 07.12.2025",
+       "url": "https://timesofisrael.com/liveblog_entry/hamas-official-says-the-group-ready-to-discuss-freezing-or-storing-its-weapons/"
+      },
+      {
+       "ad": "NPR",
+       "url": "https://www.npr.org/transcripts/nx-s1-5638528"
+      },
+      {
+       "ad": "AP; aktaran PBS, Temmuz 2026",
+       "url": "https://www.pbs.org/newshour/amp/world/hamas-says-it-will-disarm-if-israel-halts-strikes-and-withdraws-from-gaza-but-obstacles-remain"
+      },
+      {
+       "ad": "AFP; aktaran CP24, 30.11.2025",
+       "url": "https://www.cp24.com/news/world/2025/11/30/egypt-trains-hundreds-of-palestinians-for-future-gaza-police-force/"
+      },
+      {
+       "ad": "The Media Line",
+       "url": "https://themedialine.org/headlines/egypt-advances-plan-to-build-10000-member-palestinian-security-force-for-post-war-gaza/"
+      },
+      {
+       "ad": "Ynet (The Guardian’a atıfla)",
+       "url": "https://www.ynetnews.com/article/rkd5iqwrll"
+      },
+      {
+       "ad": "Al Jazeera, 07.11.2025",
+       "url": "https://aljazeera.com/news/2025/11/7/trump-expects-intl-stabilisation-force-to-be-on-ground-in-gaza-very-soon"
+      }
+     ],
+     "yeni": true,
      "kaynakca": []
     }
    ],
