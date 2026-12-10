@@ -1585,9 +1585,16 @@ def main():
     tut.sort(key=lambda h: not (h.get("ilgili") or h.get("ozet_tr")))
     tut = tut[:EN_FAZLA_HABER]
     tut.sort(key=lambda h: h["tarih"], reverse=True)
+    # Silahlı örgüt kanallarının tam metni açıklamalar sayfası için yalnızca bellekte tutulur, veri dosyasına yazılmaz:
+    # metin kırpılınca yapay zekâ yalnızca besmele ve ayetten oluşan ilk 140 harfi görüp haberi atlıyordu
+    _kmap_ac = {k["id"]: k for k in kaynaklar}
+    ACIK_HAM = {h["id"]: max(h.get("giris") or "", h.get("_malzeme") or "", key=len) for h in tut
+                if (_kmap_ac.get(h.get("kaynak")) or {}).get("silahli")}
     for h in tut:
         h.pop("_malzeme", None)
-        if h.get("ozet_tr") or h.get("atla") or not h.get("ilgili"):
+        if h["id"] in ACIK_HAM:
+            h["giris"] = ""   # örgüt açıklamasının özgün metni yayımlanmaz
+        elif h.get("ozet_tr") or h.get("atla") or not h.get("ilgili"):
             h["giris"] = ""  # özeti yazılanların ham metnini saklamıyoruz
         else:
             h["giris"] = h.get("giris", "")[:300]
@@ -1710,7 +1717,7 @@ def main():
             # Gemini beklemedeyse de dene: ekler.gemini_cagir ara katman açıksa önce Claude'u kullanır
             if aciklamalar.guncelle(KOK, tut, kaynaklar, SIMDI, os.environ.get("GEMINI_API_KEY", "") or "yok",
                                     _gm or os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite",
-                                    log=log, sayac=lambda: gunluk_istek(durum, 1)) == -1:
+                                    log=log, sayac=lambda: gunluk_istek(durum, 1), ham=ACIK_HAM) == -1:
                 durum["_gemini_bekle"] = (SIMDI + dt.timedelta(minutes=GEMINI_BEKLE_DK)).isoformat()
         except Exception as e:
             log(f"Açıklamalar hatası: {e}")

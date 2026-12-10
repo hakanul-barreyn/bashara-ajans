@@ -39,6 +39,8 @@ Her biri için, bizim haber dilimizle kısa bir haber yaz. Kurallar:
 Yalnızca şu JSON'u döndür: {"aciklamalar": [{"no": 0, "atla": false, "baslik_tr": "...", "ozet_tr": "...", "baslik_en": "...",
 "ozet_en": "...", "tur": "..."}]}"""
 
+# Açıklamaların başındaki besmele ve ayet kalıbı: kırpılan metinde haber kısmını itiyordu
+BESMELE = re.compile(r"^[\s🔴*]*(بسم الله الرحم[ـٰ]?ن الرحيم|بسم الله الرَّحمن الرَّحيم)[\s*]*(\*?\s*[\"“«]?[^\n]{0,300}?[\"”»]\*?\s*\[[^\]]{1,30}\])?[\s*]*")
 YASAK = re.compile(r"\b(şehit|şehadet|mücahit|kahraman|zafer|intikam|işgal ordusu)\w*", re.I)
 
 
@@ -46,7 +48,7 @@ def _taraf(ad):
     return TARAF.get(ad) or (re.sub(r"\s*\((resmî kanal|kanal)\)", "", ad or "").strip(),) * 2
 
 
-def guncelle(kok, haberler, kaynaklar, simdi, anahtar="", model="", log=print, sayac=None):
+def guncelle(kok, haberler, kaynaklar, simdi, anahtar="", model="", log=print, sayac=None, ham=None):
     """haberler: haber listesi; kaynaklar: kaynak listesi. Döndürür: yeni yazılan açıklama sayısı (-1: kota)."""
     yol = os.path.join(kok, "data", "aciklamalar.json")
     try:
@@ -66,7 +68,10 @@ def guncelle(kok, haberler, kaynaklar, simdi, anahtar="", model="", log=print, s
             continue
         if h["id"] in eldeki or h["id"] in atlanan:
             continue
-        metin = ((h.get("baslik_orj") or "") + " " + (h.get("giris") or "")).strip()
+        govde = (ham or {}).get(h["id"]) or h.get("giris") or ""
+        bas = h.get("baslik_orj") or ""
+        metin = (govde if bas.rstrip("…").strip()[:60] in govde else bas + " " + govde).strip()
+        metin = BESMELE.sub(" ", metin).strip()
         if len(metin) < 25:
             continue
         bekleyen.append((h, k, metin))
