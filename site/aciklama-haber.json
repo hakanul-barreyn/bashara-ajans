@@ -1,0 +1,24 @@
+{
+ "_aciklama": "Açıklamalar sayfasında editörün haberleştirdiği kayıtlar. Anahtar: data/aciklamalar.json'daki açıklama kimliği. Özgün açıklama metni burada tutulmaz; bağlam yalnızca izlenen yayınlardan ve kaynağıyla verilir.",
+ "0d485805c23c": {
+  "tarih": "2026-12-08T09:29:25+00:00",
+  "taraf": "Hamas", "taraf_en": "Hamas", "tur": "siyasi",
+  "baslik": "Hamas, BM Genel Kurulu'nun UNRWA kararını memnuniyetle karşıladı",
+  "baslik_en": "Hamas welcomes UN General Assembly resolution backing UNRWA",
+  "metin": [
+   "Hamas, BM Genel Kurulu'nun Filistinli mültecilere hizmet veren BM ajansı UNRWA'ya desteği teyit eden kararını memnuniyetle karşıladığını açıkladı. Örgütün 8 Aralık'ta kendi Telegram kanalından yayımladığı açıklamaya göre karar, uluslararası toplumun ajansı hedef alan girişimleri reddettiğini gösteriyor.",
+   "Hamas açıklamada İsrail'in UNRWA'ya getirdiği kısıtlamaları ve ajans çalışanlarına yönelik ihlalleri kınadı. Örgüt, üye devletleri ve bağışçıları ajansa sürdürülebilir mali destek vermeye çağırdı.",
+   "Filistin resmî haber ajansı WAFA'ya göre UNRWA'nın faaliyetlerine ilişkin karar 148 ülkenin oyuyla kabul edildi; 11 ülke karşı oy kullandı, 20 ülke çekimser kaldı. Kudüs merkezli Al-Quds gazetesi, Genel Kurul'un ajansın görev süresini 2029'a kadar uzattığını bildirdi. Ultra Palestine'e göre Genel Kurul, işgal altındaki Filistin topraklarında ve Golan'da kurulan yerleşimlerin hukuka aykırı olduğunu teyit eden ayrı bir kararı da kabul etti."
+  ],
+  "metin_en": [
+   "Hamas said it welcomed the UN General Assembly resolution reaffirming support for UNRWA, the UN agency serving Palestinian refugees. According to the statement the group published on its own Telegram channel on 8 December, the vote shows that the international community rejects attempts to target the agency.",
+   "In the statement Hamas condemned Israel's restrictions on UNRWA and violations against the agency's staff, and called on member states and donors to provide the agency with sustainable funding.",
+   "According to the Palestinian official news agency WAFA, the resolution on UNRWA's operations passed with 148 votes in favour, 11 against and 20 abstentions. The Jerusalem daily Al-Quds reported that the Assembly extended the agency's mandate until 2029. According to Ultra Palestine, the Assembly also adopted a separate resolution reaffirming that settlements in the occupied Palestinian territory and the Golan are illegal."
+  ],
+  "kaynaklar": [
+   {"ad": "WAFA", "url": "https://t.me/WAFAgency/106487"},
+   {"ad": "Al-Quds", "url": "https://alquds.com/en/posts/283984-un-general-assembly-extends-unrwa-mandate-until-2029"},
+   {"ad": "Ultra Palestine", "url": "https://ultrapal.ultrasawt.com/%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D9%85%D9%8A%D8%A9-%D8%AA%D8%AF%D8%B9%D9%85-%D9%88%D9%84%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D9%88%D9%86%D8%B1%D9%88%D8%A7-%D9%88%D8%B9%D8%AF%D9%85-%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D8%B7%D9%86%D8%A7%D8%AA/%D8%A7%D9%84%D8%AA%D8%B1%D8%A7-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1"}
+  ]
+ }
+}

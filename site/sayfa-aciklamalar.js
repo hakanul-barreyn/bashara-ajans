@@ -17,16 +17,31 @@
     var g = V.filter(function (a) { return !secili || a.taraf === secili; });
     if (!g.length) { liste.appendChild(el("li", "ac-bos", EN ? "No statements in the last 14 days." : "Son 14 günde açıklama yok.")); return; }
     g.forEach(function (a) {
-      var li = el("li", "ac-oge"), ust = el("div", "ac-ust");
+      var li = el("li", "ac-oge" + (a.metin ? " ac-haber" : "")), ust = el("div", "ac-ust");
+      li.id = "a-" + a.id;
       ust.append(el("span", "ac-taraf", EN ? a.taraf_en : a.taraf), el("time", null, zaman(a.tarih)), el("span", "ac-tur", (TUR[a.tur] || TUR.diger)[EN ? 1 : 0]));
-      li.append(ust, el("h2", null, EN && a.baslik_en ? a.baslik_en : a.baslik), el("p", null, EN && a.ozet_en ? a.ozet_en : a.ozet));
+      if (a.metin) ust.appendChild(el("span", "ac-etiket", EN ? "Edited story" : "Haber"));
+      var h = el("h2"), ba = el("a", null, EN && a.baslik_en ? a.baslik_en : a.baslik); ba.href = "#a-" + a.id; h.appendChild(ba);
+      li.append(ust, h);
+      var M = EN && a.metin_en ? a.metin_en : a.metin;
+      if (M) M.forEach(function (p) { li.appendChild(el("p", null, p)); });
+      else li.appendChild(el("p", null, EN && a.ozet_en ? a.ozet_en : a.ozet));
+      if (a.kaynaklar && a.kaynaklar.length) {
+        var k = el("p", "ac-kaynak", EN ? "Context: " : "Bağlam: ");
+        a.kaynaklar.forEach(function (x, i) { if (i) k.appendChild(document.createTextNode(" · ")); var l = el("a", null, x.ad); l.href = x.url; l.target = "_blank"; l.rel = "noopener"; k.appendChild(l); });
+        li.appendChild(k);
+      }
       liste.appendChild(li);
     });
   }
-  fetch("data/aciklamalar.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : { aciklamalar: [] }; })
-    .catch(function () { return { aciklamalar: [] }; })
-    .then(function (d) {
-      V = d.aciklamalar || [];
+  function al(u, bos) { return fetch(u, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : bos; }).catch(function () { return bos; }); }
+  Promise.all([al("data/aciklamalar.json", { aciklamalar: [] }), al("site/aciklama-haber.json?v=1", {})])
+    .then(function (R) {
+      var d = R[0], E = R[1] || {};
+      // editörün haberleştirdiği kayıtlar: otomatik özetin yerine geçer; 14 günlük pencereden düşse de sayfada kalır
+      V = (d.aciklamalar || []).map(function (a) { return E[a.id] ? Object.assign({}, a, E[a.id], { id: a.id }) : a; });
+      Object.keys(E).forEach(function (i) { if (i.charAt(0) !== "_" && !V.some(function (a) { return a.id === i; })) V.push(Object.assign({ id: i }, E[i])); });
+      V.sort(function (p, q) { return String(q.tarih).localeCompare(String(p.tarih)); });
       var taraflar = []; V.forEach(function (a) { if (taraflar.indexOf(a.taraf) < 0) taraflar.push(a.taraf); });
       if (taraflar.length > 1) {
         [""].concat(taraflar).forEach(function (t) {
@@ -37,5 +52,11 @@
         });
       }
       ciz();
+      git();
     });
+  function git() {   // #a-<kimlik> bağlantısıyla gelindiyse o kayda in
+    var m = /^#a-[0-9a-f]{6,}$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    if (m) { m.classList.add("ac-secili"); m.scrollIntoView({ block: "start" }); }
+  }
+  window.addEventListener("hashchange", function () { liste.querySelectorAll(".ac-secili").forEach(function (x) { x.classList.remove("ac-secili"); }); git(); });
 })();
