@@ -64,16 +64,28 @@
   // süren dosyalar ve canlı takip dosyaları kendi sayfasında (takip dosyalarının sayfası bolum_sayfalari.py'de üretilir)
   function dosyaAdres(x) { return "d/" + x.id + ".html"; }
   function harf(ad) { var p = String(ad || "?").replace(/^(the|al|el)[\s-]+/i, "").split(/[\s-]+/).filter(Boolean); return ((p[0] || "?")[0] + (p[1] ? p[1][0] : "")).toLocaleUpperCase("tr"); }
+  function logoSira(k, lg, AK, w) {   // önce büyük (>=96 px) kendi logosu, sonra Google'ın 128 px simgesi, sonra küçük logo ve DuckDuckGo
+    var host = ""; try { host = new URL(k.url).hostname; } catch (e) { /* adres yok */ }
+    var g = host && "https://www.google.com/s2/favicons?domain=" + host + "&sz=128", ddg = host && "https://icons.duckduckgo.com/ip3/" + host + ".ico";
+    var u = lg && lg.url, buyuk = u && ((lg.boy || 0) >= 96 || /\.svg(\?|$)/i.test(u));
+    return [buyuk && AK(u, w), g && AK(g, w), u && !buyuk && AK(u, w), ddg && AK(ddg, w), k.bolge !== "İsrail" && ddg].filter(Boolean);
+  }
+  function logoYukle(img, L, tamam) {   // 40 pikselden küçük gelen simge yedekte tutulur, daha iyisi aranır
+    var i = 0, yedek = ""; img.src = L[0];
+    img.onerror = function () { i++; if (i < L.length) img.src = L[i]; else if (yedek && img.src !== yedek) { L = []; img.src = yedek; } else img.remove(); };
+    img.onload = function () {
+      if (img.naturalWidth < 8) return img.onerror();
+      if (img.naturalWidth < 40 && i < L.length - 1) { if (!yedek) yedek = img.src; i++; img.src = L[i]; return; }
+      tamam();
+    };
+  }
   function logo(id, px, yuvarlak) {
     var k = K[id] || {}, s = el("span", "lg" + (yuvarlak ? " yuvarlak" : "")); s.style.setProperty("--lg", (px || 18) + "px");
     s.style.setProperty("--renk", H.KAMP_RENK[H.kampAd(k)] || "#7b847e"); s.setAttribute("aria-hidden", "true"); s.appendChild(el("i", null, harf(k.ad)));
-    var host = ""; try { host = new URL(k.url).hostname; } catch (e) { /* adres yok */ }
-    var ddg = host && "https://icons.duckduckgo.com/ip3/" + host + ".ico";
-    var L = [(LOGO[id] || {}).url && vekil(LOGO[id].url, 160), ddg && vekil(ddg, 160), k.bolge !== "İsrail" && ddg].filter(Boolean);
+    var L = logoSira(k, LOGO[id], vekil, px > 40 ? 192 : 96);
     if (L.length) {
-      var im = el("img"), n = 0; im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.src = L[0];
-      im.onerror = function () { n++; if (n < L.length) im.src = L[n]; else im.remove(); };
-      im.onload = function () { if (im.naturalWidth < 8) im.onerror(); else s.classList.add("dolu"); };
+      var im = el("img"); im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer";
+      logoYukle(im, L, function () { s.classList.add("dolu"); });
       s.appendChild(im);
     }
     return s;

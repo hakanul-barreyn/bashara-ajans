@@ -43,18 +43,28 @@
     const p = String(ad || "").replace(/^(The|Al|El|La|Le|Il|L’|Der|Die)[\s-]+/i, "").replace(/[^\p{L}\p{N} ]/gu, " ").trim().split(/\s+/);
     return ((p[0] || "")[0] + ((p[1] || "")[0] || (p[0] || "")[1] || "")).toUpperCase();
   }
+  function logoSira(k, lg, AK, w) {   // önce büyük (>=96 px) kendi logosu, sonra Google'ın 128 px simgesi, sonra küçük logo ve DuckDuckGo
+    var host = ""; try { host = new URL(k.url).hostname; } catch (e) { /* adres yok */ }
+    var g = host && "https://www.google.com/s2/favicons?domain=" + host + "&sz=128", ddg = host && "https://icons.duckduckgo.com/ip3/" + host + ".ico";
+    var u = lg && lg.url, buyuk = u && ((lg.boy || 0) >= 96 || /\.svg(\?|$)/i.test(u));
+    return [buyuk && AK(u, w), g && AK(g, w), u && !buyuk && AK(u, w), ddg && AK(ddg, w), k.bolge !== "İsrail" && ddg].filter(Boolean);
+  }
+  function logoYukle(img, L, tamam) {   // 40 pikselden küçük gelen simge yedekte tutulur, daha iyisi aranır
+    var i = 0, yedek = ""; img.src = L[0];
+    img.onerror = function () { i++; if (i < L.length) img.src = L[i]; else if (yedek && img.src !== yedek) { L = []; img.src = yedek; } else img.remove(); };
+    img.onload = function () {
+      if (img.naturalWidth < 8) return img.onerror();
+      if (img.naturalWidth < 40 && i < L.length - 1) { if (!yedek) yedek = img.src; i++; img.src = L[i]; return; }
+      tamam();
+    };
+  }
   function avatar(k, logolar, ek) {
     const a = document.createElement("div"); a.className = "avatar " + (k.tur || "") + (ek ? " " + ek : ""); a.textContent = bas(k.ad);
-    const host = (() => { try { return new URL(k.url).hostname; } catch (e) { return ""; } })();
-    const ddg = host && "https://icons.duckduckgo.com/ip3/" + host + ".ico";
     const AK = window.AKTAR || ((u) => u);
-    const L = ((logolar || {})[k.id] || {}).url;
-    const src = [L && AK(L, 96), ddg && AK(ddg, 96), k.bolge !== "İsrail" && ddg].filter(Boolean);
+    const src = logoSira(k, (logolar || {})[k.id], AK, 128);
     if (src.length) {
       const img = document.createElement("img"); img.alt = ""; img.loading = "lazy"; img.referrerPolicy = "no-referrer"; img.decoding = "async";
-      let i = 0; img.src = src[0];
-      img.onerror = () => { i++; if (i < src.length) img.src = src[i]; else img.remove(); };
-      img.onload = () => { if (img.naturalWidth < 8) img.onerror(); else a.classList.add("logolu"); };
+      logoYukle(img, src, () => a.classList.add("logolu"));
       a.appendChild(img);
     }
     return a;

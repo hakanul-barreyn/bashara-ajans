@@ -59,18 +59,29 @@
     return Math.round(d / 1440) + " gün önce";
   }
   // Yayın simgesi: toplayıcının bulduğu logo, olmazsa DuckDuckGo simge servisi, o da yoksa baş harfler
+function logoSira(k, lg, AK, w) {   // önce büyük (>=96 px) kendi logosu, sonra Google'ın 128 px simgesi, sonra küçük logo ve DuckDuckGo
+    var host = ""; try { host = new URL(k.url).hostname; } catch (e) { /* adres yok */ }
+    var g = host && "https://www.google.com/s2/favicons?domain=" + host + "&sz=128", ddg = host && "https://icons.duckduckgo.com/ip3/" + host + ".ico";
+    var u = lg && lg.url, buyuk = u && ((lg.boy || 0) >= 96 || /\.svg(\?|$)/i.test(u));
+    return [buyuk && AK(u, w), g && AK(g, w), u && !buyuk && AK(u, w), ddg && AK(ddg, w), k.bolge !== "İsrail" && ddg].filter(Boolean);
+  }
+  function logoYukle(img, L, tamam) {   // 40 pikselden küçük gelen simge yedekte tutulur, daha iyisi aranır
+    var i = 0, yedek = ""; img.src = L[0];
+    img.onerror = function () { i++; if (i < L.length) img.src = L[i]; else if (yedek && img.src !== yedek) { L = []; img.src = yedek; } else img.remove(); };
+    img.onload = function () {
+      if (img.naturalWidth < 8) return img.onerror();
+      if (img.naturalWidth < 40 && i < L.length - 1) { if (!yedek) yedek = img.src; i++; img.src = L[i]; return; }
+      tamam();
+    };
+  }
   function avatar(k, ek) {
     const a = el("div", "avatar " + k.tur + (ek ? " " + ek : ""), bas(k.ad));
-    const host = (() => { try { return new URL(k.url).hostname; } catch (e) { return ""; } })();
-    const ddg = host && "https://icons.duckduckgo.com/ip3/" + host + ".ico";
     const AK = window.AKTAR || ((u) => u);
     // Önce aktarıcıdan; İsrail merkezli yayınlarda kaynağın kendi sunucusuna hiç gidilmez
-    const kaynaklarim = [(logolar[k.id] || {}).url && AK((logolar[k.id] || {}).url, 96), ddg && AK(ddg, 96), k.bolge !== "İsrail" && ddg].filter(Boolean);
+    const kaynaklarim = logoSira(k, logolar[k.id], AK, 128);
     if (kaynaklarim.length) {
       const img = document.createElement("img"); img.alt = ""; img.loading = "lazy"; img.referrerPolicy = "no-referrer"; img.decoding = "async";
-      let i = 0; img.src = kaynaklarim[0];
-      img.onerror = () => { i++; if (i < kaynaklarim.length) img.src = kaynaklarim[i]; else img.remove(); };
-      img.onload = () => { if (img.naturalWidth < 8) img.onerror(); else a.classList.add("logolu"); };
+      logoYukle(img, kaynaklarim, () => a.classList.add("logolu"));
       a.appendChild(img);
     }
     return a;

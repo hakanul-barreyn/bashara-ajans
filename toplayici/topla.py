@@ -1026,26 +1026,103 @@ def malzeme_hazirla(h):
     h["_malzeme"] = m[:4000 if h.get("resmi_grup") else 3000]
 
 
+LOGO_SURUM = 2   # logo seçimi değişince artır: eldeki logolar yeniden aranır
+
+
+def resim_boyu(url):
+    """Görselin gerçek boyu (uzun kenar, piksel). SVG ölçeksizdir: 512 sayılır. Okunamazsa 0."""
+    if url.startswith("data:"):
+        return 0
+    if url.lower().split("?")[0].endswith(".svg"):
+        return 512
+    try:
+        if not izinli(url):
+            return 0
+        rq = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "image/*,*/*"})
+        with urllib.request.urlopen(rq, timeout=10) as r:
+            b = r.read(400_000)
+            tur = (r.headers.get("Content-Type") or "").lower()
+    except Exception:
+        return 0
+    try:
+        if "svg" in tur or b.lstrip()[:5] in (b"<?xml", b"<svg "):
+            return 512
+        if b[:8] == b"\x89PNG\r\n\x1a\n":
+            return max(int.from_bytes(b[16:20], "big"), int.from_bytes(b[20:24], "big"))
+        if b[:6] in (b"GIF87a", b"GIF89a"):
+            return max(int.from_bytes(b[6:8], "little"), int.from_bytes(b[8:10], "little"))
+        if b[:4] == b"RIFF" and b[8:12] == b"WEBP":
+            if b[12:16] == b"VP8X":
+                return 1 + max(int.from_bytes(b[24:27], "little"), int.from_bytes(b[27:30], "little"))
+            if b[12:16] == b"VP8 ":
+                return max(int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF)
+            if b[12:16] == b"VP8L":
+                v = int.from_bytes(b[21:25], "little")
+                return 1 + max(v & 0x3FFF, (v >> 14) & 0x3FFF)
+        if b[:4] == b"\x00\x00\x01\x00":   # ICO: dizindeki en büyük kare (0 = 256)
+            n = int.from_bytes(b[4:6], "little")
+            return max([(b[6 + 16 * i] or 256) for i in range(min(n, 20))] or [0])
+        if b[:2] == b"\xff\xd8":   # JPEG: SOF bölümünü ara
+            i = 2
+            while i < len(b) - 9:
+                if b[i] != 0xFF:
+                    i += 1
+                    continue
+                m, ln = b[i + 1], int.from_bytes(b[i + 2:i + 4], "big")
+                if m in (0xC0, 0xC1, 0xC2):
+                    return max(int.from_bytes(b[i + 5:i + 7], "big"), int.from_bytes(b[i + 7:i + 9], "big"))
+                i += 2 + ln
+    except Exception:
+        pass
+    return 0
+
+
 def logo_bul(k):
-    """Yayının ana sayfasından simgesini bulur: apple-touch-icon > en büyük icon > /favicon.ico. Bulamazsa None."""
+    """Yayının en büyük simgesini bulur: sayfadaki icon ve apple-touch-icon bağlantıları, msapplication-TileImage ve
+    web manifest simgeleri toplanır, en umut verici adayların gerçek boyu ölçülür, en büyüğü seçilir.
+    Döndürür: {"url", "boy"} ya da None."""
     if not izinli(k["url"]):
         return None
     kod, metin, son = getir(k["url"], zaman=12, en_fazla=600_000)
     if kod != 200 or not metin:
         return None
-    adaylar = []
-    for m in re.finditer(r"<link\b[^>]*>", metin[:200_000], re.I):
+    bas = metin[:200_000]
+    adaylar = {}
+    def ekle(href, boy, bonus):
+        if not href or href.startswith("data:"):
+            return
+        u = urllib.parse.urljoin(son, html.unescape(href.strip()))
+        adaylar[u] = max(adaylar.get(u, 0), boy + bonus)
+    for m in re.finditer(r"<link\b[^>]*>", bas, re.I):
         tag = m.group(0)
         rel = (re.search(r'rel=["\']([^"\']+)', tag, re.I) or [None, ""])[1].lower()
         href = (re.search(r'href=["\']([^"\']+)', tag, re.I) or [None, ""])[1]
-        if not href or "icon" not in rel or "mask-icon" in rel:
+        if "manifest" in rel and href:
+            mu = urllib.parse.urljoin(son, html.unescape(href))
+            if izinli(mu):
+                k2, mt, _ = getir(mu, zaman=10, en_fazla=200_000)
+                try:
+                    for ic in (json.loads(mt).get("icons") or []) if k2 == 200 else []:
+                        b = max([int(x) for x in re.findall(r"(\d+)x\d+", str(ic.get("sizes", "")))] or [0])
+                        ekle(urllib.parse.urljoin(mu, ic.get("src", "")), b, 20)
+                except Exception:
+                    pass
+            continue
+        if "icon" not in rel or "mask-icon" in rel:
             continue
         boy = max([int(x) for x in re.findall(r"(\d+)x\d+", tag)] or [0])
-        puan = boy + (1000 if "apple-touch-icon" in rel else 0) + (50 if href.lower().endswith((".png", ".svg")) else 0)
-        adaylar.append((puan, html.unescape(href)))
-    if adaylar:
-        return urllib.parse.urljoin(son, max(adaylar)[1])
-    return urllib.parse.urljoin(son, "/favicon.ico")
+        ekle(href, boy, (180 if "apple-touch-icon" in rel else 0) + (40 if href.lower().split("?")[0].endswith((".png", ".svg", ".webp")) else 0))
+    for m in re.finditer(r'<meta[^>]+name=["\']msapplication-TileImage["\'][^>]*>', bas, re.I):
+        ekle((re.search(r'content=["\']([^"\']+)', m.group(0)) or [None, ""])[1], 144, 0)
+    ekle("/apple-touch-icon.png", 0, 100)
+    ekle("/favicon.ico", 0, 0)
+    sira = sorted(adaylar, key=lambda u: -adaylar[u])[:5]
+    olcu = [(resim_boyu(u), -i, u) for i, u in enumerate(sira)]
+    olcu = [x for x in olcu if x[0] > 0]
+    if not olcu:
+        return {"url": sira[0], "boy": 0} if sira else None
+    b, _, u = max(olcu)
+    return {"url": u, "boy": b}
 
 
 def gorsel_tamamla(h):
@@ -1207,14 +1284,18 @@ def main():
         if k.get("resmi_grup"):
             h["resmi_grup"] = k["resmi_grup"]
 
-    # Yayın logoları: ayda bir yenilenir, her çalıştırmada en çok 30 yayın
+    # Yayın logoları: ayda bir yenilenir (seçim kuralı değişince hepsi), her çalıştırmada en çok 60 yayın.
+    # Yeni aramada logo bulunamazsa eldeki eski logo korunur.
     logolar = oku(LOGOLAR, {})
     eksik_logo = [k for k in kaynaklar if str(k["id"]) not in logolar
-                  or (SIMDI - (tarih_coz(logolar[str(k["id"])].get("zaman")) or SIMDI)).days > 30][:30]
+                  or (logolar[str(k["id"])].get("surum") or 1) < LOGO_SURUM
+                  or (SIMDI - (tarih_coz(logolar[str(k["id"])].get("zaman")) or SIMDI)).days > 30][:60]
     if eksik_logo:
         with ThreadPoolExecutor(max_workers=10) as ex:
-            for k, u in zip(eksik_logo, ex.map(logo_bul, eksik_logo)):
-                logolar[str(k["id"])] = {"url": u, "zaman": SIMDI.isoformat()}
+            for k, r in zip(eksik_logo, ex.map(logo_bul, eksik_logo)):
+                eski_l = logolar.get(str(k["id"])) or {}
+                r = r or ({"url": eski_l.get("url"), "boy": eski_l.get("boy", 0)} if eski_l.get("url") else {"url": None, "boy": 0})
+                logolar[str(k["id"])] = {"url": r["url"], "boy": r.get("boy", 0), "zaman": SIMDI.isoformat(), "surum": LOGO_SURUM}
         yaz(LOGOLAR, logolar)
         log(f"Logo: {sum(1 for k in eksik_logo if logolar[str(k['id'])]['url'])}/{len(eksik_logo)} yayının simgesi bulundu")
 

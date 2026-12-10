@@ -25,9 +25,25 @@
   }
   let LG={};fetch("data/logolar.json?t="+Math.floor(Date.now()/36e5)).then(r=>r.json()).then(d=>{LG=d||{};document.querySelectorAll(".avatar[data-k]").forEach(a=>logoTak(a,K.find(x=>String(x.id)===a.dataset.k)));}).catch(()=>{});
   function logoTak(a,k){if(!k||a.querySelector("img"))return;let host="";try{host=new URL(k.url).hostname;}catch(e){}
-    const AK=window.AKTAR||(u=>u),dd=host&&"https://icons.duckduckgo.com/ip3/"+host+".ico";const L=[(LG[k.id]||{}).url&&AK((LG[k.id]||{}).url,96),dd&&AK(dd,96),k.bolge!=="İsrail"&&dd].filter(Boolean);if(!L.length)return;
-    const img=document.createElement("img");img.alt="";img.loading="lazy";img.referrerPolicy="no-referrer";let i=0;img.src=L[0];
-    img.onerror=()=>{i++;if(i<L.length)img.src=L[i];else img.remove();};img.onload=()=>{if(img.naturalWidth<8)img.onerror();else a.classList.add("logolu");};a.appendChild(img);}
+    const AK=window.AKTAR||(u=>u);void host;const L=logoSira(k,LG[k.id],AK,128);if(!L.length)return;
+    const img=document.createElement("img");img.alt="";img.loading="lazy";img.referrerPolicy="no-referrer";
+    logoYukle(img,L,()=>a.classList.add("logolu"));a.appendChild(img);}
+  function logoSira(k, lg, AK, w) {   // önce büyük (>=96 px) kendi logosu, sonra Google'ın 128 px simgesi, sonra küçük logo ve DuckDuckGo
+    var host = ""; try { host = new URL(k.url).hostname; } catch (e) { /* adres yok */ }
+    var g = host && "https://www.google.com/s2/favicons?domain=" + host + "&sz=128", ddg = host && "https://icons.duckduckgo.com/ip3/" + host + ".ico";
+    var u = lg && lg.url, buyuk = u && ((lg.boy || 0) >= 96 || /\.svg(\?|$)/i.test(u));
+    return [buyuk && AK(u, w), g && AK(g, w), u && !buyuk && AK(u, w), ddg && AK(ddg, w), k.bolge !== "İsrail" && ddg].filter(Boolean);
+  }
+  function logoYukle(img, L, tamam) {   // 40 pikselden küçük gelen simge yedekte tutulur, daha iyisi aranır
+    var i = 0, yedek = ""; img.src = L[0];
+    img.onerror = function () { i++; if (i < L.length) img.src = L[i]; else if (yedek && img.src !== yedek) { L = []; img.src = yedek; } else img.remove(); };
+    img.onload = function () {
+      if (img.naturalWidth < 8) return img.onerror();
+      if (img.naturalWidth < 40 && i < L.length - 1) { if (!yedek) yedek = img.src; i++; img.src = L[i]; return; }
+      tamam();
+    };
+  }
+
   function avatarK(k){const a=el("div","avatar "+k.tur,bas(k.ad));a.dataset.k=k.id;logoTak(a,k);return a;}
   function kanit(k){
     const d=KN[String(k.id)],kutu=el("div","kanit");
