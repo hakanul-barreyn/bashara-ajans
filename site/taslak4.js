@@ -38,7 +38,10 @@
 
   // ---- yayınlar
   var K = {}, LOGO = {};
-  function onde(id) { var k = K[id]; return !!k && !k.geri && !k.silahli && !k.dusunce; }
+  // sayilir: ölçümlere ve karşılaştırmalara giren yayın; onde: ana sayfada kart olarak gösterilen yayın.
+  // kaynaklar.json "katman": "veri" olan yayınlar (Türk ve Batı ana akımı, ajanslar) yalnızca ölçümde kullanılır.
+  function sayilir(id) { var k = K[id]; return !!k && !k.geri && !k.silahli && !k.dusunce; }
+  function onde(id) { return sayilir(id) && K[id].katman !== "veri"; }
   function kampSay(ids) {
     var s = {}, n = 0, gor = {};
     (ids || []).forEach(function (id) { if (gor[id] || !K[id] || K[id].silahli || K[id].geri || K[id].dusunce) return; gor[id] = 1; n++; var a = H.kampAd(K[id]); s[a] = (s[a] || 0) + 1; });
@@ -456,9 +459,13 @@
   function gorusCiz(d) {
     var kok = $("t4Gorus"); if (!kok) return; kok.textContent = "";
     var sinir = Date.now() - N(5, 14) * 864e5, gor = {};
-    var L = ((d && d.analizler) || []).filter(function (a) { var b = temiz(EN ? a.baslik_en : a.baslik_tr); return b && !YABANCI.test(b) && !FOTO_ALTI.test(b) && new Date(a.tarih) > sinir && !(K[a.kaynak] || {}).geri; })
+    var L = ((d && d.analizler) || []).filter(function (a) { var b = temiz(EN ? a.baslik_en : a.baslik_tr); return b && !YABANCI.test(b) && !FOTO_ALTI.test(b) && new Date(a.tarih) > sinir && !(K[a.kaynak] || {}).geri && (K[a.kaynak] || {}).katman !== "veri"; })
       .sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); })
-      .filter(function (a) { gor[a.kaynak] = (gor[a.kaynak] || 0) + 1; return gor[a.kaynak] <= N(1, 3); }).slice(0, N(7, 42));
+      .filter(function (a) { gor[a.kaynak] = (gor[a.kaynak] || 0) + 1; return gor[a.kaynak] <= N(1, 3); });
+    // önce uluslararası ilişkiler yayınları (oncelik) ve düşünce kuruluşları, sonra bölge basını, en son izlenen yayınlar
+    function sinif(a) { var k = K[a.kaynak] || {}; return k.oncelik ? 0 : (k.dusunce || a.dusunce) ? 1 : k.tur === "izle" ? 3 : 2; }
+    L = L.map(function (a, i) { return [sinif(a), i, a]; }).sort(function (p, q) { return p[0] - q[0] || p[1] - q[1]; })
+      .map(function (x) { return x[2]; }).slice(0, N(7, 42));
     L.forEach(function (x, i) {
       var tur = x.dusunce && x.dusunce !== "None" ? t("Düşünce kuruluşu", "Think tank") : t("Analiz", "Analysis");
       var a = dis(el("a", "t4-kart " + (i === 0 ? "bas" : i % 7 === 4 ? "koyu" : "yazar"))); a.href = x.url;
@@ -519,7 +526,7 @@
   }
   function bolgeDerin(g, ev, hs) {
     var s = el("section", "t4-bd"); s.id = g[2];
-    var yayin = {}; ev.forEach(function (o) { (o.kaynaklar || []).forEach(function (i) { if (onde(i)) yayin[i] = 1; }); });
+    var yayin = {}; ev.forEach(function (o) { (o.kaynaklar || []).forEach(function (i) { if (sayilir(i)) yayin[i] = 1; }); });
     var bas = el("header", "t4-bd-bas"); bas.append(el("h2", null, EN ? g[1] : g[0]),
       el("span", "t4-meta", [ev.length + t(" olay", " events"), Object.keys(yayin).length + t(" yayın", " outlets"), t("son iki günde ", "") + hs.length + t(" başlık", " headlines in two days")].join(" · ")));
     s.appendChild(bas);
@@ -636,7 +643,7 @@
       var T = [kok5(o.baslik)].concat((o.basliklar || []).map(function (b) { return kok5(b.b); }));
       (o.basliklar || []).forEach(function (b, i) {
         var kb = T[i + 1]; if (!T.some(function (x, j) { return j !== i + 1 && ortak(kb, x) >= 2; })) return;
-        var k = K[b.k]; if (!k || !onde(b.k) || yayin[b.k]) return; yayin[b.k] = 1;
+        var k = K[b.k]; if (!k || !sayilir(b.k) || yayin[b.k]) return; yayin[b.k] = 1;
         var kamp = H.kampAd(k); if (gor[kamp]) { kalan.push(b); return; } gor[kamp] = 1; sec.push(b);
       });
       // en az iki kamp; dörde tamamlamak için aynı kamptan başka yayınlar
