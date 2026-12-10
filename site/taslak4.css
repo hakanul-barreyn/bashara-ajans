@@ -526,9 +526,18 @@ html[lang="en"] .t4-dil-tr,html:not([lang="en"]) .t4-dil-en{display:none}
 .t4-bas-canli.yeni{color:var(--kirmizi)}
 .t4-bas-canli.yeni::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--kirmizi);animation:t4n 1.6s infinite}
 @media (prefers-reduced-motion:reduce){.t4-bas-canli.yeni::before{animation:none}}
+/* Geniş ekranda sol sütun geri geldi (Aralık 2026): başlık 240 px'lik yapışkan sütunda, tatriz bandı sütun genişliğinde,
+   başlığın altında Arapça adı, canlılık etiketi ve alt alta hap bağlantılar; içerik sağda geniş alanda */
 @media (min-width:1000px){
-  .t4-solbas{display:block}
-  .t4-solbas>.t4-bas{margin:0 0 18px;position:static}
+  .t4-solbas{display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;align-items:start}
+  .t4-solbas>.t4-bas{flex-direction:column;align-items:flex-start;gap:10px;margin:0;padding:0;border:0;position:sticky;top:20px}
+  .t4-solbas>.t4-bas>.t4-serit{flex:none;width:100%;margin:0 0 8px}
+  .t4-solbas>.t4-bas h2,.t4-solbas>.t4-bas h1{font-size:clamp(1.8rem,2.3vw,2.2rem);line-height:1.1}
+  .t4-solbas>.t4-bas>.t4-ar{margin-top:-4px;font-size:1.15rem}
+  .t4-solbas>.t4-bas nav{margin:10px 0 0;flex-direction:column!important;align-items:flex-start;gap:8px!important}
+  .t4-solbas>.t4-bas .t4-kaydir{margin:8px 0 0}
+  .t4-solbas>.t4-bas-not,.t4-solbas .t4-bas-not{max-width:26ch}
+  .t4-solbas .t4-dos-serit:not(.izgara){grid-auto-columns:minmax(260px,calc((100% - 2 * 18px) / 2.5))}
 }
 @media (max-width:640px){.t4-bas nav{margin-left:0;flex:0 0 100%}}
 .t4-kaydir{display:inline-flex;gap:4px;margin-left:6px}
