@@ -200,10 +200,13 @@
             if (sl === "boundary" || /boundary/.test(l.id) || (sl === "place" && /country|state/.test(l.id))) m.removeLayer(l.id);
           });
           var yakin = []; try { yakin = JSON.parse(d.dataset.yakin || "[]"); } catch (e) { /* yok */ }
-          var f = [{ type: "Feature", properties: { t: "hat" }, geometry: { type: "LineString", coordinates: GAZZE_HAT } },
+          // Filistin yazıları ve kuşatma hattı yalnızca olay Filistin'de ya da hemen çevresindeyse: uzak bir haritada
+          // (İran, Yemen, Körfez) sabit yazı başka bir ülkenin üstüne düşüyor ve olayın yer adını örtüyordu
+          var filistinde = lat > 29.4 && lat < 33.6 && lon > 33.8 && lon < 36.4;
+          var f = filistinde ? [{ type: "Feature", properties: { t: "hat" }, geometry: { type: "LineString", coordinates: GAZZE_HAT } },
             { type: "Feature", properties: { t: "ad", ad: EN ? "BESIEGED PALESTINE" : "KUŞATMA ALTINDAKİ FİLİSTİN", b: 1 }, geometry: { type: "Point", coordinates: [34.95, 31.6] } },
             { type: "Feature", properties: { t: "ad", ad: EN ? "GAZA STRIP" : "GAZZE ŞERİDİ", b: 0 }, geometry: { type: "Point", coordinates: [34.36, 31.43] } },
-            { type: "Feature", properties: { t: "ad", ad: EN ? "WEST BANK" : "BATI ŞERİA", b: 0 }, geometry: { type: "Point", coordinates: [35.3, 32.0] } }];
+            { type: "Feature", properties: { t: "ad", ad: EN ? "WEST BANK" : "BATI ŞERİA", b: 0 }, geometry: { type: "Point", coordinates: [35.3, 32.0] } }] : [];
           yakin.forEach(function (y) { f.push({ type: "Feature", properties: { t: "yakin", b: y[2], g: y[3], s: y[4] }, geometry: { type: "Point", coordinates: [y[1], y[0]] } }); });
           f.push({ type: "Feature", properties: { t: "olay", ad: d.dataset.ad || "" }, geometry: { type: "Point", coordinates: [lon, lat] } });
           // haberde adı geçen öteki yerler (ör. Riyad'daki havalimanı ile Yanbu'daki petrol tesisi): kırmızı noktalar, adlarıyla
@@ -216,10 +219,6 @@
           m.addSource("zbs", { type: "geojson", data: { type: "FeatureCollection", features: f } });
           m.addLayer({ id: "zbs-hat", type: "line", source: "zbs", filter: ["==", ["get", "t"], "hat"], paint: { "line-color": "#c9302c", "line-width": 2.5, "line-dasharray": [3, 2] } });
           m.addLayer({ id: "zbs-yakin", type: "circle", source: "zbs", filter: ["==", ["get", "t"], "yakin"], paint: { "circle-radius": 6, "circle-color": "#6b746f", "circle-opacity": 0.75, "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
-          m.addLayer({ id: "zbs-olay", type: "circle", source: "zbs", filter: ["in", ["get", "t"], ["literal", ["olay", "olay2"]]], paint: { "circle-radius": ["case", ["==", ["get", "t"], "olay"], 9, 7], "circle-color": "#c9302c", "circle-stroke-color": "#fff", "circle-stroke-width": 3 } });
-          m.addLayer({ id: "zbs-olay-ad", type: "symbol", source: "zbs", filter: ["all", ["in", ["get", "t"], ["literal", ["olay", "olay2"]]], ["!=", ["get", "ad"], ""]],
-            layout: { "text-field": ["get", "ad"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-offset": [0, 1.3], "text-anchor": "top", "text-max-width": 12 },
-            paint: { "text-color": "#8f1f1b", "text-halo-color": "#fffdf8", "text-halo-width": 2 } });
           // "Kuşatma altındaki Filistin" her ölçekte, normal boyda; Gazze Şeridi ve Batı Şeria yazıları yalnızca yakınlaşınca (üst üste binmesin)
           m.addLayer({ id: "zbs-ad", type: "symbol", source: "zbs", filter: ["all", ["==", ["get", "t"], "ad"], ["==", ["get", "b"], 1]],
             layout: { "text-field": ["get", "ad"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-letter-spacing": 0.08, "text-max-width": 9 },
@@ -227,6 +226,11 @@
           m.addLayer({ id: "zbs-ad-ic", type: "symbol", source: "zbs", minzoom: 7.5, filter: ["all", ["==", ["get", "t"], "ad"], ["==", ["get", "b"], 0]],
             layout: { "text-field": ["get", "ad"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-letter-spacing": 0.08 },
             paint: { "text-color": "#1f5c43", "text-halo-color": "#fffdf8", "text-halo-width": 2 } });
+          // olayın yerleri en üstte: adları sabit yazıların altında kalmasın
+          m.addLayer({ id: "zbs-olay", type: "circle", source: "zbs", filter: ["in", ["get", "t"], ["literal", ["olay", "olay2"]]], paint: { "circle-radius": ["case", ["==", ["get", "t"], "olay"], 9, 7], "circle-color": "#c9302c", "circle-stroke-color": "#fff", "circle-stroke-width": 3 } });
+          m.addLayer({ id: "zbs-olay-ad", type: "symbol", source: "zbs", filter: ["all", ["in", ["get", "t"], ["literal", ["olay", "olay2"]]], ["!=", ["get", "ad"], ""]],
+            layout: { "text-field": ["get", "ad"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-offset": [0, 1.3], "text-anchor": "top", "text-max-width": 12 },
+            paint: { "text-color": "#8f1f1b", "text-halo-color": "#fffdf8", "text-halo-width": 2 } });
           m.on("click", "zbs-yakin", function (e) {
             var p = e.features[0].properties, ic = document.createElement("div"); ic.className = "mk-ml-acik";
             var b = document.createElement(p.s ? "a" : "span"); b.textContent = p.b; if (p.s) b.href = (/^https?:|^\.\.\//.test(p.s) ? p.s : "../" + p.s);

@@ -14,6 +14,7 @@ import re
 
 import almanak
 import ekler
+import kim_nerede
 import marka
 
 SAKLA_GUN = 7
@@ -804,12 +805,15 @@ def _makale(h, k, olay, kmap, dil, foto, dg, harita, sayfa_var, tum, sayfa_hedef
     if foto:
         kapak = (f'<figure class="mk-kapak"><img src="../data/foto/{_e(foto[0])}.jpg" alt="" loading="eager">'
                  f'<figcaption>{_e(yer or "")}{" · " if yer else ""}{_e(foto[1])}</figcaption></figure>')
+    elif (harita or _konum(olay)) and olay and not kim_nerede.mekan_onemli(olay):
+        # Açıklama, yaptırım, görüşme: harita bir şey anlatmaz (Washington'daki açıklama için dünya haritası); "Kim, nerede" kartı
+        kapak = kim_nerede.kart_html(kim_nerede.kim_nerede(olay), dil)
     elif harita or _konum(olay):
         # Harita: sayfa-haber.js görününce kendi bölge altlığımızla (site/bolge-harita.json) çizer; betik yoksa eski küçük harita
         ky = _konum(olay)
         alt_y = (f'<noscript><img src="{_e(harita)}" alt="" width="600" height="340"></noscript>' if harita else "")
-        ekyer = json.dumps([{"ad": y["ad"], "lat": y["lat"], "lon": y["lon"]} for y in (olay or {}).get("yerler") or []
-                            if isinstance(y, dict) and y.get("ad")][:3], ensure_ascii=False)
+        # yalnızca olayın çevresindeki yerler: metinde adı geçen uzak bir başkent haritayı dünya ölçeğine açmasın
+        ekyer = json.dumps(kim_nerede.harita_yerleri(olay, ky), ensure_ascii=False)
         # Haritanın anlattığı: son 30 günde aynı çevrede yazılan başka olaylar (gri noktalar, sayfaları varsa bağlantılı)
         yakin = []
         if ky:

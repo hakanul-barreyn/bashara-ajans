@@ -162,7 +162,7 @@ def olay_arsivle(kok, olaylar, haberler):
         ilk = min(x["t"] for x in hs if x["t"])
         gun = ilk[:10]
         kayit = {"id": o["id"], "baslik": o.get("baslik", ""), "not": o.get("not", ""), "ilk": ilk, "yer": o.get("yer"), "yerler": o.get("yerler") or [],
-                 "ortak": o.get("ortak"), "fark": o.get("fark"), "baslik_en": o.get("baslik_en"), "not_en": o.get("not_en"),
+                 "mekan": o.get("mekan"), "kim": o.get("kim"), "ortak": o.get("ortak"), "fark": o.get("fark"), "baslik_en": o.get("baslik_en"), "not_en": o.get("not_en"),
                  "olgular": o.get("olgular") or [], "golgeleme": o.get("golgeleme") or [],
                  "son": max(x["t"] for x in hs if x["t"]), "haberler": hs}
         # Önceki gün dosyasında da aynı olay olabilir (gece yarısını aşan olaylar)
@@ -188,6 +188,8 @@ def olay_arsivle(kok, olaylar, haberler):
             kayit["haberler"] = sorted(birlesik.values(), key=lambda x: x.get("t") or "")
             kayit["ilk"] = min(kayit["ilk"], eski.get("ilk") or kayit["ilk"])
             kayit["yer"] = kayit.get("yer") or eski.get("yer")
+            kayit["mekan"] = kayit.get("mekan") or eski.get("mekan")
+            kayit["kim"] = kayit.get("kim") or eski.get("kim")
             gunluk[g][j] = kayit
         else:
             gunluk[gun].append(kayit)

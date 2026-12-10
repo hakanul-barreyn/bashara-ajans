@@ -33,6 +33,16 @@
 .mk-osm-etiket:before{display:none}
 @media (max-width:640px){.mk-osm{aspect-ratio:4/3}}
 .mk-kapak figcaption{margin-top:8px;font-size:.78rem;color:var(--mk-soluk)}
+/* "Kim, nerede" kartı: açıklama, yaptırım, görüşme haberlerinde haritanın yerine (toplayici/kim_nerede.py) */
+.kn-kart{margin:22px 0 0;display:inline-block;max-width:100%;padding:12px 16px 14px;border:1px solid var(--mk-cizgi);border-radius:4px;background:#fff}
+.kn-baslik{font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mk-soluk);margin-bottom:9px}
+.kn-ic{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.kn-taraf{display:flex;align-items:center;gap:9px;min-width:0}
+.kn-taraf span{display:flex;flex-direction:column;line-height:1.2}
+.kn-taraf b{font-family:var(--serif);font-size:1.12rem;font-weight:700;color:var(--mk-yazi)}
+.kn-taraf small{font-size:.76rem;color:var(--mk-soluk)}
+.kn-bayrak{width:30px;height:22px;flex:none;display:block;border-radius:2px}
+.kn-ok{font-size:1.3rem;color:var(--mk-vurgu);font-weight:700;line-height:1}
 .mk-denge{margin:18px 0 0}
 .mk-denge-cubuk{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--mk-cizgi)}
 .mk-denge-cubuk i{display:block;height:100%}

@@ -114,7 +114,9 @@ Kurallar:
   Hangisinin doğru olduğuna karar verme. Çelişki yoksa null.
 - yer: olayın KONUSU olan ya da yaşandığı yer; açıklamanın yapıldığı başkent değil (Ankara'da Sincar üzerine varılan bir mutabakatta yer Sincar'dır). Yalnızca diplomatik bir görüşmenin kendisi haberse görüşmenin yapıldığı şehir. {"ad": "Türkçe yer adı", "lat": enlem, "lon": boylam}; yaklaşık merkez yeter. Belirsizse null.
 - yerler: haberde adı geçen öteki somut yerler: birden çok hedef ya da saldırı noktası (havalimanı, petrol tesisi, liman, kent, kamp), iki ülke arası anlaşmada öteki ülke. "yer" dışındaki en çok 4 yer, aynı biçimde ve olabildiğince tam konumuyla (ör. Yanbu'daki pompa istasyonu için Yanbu); yoksa [].
-- Yalnızca şu biçimde JSON döndür: [{"baslik": "...", "not": "...", "ids": ["...", "..."], "yorumlar": {"id": "betimleme"}, "bakislar": {"id": "filistin|aktarim|israil"}, "anlatim": {"id": {"dayanak": "...", "fail": "acik|edilgen|yok", "baglam": false, "rakam": null, "kelime": "..."}}, "ortak": null, "fark": true, "olgular": [{"olgu": "...", "ids": ["..."]}], "golgeleme": [], "dogrulanmamis": null, "celiski": null, "yer": {"ad": "...", "lat": 0, "lon": 0}, "yerler": [], "ilgisiz": []}]
+- mekan: haberde YERİN kendisi önemliyse "yer" (saldırı, baskın, bombardıman, afet, kaza, cephe hattı, yıkım, el koyma, gösteri: bir yerde bir şey oldu); haber kimin ne dediği ya da ne kararlaştırdığıysa "aktor" (açıklama, yaptırım, görüşme, karar, rapor, yasa, ziyaret). Sitede "yer" olaylarına harita, "aktor" olaylarına harita yerine "Kim, nerede" kartı konur.
+- kim: olayın öznesi (eylemi ya da açıklamayı yapan) ve hedefi (kime yönelik olduğu): {"ozne": {"ad": "Washington", "ad_en": "Washington", "ulke": "US"}, "hedef": {"ad": "Tahran", "ad_en": "Tehran", "ulke": "IR"}, "yon": "tek"}. ad: tarafın başkenti ya da şehri (Türkçe); şehir yoksa ülke ya da kurum adı. İsrail için şehir yazma, "İsrail" yaz. ulke: iki harfli ISO kodu; BM için "UN", AB için "EU". yon: karşılıklı görüşme ya da anlaşmada "karsilikli", bir taraftan ötekine yönelikse "tek". Hedef yoksa "hedef": null. Belirsizse kim: null.
+- Yalnızca şu biçimde JSON döndür: [{"baslik": "...", "not": "...", "ids": ["...", "..."], "yorumlar": {"id": "betimleme"}, "bakislar": {"id": "filistin|aktarim|israil"}, "anlatim": {"id": {"dayanak": "...", "fail": "acik|edilgen|yok", "baglam": false, "rakam": null, "kelime": "..."}}, "ortak": null, "fark": true, "olgular": [{"olgu": "...", "ids": ["..."]}], "golgeleme": [], "dogrulanmamis": null, "celiski": null, "yer": {"ad": "...", "lat": 0, "lon": 0}, "yerler": [], "mekan": "yer|aktor", "kim": null, "ilgisiz": []}]
 """
 
 
@@ -187,6 +189,16 @@ def olaylari_kumele(anahtar, model, haberler, simdi, tr_mi=None):
                     yerler.append({"ad": guvenli(y.get("ad"))[:60], "lat": round(float(y["lat"]), 2), "lon": round(float(y["lon"]), 2)})
             except (TypeError, ValueError):
                 pass
+        mekan = g.get("mekan") if g.get("mekan") in ("yer", "aktor") else None
+        kim = None
+        if isinstance(g.get("kim"), dict) and isinstance(g["kim"].get("ozne"), dict) and g["kim"]["ozne"].get("ad"):
+            def _taraf(x):
+                if not isinstance(x, dict) or not x.get("ad"):
+                    return None
+                return {"ad": guvenli(x.get("ad"))[:40], "ad_en": guvenli(x.get("ad_en") or x.get("ad"))[:40],
+                        "ulke": re.sub(r"[^A-Z]", "", str(x.get("ulke") or "").upper())[:2] or None}
+            kim = {"ozne": _taraf(g["kim"]["ozne"]), "hedef": _taraf(g["kim"].get("hedef")),
+                   "yon": "karsilikli" if g["kim"].get("yon") == "karsilikli" else "tek"}
         cel = g.get("celiski")
         celiski = None
         if isinstance(cel, dict) and cel.get("aciklama"):
@@ -221,7 +233,7 @@ def olaylari_kumele(anahtar, model, haberler, simdi, tr_mi=None):
             if di:
                 dogrulanmamis = {"aciklama": guvenli(dv["aciklama"])[:300], "ids": di}
         olaylar.append({
-            "yer": yer, "yerler": yerler, "celiski": celiski, "anlatim": anl, "olgular": olgular, "golgeleme": golgeleme, "dogrulanmamis": dogrulanmamis,
+            "yer": yer, "yerler": yerler, "mekan": mekan, "kim": kim, "celiski": celiski, "anlatim": anl, "olgular": olgular, "golgeleme": golgeleme, "dogrulanmamis": dogrulanmamis,
             "ortak": guvenli(g.get("ortak"))[:240] or None if g.get("ortak") else None,
             "fark": g.get("fark") if isinstance(g.get("fark"), bool) else None,
             "id": oid, "baslik": guvenli(g.get("baslik"))[:160], "not": guvenli(g.get("not"))[:700],
