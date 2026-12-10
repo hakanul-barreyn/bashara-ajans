@@ -1,6 +1,6 @@
 {
  "_aciklama": "Elle seçilen insan hikâyeleri ve kültür-sanat haberleri. Yalnızca başlık, bağlantı ve denetimden geçmiş görsel (gorsel_ok) tutulur; haber metni tutulmaz. 30 günden eski kayıtlar sayfada gösterilmez.",
- "guncelleme": "2026-12-02",
+ "guncelleme": "2026-12-10",
  "insan": [
   {
    "id": "f3aac4c1fb5d",
@@ -88,96 +88,113 @@
  ],
  "kultur": [
   {
-   "id": "49da7d024634",
-   "k": 127,
-   "u": "https://t.me/ShehabTelegram2/343414",
-   "t": "2026-12-02T06:03:40+00:00",
-   "b": "UNESCO, 'Kudüs simidi' yapım geleneğini oybirliğiyle Filistin kültürel mirasına ekledi",
-   "be": "UNESCO unanimously adds the Jerusalem ka'ak tradition to Palestine's cultural heritage",
+   "id": "aea4935a9b5c",
+   "k": 221,
+   "u": "https://www.telesurtv.net/biblioteca-fenix-gaza-libros-rescatados/",
+   "t": "2026-12-08T19:26:08+00:00",
+   "b": "Gazze'deki Anka (Fénix) Kütüphanesi, enkazdan kurtarılan 6.000 kitapla yeniden canlanıyor",
+   "be": "Gaza's Fenix Library revives with 6,000 books rescued from the rubble",
+   "bolge": "Gazze"
+  },
+  {
+   "id": "914997c8c7b5",
+   "k": 25,
+   "u": "https://www.aljazeera.com/features/2026/12/8/gazas-people-with-disabilities-fight-israels-genocide-through-art",
+   "t": "2026-12-08T15:36:20+00:00",
+   "b": "Gazze'nin engelli bireyleri, İsrail'in soykırımıyla sanat yoluyla savaşıyor",
+   "be": "Gaza's people with disabilities fight Israel's genocide through art",
+   "bolge": "Gazze"
+  },
+  {
+   "id": "e351f84719c5",
+   "k": 25,
+   "u": "https://www.aljazeera.com/video/newsfeed/2026/12/9/9-12-clip-bifa-award-to-children-of-gaza",
+   "t": "2026-12-09T08:09:37+00:00",
+   "b": "İngiliz Filistinli film yapımcısı, En İyi İngiliz Kısa Filmi ödülünü Gazze'ye adadı",
+   "be": "British Palestinian filmmaker dedicates Best British Short award to Gaza"
+  },
+  {
+   "id": "d70a543fb17e",
+   "k": 14,
+   "u": "https://t.me/arab48official/187840",
+   "t": "2026-12-08T07:33:27+00:00",
+   "b": "\"Utanç\" sergisi: Gazze'de öldürülenlerin anısı iplik ve renkle yaşatılıyor",
+   "be": "\"Shame\" exhibition: the memory of those killed in Gaza kept alive with thread and colour",
+   "bolge": "Gazze"
+  },
+  {
+   "id": "4a7e2580d734",
+   "k": 19,
+   "u": "https://www.haaretz.com/food/2026-12-05/ty-article-magazine/.premium/how-unescos-new-cultural-heritage-gem-became-a-vital-palestinian-symbol/000001a2-4165-dbe4-a3bb-617735e70000",
+   "t": "2026-12-05T02:18:35+00:00",
+   "b": "Kudüs'ün simgesi ka'ak ekmeği UNESCO miras listesinde yaşıyor",
+   "be": "Jerusalem's Icon Ka'ak Bread Kept Alive on UNESCO Heritage List",
    "bolge": "Kudüs"
   },
   {
-   "id": "598d52babe17",
-   "k": 29,
-   "u": "https://www.alquds.co.uk/%d8%a7%d9%84%d8%b1%d8%a7%d9%85%d9%8a-%d8%a7%d9%84%d8%b1%d8%a7%d9%88%d9%8a-%d8%a7%d9%84%d9%82%d8%b5%d8%a9-%d9%80-%d8%a7%d9%84%d9%82%d8%b5%d9%8a%d8%af%d8%a9/",
-   "t": "2026-12-01T21:04:19+00:00",
-   "b": "Rami el-Ravi: Hikaye - Şiir",
-   "be": "Rami Al-Rawi: The Story - The Poem",
-   "bolge": "Filistin",
-   "g": "https://www.alquds.co.uk/wp-content/uploads/2026/12/Untitled-10.jpg"
+   "id": "5f1f04b4d065",
+   "k": 89,
+   "u": "https://www.theguardian.com/australia-news/audio/2026/dec/08/full-story-podcast-naza-directors-why-we-are-making-gaza-film-available-to-all-ntwnfb",
+   "t": "2026-12-09T00:58:01+00:00",
+   "b": "Gazze'deki saldırıları konu alan ödüllü belgesel ücretsiz erişime açıldı",
+   "be": "Award-winning documentary on attacks in Gaza released for free",
+   "bolge": "Gazze"
   },
   {
-   "id": "de2787e19d63",
+   "id": "8fa26935865f",
+   "k": 76,
+   "u": "https://www.yenisafak.com/hayat/gazzeden-istanbula-muzik-yolculugu-4881380",
+   "t": "2026-12-09T01:00:00+00:00",
+   "b": "Gazze’den İstanbul’a müzik yolculuğu",
+   "be": "A musical journey from Gaza to Istanbul"
+  },
+  {
+   "id": "1f355a8f808c",
+   "k": 26,
+   "u": "https://www.aljazeera.net/arts/2026/12/8/%d9%85%d9%86-%d9%81%d9%84%d8%b3%d8%b7%d9%8a%d9%86-%d8%a5%d9%84%d9%89-%d8%a7%d9%84%d8%b5%d9%8a%d9%86-%d9%85%d9%87%d8%b1%d8%ac%d8%a7%d9%86-%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9",
+   "t": "2026-12-08T07:14:12+00:00",
+   "b": "Filistin'den Çin'e: Kahire Kısa Film Festivali hikâyelerin çeşitliliğini kutluyor",
+   "be": "From Palestine to China: Cairo Short Film Festival celebrates diverse stories"
+  },
+  {
+   "id": "1bc181b22fab",
    "k": 145,
-   "u": "https://arabi21.com/story/1806795/%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D9%88-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86-%D9%81%D9%8A-%D9%82%D9%84%D8%A8-%D8%A7%D9%84%D8%AD%D9%83%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%B3%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D9%83%D8%A7%D9%87%D9%86-%D8%A7%D9%84%D8%AB%D8%A7%D8%A6%D8%B1-%D9%85%D9%86%D9%88%D9%8A%D9%84-%D9%85%D8%B3%D9%84%D9%85",
-   "t": "2026-12-01T11:29:14+00:00",
-   "b": "Filistin'in Hristiyanları ulusal hikâyenin merkezinde.. isyankâr rahip Manuel Müslim'in hayatı",
-   "be": "Palestine's Christians at the heart of the national story... the life of the rebel priest Manuel Musallam",
-   "bolge": "Filistin"
+   "u": "https://arabi21.com/story/1807623/%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1-%D8%A7%D9%84%D8%B3%D9%8A%D9%86%D9%85%D8%A7%D8%A6%D9%8A-%D9%8A%D8%B3%D8%AA%D8%AD%D8%B6%D8%B1-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%AF-%D9%88%D9%8A%D9%85%D9%86%D8%AD-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86-%D9%85%D8%B3%D8%A7%D8%AD%D8%A9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9",
+   "t": "2026-12-08T06:15:57+00:00",
+   "b": "Cezayir Film Festivali ülkenin tarihini anıyor, ekranda Filistin'e yer veriyor",
+   "be": "Algiers Film Festival recalls the country's history and gives Palestine space on screen"
   },
   {
-   "id": "82a58da20f0f",
-   "k": 35,
-   "u": "https://www.thenationalnews.com/arts-culture/film-tv/2026/12/02/feed-the-children-of-gaza-when-michael-caine-lent-his-voice-to-palestinian-cause/",
-   "t": "2026-12-02T07:02:05.336000+00:00",
-   "b": "'Gazze'nin çocuklarını doyurun': Michael Caine'in sesini Filistin davasına verdiği an",
-   "be": "'Feed the children of Gaza': When Michael Caine lent his voice to Palestinian cause",
-   "bolge": "Filistin"
+   "id": "cee61b4a38a5",
+   "k": 236,
+   "u": "https://www.trthaber.com/haber/dunya/kanada-insan-haklari-muzesi-baskani-filistin-sergisiyle-ilgili-tartismalar-nedeniyle-istifa-etti-965403.html",
+   "t": "2026-12-04T05:23:00+00:00",
+   "b": "Kanada İnsan Hakları Müzesi Başkanı Nekbe sergisi tartışmalarıyla istifa etti",
+   "be": "Canadian Museum for Human Rights President resigns amid Nakba exhibit disputes"
   },
   {
-   "id": "ff3fbcdcfaf9",
-   "k": 16,
-   "u": "https://www.middleeastmonitor.com/20261130-over-1000-attend-21st-palestine-festival-in-london-in-solidarity-with-gaza-and-celebration-of-palestinian-resilience/",
-   "t": "2026-11-30T21:55:23+00:00",
-   "b": "Gazze ile dayanışma ve Filistin direnişinin kutlanması amacıyla düzenlenen 21. Filistin Festivali'ne Londra'da 1.000'den fazla kişi katıldı",
-   "be": "Over 1,000 attend 21st Palestine Festival in London in solidarity with Gaza and celebration of Palestinian resilience",
-   "bolge": "Filistin"
-  },
-  {
-   "id": "d0c4351ae891",
-   "k": 29,
-   "u": "https://www.alquds.co.uk/%d9%85%d8%b9%d8%b1%d8%b6-%d9%87%d8%b0%d8%a7-%d8%a7%d9%84%d8%a8%d9%8a%d8%aa-%d9%84%d9%84%d8%ac%d9%85%d9%8a%d8%b9-%d9%81%d9%8a-%d8%a8%d9%8a%d8%b1%d9%88%d8%aa-%d8%aa%d8%b9%d8%a8%d9%8a%d8%b1/",
-   "t": "2026-12-01T18:09:15+00:00",
-   "b": "Beyrut'ta «Bu Ev Herkesin» sergisi: Yıkılan evlerden ilham alan sanatsal bir ifade",
-   "be": "The 'This House is for Everyone' exhibition in Beirut: An artistic expression inspired by destroyed houses",
-   "bolge": "Lübnan"
-  },
-  {
-   "id": "c4150460f0a9",
-   "k": 221,
-   "u": "https://www.telesurtv.net/solidaridad-palestina-cultura/",
-   "t": "2026-12-01T01:52:56+00:00",
-   "b": "Filistin ile Dayanışma Günü birçok ülkede kültürel etkinliklerle anıldı",
-   "be": "Palestine Solidarity Day marked with cultural events in several countries",
-   "bolge": "Filistin"
-  },
-  {
-   "id": "98841a601d2c",
-   "k": 66,
-   "u": "https://www.aa.com.tr/en/europe/-greek-cypriot-artists-oppose-plans-to-expand-cultural-cooperation-with-israel/4144208",
-   "t": "2026-12-01T13:56:37+00:00",
-   "b": "Rum Kıbrıslı sanatçılar, İsrail ile kültürel işbirliğini genişletme planlarına karşı çıkıyor",
-   "be": "Greek Cypriot artists oppose plans to expand cultural cooperation with Israel",
-   "bolge": "Kıbrıs"
-  },
-  {
-   "id": "dfd58a285951",
+   "id": "75031c58ce71",
    "k": 11,
-   "u": "https://t.me/QudsNen/247110",
-   "t": "2026-12-01T18:55:23+00:00",
-   "b": "Uluslararası Af Örgütü, Avrupa Yayın Birliği'ne, yaklaşan Genel Kurul'unda İsrail'i Eurovision Şarkı Yarışması'ndan men etmesi çağrısında bulundu",
-   "be": "Amnesty International has called on the European Broadcasting Union to suspend Israel from the Eurovision Song Contest at its upcoming Gener…",
-   "bolge": "Filistin"
+   "u": "https://t.me/QudsNen/247252",
+   "t": "2026-12-03T10:32:08+00:00",
+   "b": "Londra Filistin Film Festivali, Muhammed Bekri'nin belgesellerine yer ayırdı",
+   "be": "London Palestine Film Festival Dedicates Space to Mohammad Bakri's Documentaries"
   },
   {
-   "id": "9b92daff7945",
-   "k": 29,
-   "u": "https://www.alquds.co.uk/%d8%a7%d9%84%d8%b3%d8%b1%d8%af%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d9%88%d8%b3%d9%8a%d9%82%d9%8a%d8%a9-%d8%a7%d9%84%d8%b3%d9%88%d8%b1%d9%8a%d8%a9-%d9%85%d8%a7%d9%84%d9%83-%d8%ac%d9%86%d8%af%d9%84%d9%8a/",
-   "t": "2026-11-30T21:15:01+00:00",
-   "b": "Suriye müziksel anlatısı: Malik Cendeli Budapeşte'de Doğu'dan bir hikâye anlatıyor",
-   "be": "Syrian musical narrative: Malek Jandali tells a story from the East in Budapest",
-   "bolge": "Suriye",
-   "g": "https://www.alquds.co.uk/wp-content/uploads/2026/11/Untitled-5-23.jpg"
+   "id": "8d75c0d07abf",
+   "k": 11,
+   "u": "https://t.me/QudsNen/247533",
+   "t": "2026-12-05T22:19:54+00:00",
+   "b": "Refaat Alareer'in hayatını anlatan belgesel yayımlandı",
+   "be": "Documentary on the life of Refaat Alareer released"
+  },
+  {
+   "id": "4b1f42419a62",
+   "k": 241,
+   "u": "https://www.odatv.com/kultur-sanat/concrete-land-ida-belgesel-odullerinde-uc-odul-kazandi-120174218",
+   "t": "2026-12-06T05:31:34+00:00",
+   "b": "Hollywood'da Filistin rüzgârı: Filistinli ailenin sekiz yıllık hikâyesine üç ödül",
+   "be": "Palestine wave in Hollywood: three awards for a Palestinian family's eight-year story"
   }
  ]
 }
