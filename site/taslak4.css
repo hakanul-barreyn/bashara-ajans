@@ -507,3 +507,48 @@ html[lang="en"] .t4-dil-tr,html:not([lang="en"]) .t4-dil-en{display:none}
 .tr-desen span{background:var(--kart,#fff);padding:6px 14px;font:700 1.35rem "Reem Kufi","Noto Kufi Arabic",sans-serif;color:var(--vurgu)}
 .tr-kart h3 a{color:inherit;text-decoration:none}
 .tr-kart h3 a:hover{text-decoration:underline}
+
+/* ---- Bölüm başlığı (Aralık 2026, B düzeni): başlık her bölümde üstte ve tam genişlikte. Üstte boydan boya
+   tatriz bandı, altında başlık, Arapça adı, canlılık etiketi ve sağa yaslı bağlantılar. Sol sütun düzeni kalktı. */
+.t4-bas{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--cizgi)}
+.t4-bas>*{grid-column:auto}
+.t4-bas>.t4-serit{flex:0 0 100%;height:10px;margin:0 0 6px;--m:1}
+.t4-bas>.t4-serit::before{flex:1;width:auto;height:10px;-webkit-mask-size:16px 10px;mask-size:16px 10px;opacity:.9}
+.t4-bas>.t4-serit::after{display:none}
+.t4-bas>h1,.t4-bas>h2{margin:0}
+.t4-bas h2{font-size:clamp(1.55rem,1.2rem + 1vw,2rem)}
+.t4-bas>.t4-ar,.t4-solbas>.t4-bas>.t4-ar,.t4-bas>.t4-ar.alt{margin:0;font-size:1.05rem}
+.t4-bas nav{margin:0 0 0 auto;flex-direction:row!important;gap:6px!important;align-items:center}
+.t4-bas nav a{padding:4px 12px;border:1px solid var(--cizgi);border-radius:999px;background:var(--kart);font-size:.8rem;line-height:1.3}
+.t4-bas nav a:hover{border-color:var(--vurgu);text-decoration:none!important}
+.t4-bas-not{flex:0 0 100%;max-width:72ch}
+.t4-bas-canli{display:inline-flex;align-items:center;gap:6px;font:600 .74rem var(--sans);color:var(--soluk)}
+.t4-bas-canli.yeni{color:var(--kirmizi)}
+.t4-bas-canli.yeni::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--kirmizi);animation:t4n 1.6s infinite}
+@media (prefers-reduced-motion:reduce){.t4-bas-canli.yeni::before{animation:none}}
+@media (min-width:1000px){
+  .t4-solbas{display:block}
+  .t4-solbas>.t4-bas{margin:0 0 18px;position:static}
+}
+@media (max-width:640px){.t4-bas nav{margin-left:0;flex:0 0 100%}}
+.t4-kaydir{display:inline-flex;gap:4px;margin-left:6px}
+.t4-kaydir button{width:30px;height:30px;border-radius:50%;border:1px solid var(--cizgi);background:var(--kart);font:500 1.1rem/1 var(--sans);color:var(--murekkep);cursor:pointer}
+.t4-kaydir button:hover{border-color:var(--vurgu);color:var(--vurgu)}
+@media (max-width:759px){.t4-kaydir{display:none}}
+
+/* ---- Gelişmeler: yana kayan dosya şeridi (dosyalar sayfasında ızgara) */
+.t4-dos-serit{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,calc((100% - 3 * 18px) / 3.4));gap:18px;overflow-x:auto;
+  scroll-snap-type:x mandatory;scroll-padding-left:2px;padding:2px 2px 10px;scrollbar-width:thin}
+.t4-dos-serit.izgara{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));overflow:visible}
+.t4-dos-kart{display:flex;flex-direction:column;scroll-snap-align:start;min-width:0;overflow:hidden;transition:transform .2s}
+.t4-dos-kart:hover{transform:translateY(-2px)}
+.t4-dos-kart .t4-gorsel{aspect-ratio:2/1;max-height:none}
+.t4-dos-ic{display:flex;flex-direction:column;gap:10px;padding:14px 16px 16px;flex:1}
+.t4-dos-ust{display:flex;align-items:center;gap:10px}
+.t4-dos-kart .t4-baslik{font-size:1.15rem;line-height:1.25}
+.t4-dos-kart .t4-dos-son{flex:1}
+.t4-dos-alt{display:flex;align-items:flex-end;gap:10px;padding-top:10px;border-top:1px solid var(--cizgi)}
+.t4-nabiz{display:inline-flex;align-items:flex-end;gap:2px;height:18px}
+.t4-nabiz i{display:block;width:5px;border-radius:1px;background:#cfd3cf}
+.t4-nabiz i.son{background:var(--kirmizi)}
+@media (max-width:759px){.t4-dos-serit{grid-auto-columns:82%}}
