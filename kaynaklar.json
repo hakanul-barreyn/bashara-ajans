@@ -6937,5 +6937,34 @@
 {"ad": "News24", "url": "https://www.news24.com/", "sehir": "Cape Town", "ulke": "Güney Afrika", "bolge": "Afrika", "lat": -33.92, "lon": 18.42, "dil": "en", "tur": "ozel", "profil": "Güney Afrika’nın en çok okunan haber sitesi.", "dog": "?", "tg": false, "liste": false, "notu": "Aralık 2026’da eklendi.", "id": 271, "telegram": null, "cizgi": null, "grup": "Diğer", "siyasi": null, "tutum_dayanak": "bekliyor"},
 {"ad": "Daily Trust", "url": "https://dailytrust.com/", "sehir": "Abuja", "ulke": "Nijerya", "bolge": "Afrika", "lat": 9.08, "lon": 7.4, "dil": "en", "tur": "ozel", "profil": "Kuzey Nijerya merkezli günlük gazete.", "dog": "?", "tg": false, "liste": false, "notu": "Aralık 2026’da eklendi.", "id": 272, "telegram": null, "cizgi": null, "grup": "Diğer", "siyasi": null, "tutum_dayanak": "bekliyor"},
 {"ad": "Nation (Kenya)", "url": "https://nation.africa/kenya", "sehir": "Nairobi", "ulke": "Kenya", "bolge": "Afrika", "lat": -1.29, "lon": 36.82, "dil": "en", "tur": "ozel", "profil": "Doğu Afrika’nın en büyük gazetesi Daily Nation’ın haber sitesi.", "dog": "?", "tg": false, "liste": false, "notu": "Aralık 2026’da eklendi.", "id": 273, "telegram": null, "cizgi": null, "grup": "Diğer", "siyasi": null, "tutum_dayanak": "bekliyor"},
-{"ad": "Africanews", "url": "https://www.africanews.com/", "sehir": "Pointe-Noire", "ulke": "Kongo", "bolge": "Afrika", "lat": -4.78, "lon": 11.86, "dil": "en", "tur": "ozel", "profil": "Euronews’in Afrika kıtasını izleyen İngilizce ve Fransızca kanalı.", "dog": "?", "tg": false, "liste": false, "notu": "Aralık 2026’da eklendi.", "id": 274, "telegram": null, "cizgi": null, "grup": "Diğer", "siyasi": null, "tutum_dayanak": "bekliyor"}
+{"ad": "Africanews", "url": "https://www.africanews.com/", "sehir": "Pointe-Noire", "ulke": "Kongo", "bolge": "Afrika", "lat": -4.78, "lon": 11.86, "dil": "en", "tur": "ozel", "profil": "Euronews’in Afrika kıtasını izleyen İngilizce ve Fransızca kanalı.", "dog": "?", "tg": false, "liste": false, "notu": "Aralık 2026’da eklendi.", "id": 274, "telegram": null, "cizgi": null, "grup": "Diğer", "siyasi": null, "tutum_dayanak": "bekliyor"},
+ {
+  "ad": "UN News",
+  "url": "https://news.un.org/en/",
+  "sehir": "New York",
+  "ulke": "ABD",
+  "bolge": "Kuzey Amerika",
+  "lat": 40.75,
+  "lon": -73.97,
+  "dil": "en",
+  "tur": "resmi",
+  "profil": "Birleşmiş Milletler'in kendi haber servisi; BM Küresel İletişim Dairesi yayımlar. BM organlarının, ajanslarının ve yetkililerinin açıklamalarını, Güvenlik Konseyi ve Genel Kurul oturumlarını aktarır.",
+  "profil_en": "The United Nations' own news service, published by the UN Department of Global Communications. It reports statements by UN bodies, agencies and officials, and Security Council and General Assembly sessions.",
+  "dog": "?",
+  "tg": false,
+  "liste": false,
+  "notu": "Aralık 2026’da eklendi. Görseller UN Photo izni gelene kadar kapalı.",
+  "id": 275,
+  "telegram": null,
+  "cizgi": null,
+  "kurum": "Birleşmiş Milletler",
+  "grup": "Diğer",
+  "siyasi": "devlet / kamu",
+  "tutum_dayanak": "bekliyor",
+  "bayraksiz": true,
+  "gorsel_yok": true,
+  "besleme": [
+   "https://news.un.org/feed/subscribe/en/news/region/middle-east/feed/rss.xml"
+  ]
+ }
 ]
