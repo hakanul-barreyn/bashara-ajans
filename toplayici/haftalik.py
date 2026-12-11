@@ -334,6 +334,69 @@ def taslak_dizini():
     return os.environ.get("HAFTALIK_TASLAK_DIZIN") or os.path.join(DIZIN, "taslak")
 
 
+# Şifreli taslak (gizli panel deposuna yazma anahtarı yoksa): herkese açık "bulten-taslak" dalında durur, anahtar yalnızca
+# GitHub sırlarında (BULTEN_ANAHTAR, yoksa TELEGRAM_BOT_TOKEN'dan türetilir). HMAC-SHA256 sayaç akışı + HMAC doğrulama, ek kütüphane yok.
+def _anahtar():
+    import hashlib
+    k = os.environ.get("BULTEN_ANAHTAR") or _token()
+    if not k:
+        raise RuntimeError("şifre anahtarı yok (BULTEN_ANAHTAR ya da TELEGRAM_BOT_TOKEN)")
+    return hashlib.sha256(("alboroto-bulten:" + k).encode()).digest()
+
+
+def _akis(anahtar, nonce, n):
+    import hashlib
+    import hmac
+    out, i = b"", 0
+    while len(out) < n:
+        out += hmac.new(anahtar, nonce + i.to_bytes(8, "big"), hashlib.sha256).digest()
+        i += 1
+    return out[:n]
+
+
+def sifrele(veri):
+    import base64
+    import hashlib
+    import hmac
+    k = _anahtar()
+    nonce = secrets.token_bytes(16)
+    ct = bytes(a ^ b for a, b in zip(veri, _akis(k, nonce, len(veri))))
+    mac = hmac.new(k, b"mac" + nonce + ct, hashlib.sha256).digest()
+    return base64.b64encode(nonce + mac + ct)
+
+
+def coz(paket):
+    import base64
+    import hashlib
+    import hmac
+    k = _anahtar()
+    b = base64.b64decode(paket)
+    nonce, mac, ct = b[:16], b[16:48], b[48:]
+    if not hmac.compare_digest(mac, hmac.new(k, b"mac" + nonce + ct, hashlib.sha256).digest()):
+        raise ValueError("taslak doğrulanamadı")
+    return bytes(a ^ b for a, b in zip(ct, _akis(k, nonce, len(ct))))
+
+
+def taslak_yaz(b):
+    sif = os.environ.get("HAFTALIK_SIFRELI_DIZIN")
+    if sif:
+        os.makedirs(sif, exist_ok=True)
+        with open(os.path.join(sif, b["hafta"] + ".bin"), "wb") as f:
+            f.write(sifrele(json.dumps(b, ensure_ascii=False).encode("utf-8")))
+    else:
+        _yaz(os.path.join(taslak_dizini(), b["hafta"] + ".json"), b)
+
+
+def taslak_oku(hafta, panel=None):
+    if panel and os.path.exists(os.path.join(panel, "bultenler", hafta + ".json")):
+        return _oku(os.path.join(panel, "bultenler", hafta + ".json"), None)
+    sif = os.environ.get("BULTEN_SIFRELI") or os.environ.get("HAFTALIK_SIFRELI_DIZIN")
+    if sif and os.path.exists(os.path.join(sif, hafta + ".bin")):
+        with open(os.path.join(sif, hafta + ".bin"), "rb") as f:
+            return json.loads(coz(f.read()).decode("utf-8"))
+    return _oku(os.path.join(taslak_dizini(), hafta + ".json"), None)
+
+
 def _tg_belge(token, sohbet, ad, icerik, aciklama=""):
     """Telegram'a dosya gönderir (multipart, ek kütüphane yok)."""
     sinir = "zbs" + secrets.token_hex(8)
@@ -359,7 +422,7 @@ def uret(bas, sessiz=False):
         return None
     b = birlestir(bas, m, yaz_yz(m))
     b["durum"] = "taslak"
-    _yaz(os.path.join(taslak_dizini(), b["hafta"] + ".json"), b)   # aynı haftanın yeniden üretilen taslağı eskisinin yerine geçer
+    taslak_yaz(b)   # aynı haftanın yeniden üretilen taslağı eskisinin yerine geçer
     site = marka.site()
     onizleme = eposta_html(b, site)
     print(f"Taslak yazıldı: {b['hafta']} ({b['ad']}), {len(b['olaylar'])} olay, {len(b['yok'])} Türkçede yok, "
@@ -383,7 +446,6 @@ def uret(bas, sessiz=False):
 
 def yayimla(log=print, panel=None):
     """Onaylanan taslakları yayımlar (taslaklar panel deposunun kopyasında: <panel>/bultenler). Döndürür: yayımlanan sayı."""
-    tdiz = os.path.join(panel, "bultenler") if panel else taslak_dizini()
     karar = (_oku(os.path.join(KOK, "data", "dogrulama.json"), {}).get("bulten_onay") or {})
     durum = _oku(os.path.join(DIZIN, "durum.json"), {})
     liste = _oku(os.path.join(DIZIN, "liste.json"), {"bultenler": []})
@@ -397,10 +459,11 @@ def yayimla(log=print, panel=None):
             continue
         if k.get("durum") != "onaylandi":
             continue
-        taslak = sorted(glob.glob(os.path.join(tdiz, hafta + ".json")))
-        if not taslak:
+        try:
+            b = taslak_oku(hafta, panel)
+        except Exception as e:   # noqa: BLE001
+            log(f"Haftalık bülten {hafta}: taslak okunamadı ({e})")
             continue
-        b = _oku(taslak[-1], None)
         if not b:
             continue
         b["durum"], b["yayimlandi"] = "yayinda", dt.datetime.now(dt.timezone.utc).isoformat()

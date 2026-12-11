@@ -67,6 +67,11 @@ jobs:
           cp "$RUNNER_TEMP/panel-veri/islemler.json" "$RUNNER_TEMP/panel-islemler.json" 2>/dev/null \
             || (git fetch -q --depth 1 origin panel && git show FETCH_HEAD:islemler.json > "$RUNNER_TEMP/panel-islemler.json") || echo "[]" > "$RUNNER_TEMP/panel-islemler.json"
 
+      - name: Bülten taslakları (şifreli)
+        run: |
+          mkdir -p "$RUNNER_TEMP/bulten-taslak"
+          (git fetch -q --depth 1 origin bulten-taslak && git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/bulten-taslak") || true
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -101,6 +106,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PANEL_ISLEMLER: ${{ runner.temp }}/panel-islemler.json
           PANEL_VERI: ${{ runner.temp }}/panel-veri
+          BULTEN_SIFRELI: ${{ runner.temp }}/bulten-taslak
+          BULTEN_ANAHTAR: ${{ secrets.BULTEN_ANAHTAR }}
         run: python toplayici/topla.py
 
       - name: Veriyi kaydet
