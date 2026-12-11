@@ -591,3 +591,16 @@ html[lang="en"] .t4-dil-tr,html:not([lang="en"]) .t4-dil-en{display:none}
 .t4-devam-yukari{margin:22px 0 0;background:none;border:0;font:600 .85rem var(--sans);color:var(--soluk);cursor:pointer;padding:6px 0}
 .t4-devam-yukari:hover{color:var(--vurgu)}
 @media (min-width:1000px){.t4-solbas>.t4-dahafazla{grid-column:2;justify-self:center}}
+
+/* ---- Bölüm sayfalarında "Bu bölümün eski haberleri" */
+.t4-eski{border-top:1px solid var(--cizgi);padding-top:30px}
+.t4-eski h2{font-family:var(--serif,Georgia,serif);font-size:clamp(1.4rem,1.1rem + 1vw,1.8rem);margin:0 0 4px}
+.t4-eski-not{margin:0 0 14px;font-size:.88rem;color:var(--soluk)}
+.t4-eski-liste{display:flex;flex-direction:column;gap:22px;max-width:860px}
+.t4-eski-gun h3{margin:0 0 6px;font:700 .78rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--kirmizi)}
+.t4-eski-s{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--cizgi);color:var(--murekkep);text-decoration:none}
+.t4-eski-s .lg{grid-row:1/3;margin-top:2px}
+.t4-eski-b{font-family:var(--serif,Georgia,serif);font-size:1.02rem;line-height:1.35}
+.t4-eski-s:hover .t4-eski-b{text-decoration:underline}
+.t4-eski .t4-dahafazla{margin-left:0}
+a.t4-eski-git{display:inline-block;text-decoration:none}

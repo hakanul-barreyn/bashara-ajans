@@ -525,6 +525,7 @@
     });
     kok.closest("section").hidden = !L.length;
     sayfala(kok, 42, 24);
+    if (SAYFA === "gorus") eskiGorus(d, 14);
   }
 
   // ---- gündem sayfası: bütün olaylar, puan sırasıyla
@@ -862,12 +863,90 @@
   }
   function akisBolumleri(L) {
     bmCiz(L);
-    var nI = seciliKartlar($("t4Insan"), L, INSAN, INSAN_HARIC, N(6, 60), function (b) { var k = (bolgeOf(b) || [])[0]; return ["Gazze", "Batı Şeria", "Kudüs", "Lübnan"].indexOf(k) >= 0; }, SECKI.insan, "insan", N(DESEN.uc, DESEN.ucUzun));
+    var nI = seciliKartlar($("t4Insan"), L, INSAN, INSAN_HARIC, N(6, 60), insanYer, SECKI.insan, "insan", N(DESEN.uc, DESEN.ucUzun));
     if (!nI) $("t4Insan").appendChild(el("p", "t4-bos", t("Bugün seçilecek bir insan hikâyesi yok.", "No human stories today.")));
-    var nK = seciliKartlar($("t4Kultur"), L, KULTUR, KULTUR_HARIC, N(5, 60), function (b) { var r = bolgeOf(b); return /Filistin|Palestin/i.test(b) || (!!r && /^(Gazze|Kudüs|Batı Şeria)$/.test(r[0])); }, SECKI.kultur, "kultur");
+    var nK = seciliKartlar($("t4Kultur"), L, KULTUR, KULTUR_HARIC, N(5, 60), kulturYer, SECKI.kultur, "kultur");
     if (!nK) $("t4Kultur").appendChild(el("p", "t4-bos", t("Bugün kültür haberi yok.", "No culture news today.")));
     sayfala($("t4Insan"), 18, 12); sayfala($("t4Kultur"), 18, 12);
     kacirmaCiz(L);
+    if (SAYFA === "bm") eskiArsiv($("t4Bm"), function (b) { return BM.test(b) && !BM_HARIC.test(b); });
+    if (SAYFA === "insan") eskiArsiv($("t4Insan"), function (b) { return INSAN.test(b) && !INSAN_HARIC.test(b) && insanYer(b); });
+    if (SAYFA === "kultur") eskiArsiv($("t4Kultur"), function (b) { return KULTUR.test(b) && !KULTUR_HARIC.test(b) && kulturYer(b); });
+  }
+  function insanYer(b) { var k = (bolgeOf(b) || [])[0]; return ["Gazze", "Batı Şeria", "Kudüs", "Lübnan"].indexOf(k) >= 0; }
+  function kulturYer(b) { var r = bolgeOf(b); return /Filistin|Palestin/i.test(b) || (!!r && /^(Gazze|Kudüs|Batı Şeria)$/.test(r[0])); }
+
+  // ---- bölüm sayfalarında "Bu bölümün eski haberleri": güncel listenin altında, gün gün geriye
+  function eskiKutu(kok, alt) {
+    var sec = kok && kok.closest("section"); if (!sec || SAYFA === "ana") return null;
+    var eski = document.getElementById("t4Eski"); if (eski) return null;   // bir kez
+    var e = el("section", "t4-bolum t4-eski"); e.id = "t4Eski";
+    e.appendChild(el("h2", null, t("Bu bölümün eski haberleri", "Older stories in this section")));
+    if (alt) e.appendChild(el("p", "t4-eski-not", alt));
+    var liste = el("div", "t4-eski-liste"), daha = el("button", "t4-dahafazla", t("Daha eski günleri yükle", "Load earlier days")); daha.type = "button";
+    e.append(liste, daha); sec.insertAdjacentElement("afterend", e);
+    return { liste: liste, daha: daha, kutu: e };
+  }
+  function eskiSatir(baslik, url, kaynak, tarih, ic) {
+    var a = el("a", "t4-eski-s"); a.href = url; if (!ic) { a.target = "_blank"; a.rel = "noopener nofollow"; }
+    a.append(logo(kaynak, 20), el("span", "t4-eski-b", baslik), el("span", "t4-meta", ((K[kaynak] || {}).ad || "") + " · " + saat(tarih)));
+    return a;
+  }
+  function eskiGun(liste, g, satirlar) {
+    var d = el("div", "t4-eski-gun"); d.appendChild(el("h3", null, gunAd(g + "T12:00:00Z")));
+    satirlar.forEach(function (x) { d.appendChild(x); }); liste.appendChild(d);
+  }
+  // günlük arşivden (data/arsiv/<gün>.json): sayfadaki son iki günün öncesi, her basışta üç gün
+  function eskiArsiv(kok, uyar) {
+    var k = eskiKutu(kok, t("Arşivdeki günlük kayıtlardan; bağlantılar haberin kaynağına gider.", "From the daily archive; links go to the original source.")); if (!k) return;
+    var gunler = null, i = 0, gor = {};
+    function yukle() {
+      k.daha.disabled = true; k.daha.textContent = t("Yükleniyor…", "Loading…");
+      var parti = gunler.slice(i, i + 3); i += 3;
+      Promise.all(parti.map(function (g) { return al("data/arsiv/" + g + ".json").then(function (L) { return [g, L || []]; }); })).then(function (R) {
+        R.forEach(function (x) {
+          var S = x[1].filter(function (h) {
+            var b = temiz(EN ? h.baslik_en : h.baslik_tr); if (!b || YABANCI.test(b) || h.telegram || !onde(h.kaynak) || !uyar(b)) return false;
+            var a = b.toLocaleLowerCase("tr").slice(0, 50); if (gor[a]) return false; gor[a] = 1; return true;
+          }).sort(function (p, q) { return String(q.tarih).localeCompare(String(p.tarih)); }).slice(0, 25)
+            .map(function (h) { return eskiSatir(temiz(EN ? h.baslik_en : h.baslik_tr), h.url, h.kaynak, h.tarih); });
+          if (S.length) eskiGun(k.liste, x[0], S);
+        });
+        if (!k.liste.children.length && i < gunler.length) return yukle();
+        k.daha.disabled = false; k.daha.textContent = t("Daha eski günleri yükle", "Load earlier days"); k.daha.hidden = i >= gunler.length;
+      });
+    }
+    k.daha.onclick = yukle;
+    al("data/arsiv/dizin.json").then(function (d) {
+      var sinir = new Date(Date.now() + 3 * 36e5 - 2 * 864e5).toISOString().slice(0, 10);
+      gunler = ((Array.isArray(d) ? d : (d && (d.gunler || d.dizin)) || []).map(function (x) { return typeof x === "string" ? x : x.gun || x.tarih; }))
+        .filter(function (g) { return g && g < sinir; }).sort().reverse();
+      if (!gunler.length) { k.kutu.remove(); return; }
+      k.daha.textContent = t("Eski günleri göster", "Show earlier days");
+    });
+  }
+  // gündem, dosyalar, dünya basını ve bölgeler: eski kayıtlar kendi arşiv sayfalarında
+  function eskiBaglanti() {
+    var A = { gundem: ["t4GundemListe", "olaylar.html", t("Olay arşivi: geçmiş günlerin olayları", "Event archive")], dosyalar: ["t4Dosyalar", "olaylar.html", t("Olay arşivi: dosyalara giren geçmiş olaylar", "Event archive")],
+      dunya: ["t4Dunya", "arsiv.html", t("Haber arşivi: gün gün bütün haberler", "News archive")], bolgeler: ["t4Bolgeler", "arsiv.html", t("Haber arşivi: gün gün bütün haberler", "News archive")] }[SAYFA];
+    if (!A) return; var k = eskiKutu($(A[0])); if (!k) return;
+    k.daha.remove(); var a = el("a", "t4-dahafazla t4-eski-git", A[2] + " →"); a.href = A[1]; k.kutu.appendChild(a);
+  }
+  // görüş: analizler.json bir yılı tutar; sayfadaki son iki haftanın öncesi, haftalık gruplar hâlinde 30'ar
+  function eskiGorus(d, sinirGun) {
+    var kok = $("t4Gorus"); var k = eskiKutu(kok, t("Son iki haftanın öncesindeki analiz ve görüş yazıları; yazılar kaynağında.", "Analysis and opinion from before the last two weeks; pieces are on the original site.")); if (!k) return;
+    var sinir = new Date(Date.now() - sinirGun * 864e5).toISOString();
+    var L = ((d && d.analizler) || []).filter(function (a) { var b = temiz(EN ? a.baslik_en : a.baslik_tr); return b && !YABANCI.test(b) && !FOTO_ALTI.test(b) && a.tarih < sinir && !(K[a.kaynak] || {}).geri && (K[a.kaynak] || {}).katman !== "veri" && !(K[a.kaynak] || {}).silahli; })
+      .sort(function (p, q) { return String(q.tarih).localeCompare(String(p.tarih)); });
+    if (!L.length) { k.kutu.remove(); return; }
+    var i = 0;
+    function yukle() {
+      var grup = {}, sira = [];
+      L.slice(i, i + 30).forEach(function (a) { var g = new Date(new Date(a.tarih).getTime() + 3 * 36e5).toISOString().slice(0, 10); if (!grup[g]) { grup[g] = []; sira.push(g); } grup[g].push(eskiSatir(temiz(EN ? a.baslik_en : a.baslik_tr), a.url, a.kaynak, a.tarih)); });
+      sira.forEach(function (g) { eskiGun(k.liste, g, grup[g]); });
+      i += 30; k.daha.hidden = i >= L.length; k.daha.textContent = t("Daha eski yazılar", "Older pieces") + " (" + Math.max(0, L.length - i) + ")";
+    }
+    k.daha.onclick = yukle; k.daha.textContent = t("Eski yazıları göster", "Show older pieces") + " (" + L.length + ")";
   }
   // Bölüm sayfalarında uzun listeler: ilk "ilk" kart görünür, "Daha fazla göster" her basışta "adim" kart açar
   function sayfala(kok, ilk, adim) {
@@ -924,7 +1003,7 @@
       DOS_GUN = (r[1] && r[1].guncellendi) || "";
       DOS_L = ((r[1] && r[1].dosyalar) || []).slice().sort(function (p, q) { return (q.sicak || 0) - (p.sicak || 0) || String(q.son).localeCompare(String(p.son)); });
       OL = (((r[0] && r[0].olaylar) || []).filter(function (o) { return kampSay(o.kaynaklar).n >= 2 && bolgeO(o) && (!EN || o.baslik_en); })).sort(function (a, b) { return puan(b) - puan(a); });
-      mansetCiz(); enCokCiz(); gundemListeCiz(); devamCiz();
+      mansetCiz(); enCokCiz(); gundemListeCiz(); devamCiz(); eskiBaglanti();
       if (SAYFA === "karsilastirma") al("data/karsilastirmalar.json").then(karsSayfaCiz, function () { karsSayfaCiz(null); });
       if ($("t4KarsAna")) al("data/karsilastirmalar.json").then(function (d) { karsSayfaCiz(d, "t4KarsAna", true); }, function () { karsSayfaCiz(null, "t4KarsAna", true); });
       if ($("t4AcAna")) Promise.all([al("data/aciklamalar.json"), al("site/aciklama-haber.json?v=1")].map(function (p) { return p.catch(function () { return null; }); }))
