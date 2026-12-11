@@ -674,3 +674,16 @@ a.t4-eski-git{display:inline-block;text-decoration:none}
 .t4-kure-on .t4-baslik{display:block;font:700 1.22rem/1.28 var(--serif);text-wrap:balance}
 .t4-kure-on:hover .t4-baslik{text-decoration:underline}
 @media (max-width:560px){.t4-kure-on{grid-template-columns:1fr}.t4-kure-on .t4-gorsel img{aspect-ratio:16/9}}
+/* küre sol başlık sütununda: haberler tam genişlik, pano içinde öne çıkan haber solda, listeler sağda */
+.t4-kure-sahne.kure-solda{grid-template-columns:1fr}
+.t4-bas>.t4-kure-yapis{position:relative;top:auto;width:100%;margin-top:14px}
+.t4-kure-sahne.kure-solda .t4-kure-paneller{padding-block:0 6vh;gap:30px}
+@media (min-width:1000px){
+  .kure-solda .t4-kure-pano{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:28px;align-content:start}
+  .kure-solda .t4-kure-ust{grid-column:1/-1}
+  .kure-solda .t4-kure-on{grid-column:1;grid-row:2/span 3;grid-template-columns:1fr;gap:10px;margin:0}
+  .kure-solda .t4-kure-on .t4-gorsel img{aspect-ratio:16/9}
+  .kure-solda .t4-kure-on .t4-baslik{font-size:1.4rem}
+  .kure-solda .t4-kure-obek{grid-column:2;margin-top:0}
+  .kure-solda .t4-kure-obek+.t4-kure-obek{margin-top:8px}
+}

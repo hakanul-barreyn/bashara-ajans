@@ -640,6 +640,7 @@
   var GAZZE_RE = /Gazze|Gaza|Filistin|Palestin|Batı Şeria|West Bank|Refah|Rafah|Han Yunus|Khan Yunis|Kudüs|Jerusalem|UNRWA|Hamas|Cenin|Jenin|Nablus|Ramallah/i;
   function dunyaCiz() {
     var kok = $("t4Dunya"); if (!kok) return; kok.textContent = "";
+    var bolumK = kok.closest("section"); if (bolumK) bolumK.querySelectorAll(".t4-kure-yapis").forEach(function (x) { x.remove(); });   // yeniden çizimde eski küre kalmasın
     var derin = SAYFA === "dunya", nG = derin ? 6 : 2, nD = derin ? 6 : 3;
     var tum = Object.keys(HABER).map(function (i) { return HABER[i]; }).filter(function (h) { return cevrili(h) && onde(h.kaynak) && h.ilgili !== false; })
       .sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
@@ -680,6 +681,10 @@
     });
     if (!gruplar.length) { sahne.remove(); return; }
     if (derin) { yapis.remove(); return; }   // ülkeler sayfasında küre yok: panolar ızgarada
+    // geniş ekranda küre sol başlık sütununa (yapışkan) taşınır, haberler bütün genişliği alır
+    var basSut = kok.closest("section") && kok.closest("section").querySelector(":scope > .t4-bas"), mq = window.matchMedia && matchMedia("(min-width: 1000px)");
+    function yerlestir() { var hedefK = mq && mq.matches && basSut ? basSut : sahne; if (yapis.parentNode !== hedefK) hedefK.insertBefore(yapis, hedefK === sahne ? sahne.firstChild : null); sahne.classList.toggle("kure-solda", hedefK !== sahne); }
+    yerlestir(); if (mq && mq.addEventListener) mq.addEventListener("change", yerlestir);
     kureKur(tuval, etiket, gruplar, paneller);
   }
 
