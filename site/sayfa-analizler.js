@@ -56,6 +56,7 @@
       liste.appendChild(li);
     });
     daha.hidden = g.length <= goster;
+    daha.textContent = (EN ? "Show more" : "Daha fazla göster") + " (" + Math.max(0, g.length - goster) + ")";
   }
   function kurumlar() {
     var sayac = {};

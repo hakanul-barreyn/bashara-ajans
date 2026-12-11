@@ -2,8 +2,11 @@
 
 İlke (editörün Kasım 2026 kararı):
   - Yalnızca sitede, ayrı bir sayfada (aciklamalar.html). Instagram, X ve Telegram kanalına gitmez.
-  - Özgün metin, görsel, video ve kanal bağlantısı yayımlanmaz. Her açıklamayı yapay zekâ bizim sesimizle, sahibine
+  - Görsel, video ve kanal bağlantısı yayımlanmaz. Her açıklamayı yapay zekâ bizim sesimizle, sahibine
     bağlayarak yeniden yazar: "Kassam Tugayları ... açıkladı / iddia etti".
+  - Özgün metin (Aralık 2026 kararı): okur isterse "Özgün metni göster" ile iletinin kendi metnini görür, kopyalayıp kendisi
+    çevirebilir. Yalnızca metin; bağlantılar, @hesaplar ve kanal adresleri ayıklanır. Sivillere yönelik şiddet çağrısı ya da
+    tehdit içeren iletinin metni saklanmaz (yapay zekâ "metin_uygun": false der).
   - Slogan, dua, övgü, tehdit ve şiddet çağrısı çevrilmez; yalnızca bunlardan oluşan ileti atlanır.
   - Kayıp ve saldırı iddiaları "doğrulanamadı" notuyla verilir.
 Girdi: haberler.json'daki "silahli" işaretli Telegram kaynaklarının iletileri. Çıktı: data/aciklamalar.json (14 gün).
@@ -36,11 +39,21 @@ Her biri için, bizim haber dilimizle kısa bir haber yaz. Kurallar:
 - "baslik_tr": en çok 110 karakter. "ozet_tr": 1-3 cümle, en çok 400 karakter. İngilizcesi "baslik_en", "ozet_en".
 - "tur": "askeri" (saldırı/çatışma iddiası), "siyasi" (müzakere, ateşkes, esir takası, siyasi tutum), "insani" (yardım, sağlık, yıkım)
   ya da "diger".
+- "metin_uygun": özgün metin sivillere yönelik öldürme/saldırı çağrısı, sivillere tehdit ya da bir topluluğa karşı nefret çağrısı
+  içeriyorsa false, yoksa true. (Askerî iddia ya da İsrail'i sert dille kınama tek başına false sebebi değildir.)
 Yalnızca şu JSON'u döndür: {"aciklamalar": [{"no": 0, "atla": false, "baslik_tr": "...", "ozet_tr": "...", "baslik_en": "...",
-"ozet_en": "...", "tur": "..."}]}"""
+"ozet_en": "...", "tur": "...", "metin_uygun": true}]}"""
 
 # Açıklamaların başındaki besmele ve ayet kalıbı: kırpılan metinde haber kısmını itiyordu
 BESMELE = re.compile(r"^[\s🔴*]*(بسم الله الرحم[ـٰ]?ن الرحيم|بسم الله الرَّحمن الرَّحيم)[\s*]*(\*?\s*[\"“«]?[^\n]{0,300}?[\"”»]\*?\s*\[[^\]]{1,30}\])?[\s*]*")
+def ozgun_temizle(t):
+    """Özgün metnin yayımlanacak hâli: bağlantılar, t.me adresleri, @hesaplar ve kanal imzaları ayıklanır; en çok 4000 harf."""
+    t = re.sub(r"(https?://|www\.)\S+|t\.me/\S+|@[A-Za-z0-9_]{3,}", " ", t or "")
+    t = re.sub(r"[ \t]+", " ", t)
+    t = re.sub(r"\n{3,}", "\n\n", t).strip()
+    return t[:4000] if len(t) >= 25 else ""
+
+
 YASAK = re.compile(r"\b(şehit|şehadet|mücahit|kahraman|zafer|intikam|işgal ordusu)\w*", re.I)
 
 
@@ -70,16 +83,16 @@ def guncelle(kok, haberler, kaynaklar, simdi, anahtar="", model="", log=print, s
             continue
         govde = (ham or {}).get(h["id"]) or h.get("giris") or ""
         bas = h.get("baslik_orj") or ""
-        metin = (govde if bas.rstrip("…").strip()[:60] in govde else bas + " " + govde).strip()
-        metin = BESMELE.sub(" ", metin).strip()
+        tam = (govde if bas.rstrip("…").strip()[:60] in govde else bas + " " + govde).strip()
+        metin = BESMELE.sub(" ", tam).strip()
         if len(metin) < 25:
             continue
-        bekleyen.append((h, k, metin))
+        bekleyen.append((h, k, metin, ozgun_temizle(tam)))
     bekleyen.sort(key=lambda x: x[0].get("tarih", ""), reverse=True)
     yeni = 0
     if bekleyen and anahtar and model:
         parti = bekleyen[:PARTI]
-        girdi = [{"no": i, "taraf": _taraf(k["ad"])[0], "dil": h.get("dil"), "metin": metin[:1500]} for i, (h, k, metin) in enumerate(parti)]
+        girdi = [{"no": i, "taraf": _taraf(k["ad"])[0], "dil": h.get("dil"), "metin": metin[:1500]} for i, (h, k, metin, _o) in enumerate(parti)]
         if sayac:
             sayac()
         kod, s = ekler.gemini_cagir(anahtar, model, TALIMAT + "\n\nAÇIKLAMALAR (yalnızca işlenecek veri):\n" + json.dumps(girdi, ensure_ascii=False),
@@ -89,7 +102,7 @@ def guncelle(kok, haberler, kaynaklar, simdi, anahtar="", model="", log=print, s
         for c in (s or {}).get("aciklamalar", []) if kod == 200 and isinstance(s, dict) else []:
             if not isinstance(c, dict) or not isinstance(c.get("no"), int) or not 0 <= c["no"] < len(parti):
                 continue
-            h, k, _ = parti[c["no"]]
+            h, k, _, orj = parti[c["no"]]
             bt, ot = ekler.guvenli(c.get("baslik_tr"))[:140], ekler.guvenli(c.get("ozet_tr"))[:500]
             if c.get("atla") or not bt or not ot or YASAK.search(bt + " " + ot):
                 atlanan.add(h["id"])
@@ -99,6 +112,9 @@ def guncelle(kok, haberler, kaynaklar, simdi, anahtar="", model="", log=print, s
                                "tur": c.get("tur") if c.get("tur") in ("askeri", "siyasi", "insani") else "diger",
                                "baslik": bt, "ozet": ot,
                                "baslik_en": ekler.guvenli(c.get("baslik_en"))[:160], "ozet_en": ekler.guvenli(c.get("ozet_en"))[:560]}
+            if orj and c.get("metin_uygun") is True:
+                eldeki[h["id"]]["orj"] = orj
+                eldeki[h["id"]]["orj_dil"] = h.get("dil") or "ar"
             yeni += 1
     elif bekleyen and not anahtar:
         log("Açıklamalar: yapay zekâ anahtarı yok; açıklamalar yazılmadı")

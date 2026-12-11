@@ -886,10 +886,10 @@
   // Bölüm sayfalarının sonunda: okuru sitenin öbür bölümlerine götüren "Okumaya devam et" şeridi
   function devamCiz() {
     if (SAYFA === "ana" || document.querySelector(".t4-devam")) return;
-    var B = [["index.html", "Ana sayfa", "Front page", "الرئيسية"], ["gundem.html", "Gündem", "Agenda", "الأجندة"], ["gorus.html", "Görüş ve analiz", "Opinion and analysis", "رأي وتحليل"],
+    var B = [["index.html", "Ana sayfa", "Front page", "الرئيسية"], ["gundem.html", "Gündem", "Agenda", "الأجندة"], ["gorus.html", "Görüş ve analiz", "Opinion and analysis", "رأي وتحليل"], ["analizler.html", "Analiz arşivi", "Analysis archive", "أرشيف التحليل"],
       ["dosyalar.html", "Gelişmeler", "Developments", "تطورات"], ["karsilastirmalar.html", "Kim nasıl yazdı", "Who wrote what", "مقارنة"], ["aciklamalar.html", "Tarafların açıklamaları", "Statements", "بيانات"],
       ["bolgeler.html", "Bölgeler", "Regions", "المناطق"], ["dunya-basini.html", "Dünya basını", "World press", "الصحافة العالمية"], ["bm.html", "BM'de bu hafta", "UN this week", "الأمم المتحدة"],
-      ["insan.html", "İnsan hikâyeleri", "Human stories", "قصص إنسانية"], ["kultur.html", "El-Turas", "Al-Turath", "التراث"], ["tarihce.html", "Tarihçe", "History", "تاريخ"]];
+      ["insan.html", "İnsan hikâyeleri", "Human stories", "قصص إنسانية"], ["kultur.html", "El-Turas", "Al-Turath", "التراث"], ["bulten.html", "Haftalık bülten", "Weekly bulletin", "النشرة الأسبوعية"], ["tarihce.html", "Tarihçe", "History", "تاريخ"]];
     var bu = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     var sec = el("section", "t4-bolum t4-devam"), h = el("h2", null, t("Okumaya devam et", "Keep reading")), g = el("div", "t4-devam-izgara");
     sec.setAttribute("aria-label", t("Okumaya devam et", "Keep reading"));

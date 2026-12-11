@@ -26,6 +26,7 @@
       var M = EN && a.metin_en ? a.metin_en : a.metin;
       if (M) M.forEach(function (p) { li.appendChild(el("p", null, p)); });
       else li.appendChild(el("p", null, EN && a.ozet_en ? a.ozet_en : a.ozet));
+      if (a.orj) li.appendChild(ozgunKutu(a));
       if (a.kaynaklar && a.kaynaklar.length) {
         var k = el("p", "ac-kaynak", EN ? "Context: " : "Bağlam: ");
         a.kaynaklar.forEach(function (x, i) { if (i) k.appendChild(document.createTextNode(" · ")); var l = el("a", null, x.ad); l.href = x.url; l.target = "_blank"; l.rel = "noopener"; k.appendChild(l); });
@@ -33,6 +34,30 @@
       }
       liste.appendChild(li);
     });
+  }
+  // Özgün metin: düğmeyle açılır; yalnızca metin (bağlantılar ve kanal adresleri toplayıcıda ayıklandı). Okur kopyalayıp kendisi çevirebilir.
+  var DIL_AD = { ar: ["Arapça", "Arabic"], en: ["İngilizce", "English"], he: ["İbranice", "Hebrew"], fa: ["Farsça", "Persian"], tr: ["Türkçe", "Turkish"] };
+  function ozgunKutu(a) {
+    var d = el("div", "ac-orj"), dil = (DIL_AD[a.orj_dil] || DIL_AD.ar)[EN ? 1 : 0];
+    var ac = el("button", "ac-orj-ac", (EN ? "Show original text (" : "Özgün metni göster (") + dil + ")"); ac.type = "button"; ac.setAttribute("aria-expanded", "false");
+    var ic = el("div", "ac-orj-ic"); ic.hidden = true;
+    var q = el("blockquote", "ac-orj-metin", a.orj); q.lang = a.orj_dil || "ar"; q.dir = /^(ar|he|fa)$/.test(a.orj_dil || "ar") ? "rtl" : "ltr";
+    var arac = el("div", "ac-orj-arac");
+    var kop = el("button", null, EN ? "Copy" : "Kopyala"); kop.type = "button";
+    kop.onclick = function () {
+      var bitti = function () { kop.textContent = EN ? "Copied" : "Kopyalandı"; setTimeout(function () { kop.textContent = EN ? "Copy" : "Kopyala"; }, 1800); };
+      try { navigator.clipboard.writeText(a.orj).then(bitti, sec); } catch (e) { sec(); }
+      function sec() { var r = document.createRange(); r.selectNodeContents(q); var w = getSelection(); w.removeAllRanges(); w.addRange(r); }
+    };
+    arac.appendChild(kop);
+    if (a.orj.length < 1800) {
+      var cev = el("a", null, EN ? "Translate with Google" : "Google Çeviri'de aç");
+      cev.href = "https://translate.google.com/?sl=auto&tl=" + (EN ? "en" : "tr") + "&op=translate&text=" + encodeURIComponent(a.orj); cev.target = "_blank"; cev.rel = "noopener noreferrer";
+      arac.appendChild(cev);
+    }
+    ic.append(q, arac, el("p", "ac-orj-not", EN ? "The group’s own text, unedited and unverified. Links and channel addresses removed." : "Örgütün kendi metni; düzenlenmedi, doğrulanmadı. Bağlantılar ve kanal adresleri çıkarıldı."));
+    ac.onclick = function () { ic.hidden = !ic.hidden; ac.setAttribute("aria-expanded", String(!ic.hidden)); ac.textContent = ic.hidden ? (EN ? "Show original text (" : "Özgün metni göster (") + dil + ")" : (EN ? "Hide original text" : "Özgün metni gizle"); };
+    d.append(ac, ic); return d;
   }
   function al(u, bos) { return fetch(u, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : bos; }).catch(function () { return bos; }); }
   Promise.all([al("data/aciklamalar.json", { aciklamalar: [] }), al("site/aciklama-haber.json?v=1", {})])
