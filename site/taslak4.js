@@ -632,7 +632,9 @@
   // Dünya basını: sekiz ülke/bölge grubundan son Türkçe başlıklar; her yayından önce birer haber
   var DUNYA = [["ABD", "United States", "abd", ["ABD"]], ["İngiltere", "Britain", "ingiltere", ["İngiltere"]], ["Fransa", "France", "fransa", ["Fransa"]],
     ["Almanya", "Germany", "almanya", ["Almanya"]], ["İtalya", "Italy", "italya", ["İtalya"]], ["İspanya", "Spain", "ispanya", ["İspanya"]],
-    ["Malezya ve Endonezya", "Malaysia and Indonesia", "malezya-endonezya", ["Malezya", "Endonezya"]], ["Afrika", "Africa", "afrika", null]];
+    ["Rusya", "Russia", "rusya", ["Rusya"], 1], ["Çin", "China", "cin", ["Çin"], 1], ["Hindistan ve Pakistan", "India and Pakistan", "hindistan-pakistan", ["Hindistan", "Pakistan"], 1],
+    ["Malezya ve Endonezya", "Malaysia and Indonesia", "malezya-endonezya", ["Malezya", "Endonezya"]], ["Afrika", "Africa", "afrika", null],
+    ["Latin Amerika", "Latin America", "latin-amerika", ["Meksika", "Venezuela", "Brezilya", "Arjantin"], 1]];   // 5. öge: bölge şartı yok, yalnız dil süzgeci
   // Dünya basını: kaydırdıkça dönen bir kürenin yanında ülke ülke panolar. Her ülkede iki öbek: o ülkenin basınında
   // Gazze dışında öne çıkanlar ve Gazze-Filistin başlıkları. Küre sınırsız, noktalı kara kütlesidir: hiçbir ülkenin sınırı çizilmez.
   var GAZZE_RE = /Gazze|Gaza|Filistin|Palestin|Batı Şeria|West Bank|Refah|Rafah|Han Yunus|Khan Yunis|Kudüs|Jerusalem|UNRWA|Hamas|Cenin|Jenin|Nablus|Ramallah/i;
@@ -646,7 +648,7 @@
     yapis.append(tuval, etiket); sahne.append(yapis, paneller); kok.appendChild(sahne);
     var gruplar = [];
     DUNYA.forEach(function (g) {
-      var uye = function (k) { return g[3] ? g[3].indexOf(k.ulke) >= 0 && (g[3].length > 1 || (k.bolge === g[3][0] && ["ar", "fa", "he", "tr"].indexOf(k.dil) < 0)) : k.bolge === "Afrika"; };
+      var uye = function (k) { var dilOk = ["ar", "fa", "he", "tr"].indexOf(k.dil) < 0; return g[3] ? g[3].indexOf(k.ulke) >= 0 && (g[4] ? dilOk : g[3].length > 1 || (k.bolge === g[3][0] && dilOk)) : k.bolge === "Afrika"; };
       var hs = tum.filter(function (h) { return uye(K[h.kaynak] || {}); });
       if (!hs.length) return;
       function sec(L, n) { var gor = {}, ilk = [], kalan = []; L.forEach(function (h) { (gor[h.kaynak] ? kalan : ilk).push(h); gor[h.kaynak] = 1; }); return ilk.concat(kalan).slice(0, n); }
