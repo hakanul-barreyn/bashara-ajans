@@ -39,7 +39,7 @@
   // açıklamaları yalnızca bizim haber metinlerimizde, kime ait olduğu yazılarak ve bağlantısız aktarılır (toplayici/haber_yaz.py)
   B.gizli = function (k) { return !!(k && k.silahli); };
   // tarihçe metinleri: "şehit" sözcüğü olgusal karşılığıyla
-  var TR = [[/şehit edilişini/g, "öldürülüşünü"], [/şehit edilmesinin/g, "öldürülmesinin"], [/şehit edilince/g, "öldürülünce"], [/şehit edildi/g, "öldürüldü"],
+  var TR = [[/şehit edilişini/g, "öldürülüşünü"], [/şehit edilmesinin/g, "öldürülmesinin"], [/şehit edilince/g, "öldürülünce"], [/şehit edildi/g, "öldürüldü"], [/şehit edildiğini/g, "öldürüldüğünü"], [/şehit edilen/g, "öldürülen"], [/şehit olduğunu/g, "öldüğünü"], [/şehit olan/g, "ölen"], [/şehitlerin/g, "ölenlerin"], [/şehitten/g, "ölüden"], [/şehit düştüğünü/g, "öldürüldüğünü"], [/(\d[\d.]*) şehit\b/g, "$1 ölü"],
     [/şehit düştüğü/g, "öldürüldüğü"], [/şehit düştü/g, "öldürüldü"], [/şehit eden/g, "öldüren"], [/şehit etti/g, "öldürdü"], [/şehit oldu/g, "hayatını kaybetti"],
     [/(\d[\d.]*\s*(?:bin\s*)?)şehit verdi/g, "$1kayıp verdi"], [/şehitlik mezarlığı/g, "şehitlik mezarlığı"], [/Şehitler Günü/g, "Şehitler Günü"]];
   var EN = [[/martyring/g, "killing"], [/was martyred/g, "was killed"], [/were martyred/g, "were killed"], [/is martyred/g, "is killed"], [/martyred/g, "killed"]];

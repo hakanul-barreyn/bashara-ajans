@@ -22,8 +22,8 @@
   function D2(o, k) { return EN && o[k + "_en"] ? o[k + "_en"] : o[k]; }
 
   Promise.all([
-    fetch("site/tarihce-akis.json?v=40").then(function (r) { return r.json(); }),
-    fetch("site/donum.json?v=21").then(function (r) { return r.json(); }),
+    fetch("site/tarihce-akis.json?v=41").then(function (r) { return r.json(); }),
+    fetch("site/donum.json?v=22").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita.json?v=3").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita-genis.json?v=4").then(function (r) { return r.json(); }),
     fetch("data/gorsel/tarihce/kapak.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
