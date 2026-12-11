@@ -632,127 +632,120 @@
   // Dünya basını: sekiz ülke/bölge grubundan son Türkçe başlıklar; her yayından önce birer haber
   var DUNYA = [["ABD", "United States", "abd", ["ABD"]], ["İngiltere", "Britain", "ingiltere", ["İngiltere"]], ["Fransa", "France", "fransa", ["Fransa"]],
     ["Almanya", "Germany", "almanya", ["Almanya"]], ["İtalya", "Italy", "italya", ["İtalya"]], ["İspanya", "Spain", "ispanya", ["İspanya"]],
-    ["Rusya", "Russia", "rusya", ["Rusya"], 1], ["Çin", "China", "cin", ["Çin"], 1], ["Hindistan ve Pakistan", "India and Pakistan", "hindistan-pakistan", ["Hindistan", "Pakistan"], 1],
+    ["Rusya", "Russia", "rusya", ["Rusya"], 2], ["Çin", "China", "cin", ["Çin"], 1], ["Hindistan ve Pakistan", "India and Pakistan", "hindistan-pakistan", ["Hindistan", "Pakistan"], 1],
     ["Malezya ve Endonezya", "Malaysia and Indonesia", "malezya-endonezya", ["Malezya", "Endonezya"]], ["Afrika", "Africa", "afrika", null],
-    ["Latin Amerika", "Latin America", "latin-amerika", ["Meksika", "Venezuela", "Brezilya", "Arjantin"], 1]];   // 5. öge: bölge şartı yok, yalnız dil süzgeci
-  // Dünya basını: kaydırdıkça dönen bir kürenin yanında ülke ülke panolar. Her ülkede iki öbek: o ülkenin basınında
-  // Gazze dışında öne çıkanlar ve Gazze-Filistin başlıkları. Küre sınırsız, noktalı kara kütlesidir: hiçbir ülkenin sınırı çizilmez.
+    ["Latin Amerika", "Latin America", "latin-amerika", ["Meksika", "Venezuela", "Brezilya", "Arjantin"], 1]];   // 5. öge: 1 = bölge şartı yok, yalnız dil süzgeci; 2 = dil süzgeci de yok (RT Arabic de Rus basınıdır)
+  // Dünya basını, iki parça: (1) "Aynı gün, N ülke": günün olayının her ülke basınındaki başlığı, alt alta;
+  // (2) ülke şeridi: son 24 saatte o ülkenin basınında Gazze-Filistin haberlerinin payı ve en yeni Gazze başlığı.
+  // Ülkeler sayfasında (derin) bunların altına ülke panoları gelir. Pay çubuğu haber oranıdır, kayıp sayısı değil.
   var GAZZE_RE = /Gazze|Gaza|Filistin|Palestin|Batı Şeria|West Bank|Refah|Rafah|Han Yunus|Khan Yunis|Kudüs|Jerusalem|UNRWA|Hamas|Cenin|Jenin|Nablus|Ramallah/i;
-  function dunyaCiz() {
-    var kok = $("t4Dunya"); if (!kok) return; kok.textContent = "";
-    var bolumK = kok.closest("section"); if (bolumK) bolumK.querySelectorAll(".t4-kure-yapis").forEach(function (x) { x.remove(); });   // yeniden çizimde eski küre kalmasın
-    var derin = SAYFA === "dunya", nG = derin ? 6 : 2, nD = derin ? 6 : 3;
-    var tum = Object.keys(HABER).map(function (i) { return HABER[i]; }).filter(function (h) { return cevrili(h) && onde(h.kaynak) && h.ilgili !== false; })
-      .sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
-    var sahne = el("div", "t4-kure-sahne" + (derin ? " kuresiz" : "")), yapis = el("div", "t4-kure-yapis"), tuval = el("canvas", "t4-kure"), etiket = el("div", "t4-kure-etiket"), paneller = el("div", "t4-kure-paneller");
-    tuval.setAttribute("aria-hidden", "true"); etiket.setAttribute("aria-hidden", "true");
-    yapis.append(tuval, etiket); sahne.append(yapis, paneller); kok.appendChild(sahne);
-    var gruplar = [];
-    DUNYA.forEach(function (g) {
-      var uye = function (k) { var dilOk = ["ar", "fa", "he", "tr"].indexOf(k.dil) < 0; return g[3] ? g[3].indexOf(k.ulke) >= 0 && (g[4] ? dilOk : g[3].length > 1 || (k.bolge === g[3][0] && dilOk)) : k.bolge === "Afrika"; };
-      var hs = tum.filter(function (h) { return uye(K[h.kaynak] || {}); });
-      if (!hs.length) return;
-      function sec(L, n) { var gor = {}, ilk = [], kalan = []; L.forEach(function (h) { (gor[h.kaynak] ? kalan : ilk).push(h); gor[h.kaynak] = 1; }); return ilk.concat(kalan).slice(0, n); }
-      var gz = sec(hs.filter(function (h) { return GAZZE_RE.test(baslikH(h)); }), nG), dg = sec(hs.filter(function (h) { return !GAZZE_RE.test(baslikH(h)); }), nD);
-      var noktalar = Object.keys(K).map(function (i) { return K[i]; }).filter(function (k) { return uye(k) && typeof k.lat === "number" && typeof k.lon === "number"; });
-      if (!noktalar.length) return;
-      var lat = noktalar.reduce(function (t2, k) { return t2 + k.lat; }, 0) / noktalar.length, lon = noktalar.reduce(function (t2, k) { return t2 + k.lon; }, 0) / noktalar.length;
-      var p = el("article", "t4-kure-pano"); p.id = derin ? g[2] : ""; p.dataset.i = gruplar.length;
-      var ust = el("div", "t4-kure-ust"); ust.append(el("h3", null, EN ? g[1] : g[0]), el("span", "t4-meta", noktalar.length + t(" yayın", " outlets")));
-      p.appendChild(ust);
-      function obek(ad, L) {
-        if (!L.length) return; var d = el("div", "t4-kure-obek"); d.appendChild(el("span", "t4-kure-obek-ad", ad)); var ul = el("ul");
-        L.forEach(function (h) { var li = el("li"), a = el("a"); a.href = hAdres(h); var u = el("span", "t4-dunya-ust"); u.append(el("b", null, (K[h.kaynak] || {}).ad || ""), " · " + saat(h.tarih)); a.append(u, el("span", "t4-baslik", baslikH(h))); li.appendChild(a); ul.appendChild(li); });
-        d.appendChild(ul); p.appendChild(d);
-      }
-      // öne çıkan: kendi fotoğrafı onaylı ilk haber, yoksa Gazze öbeğinin başı; görseli yoksa banka (künyeli yer/konu fotoğrafı)
-      var foto = function (h) { return h.gorsel && h.gorsel_ok === true; }, bas = gz.filter(foto)[0] || gz[0] || dg.filter(foto)[0] || dg[0];
-      if (bas) {
-        gz = gz.filter(function (h) { return h !== bas; }); dg = dg.filter(function (h) { return h !== bas; });
-        var on = el("a", "t4-kure-on"); on.href = hAdres(bas);
-        var fg = haberGorsel(bas, derin ? 640 : 560, "dunya"); if (fg) on.appendChild(fg); else on.classList.add("gorselsiz");
-        var ov = el("div", "t4-kure-on-m"), u0 = el("span", "t4-dunya-ust"); u0.append(el("b", null, (K[bas.kaynak] || {}).ad || ""), " · " + saat(bas.tarih));
-        ov.append(u0, el("span", "t4-baslik", baslikH(bas))); on.appendChild(ov); p.appendChild(on);
-      }
-      obek(t("Bölgeye dair", "On the region"), dg);
-      obek(t("Gazze ve Filistin", "Gaza and Palestine"), gz);
-      paneller.appendChild(p);
-      gruplar.push({ ad: EN ? g[1] : g[0], lat: lat, lon: lon, noktalar: noktalar.map(function (k) { return [k.lon, k.lat]; }) });
-    });
-    if (!gruplar.length) { sahne.remove(); return; }
-    if (derin) { yapis.remove(); return; }   // ülkeler sayfasında küre yok: panolar ızgarada
-    // geniş ekranda küre sol başlık sütununa (yapışkan) taşınır, haberler bütün genişliği alır
-    var basSut = kok.closest("section") && kok.closest("section").querySelector(":scope > .t4-bas"), mq = window.matchMedia && matchMedia("(min-width: 1000px)");
-    function yerlestir() { var hedefK = mq && mq.matches && basSut ? basSut : sahne; if (yapis.parentNode !== hedefK) hedefK.insertBefore(yapis, hedefK === sahne ? sahne.firstChild : null); sahne.classList.toggle("kure-solda", hedefK !== sahne); }
-    yerlestir(); if (mq && mq.addEventListener) mq.addEventListener("change", yerlestir);
-    kureKur(tuval, etiket, gruplar, paneller);
+  function dunyaUye(g, k) {
+    if (!k) return false;
+    var dilOk = ["ar", "fa", "he", "tr"].indexOf(k.dil) < 0;
+    if (!g[3]) return k.bolge === "Afrika";
+    if (g[3].indexOf(k.ulke) < 0) return false;
+    return g[4] === 2 ? true : g[4] ? dilOk : g[3].length > 1 || (k.bolge === g[3][0] && dilOk);
+  }
+  function dunyaGrup(kId) { var k = K[kId]; for (var i = 0; i < DUNYA.length; i++) if (dunyaUye(DUNYA[i], k)) return DUNYA[i]; return null; }
+  function dKok(x) { return String(x || "").toLocaleLowerCase("tr").replace(/[’'`"“”.,:;!?()«»\-]/g, " ").split(/\s+/).filter(function (w) { return w.length >= 4; }).map(function (w) { return w.slice(0, 5); }); }
+  function dOrtak(a, b) { var n = 0, S = {}; a.forEach(function (w) { S[w] = 1; }); b.forEach(function (w) { if (S[w]) { n++; S[w] = 0; } }); return n; }
+  function gAd(g) { return EN ? g[1] : g[0]; }
+  function dSatirLink(h) {
+    var li = el("li"), a = el("a"); a.href = hAdres(h);
+    a.append(el("span", "t4-baslik", baslikH(h)), el("span", "t4-db-y", " · " + ((K[h.kaynak] || {}).ad || "") + " · " + saat(h.tarih)));
+    li.appendChild(a); return li;
   }
 
-  // ---- Küre: Natural Earth kara verisinden önceden üretilmiş nokta ızgarası (site/kure-kara.json, sınır yok), ortografik izdüşümle döner
-  var KARA_NOKTA = null;
-  function karaNoktalari() {
-    if (!KARA_NOKTA) KARA_NOKTA = fetch("site/kure-kara.json?v=1").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-      var N = new Float32Array(d.n.length); for (var i = 0; i < d.n.length; i++) N[i] = d.n[i] / 10 * Math.PI / 180; return N;
-    });
-    return KARA_NOKTA;
-  }
-  function kureKur(tuval, etiket, G, paneller) {
-    var ctx = tuval.getContext("2d"), N = null, rk = { l: -G[0].lon, p: -G[0].lat * 0.7 }, hedef = { l: rk.l, p: rk.p }, aktif = 0, istek = 0, zaman = 0;
-    var azHareket = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var GAZZE = [34.45, 31.5];
-    function renk(ad, yedek) { var v = getComputedStyle(tuval).getPropertyValue(ad).trim(); return v || yedek; }
-    function boyut() { var r = tuval.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2); tuval.width = Math.round(r.width * d); tuval.height = Math.round(r.height * d); return d; }
-    var dpr = boyut();
-    function izd(lon, lat) {   // radyan → [x, y, derinlik]
-      var l0 = rk.l * Math.PI / 180, p0 = rk.p * Math.PI / 180, cl = Math.cos(lon + l0);
-      var cosc = Math.sin(-p0) * Math.sin(lat) + Math.cos(-p0) * Math.cos(lat) * cl;
-      return [Math.cos(lat) * Math.sin(lon + l0), -(Math.cos(-p0) * Math.sin(lat) - Math.sin(-p0) * Math.cos(lat) * cl), cosc];
-    }
-    function ciz() {
-      var w = tuval.width, h = tuval.height, R = Math.min(w, h) * 0.46, cx = w / 2, cy = h / 2;
-      ctx.clearRect(0, 0, w, h);
-      var deniz = renk("--kart", "#fff"), murek = renk("--murekkep", "#1d211f"), kirmizi = renk("--kirmizi", "#b3261e"), vurgu = renk("--vurgu", "#2f7a5b");
-      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = deniz; ctx.fill(); ctx.lineWidth = 1 * dpr; ctx.strokeStyle = renk("--cizgi", "#ddd"); ctx.stroke();
-      if (N) {
-        ctx.fillStyle = murek; var s = 1.35 * dpr;
-        for (var i = 0; i < N.length; i += 2) { var q = izd(N[i], N[i + 1]); if (q[2] <= 0) continue; ctx.globalAlpha = 0.12 + 0.38 * q[2]; ctx.fillRect(cx + q[0] * R - s / 2, cy + q[1] * R - s / 2, s, s); }
-        ctx.globalAlpha = 1;
+  function dunyaCiz() {
+    var kok = $("t4Dunya"); if (!kok) return; kok.textContent = "";
+    var derin = SAYFA === "dunya";
+    var tum = Object.keys(HABER).map(function (i) { return HABER[i]; }).filter(function (h) { return cevrili(h) && onde(h.kaynak) && h.ilgili !== false; })
+      .sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
+    if (!tum.length) return;
+    var sahne = el("div", "t4-db"); kok.appendChild(sahne);
+
+    // (1) günün olayı: ilk sekiz olaydan en çok ülkenin basınına girmiş olanı (en az dört ülke). Olayın kendi başlık
+    // listesi kısa olduğu için akıştaki bütün başlıklar da taranır: olay başlığıyla en az üç kök (kısa başlıkta yarısı) ortak olmalı.
+    var enIyi = null;
+    (OL || []).slice(0, 8).forEach(function (o) {
+      var T = dKok(o.baslik), esikK = Math.max(2, Math.min(3, Math.ceil(T.length / 2))), en = {};
+      var alt = o.son ? new Date(new Date(o.son).getTime() - 1728e5).toISOString() : "";
+      function aday(kId, b, be, u, hid, n) {
+        if (!onde(kId)) return; var g = dunyaGrup(kId); if (!g) return;
+        if (!en[g[2]] || n > en[g[2]].n) en[g[2]] = { g: g, k: kId, b: b, be: be, u: u, hid: hid, n: n };
       }
-      G.forEach(function (g, gi) {   // yayın şehirleri: etkin ülke kırmızı, öbürleri soluk
-        g.noktalar.forEach(function (n) { var q = izd(n[0] * Math.PI / 180, n[1] * Math.PI / 180); if (q[2] <= 0) return; ctx.beginPath(); ctx.arc(cx + q[0] * R, cy + q[1] * R, (gi === aktif ? 3.2 : 1.8) * dpr, 0, Math.PI * 2); ctx.fillStyle = gi === aktif ? kirmizi : murek; ctx.globalAlpha = gi === aktif ? 1 : 0.35; ctx.fill(); });
+      (o.basliklar || []).forEach(function (b) { var n = dOrtak(dKok(b.b), T); if (n >= 2) aday(b.k, b.b, b.be, b.u, null, n); });
+      tum.forEach(function (h) { if (alt && String(h.tarih) < alt) return; var b = baslikH(h), n = dOrtak(dKok(EN ? h.baslik_tr || b : b), T); if (n >= esikK) aday(h.kaynak, h.baslik_tr || b, h.baslik_en, null, h.id, n); });
+      var satir = Object.keys(en).map(function (x) { return [en[x].g, en[x]]; });
+      if (satir.length >= 4 && (!enIyi || satir.length > enIyi[1].length)) enIyi = [o, satir];
+    });
+    if (enIyi) {
+      var o = enIyi[0], S = enIyi[1].sort(function (a, b) { return DUNYA.indexOf(a[0]) - DUNYA.indexOf(b[0]); });
+      var olay = el("div", "t4-db-olay");
+      var ub = el("div", "t4-db-etiket"); ub.append(t("Aynı gün, " + S.length + " ülke · ", "Same day, " + S.length + " countries · "));
+      var oa = el("a", null, EN ? o.baslik_en || o.baslik : o.baslik); oa.href = olayAdres(o); ub.appendChild(oa); olay.appendChild(ub);
+      var ol = el("ol", "t4-db-satirlar"), ilkN = derin ? 99 : 6;
+      S.forEach(function (x, i) {
+        var g = x[0], b = x[1], k = K[b.k] || {}, li = el("li"); if (i >= ilkN) li.hidden = true;
+        var a = el("a"); if (b.hid) a.href = "h/" + b.hid + ".html"; else if (b.u) { a.href = b.u; a.target = "_blank"; a.rel = "noopener nofollow"; }
+        var by = el("span", "t4-db-b", (EN ? b.be : b.b) || b.b || b.be || ""); by.appendChild(el("span", "t4-db-y", " · " + (k.ad || "")));
+        a.append(el("span", "t4-db-ulke", gAd(g)), by); li.appendChild(a); ol.appendChild(li);
       });
-      ctx.globalAlpha = 1;
-      var gq = izd(GAZZE[0] * Math.PI / 180, GAZZE[1] * Math.PI / 180);   // Gazze: her zaman yeşil işaret
-      if (gq[2] > 0) { ctx.beginPath(); ctx.arc(cx + gq[0] * R, cy + gq[1] * R, 4 * dpr, 0, Math.PI * 2); ctx.fillStyle = vurgu; ctx.fill(); ctx.beginPath(); ctx.arc(cx + gq[0] * R, cy + gq[1] * R, (7 + 3 * Math.sin(zaman / 400)) * dpr, 0, Math.PI * 2); ctx.strokeStyle = vurgu; ctx.globalAlpha = 0.5; ctx.lineWidth = 1.2 * dpr; ctx.stroke(); ctx.globalAlpha = 1; }
-      var a = G[aktif], aq = izd(a.lon * Math.PI / 180, a.lat * Math.PI / 180);
-      etiket.textContent = a.ad; etiket.style.opacity = aq[2] > 0.2 ? 1 : 0;
-      etiket.style.transform = "translate(" + Math.round((cx + aq[0] * R) / dpr + 10) + "px," + Math.round((cy + aq[1] * R) / dpr - 24) + "px)";
-      var ge = $("t4KureGazze"); if (ge) { ge.style.opacity = gq[2] > 0.25 ? 1 : 0; ge.style.transform = "translate(" + Math.round((cx + gq[0] * R) / dpr + 9) + "px," + Math.round((cy + gq[1] * R) / dpr + 4) + "px)"; }
+      olay.appendChild(ol);
+      if (S.length > ilkN) {
+        var dg = el("button", "t4-db-daha", t("+ " + (S.length - ilkN) + " ülke daha", "+ " + (S.length - ilkN) + " more countries")); dg.type = "button";
+        dg.onclick = function () { Array.prototype.forEach.call(ol.children, function (li) { li.hidden = false; }); dg.remove(); };
+        olay.appendChild(dg);
+      }
+      sahne.appendChild(olay);
     }
-    var gazzeEt = el("div", "t4-kure-etiket gazze", t("Gazze", "Gaza")); gazzeEt.id = "t4KureGazze"; gazzeEt.setAttribute("aria-hidden", "true"); etiket.parentNode.appendChild(gazzeEt);
-    function dongu(ts) {
-      zaman = ts || 0; var dl = hedef.l - rk.l; dl = ((dl + 540) % 360) - 180;
-      var bitti = Math.abs(dl) < 0.05 && Math.abs(hedef.p - rk.p) < 0.05;
-      if (azHareket || bitti) { rk.l = hedef.l; rk.p = hedef.p; } else { rk.l += dl * 0.08; rk.p += (hedef.p - rk.p) * 0.08; }
-      ciz(); istek = (!bitti || !azHareket) && gorunur ? requestAnimationFrame(dongu) : 0;
+
+    // (2) ülke şeridi
+    var esik = new Date(Date.now() - 864e5).toISOString(), satirlar = [];
+    DUNYA.forEach(function (g) {
+      var hs = tum.filter(function (h) { return dunyaUye(g, K[h.kaynak]); });
+      if (!hs.length) return;
+      var gun = hs.filter(function (h) { return String(h.tarih) >= esik; }), gz = gun.filter(function (h) { return GAZZE_RE.test(baslikH(h)); });
+      var yayin = {}; gun.forEach(function (h) { yayin[h.kaynak] = 1; });
+      satirlar.push({ g: g, hs: hs, gun: gun, gz: gz, pay: gun.length ? gz.length / gun.length : 0, yayin: Object.keys(yayin).length,
+        son: gz[0] || hs.filter(function (h) { return GAZZE_RE.test(baslikH(h)); })[0] || null });
+    });
+    satirlar.sort(function (a, b) { return b.pay - a.pay || b.gun.length - a.gun.length; });
+    if (satirlar.length) {
+      var ser = el("div", "t4-db-serit");
+      ser.appendChild(el("div", "t4-db-etiket", t("Son 24 saat · Gazze-Filistin haberlerinin payı", "Last 24 hours · share of Gaza-Palestine stories")));
+      satirlar.forEach(function (x) {
+        var az = x.gun.length < 3 || x.yayin < 2, yuzde = Math.round(x.pay * 100);
+        var sat = el("details", "t4-db-sat" + (az ? " az" : "")), ozt = el("summary");
+        var cub = el("span", "t4-db-cubuk"), dol = el("i"); dol.style.width = yuzde + "%"; cub.appendChild(dol);
+        var met = el("span", "t4-db-m");
+        met.appendChild(el("b", null, x.gun.length ? "%" + yuzde : "–"));
+        met.appendChild(document.createTextNode(" · " + (x.son ? baslikH(x.son) : t("son 24 saatte Gazze başlığı yok", "no Gaza headline in 24 hours"))));
+        if (az) met.appendChild(el("span", "t4-db-not", t(" · az veri", " · thin data")));
+        ozt.append(el("span", "t4-db-ulke", gAd(x.g)), cub, met); sat.appendChild(ozt);
+        var ul = el("ul"); (x.gz.length ? x.gz : x.hs).slice(0, 5).forEach(function (h) { ul.appendChild(dSatirLink(h)); });
+        if (derin) { var git = el("li", "t4-db-git"), ga = el("a", null, t("Ülkenin bütün başlıkları ↓", "All headlines ↓")); ga.href = "#" + x.g[2]; git.appendChild(ga); ul.appendChild(git); }
+        sat.appendChild(ul); ser.appendChild(sat);
+      });
+      ser.appendChild(el("p", "t4-db-dip", t("Pay: o ülkenin basınındaki bölge haberleri içinde Gazze-Filistin başlıklarının oranı. Az yayınlı ülkelerde oran oynaktır. Satıra dokununca başlıklar açılır.",
+        "Share of Gaza-Palestine headlines among each country's regional coverage. Volatile where few outlets are tracked. Tap a row for headlines.")));
+      sahne.appendChild(ser);
     }
-    var gorunur = false;
-    function baslat() { if (!istek) istek = requestAnimationFrame(dongu); }
-    function sec(i) {
-      if (i === aktif && istek) return; aktif = i; hedef = { l: -G[i].lon, p: -G[i].lat * 0.7 };
-      Array.prototype.forEach.call(paneller.children, function (p) { p.classList.toggle("etkin", +p.dataset.i === i); });
-      baslat();
-    }
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (E2) { E2.forEach(function (e) { if (e.isIntersecting) sec(+e.target.dataset.i); }); }, { rootMargin: "-45% 0px -45% 0px" });
-      Array.prototype.forEach.call(paneller.children, function (p) { io.observe(p); });
-      new IntersectionObserver(function (E2) { gorunur = E2[0].isIntersecting; if (gorunur) baslat(); }).observe(tuval);
-    } else gorunur = true;
-    Array.prototype.forEach.call(paneller.children, function (p) { p.addEventListener("mouseenter", function () { sec(+p.dataset.i); }); });
-    window.addEventListener("resize", function () { dpr = boyut(); ciz(); });
-    sec(0);
-    karaNoktalari().then(function (n) { N = n; ciz(); baslat(); }, function () { tuval.closest(".t4-kure-sahne").classList.add("kuresiz"); });
+
+    // (3) yalnız ülkeler sayfasında: ülke panoları
+    if (!derin) return;
+    var paneller = el("div", "t4-db-paneller"); sahne.appendChild(paneller);
+    satirlar.slice().sort(function (a, b) { return DUNYA.indexOf(a.g) - DUNYA.indexOf(b.g); }).forEach(function (x) {
+      var p = el("article", "t4-db-pano"); p.id = x.g[2];
+      var ust = el("div", "t4-db-pano-ust"); ust.append(el("h3", null, gAd(x.g)), el("span", "t4-meta", x.yayin + t(" yayın · 24 saat", " outlets · 24h")));
+      p.appendChild(ust);
+      function obek(ad, L) { if (!L.length) return; p.appendChild(el("span", "t4-db-obek", ad)); var ul = el("ul"); L.forEach(function (h) { ul.appendChild(dSatirLink(h)); }); p.appendChild(ul); }
+      obek(t("Gazze ve Filistin", "Gaza and Palestine"), x.hs.filter(function (h) { return GAZZE_RE.test(baslikH(h)); }).slice(0, 6));
+      obek(t("Bölgeye dair", "On the region"), x.hs.filter(function (h) { return !GAZZE_RE.test(baslikH(h)); }).slice(0, 6));
+      paneller.appendChild(p);
+    });
   }
+
   // Karşılaştırmalar sayfası: aynı olay, farklı kamplardan başlıklar. Önce editörün sabitlediği karşılaştırmalar
   // (panel → data/karsilastirmalar.json), sonra gündemdeki olaylar: her kamptan bir başlık, en çok dört. Başlıklar kaynağın kendi kelimeleriyle.
   function karsSayfaCiz(elle, kokId, ana) {   // ana: ana sayfada en çok iki kart, ara başlıksız
@@ -1112,7 +1105,7 @@
       DOS_GUN = (r[1] && r[1].guncellendi) || "";
       DOS_L = ((r[1] && r[1].dosyalar) || []).slice().sort(function (p, q) { return (q.sicak || 0) - (p.sicak || 0) || String(q.son).localeCompare(String(p.son)); });
       OL = (((r[0] && r[0].olaylar) || []).filter(function (o) { return kampSay(o.kaynaklar).n >= 2 && bolgeO(o) && (!EN || o.baslik_en); })).sort(function (a, b) { return puan(b) - puan(a); });
-      mansetCiz(); enCokCiz(); gundemListeCiz(); devamCiz(); eskiBaglanti();
+      mansetCiz(); enCokCiz(); gundemListeCiz(); devamCiz(); eskiBaglanti(); dunyaCiz();
       if (SAYFA === "karsilastirma") al("data/karsilastirmalar.json").then(karsSayfaCiz, function () { karsSayfaCiz(null); });
       if ($("t4KarsAna")) al("data/karsilastirmalar.json").then(function (d) { karsSayfaCiz(d, "t4KarsAna", true); }, function () { karsSayfaCiz(null, "t4KarsAna", true); });
       if ($("t4AcAna")) Promise.all([al("data/aciklamalar.json"), al("site/aciklama-haber.json?v=1")].map(function (p) { return p.catch(function () { return null; }); }))

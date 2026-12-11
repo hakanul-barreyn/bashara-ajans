@@ -1275,6 +1275,9 @@ def main():
             continue
         if k.get("ulke") == "Türkiye" and not h.get("elle_ilgili"):   # Türk siteleri her konuda yazar: başlıkta bölge yoksa konu dışı
             h["ilgili"] = bool(TR_CEKIRDEK.search(str(h.get("baslik_orj") or "").lower()))
+        elif (h.get("ilgili") and not h.get("elle_ilgili") and not k.get("ilgili_yolu")
+              and not ilgili_mi(str(h.get("baslik_orj") or "") + " " + str(h.get("giris") or ""), k["dil"], k["bolge"])):
+            h["ilgili"] = False   # sıkılaşan konu süzgeci (spor, Ukrayna ateşkesi vb.) eldeki haberlere de uygulanır
         if not h.get("ilgili") and any(y in h["url"] for y in k.get("ilgili_yolu", [])):
             h["ilgili"] = True
         if not h.get("nitelik") and analiz_mi(h["url"], k):

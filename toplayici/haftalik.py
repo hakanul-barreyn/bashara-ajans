@@ -290,13 +290,26 @@ def eposta_html(b, site):
     """E-posta istemcileri için tek parça, satır içi stilli HTML."""
     E = lambda t: html.escape(str(t or ""), quote=True)
     p = []
-    p.append(f'<div style="max-width:640px;margin:0 auto;font-family:Georgia,serif;color:#1d211f;line-height:1.6">')
-    p.append(f'<p style="font:600 12px Arial,sans-serif;letter-spacing:.08em;color:#b23a2e;margin:0">ALBOROTO · HAFTALIK BÜLTEN · {E(b["ad"]).upper()}</p>')
-    p.append(f'<h1 style="font-size:26px;line-height:1.25;margin:8px 0 16px">{E(b["baslik"])}</h1>')
-    for par in b.get("giris", []):
-        p.append(f'<p style="font-size:16px;margin:0 0 12px">{E(par)}</p>')
+    yil, hn = b["hafta"][:4], int(b["hafta"].split("W")[1])
+    yan = "font:600 11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4a5157"
+    # gazete künyesi: solda yıl ve hafta, ortada ALBOROTO, sağda tarih; altında ince ve kalın çizgi
+    p.append('<div style="background:#f0f3f6;padding:18px 0"><div style="max-width:640px;margin:0 auto;background:#ffffff;padding:28px 30px;'
+             'font-family:Georgia,\'Times New Roman\',serif;color:#16191b;line-height:1.6">')
+    p.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid #16191b"><tr>'
+             f'<td style="{yan};width:25%;vertical-align:bottom;padding-bottom:6px">{yil} · {hn}. hafta</td>'
+             '<td style="text-align:center;font:bold 44px/1 Georgia,serif;letter-spacing:2px;padding-bottom:6px">ALBOROTO</td>'
+             f'<td style="{yan};width:25%;text-align:right;vertical-align:bottom;padding-bottom:6px">{E(b["ad"])}</td></tr></table>')
+    p.append(f'<p style="{yan};text-align:center;letter-spacing:.14em;border-bottom:3px solid #16191b;margin:0 0 20px;padding:5px 0 7px">'
+             'Haftalık bülten · Filistin ve bölge, dünya basınından</p>')
+    p.append(f'<h1 style="font:bold 30px/1.12 Georgia,serif;text-align:center;margin:0 0 16px">{E(b["baslik"])}</h1>')
+    for i, par in enumerate(b.get("giris", [])):
+        if i == 0 and par:
+            p.append(f'<p style="font-size:16px;margin:0 0 12px"><span style="float:left;font:bold 46px/40px Georgia,serif;color:#b3261e;'
+                     f'margin:4px 8px 0 0">{E(par[0])}</span>{E(par[1:])}</p>')
+        else:
+            p.append(f'<p style="font-size:16px;margin:0 0 12px">{E(par)}</p>')
     def bolum(ad):
-        p.append(f'<h2 style="font:700 13px Arial,sans-serif;letter-spacing:.08em;color:#2f7a5b;border-top:1px solid #d9dcd6;padding-top:18px;margin:26px 0 10px">{E(ad).upper()}</h2>')
+        p.append(f'<h2 style="font:800 12px Arial,sans-serif;letter-spacing:.1em;color:#16191b;border-top:3px solid #16191b;padding-top:10px;margin:26px 0 10px">{E(ad).upper()}</h2>')
     if b["olaylar"]:
         bolum("Haftanın olayları")
         for o in b["olaylar"]:
@@ -326,7 +339,7 @@ def eposta_html(b, site):
     r = b.get("rakam") or {}
     bolum("Rakamlarla hafta")
     p.append(f'<p style="margin:0">{r.get("haber", 0)} haber · {r.get("yayin", 0)} yayın · {r.get("dil", 0)} dil · {r.get("olay", 0)} olay</p>')
-    p.append(f'<p style="font:12px Arial,sans-serif;color:#777;border-top:1px solid #d9dcd6;margin-top:26px;padding-top:12px">Bu bülteni Alboroto hazırladı. Özetleri yapay zekâ yazar, editör onaylar; her haberin orijinali kaynağında. <a href="{E(site)}bulten.html?h={E(b["hafta"])}" style="color:#2f7a5b">Sitede oku</a></p></div>')
+    p.append(f'<p style="font:12px Arial,sans-serif;color:#777;border-top:1px solid #d9dcd6;margin-top:26px;padding-top:12px">Bu bülteni Alboroto hazırladı. Özetleri yapay zekâ yazar, editör onaylar; her haberin orijinali kaynağında. <a href="{E(site)}bulten.html?h={E(b["hafta"])}" style="color:#1f6e4b">Sitede oku</a></p></div></div>')
     return "\n".join(p)
 
 

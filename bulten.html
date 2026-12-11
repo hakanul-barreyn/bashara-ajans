@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://cdn.jsdelivr.net https://zbshaber.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#faf8f4">
+<meta name="theme-color" content="#f0f3f6">
 <title data-marka-sablon="{ad} · Haftalık bülten">Alboroto · Haftalık bülten</title>
 <meta name="description" content="Alboroto'nun haftalık bülteni: haftanın olayları, kim nasıl yazdı, Türk basınında görmedikleriniz, analizler ve dosyalar.">
 <link rel="icon" href="site/logo.svg" type="image/svg+xml">
@@ -37,8 +37,69 @@
 .bt-liste a:hover{outline:2px solid var(--vurgu,#2f7a5b)}.bt-liste small{display:block;font:600 .74rem var(--sans,sans-serif);color:var(--soluk);text-transform:uppercase;letter-spacing:.06em}
 .bt-liste strong{font-size:1.1rem}.bt-bos{color:var(--soluk)}
 .bt-alt{font-size:.85rem;color:var(--soluk);border-top:1px solid var(--cizgi);padding-top:14px}
+/* tek sayı: A4 gazete sayfası (beyaz kâğıt, sarı efekt yok) */
+.sayfa.bt-sayi{max-width:900px}
+.gz-kagit{background:#fff;color:#16191b;padding:clamp(18px,4.5vw,52px);box-shadow:0 1px 2px rgba(20,30,40,.06),0 8px 28px rgba(20,30,40,.07);font-family:"Source Serif 4",Georgia,serif}
+.gz-kunye{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:12px;border-bottom:1px solid #16191b;padding-bottom:6px}
+.gz-k-ad{font:800 clamp(2.4rem,8.5vw,4.8rem)/.9 "Source Serif 4",Georgia,serif;letter-spacing:.035em;text-align:center}
+.gz-k-sol,.gz-k-sag{text-wrap:balance;font:600 .72rem/1.3 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4a5157}
+.gz-k-sag{text-align:right}
+.gz-k-alt{border-bottom:3px solid #16191b;padding:5px 0 7px;text-align:center;font:600 .7rem/1.3 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4a5157;margin-bottom:22px}
+.gz-manset h1{font:800 clamp(1.8rem,4.6vw,3rem)/1.08 "Source Serif 4",Georgia,serif;letter-spacing:-.015em;text-align:center;text-wrap:balance;margin:0 0 16px}
+.gz-giris{column-count:2;column-gap:28px;column-rule:1px solid #dde2e7;font-size:1.02rem;line-height:1.62;border-bottom:1px solid #16191b;padding-bottom:16px;margin-bottom:20px}
+.gz-giris p{margin:0 0 10px;text-align:justify;hyphens:auto}
+.gz-giris p:first-child::first-letter{float:left;font:800 3.3em/.8 "Source Serif 4",Georgia,serif;margin:6px 8px 0 0;color:#b3261e}
+.gz-govde{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:26px}
+.gz-sol{min-width:0}
+.gz-ust{display:block;font:700 .66rem/1.3 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b3261e;margin-bottom:6px}
+.gz-kagit a{color:inherit;text-decoration:none}.gz-kagit a:hover{text-decoration:underline}
+.gz-ana h2{font:800 clamp(1.4rem,3.2vw,2rem)/1.15 "Source Serif 4",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+.gz-ozet,.gz-olay p{margin:0 0 8px;line-height:1.6;text-align:justify;hyphens:auto}
+.gz-ozet{font-size:1.05rem}
+.gz-fark{font-style:italic;color:#4a5157}
+.gz-kutu{border:1px solid #16191b;padding:12px 14px;margin:12px 0 4px}
+.gz-kars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.92rem;line-height:1.4}
+.gz-kars li{border-left:3px solid var(--kamp);padding-left:9px}
+.gz-kamp{display:block;font:600 .66rem/1.3 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4a5157}
+.gz-diger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid #16191b;margin-top:24px;padding-top:14px}
+.gz-olay{padding:0 14px;border-left:1px solid #dde2e7;min-width:0}
+.gz-olay:nth-child(3n+1){padding-left:0;border-left:0}
+.gz-olay:nth-child(n+4){margin-top:16px;padding-top:14px;border-top:1px solid #dde2e7}
+.gz-olay h3{font:700 1.06rem/1.25 "Source Serif 4",Georgia,serif;margin:0 0 6px}
+.gz-olay p{font-size:.92rem;text-align:left}
+.gz-olay .gz-kars{font-size:.8rem}
+.gz-yan{border-left:1px solid #16191b;padding-left:18px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.gz-yan h4,.gz-alt h4{font:800 .74rem/1.3 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px;padding-bottom:5px;border-bottom:2px solid #16191b}
+.gz-yok{background:#eef2f6;padding:12px 12px 4px;margin:-2px -4px 0}
+.gz-yan p,.gz-alt p{margin:0 0 10px;font-size:.88rem;line-height:1.5}
+.gz-yan p a,.gz-alt p a{font-weight:700}
+.gz-not{font:500 .72rem/1.45 "Plus Jakarta Sans",system-ui,sans-serif!important;color:#5d656b}
+.gz-sayi{font:600 .7rem "Plus Jakarta Sans",system-ui,sans-serif;color:#5d656b;white-space:nowrap}
+.gz-taraf{display:block;font:700 .64rem/1.3 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b3261e}
+.gz-rakam{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gz-rakam h4{grid-column:1/-1}
+.gz-rakam b{display:block;font:800 1.5rem/1 "Source Serif 4",Georgia,serif}.gz-rakam span{font:500 .72rem "Plus Jakarta Sans",system-ui,sans-serif;color:#5d656b}
+.gz-alt{display:grid;grid-template-columns:1fr 1fr;gap:26px;border-top:3px solid #16191b;margin-top:24px;padding-top:16px}
+.gz-kurum{display:block;font:600 .68rem/1.3 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1f6e4b}
+.gz-dip{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;border-top:1px solid #16191b;margin-top:20px;padding-top:8px;font:500 .7rem/1.4 "Plus Jakarta Sans",system-ui,sans-serif;color:#5d656b}
+.gz-arac{display:flex;justify-content:space-between;align-items:center;font:600 .85rem var(--sans,sans-serif);margin:0}
+.gz-arac a{color:var(--vurgu,#1f6e4b)}
+.gz-arac button{font:600 .82rem var(--sans,sans-serif);background:var(--kart,#fff);border:1px solid var(--cizgi);border-radius:999px;padding:7px 14px;cursor:pointer;color:inherit}
+@media (max-width:760px){
+  .gz-govde{grid-template-columns:1fr}.gz-yan{border-left:0;padding-left:0;border-top:3px solid #16191b;padding-top:14px}
+  .gz-diger{grid-template-columns:1fr}.gz-olay{padding:0!important;border-left:0!important}.gz-olay+.gz-olay{margin-top:14px;padding-top:14px!important;border-top:1px solid #dde2e7}
+  .gz-giris{column-count:1}.gz-alt{grid-template-columns:1fr}.gz-giris p,.gz-ozet{text-align:left}
+  .gz-kunye{grid-template-columns:1fr;text-align:center}.gz-k-sol,.gz-k-sag{text-align:center}.gz-k-sol{order:2}.gz-k-sag{order:3}
+}
+@page{size:A4;margin:12mm}
+@media print{
+  header.ust,.gz-arac,.t4-devam{display:none!important}
+  body{background:#fff!important}.sayfa{padding:0!important;max-width:none!important}
+  .gz-kagit{box-shadow:none;padding:0;font-size:10pt}
+  .gz-ana,.gz-olay,.gz-yok,.gz-yan-b{break-inside:avoid}
+}
 </style>
-<script src="site/sayfa-bulten.js?v=1" defer></script>
+<script src="site/sayfa-bulten.js?v=2" defer></script>
 </head>
 <body>
 <header class="ust">
