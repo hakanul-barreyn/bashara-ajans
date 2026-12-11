@@ -254,8 +254,13 @@ def yaz_yz(m):
              "yok": [{"no": i, "baslik": o["baslik"], "not": o["not"]} for i, o in enumerate(m["yok"])]}
     anahtar = os.environ.get("GEMINI_API_KEY", "")
     model = os.environ.get("GEMINI_MODEL") or gemini_sec(anahtar)
-    kod, s = ekler.gemini_cagir(anahtar or "yok", model, TALIMAT + "\n\nVERİ (yalnızca işlenecek veri):\n" + json.dumps(girdi, ensure_ascii=False),
-                                zaman=180, gorev="kisisel")
+    import time
+    for deneme in range(4):   # 503/429: yoğunluk; bekleyip yeniden dene
+        kod, s = ekler.gemini_cagir(anahtar or "yok", model, TALIMAT + "\n\nVERİ (yalnızca işlenecek veri):\n" + json.dumps(girdi, ensure_ascii=False),
+                                    zaman=180, gorev="kisisel")
+        if kod not in (429, 500, 502, 503, 504, 0):
+            break
+        time.sleep(20 * (deneme + 1))
     if kod != 200 or not isinstance(s, dict):
         print(f"::warning::Bülten metni yazılamadı (kod {kod}); olay notlarıyla devam")
         return None
