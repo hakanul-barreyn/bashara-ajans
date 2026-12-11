@@ -643,7 +643,7 @@
     var derin = SAYFA === "dunya", nG = derin ? 6 : 2, nD = derin ? 6 : 3;
     var tum = Object.keys(HABER).map(function (i) { return HABER[i]; }).filter(function (h) { return cevrili(h) && onde(h.kaynak) && h.ilgili !== false; })
       .sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
-    var sahne = el("div", "t4-kure-sahne"), yapis = el("div", "t4-kure-yapis"), tuval = el("canvas", "t4-kure"), etiket = el("div", "t4-kure-etiket"), paneller = el("div", "t4-kure-paneller");
+    var sahne = el("div", "t4-kure-sahne" + (derin ? " kuresiz" : "")), yapis = el("div", "t4-kure-yapis"), tuval = el("canvas", "t4-kure"), etiket = el("div", "t4-kure-etiket"), paneller = el("div", "t4-kure-paneller");
     tuval.setAttribute("aria-hidden", "true"); etiket.setAttribute("aria-hidden", "true");
     yapis.append(tuval, etiket); sahne.append(yapis, paneller); kok.appendChild(sahne);
     var gruplar = [];
@@ -664,12 +664,22 @@
         L.forEach(function (h) { var li = el("li"), a = el("a"); a.href = hAdres(h); var u = el("span", "t4-dunya-ust"); u.append(el("b", null, (K[h.kaynak] || {}).ad || ""), " · " + saat(h.tarih)); a.append(u, el("span", "t4-baslik", baslikH(h))); li.appendChild(a); ul.appendChild(li); });
         d.appendChild(ul); p.appendChild(d);
       }
+      // öne çıkan: kendi fotoğrafı onaylı ilk haber, yoksa Gazze öbeğinin başı; görseli yoksa banka (künyeli yer/konu fotoğrafı)
+      var foto = function (h) { return h.gorsel && h.gorsel_ok === true; }, bas = gz.filter(foto)[0] || gz[0] || dg.filter(foto)[0] || dg[0];
+      if (bas) {
+        gz = gz.filter(function (h) { return h !== bas; }); dg = dg.filter(function (h) { return h !== bas; });
+        var on = el("a", "t4-kure-on"); on.href = hAdres(bas);
+        var fg = haberGorsel(bas, derin ? 640 : 560, "dunya"); if (fg) on.appendChild(fg); else on.classList.add("gorselsiz");
+        var ov = el("div", "t4-kure-on-m"), u0 = el("span", "t4-dunya-ust"); u0.append(el("b", null, (K[bas.kaynak] || {}).ad || ""), " · " + saat(bas.tarih));
+        ov.append(u0, el("span", "t4-baslik", baslikH(bas))); on.appendChild(ov); p.appendChild(on);
+      }
       obek(t("Bölgeye dair", "On the region"), dg);
       obek(t("Gazze ve Filistin", "Gaza and Palestine"), gz);
       paneller.appendChild(p);
       gruplar.push({ ad: EN ? g[1] : g[0], lat: lat, lon: lon, noktalar: noktalar.map(function (k) { return [k.lon, k.lat]; }) });
     });
     if (!gruplar.length) { sahne.remove(); return; }
+    if (derin) { yapis.remove(); return; }   // ülkeler sayfasında küre yok: panolar ızgarada
     kureKur(tuval, etiket, gruplar, paneller);
   }
 

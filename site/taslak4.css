@@ -637,13 +637,13 @@ a.t4-eski-git{display:inline-block;text-decoration:none}
 .t4-anl-akis a:hover .t4-anl-b{text-decoration:underline}
 .t4-anl-not{margin:6px 0 0;font-size:.78rem;color:var(--soluk)}.t4-anl-not a{color:var(--vurgu);font-weight:600}
 /* Dünya basını: kaydırdıkça dönen küre + ülke panoları */
-.t4-kure-sahne{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.t4-kure-sahne{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px;align-items:start}
 .t4-kure-yapis{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);aspect-ratio:1;max-width:100%}
 .t4-kure{width:100%;height:100%;display:block}
 .t4-kure-etiket{position:absolute;left:0;top:0;pointer-events:none;font:800 .72rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--kirmizi,#b3261e);background:var(--kart);padding:4px 7px;border-radius:4px;transition:opacity .3s;white-space:nowrap}
 .t4-kure-etiket.gazze{color:var(--vurgu);font-size:.66rem}
-.t4-kure-paneller{display:flex;flex-direction:column;gap:22px;padding-block:8vh 30vh;min-width:0}
-.t4-kure-pano{border-left:3px solid var(--cizgi,#e6e4de);padding:4px 0 4px 20px;opacity:.45;transition:opacity .35s,border-color .35s;min-width:0}
+.t4-kure-paneller{display:flex;flex-direction:column;gap:26px;padding-block:4vh 22vh;min-width:0}
+.t4-kure-pano{border-left:3px solid var(--cizgi,#e6e4de);padding:4px 0 4px 20px;opacity:.6;transition:opacity .35s,border-color .35s;min-width:0}
 .t4-kure-pano.etkin{opacity:1;border-left-color:var(--kirmizi,#b3261e)}
 .t4-kure-ust{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
 .t4-kure-ust h3{margin:0;font:800 1.15rem/1.2 var(--serif,Georgia,serif)}
@@ -653,13 +653,24 @@ a.t4-eski-git{display:inline-block;text-decoration:none}
 .t4-kure-obek li+li{border-top:1px solid var(--cizgi,#e6e4de)}
 .t4-kure-obek a{display:block;padding:8px 0;color:inherit;text-decoration:none}
 .t4-kure-obek a:hover .t4-baslik{text-decoration:underline}
-.t4-kure-sahne.kuresiz{grid-template-columns:1fr}.t4-kure-sahne.kuresiz .t4-kure-yapis{display:none}
+.t4-kure-sahne.kuresiz{grid-template-columns:1fr}.t4-kure-sahne.kuresiz .t4-kure-paneller{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:36px 32px;padding-block:0}.t4-kure-sahne.kuresiz .t4-kure-yapis{display:none}
 .t4-kure-sahne.kuresiz .t4-kure-pano{opacity:1}
 @media (max-width:860px){
   .t4-kure-sahne{grid-template-columns:1fr;gap:0}
-  .t4-kure-yapis{top:calc(env(safe-area-inset-top,0px) + 56px);width:min(62vw,280px);margin:0 auto;z-index:1}
+  .t4-kure-yapis{top:calc(env(safe-area-inset-top,0px) + 56px);width:min(44vw,180px);margin:0 auto;z-index:1}
   .t4-kure-paneller{padding-block:12px 20vh;position:relative;z-index:2}
   .t4-kure-pano{background:var(--zemin,var(--kart));padding:12px 14px;border-radius:0 10px 10px 0}
 }
 @media (prefers-reduced-motion:reduce){.t4-kure-pano,.t4-kure-etiket{transition:none}}
 .t4-dunya:has(.t4-kure-sahne){display:block}
+
+/* ülke panosunun öne çıkan haberi: solda görsel, sağda büyük başlık */
+.t4-kure-on{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:16px;align-items:start;color:inherit;text-decoration:none;margin:4px 0 6px}
+.t4-kure-on.gorselsiz{grid-template-columns:1fr}
+.t4-kure-on .t4-gorsel{margin:0;min-width:0}
+.t4-kure-on .t4-gorsel img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
+.t4-kure-on .t4-gorsel figcaption{font:500 .62rem/1.3 var(--sans);color:#6f7772;margin-top:4px}
+.t4-kure-on-m{min-width:0}
+.t4-kure-on .t4-baslik{display:block;font:700 1.22rem/1.28 var(--serif);text-wrap:balance}
+.t4-kure-on:hover .t4-baslik{text-decoration:underline}
+@media (max-width:560px){.t4-kure-on{grid-template-columns:1fr}.t4-kure-on .t4-gorsel img{aspect-ratio:16/9}}
