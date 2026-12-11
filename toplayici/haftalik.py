@@ -229,6 +229,21 @@ def topla(bas):
             "rakam": {"haber": haber, "yayin": len(yayin), "dil": len(dil), "olay": len(maddeler)}}
 
 
+def gemini_sec(anahtar):
+    """Kullanılabilir en yeni flash modeli (lite ve önizleme değil); bulunamazsa gemini-2.5-flash."""
+    import re
+    try:
+        rq = urllib.request.Request(ekler.GEMINI + "/models?pageSize=200", headers={"x-goog-api-key": anahtar})
+        with urllib.request.urlopen(rq, timeout=20) as r:
+            ms = json.loads(r.read()).get("models", [])
+    except Exception:   # noqa: BLE001
+        return "gemini-2.5-flash"
+    adlar = [m["name"].split("/")[-1] for m in ms if "generateContent" in m.get("supportedGenerationMethods", [])
+             and "flash" in m.get("name", "") and not any(x in m["name"] for x in ("preview", "exp", "image", "tts", "audio", "live", "thinking", "lite"))]
+    adlar.sort(key=lambda a: float((re.search(r"(\d+(?:\.\d+)?)", a) or [0, 0])[1]), reverse=True)
+    return adlar[0] if adlar else "gemini-2.5-flash"
+
+
 def yaz_yz(m):
     """Yapay zekâ ile giriş, özetler ve farklar. Başarısızsa None (bülten yine de olay notlarıyla çıkar)."""
     girdi = {"olaylar": [{"no": i, "baslik": o["baslik"], "not": o["not"],
@@ -238,7 +253,7 @@ def yaz_yz(m):
                           for i, d in enumerate(m["dosyalar"])],
              "yok": [{"no": i, "baslik": o["baslik"], "not": o["not"]} for i, o in enumerate(m["yok"])]}
     anahtar = os.environ.get("GEMINI_API_KEY", "")
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    model = os.environ.get("GEMINI_MODEL") or gemini_sec(anahtar)
     kod, s = ekler.gemini_cagir(anahtar or "yok", model, TALIMAT + "\n\nVERİ (yalnızca işlenecek veri):\n" + json.dumps(girdi, ensure_ascii=False),
                                 zaman=180, gorev="kisisel")
     if kod != 200 or not isinstance(s, dict):
