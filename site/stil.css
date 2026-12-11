@@ -4,7 +4,7 @@
    Akış tek sütunda ve ortada; kartlar genişliğe göre bir, iki ya da üç sütuna diziliyor. */
 :root{
   /* sayfa */
-  --bg:#f3f2ee; --yuzey:#fbfaf7; --yuzey2:#ebeae4; --ink:#1d2421; --ink2:#4a5550; --soluk:#7b847e; --cizgi:#e0dfd8;
+  --bg:#f0f3f6; --yuzey:#fbfcfd; --yuzey2:#e7ebef; --ink:#1d2421; --ink2:#4a5550; --soluk:#7b847e; --cizgi:#dde2e7;
   --yesil:#2b7a57; --kirmizi:#c9544e;
   /* kartlar */
   --kart:#ffffff; --k-ink:#1d2421; --k-ink2:#47524c; --k-soluk:#7b847e; --k-cizgi:#ebeae4; --k-yuzey2:#f1f0eb;

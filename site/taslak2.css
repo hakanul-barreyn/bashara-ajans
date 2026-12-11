@@ -230,7 +230,7 @@
 a.t2-hh:hover .t2-hh-a{text-decoration:underline}
 
 /* ---- Al Jazeera düzeni: geniş sütunda haber kümeleri ve liste, dar sütunda olay ağaçları */
-.t2{--zemin:#f6f6f2;--cizgi:#e6e6e1}
+.t2{--zemin:#f4f6f8;--cizgi:#e2e6ea}
 .t2-kume,.t2-akis,.t2-bant{--kanat:0px;--kanat-s:0px;background:var(--kart);border-radius:20px;padding:18px 16px;display:block}
 .t2-kume-bas{display:flex;flex-direction:column;gap:18px}
 .t2-kumeler{display:flex;flex-direction:column;gap:12px}
