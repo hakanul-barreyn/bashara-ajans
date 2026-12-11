@@ -604,3 +604,35 @@ html[lang="en"] .t4-dil-tr,html:not([lang="en"]) .t4-dil-en{display:none}
 .t4-eski-s:hover .t4-eski-b{text-decoration:underline}
 .t4-eski .t4-dahafazla{margin-left:0}
 a.t4-eski-git{display:inline-block;text-decoration:none}
+
+/* ---- Anlatılar bandı (ana sayfa): solda Kim nasıl yazdı, sağda tarafların açıklamaları; kutusuz, ince çizgiler */
+.t4-anl{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:900px){.t4-anl{grid-template-columns:1fr;gap:28px}}
+.t4-anl-ust{display:flex;align-items:center;gap:10px;font:700 .72rem var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--soluk);margin-bottom:10px}
+.t4-anl-ok{margin-left:auto;display:inline-flex;gap:4px}
+.t4-anl-ok button{width:28px;height:28px;border-radius:50%;border:1px solid var(--cizgi);background:transparent;font:500 1rem/1 var(--sans);color:var(--murekkep);cursor:pointer}
+.t4-anl-ok button:hover:not(:disabled){border-color:var(--vurgu);color:var(--vurgu)}
+.t4-anl-ok button:disabled{opacity:.35;cursor:default}
+#anlatilar .t4-kars{display:block}
+#anlatilar .t4-kars-k{background:none;border-radius:0;padding:0;box-shadow:none}
+#anlatilar .t4-kars-k h3{font-size:clamp(1.2rem,1rem + .6vw,1.5rem);line-height:1.25;margin:0 0 4px}
+#anlatilar .t4-kars-k h3 a{color:inherit;text-decoration:none}#anlatilar .t4-kars-k h3 a:hover{text-decoration:underline}
+#anlatilar .t4-kars-not{margin:0 0 16px;font-size:.8rem;color:var(--soluk)}
+#anlatilar .t4-kars-k ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:1440px){#anlatilar .t4-kars-k ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}}
+@media (max-width:480px){#anlatilar .t4-kars-k ol{grid-template-columns:1fr}}
+#anlatilar .t4-kars-k li{border:0;border-top:2px solid var(--kamp,#999);padding:8px 0 0;margin:0;background:none}
+#anlatilar .t4-kars-k li a{display:flex;flex-direction:column;gap:5px;color:var(--murekkep);text-decoration:none}
+#anlatilar .t4-kars-ust{font:700 .7rem var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--soluk)}
+#anlatilar .t4-kars-ust b{color:var(--kamp,#999)}
+#anlatilar .t4-kars-b{font-size:.94rem;line-height:1.45}
+#anlatilar .t4-kars-k li a:hover .t4-kars-b{text-decoration:underline}
+.t4-anl-ac{border-left:1px solid var(--cizgi);padding-left:28px}
+@media (max-width:900px){.t4-anl-ac{border-left:0;padding-left:0;border-top:1px solid var(--cizgi);padding-top:20px}}
+.t4-anl-akis{list-style:none;margin:0;padding:0}
+.t4-anl-akis li{border-top:1px solid var(--cizgi)}.t4-anl-akis li:first-child{border-top:0}
+.t4-anl-akis a{display:flex;flex-direction:column;gap:4px;padding:11px 0;color:var(--murekkep);text-decoration:none}
+.t4-anl-taraf{font:700 .68rem var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--kirmizi)}
+.t4-anl-b{font-family:var(--serif,Georgia,serif);font-size:1rem;line-height:1.35}
+.t4-anl-akis a:hover .t4-anl-b{text-decoration:underline}
+.t4-anl-not{margin:6px 0 0;font-size:.78rem;color:var(--soluk)}.t4-anl-not a{color:var(--vurgu);font-weight:600}

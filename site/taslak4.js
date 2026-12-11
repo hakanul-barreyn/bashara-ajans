@@ -675,7 +675,7 @@
     }
     var simdi = new Date().toISOString();
     var E = ((elle && elle.karsilastirmalar) || []).filter(function (x) { return x.satirlar && x.satirlar.length >= 2; });
-    if (ana) E = E.slice(0, 2);
+    if (ana) E = E.slice(0, 3);
     if (E.length) {
       if (!ana) kok.appendChild(el("h2", "t4-kars-bas", t("Masanın seçtikleri", "Editors’ picks")));
       var g1 = el("div", "t4-kars");
@@ -685,7 +685,6 @@
       });
       kok.appendChild(g1);
     }
-    if (ana) kok.closest("section").hidden = false;
     // olay kümesine yanlışlıkla girmiş başlıkları ayıkla: başlık, olayın başlığıyla ya da kümedeki başka bir başlıkla en az iki kök paylaşmalı
     function kok5(x) { return String(x || "").toLocaleLowerCase("tr").replace(/[’'`"“”.,:;!?()«»\-]/g, " ").split(/\s+/).filter(function (w) { return w.length >= 4; }).map(function (w) { return w.slice(0, 5); }); }
     function ortak(a, b) { var n = 0, S = {}; a.forEach(function (w) { S[w] = 1; }); b.forEach(function (w) { if (S[w]) { n++; S[w] = 0; } }); return n; }
@@ -702,10 +701,10 @@
       if (sec.length >= 2) otomatik.push([o, sec.concat(kalan).slice(0, 4), sec.length]);
     });
     if (ana) {
-      if (E.length >= 2 || (!E.length && !otomatik.length)) { kok.closest("section").hidden = !E.length; return; }
-      otomatik = otomatik.sort(function (x, y) { return y[2] - x[2]; }).slice(0, 2 - E.length);
+      if (E.length >= 3 || (!E.length && !otomatik.length)) { if (E.length) { karsSayfala(kok); anlatiGoster(); } return; }
+      otomatik = otomatik.sort(function (x, y) { return y[2] - x[2]; }).slice(0, 3 - E.length);
     } else kok.appendChild(el("h2", "t4-kars-bas", t("Gündemde kim nasıl yazdı", "How the agenda was reported")));
-    if (!otomatik.length) { kok.appendChild(el("p", "t4-meta", t("Şu an iki ayrı kamptan haberi olan olay yok.", "No story currently has coverage from two different camps."))); return; }
+    if (!otomatik.length) { if (ana) { if (E.length) { karsSayfala(kok); anlatiGoster(); } return; } kok.appendChild(el("p", "t4-meta", t("Şu an iki ayrı kamptan haberi olan olay yok.", "No story currently has coverage from two different camps."))); return; }
     var g2 = el("div", "t4-kars");
     otomatik.sort(function (x, y) { return y[2] - x[2]; });   // çok kamplı olaylar önce
     otomatik.slice(0, 18).forEach(function (x) {
@@ -714,28 +713,40 @@
         t(kampSay(o.kaynaklar).n + " yayın · ", kampSay(o.kaynaklar).n + " outlets · ") + saat(o.son)));
     });
     kok.appendChild(g2);
-    if (ana) kok.closest("section").hidden = false;
+    if (ana) { karsSayfala(kok); anlatiGoster(); }
+  }
+  // Anlatılar bandı (ana sayfa): Kim nasıl yazdı ile tarafların açıklamaları tek bölümde
+  function anlatiGoster() { var s = $("anlatilar"); if (s) s.hidden = false; }
+  // karşılaştırmalar tek tek: üstte "Kim nasıl yazdı · 1/3" ve oklar
+  function karsSayfala(kok) {
+    var K3 = Array.prototype.slice.call(kok.querySelectorAll(".t4-kars-k")); if (!K3.length) return;
+    var i = 0, ust = el("div", "t4-anl-ust"), say = el("span", "t4-anl-say"), geri = el("button", null, "‹"), ileri = el("button", null, "›");
+    geri.type = ileri.type = "button"; geri.setAttribute("aria-label", t("Önceki", "Previous")); ileri.setAttribute("aria-label", t("Sonraki", "Next"));
+    function goster() { K3.forEach(function (x, j) { x.hidden = j !== i; }); say.textContent = t("Kim nasıl yazdı", "Who wrote what") + " · " + (i + 1) + "/" + K3.length; geri.disabled = i === 0; ileri.disabled = i === K3.length - 1; }
+    geri.onclick = function () { if (i > 0) { i--; goster(); } }; ileri.onclick = function () { if (i < K3.length - 1) { i++; goster(); } };
+    ust.append(say); if (K3.length > 1) { var ok = el("span", "t4-anl-ok"); ok.append(geri, ileri); ust.appendChild(ok); }
+    kok.insertBefore(ust, kok.firstChild); goster();
   }
   // Ana sayfa: tarafların son açıklamaları. Siyasi ve insani açıklamalar; askerî iddialar yalnızca açıklamalar sayfasında.
   function aciklamaAnaCiz(d, E) {
     var kok = $("t4AcAna"); if (!kok) return; kok.textContent = ""; E = E || {};
-    var TUR_AD = { siyasi: ["Siyasi", "Political"], insani: ["İnsani", "Humanitarian"], diger: ["Açıklama", "Statement"] };
     var L = ((d && d.aciklamalar) || []).map(function (a) { return E[a.id] ? Object.assign({}, a, E[a.id], { id: a.id }) : a; })
       .filter(function (a) { return a.tur !== "askeri" && (Date.now() - new Date(a.tarih)) / 864e5 < 7; })
       .sort(function (p, q) { return String(q.tarih).localeCompare(String(p.tarih)); });
     var gor = {}, sec = [];
     L.forEach(function (a) { if (sec.length < 4 && (gor[a.taraf] || 0) < 2) { gor[a.taraf] = (gor[a.taraf] || 0) + 1; sec.push(a); } });
     if (!sec.length) return;
+    kok.appendChild(el("div", "t4-anl-ust", t("Tarafların açıklamaları", "Statements by the parties")));
+    var ol = el("ol", "t4-anl-akis");
     sec.forEach(function (a) {
-      var k = el("a", "t4-kart t4-ac-kart" + (a.metin ? " haber" : "")); k.href = "aciklamalar.html#a-" + a.id;
-      var ust = el("div", "t4-ac-ust");
-      ust.append(el("span", "t4-ac-taraf", EN ? a.taraf_en || a.taraf : a.taraf), el("span", "t4-meta", (TUR_AD[a.tur] || TUR_AD.diger)[EN ? 1 : 0] + " · " + once(a.tarih)));
-      if (a.metin) ust.appendChild(el("span", "t4-ac-haber", t("Haber", "Story")));
-      k.append(ust, el("span", "t4-baslik", EN && a.baslik_en ? a.baslik_en : a.baslik),
-        el("p", "t4-ac-ozet", (EN ? (a.metin_en || [])[0] || a.ozet_en : (a.metin || [])[0] || a.ozet) || ""));
-      kok.appendChild(k);
+      var li = el("li"), k = el("a"); k.href = "aciklamalar.html#a-" + a.id;
+      k.append(el("span", "t4-anl-taraf", (EN ? a.taraf_en || a.taraf : a.taraf) + " · " + once(a.tarih) + (a.metin ? " · " + t("Haber", "Story") : "")),
+        el("span", "t4-anl-b", EN && a.baslik_en ? a.baslik_en : a.baslik));
+      li.appendChild(k); ol.appendChild(li);
     });
-    kok.closest("section").hidden = false;
+    var alt = el("p", "t4-anl-not"), tum = el("a", null, t("Tümü ›", "All ›")); tum.href = "aciklamalar.html";
+    alt.append(t("İddialar açıklama sahibine aittir · ", "Claims are the issuers’ own · "), tum);
+    kok.append(ol, alt); anlatiGoster();
   }
   function bolgelerCiz() {
     var kok = $("t4Bolgeler"); if (!kok) return; kok.textContent = ""; bankaBirak("bolge");
