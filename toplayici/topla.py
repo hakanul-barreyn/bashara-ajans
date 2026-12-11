@@ -1880,6 +1880,12 @@ def main():
         dogrulama.calistir(KOK, durum, olay_veri.get("olaylar", []), {h["id"]: h for h in tut}, kaynaklar, SIMDI, log=log)
     except Exception as e:
         log(f"Doğrulama hatası: {e}")
+    # Haftalık bülten: editörün onayladığı taslağı (gizli panel deposunda) yayımla
+    try:
+        import haftalik
+        haftalik.yayimla(log=log, panel=os.environ.get("PANEL_VERI") or None)
+    except Exception as e:
+        log(f"Haftalık bülten hatası: {e}")
     # Instagram: önce bir önceki çalıştırmada hazırlanıp sitede yayımlanmış kartları gönder, sonra yenilerini hazırla
     try:
         instagram.yayinla(KOK, durum, SIMDI, log=log)

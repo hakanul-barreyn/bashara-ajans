@@ -1,0 +1,70 @@
+name: Haftalık bülten taslağı
+
+# Her pazartesi sabahı önceki haftanın (pazartesi-pazar) bülten taslağını yazar. Taslak herkese açık depoya girmez:
+# gizli panel deposuna (alboroto-panel) bultenler/<hafta>.json olarak yazılır. Editöre Telegram'dan bültenin tamamı ve
+# "Yayımla / Reddet" düğmeleri gelir; onaylanınca topla bir sonraki turda sitede, kanalda ve e-posta sürümüyle yayımlar.
+# Gizliler: PANEL_GH_TOKEN (alboroto-panel'e yazabilen anahtar), GEMINI_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_YONETICI.
+# Elle: "bas" alanına haftanın pazartesisi (2026-11-30); virgülle birden çok hafta yazılabilir.
+
+on:
+  schedule:
+    - cron: "47 4 * * 1"   # 04.47 UTC = 07.47 Türkiye, pazartesi
+  workflow_dispatch:
+    inputs:
+      bas:
+        description: "Haftanın pazartesisi (YYYY-AA-GG), virgülle birden çok; boşsa önceki hafta"
+        required: false
+        default: ""
+      sessiz:
+        description: "Telegram'a gönderme (1)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: haftalik-bulten
+  cancel-in-progress: false
+
+jobs:
+  taslak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Veriyi al
+        run: git fetch -q --depth 1 origin veri && git checkout FETCH_HEAD -- data && git reset -q
+      - name: Panel deposunu al
+        env:
+          PANEL_YAZ: ${{ secrets.PANEL_GH_TOKEN }}
+        run: |
+          if [ -z "$PANEL_YAZ" ]; then echo "::error::PANEL_GH_TOKEN yok: taslak gizli depoya yazılamaz"; exit 1; fi
+          git clone -q --depth 1 "https://x-access-token:${PANEL_YAZ}@github.com/hakanul-barreyn/alboroto-panel.git" "$RUNNER_TEMP/panel"
+          mkdir -p "$RUNNER_TEMP/panel/bultenler"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Taslağı yaz
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_YONETICI: ${{ secrets.TELEGRAM_YONETICI }}
+          HAFTALIK_TASLAK_DIZIN: ${{ runner.temp }}/panel/bultenler
+          BAS: ${{ inputs.bas }}
+          SESSIZ: ${{ inputs.sessiz }}
+        run: |
+          EK=""; [ "$SESSIZ" = "1" ] && EK="--sessiz"
+          if [ -z "$BAS" ]; then python toplayici/haftalik.py uret $EK
+          else for b in $(echo "$BAS" | tr ',' ' '); do python toplayici/haftalik.py uret --bas "$b" $EK; done; fi
+      - name: Taslağı gizli depoya kaydet
+        env:
+          PANEL_YAZ: ${{ secrets.PANEL_GH_TOKEN }}
+        run: |
+          cd "$RUNNER_TEMP/panel"
+          git add bultenler
+          git diff --cached --quiet && { echo "Yeni taslak yok"; exit 0; }
+          git -c user.name="zbs-bulten" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Haftalık bülten taslağı"
+          git push -q origin HEAD

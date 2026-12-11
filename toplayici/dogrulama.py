@@ -291,6 +291,21 @@ def calistir(kok, durum, olaylar, haberler, kaynaklar_liste, simdi, log=print):
                     _api(token, "answerCallbackQuery", {"callback_query_id": c["id"],
                                                         "text": "✅ Not onaylandı." if karar == "onaylandi" else "Not gösterilmeyecek."})
                     continue
+                if parca[0] == "b" and len(parca) == 3:
+                    # Haftalık bülten onayı: b:onay:<hafta> / b:red:<hafta> → data/dogrulama.json bulten_onay; haftalik.yayimla uygular
+                    karar = "onaylandi" if parca[1] == "onay" else "reddedildi"
+                    veri.setdefault("bulten_onay", {})[parca[2]] = {"durum": karar, "t": simdi.isoformat()}
+                    degisti = True
+                    log(f"Bülten onayı: {parca[2]} → {karar}")
+                    sonuc = ("✅ Onaylandı: en geç 15 dakika içinde sitede, kanalda ve e-posta sürümüyle yayına girecek."
+                             if karar == "onaylandi" else "Reddedildi; bu bülten yayımlanmayacak.")
+                    _api(token, "answerCallbackQuery", {"callback_query_id": c["id"], "text": sonuc[:180]})
+                    msg = c.get("message") or {}
+                    if msg.get("message_id"):
+                        _api(token, "editMessageReplyMarkup", {"chat_id": msg["chat"]["id"], "message_id": msg["message_id"],
+                                                               "reply_markup": {"inline_keyboard": []}})
+                        _api(token, "sendMessage", {"chat_id": yonetici, "text": sonuc, "reply_to_message_id": msg["message_id"]})
+                    continue
                 if parca[0] == "i" and len(parca) == 3:
                     # Instagram gönderi onayı: i:yay:<öge> / i:atla:<öge>
                     q = next((x for x in durum.get("_instagram", {}).get("kuyruk", []) if x["id"] == parca[2]), None)

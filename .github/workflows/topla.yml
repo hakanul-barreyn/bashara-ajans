@@ -100,6 +100,7 @@ jobs:
           IG_OGE: ${{ inputs.ig_oge }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PANEL_ISLEMLER: ${{ runner.temp }}/panel-islemler.json
+          PANEL_VERI: ${{ runner.temp }}/panel-veri
         run: python toplayici/topla.py
 
       - name: Veriyi kaydet
