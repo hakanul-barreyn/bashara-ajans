@@ -10,6 +10,8 @@ SECIM = [
     ("nasira-duvar", "File:Al Nakba - Graffiti - Nazareth.jpg", "Nasıra’da bir duvar: Nekbe", "A wall in Nazareth: Nakba"),
     ("beyt-itab", "File:Bayt Itab natural park - panoramio (11).jpg", "Beyt İtab köyünün kalıntıları", "Ruins of the village of Bayt Itab"),
     ("hayfa-1948", "File:Destruction of Haifa Old Town 1948.png", "Hayfa eski şehri, 1948", "Haifa old town, 1948"),
+    # ana sayfadaki tam boy tarihçe bandı: geniş ekranda keskin kalsın diye 2560 piksel (beşinci alan: genişlik)
+    ("kudus-panorama", "File:Jerusalem panorama early twentieth century2.jpg", "Kudüs, 20. yüzyılın başı", "Jerusalem, early twentieth century", 2560),
     ("ayn-hilve", "File:Palestinian refugees in Ein El Hilweh refugee camp in Lebanon.jpg", "Ayn el-Hilve kampı, Lübnan", "Ein el-Hilweh camp, Lebanon"),
 ]
 def yazar_temiz(t):
@@ -26,7 +28,7 @@ if len(sys.argv) > 2:  # ikinci argüman: seçim listesi (JSON: [ad, dosya, tr, 
     SECIM = [tuple(x) for x in json.load(open(sys.argv[2], encoding="utf-8"))]
 os.makedirs(cik, exist_ok=True)
 sayfa = {}
-basliklar = [t for _, t, _, _ in SECIM]
+basliklar = [x[1] for x in SECIM]
 for i in range(0, len(basliklar), 50):   # API bir sorguda en çok 50 başlık kabul eder
     q = {"action": "query", "format": "json", "titles": "|".join(basliklar[i:i + 50]), "prop": "imageinfo",
          "iiprop": "url|extmetadata|mime", "iiurlwidth": 1600}
@@ -39,9 +41,18 @@ for i in range(0, len(basliklar), 50):   # API bir sorguda en çok 50 başlık k
     for n in v["query"].get("normalized", []):
         if n["to"] in sayfa:
             sayfa[n["from"]] = sayfa[n["to"]]
+# genişliği ayrıca belirtilen dosyalar kendi genişliğiyle yeniden sorulur
+for x in SECIM:
+    if len(x) > 4 and x[4] != 1600:
+        q = {"action": "query", "format": "json", "titles": x[1], "prop": "imageinfo", "iiprop": "url|extmetadata|mime", "iiurlwidth": int(x[4])}
+        with urllib.request.urlopen(urllib.request.Request("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(q), headers={"User-Agent": UA}), timeout=40) as r:
+            v = json.loads(r.read())
+        for p in (v.get("query") or {}).get("pages", {}).values():
+            sayfa[x[1]] = p
 temiz = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).strip()   # noqa: E731
 kunye = []
-for ad, t, tr, en in SECIM:
+for x in SECIM:
+    ad, t, tr, en = x[:4]
     p = sayfa.get(t)
     ii = ((p or {}).get("imageinfo") or [{}])[0]
     url = ii.get("thumburl")

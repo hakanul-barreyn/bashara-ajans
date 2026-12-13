@@ -1157,9 +1157,10 @@
 
   // ---- tarihçe fotoğrafı
   if ($("t4TarihceFoto")) al("data/gorsel/kapak/kapak.json").then(function (L) {
-    var k = (L || []).filter(function (x) { return x.ad === "hayfa-1948"; })[0] || (L || [])[0], f = $("t4TarihceFoto"); if (!k || !f) return;
+    var bul = function (ad) { return (L || []).filter(function (x) { return x.ad === ad; })[0]; };
+    var k = bul("kudus-panorama") || bul("hayfa-1948") || (L || [])[0], f = $("t4TarihceFoto"); if (!k || !f) return;
     var im = el("img"); im.alt = EN ? k.en : k.tr; im.loading = "lazy"; im.decoding = "async";
-    yerel(im, "data/gorsel/kapak/" + k.dosya, 1600, function () { f.remove(); });
+    yerel(im, "data/gorsel/kapak/" + k.dosya, k.ad === "kudus-panorama" ? 2560 : 1600, function () { f.remove(); });
     f.append(im, el("figcaption", null, (EN ? k.en : k.tr) + " · " + String(k.yazar || "").replace(/^(.+?)\s*\1$/, "$1") + (k.lisans ? " · " + k.lisans : "") + " · Wikimedia Commons"));
   });
 
