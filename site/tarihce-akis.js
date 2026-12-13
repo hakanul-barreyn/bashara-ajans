@@ -22,7 +22,7 @@
   function D2(o, k) { return EN && o[k + "_en"] ? o[k + "_en"] : o[k]; }
 
   Promise.all([
-    fetch("site/tarihce-akis.json?v=44").then(function (r) { return r.json(); }),
+    fetch("site/tarihce-akis.json?v=45").then(function (r) { return r.json(); }),
     fetch("site/donum.json?v=23").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita.json?v=3").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita-genis.json?v=4").then(function (r) { return r.json(); }),
@@ -921,7 +921,9 @@
     var esle = [];
     S.forEach(function (t) { t.esler.forEach(function (e) { esle.push({ e: e, t: t }); }); });
     esle.sort(function (a, b) { return b.e.length - a.e.length; });
-    var re = new RegExp("(" + esle.map(function (x) { return x.e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")");
+    // terim bir kelimenin içinde eşleşmesin ("Lehi" → "Lehistan"); kısa terimlerin ardından harf gelemez
+    var HARF = "A-Za-zÇĞİÖŞÜçğıöşüâîûÂÎÛ";
+    var re = new RegExp("(?<![" + HARF + "])(" + esle.map(function (x) { return x.e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + (x.e.length <= 5 ? "(?![" + HARF + "])" : ""); }).join("|") + ")");
     var bul = function (s) { for (var i = 0; i < esle.length; i++) if (esle[i].e === s) return esle[i].t; return null; };
     var kutu = el("div", "ta-terim-kutu"); kutu.hidden = true; kutu.setAttribute("role", "dialog");
     var kb = el("b"), kp = el("p"), ke = el("span", "ta-terim-et", EN ? "Note" : "Bilgi notu");
@@ -1356,22 +1358,28 @@
     var izle = Array.prototype.slice.call(document.querySelectorAll(".izle"));
     var serit = Array.prototype.slice.call(document.querySelectorAll(".ta-serit > [data-akis]"));
     var bekliyor = false;
+    // yalnızca ekranın yakınındaki öğeler ölçülür; önce bütün ölçümler, sonra bütün yazmalar (düzen bir kez hesaplanır)
+    var yakin = new Set(), sonP = new WeakMap();
+    var gozcu = new IntersectionObserver(function (xs) {
+      xs.forEach(function (x) { if (x.isIntersecting) yakin.add(x.target); else yakin.delete(x.target); });
+      iste();
+    }, { rootMargin: "40% 0px 40% 0px" });
+    izle.forEach(function (e) { gozcu.observe(e); });
     function iste() { if (!bekliyor) { bekliyor = true; requestAnimationFrame(guncelle); } }
     function guncelle() {
       bekliyor = false;
-      var vh = innerHeight;
-      izle.forEach(function (e) {
+      var vh = innerHeight, yaz = [];
+      yakin.forEach(function (e) {
         var r = e.getBoundingClientRect();
-        if (r.bottom < -vh * .3 || r.top > vh * 1.3) return;
-        var p = AZALT ? 1 : (e.classList.contains("ta-acilis") || e.classList.contains("ta-giris")) ? (vh - r.top) / (vh * .75) : (vh - r.top) / (vh * .45);
-        p = Math.max(0, Math.min(1, p));
-        e.style.setProperty("--p", p.toFixed(3));
-        if (e.classList.contains("ta-giris")) e.style.setProperty("--c", Math.max(0, Math.min(1, -r.top / (vh * .6))).toFixed(3));
+        var acilis = e.classList.contains("ta-acilis") || e.classList.contains("ta-giris");
+        var p = AZALT ? 1 : (vh - r.top) / (vh * (acilis ? .75 : .45));
+        yaz.push([e, Math.max(0, Math.min(1, p)).toFixed(2)]);
       });
       // ekranın %40'ını geçen son öğe "şu an okunan" öğedir (ikili arama; öğeler sırayla dizili)
       var cizgi = vh * .4, lo = 0, hi = serit.length - 1, en = null;
       while (lo <= hi) { var m = (lo + hi) >> 1; if (serit[m].getBoundingClientRect().top <= cizgi) { en = serit[m]; lo = m + 1; } else hi = m - 1; }
       if (!en && serit.length) en = serit[0];
+      yaz.forEach(function (x) { if (sonP.get(x[0]) !== x[1]) { sonP.set(x[0], x[1]); x[0].style.setProperty("--p", x[1]); } });
       if (en) NH.guncelle(+en.dataset.yil || null, en.dataset.akis);
     }
     addEventListener("scroll", iste, { passive: true });

@@ -15,9 +15,8 @@
 /* ---------- giriş ---------- */
 .ta-giris{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:80px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px));
   background:radial-gradient(110% 80% at 50% 0%,#fbf8f1 0%,var(--ta-zemin) 65%);position:relative;overflow:hidden;--p:1}
-.ta-giris::before{content:"";position:absolute;inset:0;background:url(kefiye.png) 0 0/220px 220px repeat;opacity:calc(.07 + var(--c,0) * .05);pointer-events:none}
-.ta-giris-ic{position:relative;max-width:900px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;
-  transform:translateY(calc(var(--c,0) * -60px));opacity:calc(1 - var(--c,0) * .9)}
+.ta-giris::before{content:"";position:absolute;inset:0;background:url(kefiye.png) 0 0/220px 220px repeat;opacity:.07;pointer-events:none}
+.ta-giris-ic{position:relative;max-width:900px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
 .ta-ust{margin:0;font:800 .78rem var(--ta-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ta-kirmizi)}
 .ta-baslik{margin:0;font:900 clamp(2.6rem,9vw,6.6rem)/.95 var(--ta-serif);letter-spacing:-.02em;text-wrap:balance}
 .ta-ar{margin:0;font:500 clamp(1.1rem,2.6vw,1.6rem) "Reem Kufi Fun",sans-serif;color:var(--ta-soluk);direction:rtl}
@@ -26,7 +25,7 @@
 @keyframes ta-zip{50%{transform:translateY(6px)}}
 .ta-kelime{display:inline-block;white-space:nowrap}
 .ta-harf{display:inline-block;transform:translate(calc(var(--dx) * (1 - var(--p))),calc(var(--dy) * (1 - var(--p)))) rotate(calc(var(--r) * (1 - var(--p))));
-  opacity:clamp(0,calc(var(--p) * 1.6 - .2),1);will-change:transform}
+  opacity:clamp(0,calc(var(--p) * 1.6 - .2),1)}
 .ta-giris .ta-harf{animation:ta-otur 1.4s cubic-bezier(.2,.7,.2,1) both}
 @keyframes ta-otur{from{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 .ta-tatriz{width:min(100%,560px);height:24px;overflow:visible}
