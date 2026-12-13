@@ -217,6 +217,10 @@
 .ta-bio{margin-bottom:34px;padding:22px;border-radius:3px;background:#eef3ec;border:1px solid rgba(43,122,87,.35);
   transform:translateY(calc((1 - var(--p)) * 50px));opacity:clamp(0,calc(var(--p) * 1.5),1)}
 .ta-bio-ust{display:flex;gap:18px;align-items:flex-start}
+.ta-bio.sehit{background:#e9f1ea;border-color:rgba(13,90,60,.55);border-left:5px solid #0d5a3c}
+.ta-bio.kurulus{background:#eceff3;border-color:rgba(61,74,92,.35)}
+.ta-bio.kurulus .ta-et{background:#3d4a5c}
+.ta-bio.kurulus .ta-bio-yil{color:#3d4a5c}.ta-bio.kurulus .ta-bio-serit{border-left-color:#3d4a5c}.ta-bio.kurulus .ta-bio-serit li::before{background:#3d4a5c}
 .ta-bio-foto{width:128px;flex:0 0 auto}
 .ta-bio-foto img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.05)}
 .ta-bio h3{margin:8px 0 2px;font:900 1.7rem/1.1 var(--ta-serif)}

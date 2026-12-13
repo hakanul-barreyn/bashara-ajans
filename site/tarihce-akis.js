@@ -22,7 +22,7 @@
   function D2(o, k) { return EN && o[k + "_en"] ? o[k + "_en"] : o[k]; }
 
   Promise.all([
-    fetch("site/tarihce-akis.json?v=41").then(function (r) { return r.json(); }),
+    fetch("site/tarihce-akis.json?v=42").then(function (r) { return r.json(); }),
     fetch("site/donum.json?v=22").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita.json?v=3").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita-genis.json?v=4").then(function (r) { return r.json(); }),
@@ -369,7 +369,7 @@
           baslik = D2(o, "kisi");
         } else if (o.tur === "biyografi") {
           m.classList.add("bio");
-          m.appendChild(el("p", "ty-tarih", T.bio + " · " + (o.yillar || "")));
+          m.appendChild(el("p", "ty-tarih", (o.et ? bioEt(o) : T.bio) + " · " + (o.yillar || "")));
           m.appendChild(el("h3", null, EN ? o.kisi_en : o.kisi));
           if (S.gorsel) { var bf = foto(gorseller(o, null), kul, resimler); if (bf) { bf.classList.add("kucuk"); m.appendChild(bf); } }
           m.appendChild(el("p", "ty-metin", EN ? o.ozet_en : o.ozet));
@@ -594,8 +594,12 @@
       if (o.metin) b.appendChild(el("p", "ta-alinti-ozet", D2(o, "metin")));
       return b;
     }
+    // biyografi kartının etiketi: şehit kartı, örgüt kuruluş kartı ya da düz biyografi
+    function bioEt(o) {
+      return o.et === "sehit" ? (EN ? "Martyred" : "Şehit oldu") : o.et === "kurulus" ? (EN ? "Founded" : "Kuruluş") : (EN ? "Biography" : "Biyografi");
+    }
     function biyografi(o) {
-      var b = el("article", "ta-bio izle");
+      var b = el("article", "ta-bio izle" + (o.et ? " " + o.et : ""));
       var ust = el("div", "ta-bio-ust");
       var gs = gorseller(o, null);
       if (gs.length) {
@@ -604,7 +608,7 @@
         bd.appendChild(im); bd.onclick = function () { lb.ac(gs, 0); }; ust.appendChild(bd); KUL[o.gorsel] = 1;
       }
       var b1 = el("div");
-      b1.append(el("span", "ta-et", EN ? "Biography" : "Biyografi"), el("h3", null, EN ? o.kisi_en : o.kisi), el("p", "ta-bio-yil", o.yillar), el("p", null, EN ? o.ozet_en : o.ozet));
+      b1.append(el("span", "ta-et", bioEt(o)), el("h3", null, EN ? o.kisi_en : o.kisi), el("p", "ta-bio-yil", o.yillar), el("p", null, EN ? o.ozet_en : o.ozet));
       ust.appendChild(b1); b.appendChild(ust);
       var ol = el("ol", "ta-bio-serit");
       (EN && o.satirlar_en ? o.satirlar_en : o.satirlar).forEach(function (s, i) { var li = el("li"); li.style.setProperty("--i", i); li.append(el("b", null, s[0]), el("span", null, N(s[1]))); ol.appendChild(li); });
