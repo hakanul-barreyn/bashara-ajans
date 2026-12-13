@@ -1889,6 +1889,12 @@ def main():
         haftalik.yayimla(log=log, panel=os.environ.get("PANEL_VERI") or None)
     except Exception as e:
         log(f"Haftalık bülten hatası: {e}")
+    # Haftalık söylem notu: editörün onayladığı taslak Karşılaştırmalar sayfasına
+    try:
+        import soylem
+        soylem.yayimla(log=log, panel=os.environ.get("PANEL_VERI") or None)
+    except Exception as e:
+        log(f"Söylem notu hatası: {e}")
     # Instagram: önce bir önceki çalıştırmada hazırlanıp sitede yayımlanmış kartları gönder, sonra yenilerini hazırla
     try:
         instagram.yayinla(KOK, durum, SIMDI, log=log)

@@ -806,6 +806,75 @@
     kok.appendChild(g2);
     if (ana) { karsSayfala(kok); anlatiGoster(); }
   }
+  // Söylem analizi (Karşılaştırmalar sayfasının başı): haftalık söylem notu, editör onaylı (toplayici/soylem.py)
+  function soylemCiz(liste) {
+    var kok = $("t4Soylem"); if (!kok || EN) return;
+    var L = (liste && liste.notlar) || []; if (!L.length) return;
+    function yuzde(v) { return v == null ? "–" : "%" + v; }
+    function cubuk(v, renk) { var d = el("span", "t4-sy-cubuk"), i = el("i"); i.style.width = (v || 0) + "%"; if (renk) i.style.background = renk; d.appendChild(i); return d; }
+    function ciz(n) {
+      kok.textContent = ""; kok.hidden = false;
+      var ust = el("div", "t4-sy-ust"); ust.appendChild(el("h2", null, "Söylem analizi"));
+      if (L.length > 1) {
+        var sec = el("select"); sec.setAttribute("aria-label", "Hafta");
+        L.forEach(function (x) { var o = el("option", null, x.ad); o.value = x.hafta; if (x.hafta === n.hafta) o.selected = true; sec.appendChild(o); });
+        sec.onchange = function () { al("data/soylem/" + sec.value + ".json").then(function (y) { if (y) ciz(y); }); };
+        ust.appendChild(sec);
+      }
+      kok.appendChild(ust);
+      kok.appendChild(el("p", "t4-sy-meta", "Haftalık not · " + n.ad + " · " + n.olay + " olay, " + n.baslik_sayisi + " başlık · Yapay zekâ sayılara dayanarak yazdı, editör onayladı"));
+      kok.appendChild(el("h3", "t4-sy-baslik", n.baslik));
+      (n.giris || []).forEach(function (p) { kok.appendChild(el("p", "t4-sy-p", p)); });
+      if ((n.bulgular || []).length) { var ul = el("ul", "t4-sy-bulgu"); n.bulgular.forEach(function (x) { ul.appendChild(el("li", null, x)); }); kok.appendChild(ul); }
+      // kamp kamp sayılar
+      var tw = el("div", "t4-sy-tablo"), tb = el("table");
+      var th = el("tr"); ["Kamp", "Başlık", "Faili yazmayan", "Bağlam veren", "Bakış: Filistin · aktarım · İsrail/ABD", "En çok dayandığı"].forEach(function (x) { th.appendChild(el("th", null, x)); });
+      var thead = el("thead"); thead.appendChild(th); tb.appendChild(thead);
+      var tbody = el("tbody");
+      (n.kamplar || []).forEach(function (k) {
+        var tr = el("tr"), renk = H.KAMP_RENK[k.kamp] || "#6b746f";
+        var c0 = el("td", "t4-sy-kamp"); c0.style.setProperty("--kamp", renk); c0.textContent = k.kamp; tr.appendChild(c0);
+        tr.appendChild(el("td", "t4-sy-n", String(k.n)));
+        var c2 = el("td"); c2.append(el("span", "t4-sy-sayi", yuzde(k.edilgen)), cubuk(k.edilgen, "#b3261e")); if (k.fail_n < 10) c2.appendChild(el("small", null, " (" + k.fail_n + " başlık)")); tr.appendChild(c2);
+        var c3 = el("td"); c3.append(el("span", "t4-sy-sayi", yuzde(k.baglam)), cubuk(k.baglam, "#1f6e4b")); tr.appendChild(c3);
+        var c4 = el("td");
+        if (k.bakis) {
+          var yb = el("span", "t4-sy-yigin");
+          [["filistin", "#2b8a5e"], ["aktarim", "#b9c0bb"], ["israil", "#4a72c4"]].forEach(function (z) { var i = el("i"); i.style.width = (k.bakis[z[0]] || 0) + "%"; i.style.background = z[1]; i.title = z[0] + " %" + (k.bakis[z[0]] || 0); yb.appendChild(i); });
+          c4.append(yb, el("small", null, (k.bakis.filistin || 0) + " · " + (k.bakis.aktarim || 0) + " · " + (k.bakis.israil || 0)));
+        } else c4.textContent = "–";
+        tr.appendChild(c4);
+        tr.appendChild(el("td", "t4-sy-day", (k.dayanak || []).map(function (d) { return d.ad + " (" + d.n + ")"; }).join(", ")));
+        tbody.appendChild(tr);
+      });
+      tb.appendChild(tbody); tw.appendChild(tb); kok.appendChild(tw);
+      kok.appendChild(el("p", "t4-sy-not", "Oranlar yalnızca bu haftanın karşılaştırmalarına giren başlıkları sayar, yayınların bütününü değil. “Faili yazmayan”: ölüm ya da yıkım haberinde failin adının geçmediği başlıklar (“öldü”, “hayatını kaybetti”). Kamp en az 8 başlıkla gösterilir."));
+      // örnek olaylar
+      if ((n.ornekler || []).length) {
+        kok.appendChild(el("h3", "t4-sy-ara", "Aynı olay, farklı kelimeler"));
+        var g = el("div", "t4-kars");
+        n.ornekler.forEach(function (o) {
+          var d = el("article", "t4-kars-k"); d.appendChild(el("h3", null, o.baslik));
+          if (o.yorum) d.appendChild(el("p", "t4-sy-yorum", o.yorum));
+          var ol = el("ol");
+          o.satirlar.forEach(function (x) {
+            var li = el("li"); li.style.setProperty("--kamp", H.KAMP_RENK[x.kamp] || "#6b746f");
+            var a = el("div", "t4-sy-sat"), u = el("span", "t4-kars-ust"); u.append(el("b", null, x.kamp), " · " + x.yayin);
+            a.append(u, el("span", "t4-kars-b", x.baslik));
+            var et = el("span", "t4-sy-etiket");
+            if (x.kelime) et.appendChild(el("span", "t4-sy-kelime", "“" + x.kelime + "”"));
+            if (x.fail === "edilgen") et.appendChild(el("span", "t4-sy-failsiz", "fail yazılmamış"));
+            if (x.dayanak && !/^(belirsiz|gözlem)$/i.test(x.dayanak)) et.appendChild(el("span", null, "dayanak: " + x.dayanak));
+            if (et.childNodes.length) a.appendChild(et);
+            li.appendChild(a); ol.appendChild(li);
+          });
+          d.appendChild(ol); g.appendChild(d);
+        });
+        kok.appendChild(g);
+      }
+    }
+    al("data/soylem/" + L[0].hafta + ".json").then(function (n) { if (n) ciz(n); });
+  }
   // Anlatılar bandı (ana sayfa): Kim nasıl yazdı ile tarafların açıklamaları tek bölümde
   function anlatiGoster() { var s = $("anlatilar"); if (s) s.hidden = false; }
   // karşılaştırmalar tek tek: üstte "Kim nasıl yazdı · 1/3" ve oklar
@@ -1107,6 +1176,7 @@
       OL = (((r[0] && r[0].olaylar) || []).filter(function (o) { return kampSay(o.kaynaklar).n >= 2 && bolgeO(o) && (!EN || o.baslik_en); })).sort(function (a, b) { return puan(b) - puan(a); });
       mansetCiz(); enCokCiz(); gundemListeCiz(); devamCiz(); eskiBaglanti(); dunyaCiz();
       if (SAYFA === "karsilastirma") al("data/karsilastirmalar.json").then(karsSayfaCiz, function () { karsSayfaCiz(null); });
+      if (SAYFA === "karsilastirma") al("data/soylem/liste.json").then(soylemCiz);
       if ($("t4KarsAna")) al("data/karsilastirmalar.json").then(function (d) { karsSayfaCiz(d, "t4KarsAna", true); }, function () { karsSayfaCiz(null, "t4KarsAna", true); });
       if ($("t4AcAna")) Promise.all([al("data/aciklamalar.json"), al("site/aciklama-haber.json?v=1")].map(function (p) { return p.catch(function () { return null; }); }))
         .then(function (R) { aciklamaAnaCiz(R[0], R[1]); });

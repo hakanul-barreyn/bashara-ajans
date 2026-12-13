@@ -1,6 +1,6 @@
 name: Haftalık bülten taslağı
 
-# Her pazartesi sabahı önceki haftanın (pazartesi-pazar) bülten taslağını yazar. Taslak herkese açık depoya girmez:
+# Her pazartesi sabahı önceki haftanın (pazartesi-pazar) bülten taslağını ve söylem notu taslağını (soylem.py) yazar. Taslak herkese açık depoya girmez:
 # gizli panel deposuna (alboroto-panel) bultenler/<hafta>.json olarak yazılır. Editöre Telegram'dan bültenin tamamı ve
 # "Yayımla / Reddet" düğmeleri gelir; onaylanınca topla bir sonraki turda sitede, kanalda ve e-posta sürümüyle yayımlar.
 # Gizliler: GEMINI_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_YONETICI. İsteğe bağlı PANEL_GH_TOKEN (alboroto-panel'e yazabilen
@@ -64,6 +64,21 @@ jobs:
           EK=""; [ "$SESSIZ" = "1" ] && EK="--sessiz"
           if [ -z "$BAS" ]; then python toplayici/haftalik.py uret $EK
           else for b in $(echo "$BAS" | tr ',' ' '); do python toplayici/haftalik.py uret --bas "$b" $EK; done; fi
+      - name: Söylem notu taslağı
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_YONETICI: ${{ secrets.TELEGRAM_YONETICI }}
+          BULTEN_ANAHTAR: ${{ secrets.BULTEN_ANAHTAR }}
+          BAS: ${{ inputs.bas }}
+          SESSIZ: ${{ inputs.sessiz }}
+        continue-on-error: true
+        run: |
+          EK=""; [ "$SESSIZ" = "1" ] && EK="--sessiz"
+          if [ -z "$BAS" ]; then python toplayici/soylem.py uret $EK
+          else for b in $(echo "$BAS" | tr ',' ' '); do python toplayici/soylem.py uret --bas "$b" $EK; done; fi
       - name: Taslağı kaydet
         run: |
           if [ "$YER" = panel ]; then cd "$RUNNER_TEMP/panel"; git add bultenler; else cd "$RUNNER_TEMP/bt"; git add -A; fi

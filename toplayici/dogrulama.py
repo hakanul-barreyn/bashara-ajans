@@ -306,6 +306,20 @@ def calistir(kok, durum, olaylar, haberler, kaynaklar_liste, simdi, log=print):
                                                                "reply_markup": {"inline_keyboard": []}})
                         _api(token, "sendMessage", {"chat_id": yonetici, "text": sonuc, "reply_to_message_id": msg["message_id"]})
                     continue
+                if parca[0] == "s" and len(parca) == 3:
+                    # Haftalık söylem notu onayı: s:onay:<hafta> / s:red:<hafta> → data/dogrulama.json soylem_onay; soylem.yayimla uygular
+                    karar = "onaylandi" if parca[1] == "onay" else "reddedildi"
+                    veri.setdefault("soylem_onay", {})[parca[2]] = {"durum": karar, "t": simdi.isoformat()}
+                    degisti = True
+                    log(f"Söylem notu onayı: {parca[2]} → {karar}")
+                    sonuc = ("✅ Onaylandı: en geç 15 dakika içinde Karşılaştırmalar sayfasında yayına girecek."
+                             if karar == "onaylandi" else "Reddedildi; bu söylem notu yayımlanmayacak.")
+                    _api(token, "answerCallbackQuery", {"callback_query_id": c["id"], "text": sonuc[:180]})
+                    msg = c.get("message") or {}
+                    if msg.get("message_id"):
+                        _api(token, "editMessageReplyMarkup", {"chat_id": msg["chat"]["id"], "message_id": msg["message_id"],
+                                                               "reply_markup": {"inline_keyboard": []}})
+                    continue
                 if parca[0] == "i" and len(parca) == 3:
                     # Instagram gönderi onayı: i:yay:<öge> / i:atla:<öge>
                     q = next((x for x in durum.get("_instagram", {}).get("kuyruk", []) if x["id"] == parca[2]), None)

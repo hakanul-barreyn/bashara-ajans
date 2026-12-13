@@ -57,7 +57,7 @@ SAYFALAR = [
      "Gündemdeki olayları Türk, İsrail, Arap, İran ve Batı basını nasıl yazdı? Aynı olayın başlıkları yan yana, kaynağın kendi kelimeleriyle.",
      ("Kim nasıl yazdı", "Who wrote what"), ("Aynı olay, farklı kamplardan başlıklar. Her kamptan bir başlık; başlıklar kaynağın kendi kelimeleriyle.",
                                             "One story, headlines from different camps, in each outlet’s own words."),
-     "kisa", '<div id="t4Kars"></div>'),
+     "kisa", '<section class="t4-soylem" id="t4Soylem" hidden></section><div id="t4Kars"></div>'),
     ("dunya-basini.html", "dunya", "Dünya basını: ABD, Avrupa, Malezya, Endonezya ve Afrika'dan Filistin haberleri, Türkçe",
      "ABD, İngiltere, Fransa, Almanya, İtalya, İspanya, Malezya, Endonezya ve Afrika basınının Filistin ve bölgeye dair son haberleri, Türkçe başlıklarla.",
      ("Dünya basını", "World press"), ("On iki ülke ve bölgenin basınından Gazze-Filistin ve bölge başlıkları, ABD'den Latin Amerika'ya. Başlıklar Türkçe, haberler kaynağında.",
