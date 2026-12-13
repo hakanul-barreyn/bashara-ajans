@@ -22,8 +22,8 @@
   function D2(o, k) { return EN && o[k + "_en"] ? o[k + "_en"] : o[k]; }
 
   Promise.all([
-    fetch("site/tarihce-akis.json?v=43").then(function (r) { return r.json(); }),
-    fetch("site/donum.json?v=22").then(function (r) { return r.json(); }),
+    fetch("site/tarihce-akis.json?v=44").then(function (r) { return r.json(); }),
+    fetch("site/donum.json?v=23").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita.json?v=3").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita-genis.json?v=4").then(function (r) { return r.json(); }),
     fetch("data/gorsel/tarihce/kapak.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
@@ -455,7 +455,8 @@
 
     function oge(o, a) {
       var e = o.tur === "alinti" ? alinti(o) : o.tur === "biyografi" ? biyografi(o) : o.tur === "gazete" ? kupur(o) : kart(o);
-      if (e.nodeType === 1) {
+      // biyografi, kuruluş ve alıntı kartlarında kuşak etiketi yok
+      if (e.nodeType === 1 && o.tur !== "alinti" && o.tur !== "biyografi") {
         var et = akisEt(a);
         if (o.ortak && o.ortak.length) {   // öğe birden çok akışa ait: her biri kendi renginde etiket
           var kap = el("div", "ta-akis-etler"); kap.appendChild(et);

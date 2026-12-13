@@ -921,7 +921,8 @@
      ],
      "gorseller": [
       "viyana-1683",
-      "viyana-brandt"
+      "viyana-brandt",
+      "viyana-casteels"
      ],
      "kaynaklar": [
       {
@@ -980,7 +981,9 @@
      ],
      "gorseller": [
       "ahmed3-cesme-1867",
-      "patrona-halil"
+      "patrona-halil",
+      "sadabad-zenanname",
+      "ahmed3-cesme"
      ],
      "kaynaklar": [
       {
@@ -4000,7 +4003,9 @@
        "ad": "Akofena: Malek Bennabi, un précurseur des études coloniales",
        "url": "https://doaj.org/article/2e7bf3f5641f49d1987a7abdd46f9f59"
       }
-     ]
+     ],
+     "metin": "Cezayirli düşünür Malik bin Nebi (1905–1973) “sömürülebilirlik” kavramını Fransız sömürgesi Cezayir’i incelerken ortaya attı: Bir toplumu sömürgeye açık hâle getiren, dışarıdan gelen güçten önce kendi içindeki çözülmedir. Bin Nebi’nin izinden gidenler bu kavramı Avrupa sömürgelerinin çekildiği dönemin sonrasına da taşır: Doğrudan yönetim bitti, ama güvenlik, silah ve para üzerinden kurulan yeni bir bağımlılık başladı. Bu okumaya göre İngiltere ile Fransa’nın bıraktığı boşluğu artık ABD doldurdu; sömürülmeye müsait kalan toplumlar için yalnızca efendi değişti.",
+     "metin_en": "The Algerian thinker Malek Bennabi (1905–1973) coined the concept of “colonisability” while studying French-ruled Algeria: what makes a society open to colonisation is its inner decay, before any outside force. Those who follow Bennabi carry the concept beyond the end of European colonial rule: direct administration ended, but a new dependence built on security, arms and money began. In this reading, the United States filled the vacuum left by Britain and France; for societies that remained colonisable, only the master changed."
     },
     {
      "ref": "1973-10-06",
@@ -4022,7 +4027,11 @@
      ],
      "sina": 2,
      "sonuc": "Askerî sonuç karışıktı. Mısır kanalı geçip doğu kıyıda bir şerit tuttu ve Bar-Lev hattını düşürdü; İsrail ise karşı saldırıyla kanalın batısına geçip Mısır Üçüncü Ordusu’nu kuşattı, Golan’da Şam’a yaklaştı. Siyasi olarak Mısır kazançlı çıktı: İsrail’in yenilmezlik algısı kırıldı, Sedat masaya güçlü oturdu; kanalın doğu kıyısı 1974’te, Sina’nın tamamı 1982’de geri alındı. Suriye Golan’ı geri alamadı, yalnızca Kuneytra kenti 1974’te iade edildi.",
-     "sonuc_en": "The military outcome was mixed. Egypt crossed the canal, held a strip on the east bank and broke the Bar-Lev line; Israel counter-attacked across the canal, encircled Egypt’s Third Army and advanced towards Damascus on the Golan. Politically Egypt came out ahead: the image of Israeli invincibility was broken and Sadat sat at the table from strength; the east bank of the canal was regained in 1974 and all of Sinai by 1982. Syria did not recover the Golan; only the town of Quneitra was returned in 1974."
+     "sonuc_en": "The military outcome was mixed. Egypt crossed the canal, held a strip on the east bank and broke the Bar-Lev line; Israel counter-attacked across the canal, encircled Egypt’s Third Army and advanced towards Damascus on the Golan. Politically Egypt came out ahead: the image of Israeli invincibility was broken and Sadat sat at the table from strength; the east bank of the canal was regained in 1974 and all of Sinai by 1982. Syria did not recover the Golan; only the town of Quneitra was returned in 1974.",
+     "gorseller": [
+      "suveys-gecis-1973",
+      "suveys-kopru-1973"
+     ]
     },
     {
      "yeni": true,
@@ -4268,6 +4277,156 @@
        "ad": "Avi Shlaim, The Iron Wall: Israel and the Arab World (W. W. Norton, 2000)",
        "tur": "akademik"
       }
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1964",
+     "baslik": "Lübnan’da Cemaat-i İslamiye kuruldu",
+     "baslik_en": "Al-Jama’a al-Islamiyya is founded in Lebanon",
+     "metin": "Trablus’taki İbadurrahman cemiyetinden çıkan gençler, Fethi Yeken ve Faysal Mevlevi’nin önderliğinde Müslüman Kardeşler’in Lübnan kolunu kurdu. Mezhep paylaşımına dayalı Lübnan siyasetinde ilk örgütlü Sünni İslamcı hareketti. Hizbullah’tan önce silahlı bir kanadı da oldu: İsrail’in 1982 işgaline karşı Sayda ve çevresinde Fecr Kuvvetleri’ni kurdu, İsrail 2000’de güneyden çekilince bu kanadın etkinliği azaldı. Cemaat 1992’de meclise girdi.",
+     "metin_en": "Young members of the ’Ibad al-Rahman society in Tripoli, led by Fathi Yakan and Faysal Mawlawi, founded the Lebanese branch of the Muslim Brotherhood. It was the first organised Sunni Islamist movement in Lebanon’s sectarian politics. It had an armed wing before Hezbollah did: it formed the Fajr Forces around Sidon against Israel’s 1982 invasion, and the wing’s activity declined after Israel left the south in 2000. The group entered parliament in 1992.",
+     "kaynaklar": [
+      {
+       "ad": "AFPC World Almanac of Islamism: Lebanon",
+       "url": "https://almanac.afpc.org/uploads/documents/Lebanon_1.pdf"
+      }
+     ],
+     "ortak": [
+      "islami"
+     ]
+    },
+    {
+     "tur": "biyografi",
+     "kisi": "Fethi Yeken",
+     "kisi_en": "Fathi Yakan",
+     "yillar": "1933–2009",
+     "ozet": "Lübnan Sünni İslamcılığının fikir babası. Cemaat-i İslamiye’nin kurucusu; ömrünün sonunda Hizbullah’la aynı safta yer alan İslami Eylem Cephesi’ni kurdu.",
+     "ozet_en": "The intellectual father of Lebanese Sunni Islamism. Founder of al-Jama’a al-Islamiyya; late in life he founded the Islamic Action Front, which stood on the same side as Hezbollah.",
+     "satirlar": [
+      [
+       "1933",
+       "9 Şubat’ta Trablus’ta doğdu."
+      ],
+      [
+       "1950’ler",
+       "Trablus’taki İbadurrahman merkezine katıldı; Lübnan’daki İslami hareketin öncüleri arasına girdi."
+      ],
+      [
+       "1964",
+       "Faysal Mevlevi’yle birlikte Cemaat-i İslamiye’yi kurdu, uzun yıllar genel sekreteri oldu."
+      ],
+      [
+       "1970’ler",
+       "Kitaplarıyla bütün Arap dünyasında okunan bir hareket düşünürü oldu; en bilineni, Türkçeye de çevrilen “To Be a Muslim” (Müslüman Olmam Neyi Gerektirir?)."
+      ],
+      [
+       "1992",
+       "Trablus’tan milletvekili seçildi; İslamcıların Lübnan meclisine katılmasının yolunu açtı."
+      ],
+      [
+       "Ağustos 2006",
+       "Temmuz Savaşı’ndan sonra Cemaat’in Hariri çizgisine yakınlaşmasına karşı çıkarak ayrıldı, İslami Eylem Cephesi’ni kurdu; Siniora hükümetine karşı Hizbullah’ın önderliğindeki muhalefete katıldı."
+      ],
+      [
+       "13 Haziran 2009",
+       "Beyrut’ta öldü."
+      ]
+     ],
+     "satirlar_en": [
+      [
+       "1933",
+       "Born in Tripoli on 9 February."
+      ],
+      [
+       "1950s",
+       "Joined the ’Ibad al-Rahman centre in Tripoli; became one of the pioneers of Lebanon’s Islamic movement."
+      ],
+      [
+       "1964",
+       "Founded al-Jama’a al-Islamiyya with Faysal Mawlawi and served as its secretary-general for many years."
+      ],
+      [
+       "1970s",
+       "Became a movement thinker read across the Arab world; his best-known book, also translated into Turkish, is “To Be a Muslim”."
+      ],
+      [
+       "1992",
+       "Elected to parliament for Tripoli; opened the way for Islamists to take part in Lebanon’s parliament."
+      ],
+      [
+       "August 2006",
+       "After the July War he broke away in protest at the group’s drift towards the Hariri camp and founded the Islamic Action Front, joining the Hezbollah-led opposition against the Siniora government."
+      ],
+      [
+       "13 June 2009",
+       "Died in Beirut."
+      ]
+     ],
+     "kaynaklar": [
+      {
+       "ad": "Radiance Weekly: Dr. Fathi Yakan (1933–2009)",
+       "url": "https://radianceweekly.net/dr-fathi-yakan-1933-2009"
+      }
+     ],
+     "kaynakca": [
+      {
+       "ad": "Robert G. Rabil, Salafism in Lebanon (Georgetown University Press, 2014)",
+       "tur": "akademik"
+      }
+     ],
+     "sira": "1964~b"
+    },
+    {
+     "ref": "1973",
+     "kaynakca": [
+      {
+       "ad": "Ziad Abu-Amr, Islamic Fundamentalism in the West Bank and Gaza: Muslim Brotherhood and Islamic Jihad (Indiana University Press, 1994)",
+       "tur": "akademik"
+      },
+      {
+       "ad": "Beverley Milton-Edwards, Islamic Politics in Palestine (I.B. Tauris, 1996)",
+       "tur": "akademik"
+      }
+     ],
+     "ortak": [
+      "islami"
+     ]
+    },
+    {
+     "yeni": true,
+     "tarih": "1969-08-21",
+     "baslik": "Mescid-i Aksa yandı",
+     "baslik_en": "Al-Aqsa burns",
+     "metin": "21 Ağustos 1969 sabahı Avustralyalı Denis Michael Rohan, Mağaribe Kapısı’ndan girdiği Mescid-i Aksa’nın kıble mescidini ateşe verdi. Selahaddin Eyyubi’nin 1187’de Kudüs’ü geri aldığında koydurduğu sekiz asırlık minber yandı. BM Güvenlik Konseyi 271 sayılı kararla İsrail’i kınadı; ABD çekimser kaldı. Müslüman devletler birkaç hafta sonra Rabat’ta toplandı ve İslam Konferansı Örgütü bu zirveden doğdu. Başbakan Golda Meir’e atfedilen, ama kaynağı gösterilemeyen bir söze göre o gece uyuyamamış, ertesi gün Arapların her yönden geleceğini düşünmüştü. O gün kimse gelmedi. Gelenler, 7 Ekim 2023 sabahı geldi.",
+     "metin_en": "On the morning of 21 August 1969 the Australian Denis Michael Rohan entered al-Aqsa through the Moroccans’ Gate and set fire to the qibla prayer hall. The eight-century-old minbar that Saladin had installed when he retook Jerusalem in 1187 burned. The UN Security Council condemned Israel in Resolution 271; the United States abstained. Muslim states met in Rabat a few weeks later, and the Organisation of the Islamic Conference was born of that summit. According to words attributed to Prime Minister Golda Meir, for which no source has been produced, she could not sleep that night, thinking the Arabs would come from every direction the next day. No one came that day. Those who came, came on the morning of 7 October 2023.",
+     "vurgu": [
+      "O gün kimse gelmedi. Gelenler, 7 Ekim 2023 sabahı geldi."
+     ],
+     "vurgu_en": [
+      "No one came that day. Those who came, came on the morning of 7 October 2023."
+     ],
+     "gorseller": [
+      "aksa-minber",
+      "aksa-minber-kapi"
+     ],
+     "kaynaklar": [
+      {
+       "ad": "Al Jazeera Net (Arapça)",
+       "url": "https://www.ajnet.me/encyclopedia/2016/8/21/كيف-أحرق-المسجد-الأقصى-عام-1969"
+      },
+      {
+       "ad": "BM UNISPAL, 1969 yazışmaları",
+       "url": "https://www.un.org/unispal/?p=178356"
+      },
+      {
+       "ad": "The New Arab",
+       "url": "https://www.newarab.com/analysis/fifty-years-after-they-burned-al-aqsa"
+      }
+     ],
+     "kaynakca": [],
+     "ortak": [
+      "islami"
      ]
     }
    ],
@@ -4515,7 +4674,7 @@
       ],
       [
        "28 Mart 1978",
-       "Doğu Berlin’de bir hastanede öldü; resmî açıklama lösemiydi. İsrailli gazeteciler Aaron Klein (2006) ve Ronen Bergman (2018), Mossad’ın onu diş macununa konan zehirle öldürdüğünü yazdı."
+       "Doğu Berlin’de bir hastanede öldü; resmî açıklama lösemiydi. İsrailli gazeteci Aaron Klein (2006) Mossad’ın ona Bağdat’ta altı ay boyunca zehirli Belçika çikolatası yedirdiğini, Ronen Bergman (2018) ise diş macununa konan zehirle öldürdüğünü yazdı."
       ]
      ],
      "satirlar_en": [
@@ -4553,7 +4712,7 @@
       ],
       [
        "28 March 1978",
-       "Died in a hospital in East Berlin; the official cause was leukaemia. Israeli journalists Aaron Klein (2006) and Ronen Bergman (2018) wrote that Mossad killed him with poisoned toothpaste."
+       "Died in a hospital in East Berlin; the official cause was leukaemia. Israeli journalist Aaron Klein (2006) wrote that Mossad fed him poisoned Belgian chocolate in Baghdad for six months; Ronen Bergman (2018) wrote that it killed him with poisoned toothpaste."
       ]
      ],
      "kaynaklar": [
@@ -4883,120 +5042,13 @@
    "ad": "İslami hareketlerin yeniden doğuşu",
    "ar": "المقاومة الإسلامية",
    "yillar": [
-    1964,
+    1979,
     2023
    ],
    "renk": "#1f6e4b",
-   "tez": "Solun ve milliyetçiliğin tıkandığı yerde camiden, hayır kurumlarından ve üniversitelerden yeni bir kuşak çıktı. Gazze’de Şeyh Ahmed Yasin’in kurduğu Mücemma, İntifada’yla Hamas’a dönüştü; İslami Cihad İran devriminden etkilenen bir çizgide örgütlendi. Lübnan’da Hizbullah, Yemen’de Ensarullah ve İran ile birlikte zamanla “direniş ekseni” denen bir cephe oluştu.",
+   "tez": "1979’da İran’daki devrim, solun ve Arap milliyetçiliğinin tıkandığı bir anda geldi. Camiden, hayır kurumlarından ve üniversitelerden yeni bir kuşak çıktı. Gazze’de Şeyh Ahmed Yasin’in kurduğu Mücemma İntifada’yla Hamas’a dönüştü; İslami Cihad tevhidi İslam’a göre yeniden örgütlendi. Lübnan’da Hizbullah, Yemen’de Ensarullah ve İran ile birlikte zamanla “direniş ekseni” denen bir cephe oluştu.",
    "gecis": "7 Ekim’de bu cephe sahneye bütün olarak çıktı.",
    "olaylar": [
-    {
-     "yeni": true,
-     "tarih": "1964",
-     "baslik": "Lübnan’da Cemaat-i İslamiye kuruldu",
-     "baslik_en": "Al-Jama’a al-Islamiyya is founded in Lebanon",
-     "metin": "Trablus’taki İbadurrahman cemiyetinden çıkan gençler, Fethi Yeken ve Faysal Mevlevi’nin önderliğinde Müslüman Kardeşler’in Lübnan kolunu kurdu. Mezhep paylaşımına dayalı Lübnan siyasetinde ilk örgütlü Sünni İslamcı hareketti. Hizbullah’tan önce silahlı bir kanadı da oldu: İsrail’in 1982 işgaline karşı Sayda ve çevresinde Fecr Kuvvetleri’ni kurdu, İsrail 2000’de güneyden çekilince bu kanadın etkinliği azaldı. Cemaat 1992’de meclise girdi.",
-     "metin_en": "Young members of the ’Ibad al-Rahman society in Tripoli, led by Fathi Yakan and Faysal Mawlawi, founded the Lebanese branch of the Muslim Brotherhood. It was the first organised Sunni Islamist movement in Lebanon’s sectarian politics. It had an armed wing before Hezbollah did: it formed the Fajr Forces around Sidon against Israel’s 1982 invasion, and the wing’s activity declined after Israel left the south in 2000. The group entered parliament in 1992.",
-     "kaynaklar": [
-      {
-       "ad": "AFPC World Almanac of Islamism: Lebanon",
-       "url": "https://almanac.afpc.org/uploads/documents/Lebanon_1.pdf"
-      }
-     ]
-    },
-    {
-     "tur": "biyografi",
-     "kisi": "Fethi Yeken",
-     "kisi_en": "Fathi Yakan",
-     "yillar": "1933–2009",
-     "ozet": "Lübnan Sünni İslamcılığının fikir babası. Cemaat-i İslamiye’nin kurucusu; ömrünün sonunda Hizbullah’la aynı safta yer alan İslami Eylem Cephesi’ni kurdu.",
-     "ozet_en": "The intellectual father of Lebanese Sunni Islamism. Founder of al-Jama’a al-Islamiyya; late in life he founded the Islamic Action Front, which stood on the same side as Hezbollah.",
-     "satirlar": [
-      [
-       "1933",
-       "9 Şubat’ta Trablus’ta doğdu."
-      ],
-      [
-       "1950’ler",
-       "Trablus’taki İbadurrahman merkezine katıldı; Lübnan’daki İslami hareketin öncüleri arasına girdi."
-      ],
-      [
-       "1964",
-       "Faysal Mevlevi’yle birlikte Cemaat-i İslamiye’yi kurdu, uzun yıllar genel sekreteri oldu."
-      ],
-      [
-       "1970’ler",
-       "Kitaplarıyla bütün Arap dünyasında okunan bir hareket düşünürü oldu; en bilineni, Türkçeye de çevrilen “To Be a Muslim” (Müslüman Olmam Neyi Gerektirir?)."
-      ],
-      [
-       "1992",
-       "Trablus’tan milletvekili seçildi; İslamcıların Lübnan meclisine katılmasının yolunu açtı."
-      ],
-      [
-       "Ağustos 2006",
-       "Temmuz Savaşı’ndan sonra Cemaat’in Hariri çizgisine yakınlaşmasına karşı çıkarak ayrıldı, İslami Eylem Cephesi’ni kurdu; Siniora hükümetine karşı Hizbullah’ın önderliğindeki muhalefete katıldı."
-      ],
-      [
-       "13 Haziran 2009",
-       "Beyrut’ta öldü."
-      ]
-     ],
-     "satirlar_en": [
-      [
-       "1933",
-       "Born in Tripoli on 9 February."
-      ],
-      [
-       "1950s",
-       "Joined the ’Ibad al-Rahman centre in Tripoli; became one of the pioneers of Lebanon’s Islamic movement."
-      ],
-      [
-       "1964",
-       "Founded al-Jama’a al-Islamiyya with Faysal Mawlawi and served as its secretary-general for many years."
-      ],
-      [
-       "1970s",
-       "Became a movement thinker read across the Arab world; his best-known book, also translated into Turkish, is “To Be a Muslim”."
-      ],
-      [
-       "1992",
-       "Elected to parliament for Tripoli; opened the way for Islamists to take part in Lebanon’s parliament."
-      ],
-      [
-       "August 2006",
-       "After the July War he broke away in protest at the group’s drift towards the Hariri camp and founded the Islamic Action Front, joining the Hezbollah-led opposition against the Siniora government."
-      ],
-      [
-       "13 June 2009",
-       "Died in Beirut."
-      ]
-     ],
-     "kaynaklar": [
-      {
-       "ad": "Radiance Weekly: Dr. Fathi Yakan (1933–2009)",
-       "url": "https://radianceweekly.net/dr-fathi-yakan-1933-2009"
-      }
-     ],
-     "kaynakca": [
-      {
-       "ad": "Robert G. Rabil, Salafism in Lebanon (Georgetown University Press, 2014)",
-       "tur": "akademik"
-      }
-     ]
-    },
-    {
-     "ref": "1973",
-     "kaynakca": [
-      {
-       "ad": "Ziad Abu-Amr, Islamic Fundamentalism in the West Bank and Gaza: Muslim Brotherhood and Islamic Jihad (Indiana University Press, 1994)",
-       "tur": "akademik"
-      },
-      {
-       "ad": "Beverley Milton-Edwards, Islamic Politics in Palestine (I.B. Tauris, 1996)",
-       "tur": "akademik"
-      }
-     ]
-    },
     {
      "tur": "biyografi",
      "kisi": "Şeyh Ahmed Yasin",
@@ -5046,7 +5098,7 @@
       ],
       [
        "22 Mart 2004",
-       "Sabah namazından çıkarken İsrail helikopterlerinin attığı füzelerle öldürüldü; saldırıda dokuz kişi daha öldü."
+       "Sabah namazından çıkarken İsrail helikopterlerinin attığı füzelerle şehit edildi; saldırıda dokuz kişi daha şehit oldu."
       ]
      ],
      "kaynaklar": [
@@ -5100,7 +5152,7 @@
       ],
       [
        "22 March 2004",
-       "Killed by missiles fired from Israeli helicopters as he left the dawn prayer; nine other people were killed in the strike."
+       "Martyred by missiles fired from Israeli helicopters as he left the dawn prayer; nine other people were killed in the strike."
       ]
      ],
      "kaynakca": [
@@ -5112,7 +5164,9 @@
        "ad": "Khaled Hroub, Hamas: Political Thought and Practice (Institute for Palestine Studies, 2000)",
        "tur": "akademik"
       }
-     ]
+     ],
+     "et": "sehit",
+     "sira": "2004-03-22~b"
     },
     {
      "yeni": true,
@@ -5128,7 +5182,11 @@
        "tur": "akademik"
       }
      ],
-     "gorsel": "iran-1978"
+     "gorsel": "iran-1978",
+     "gorseller": [
+      "iran-devrim-1979",
+      "iran-devrim-ress"
+     ]
     },
     {
      "yeni": true,
@@ -5223,16 +5281,16 @@
     {
      "yeni": true,
      "tarih": "2004-03-22",
-     "baslik": "Şeyh Ahmed Yasin öldürüldü",
-     "metin": "Hamas’ın kurucusu Şeyh Ahmed Yasin, Gazze’de sabah namazından çıkarken İsrail helikopterlerinin attığı füzelerle öldürüldü; saldırıda dokuz kişi daha öldü.",
+     "baslik": "Şeyh Ahmed Yasin şehit edildi",
+     "metin": "Hamas’ın kurucusu Şeyh Ahmed Yasin, Gazze’de sabah namazından çıkarken İsrail helikopterlerinin attığı füzelerle şehit edildi; saldırıda dokuz kişi daha şehit oldu.",
      "kaynaklar": [
       {
        "ad": "Al Jazeera",
        "url": "https://www.aljazeera.com/news/2004/3/24/the-life-and-death-of-shaikh-yasin"
       }
      ],
-     "baslik_en": "Sheikh Ahmed Yassin is killed",
-     "metin_en": "Hamas founder Sheikh Ahmed Yassin was killed in Gaza by missiles fired from Israeli helicopters as he left the dawn prayer; nine other people were killed in the strike.",
+     "baslik_en": "Sheikh Ahmed Yassin is martyred",
+     "metin_en": "Hamas founder Sheikh Ahmed Yassin was martyred in Gaza by missiles fired from Israeli helicopters as he left the dawn prayer; nine other people were killed in the strike.",
      "kaynakca": [
       {
        "ad": "Tareq Baconi, Hamas Contained: The Rise and Pacification of Palestinian Resistance (Stanford University Press, 2018)",
@@ -5361,16 +5419,6 @@
      ]
     },
     {
-     "ref": "2017-12-06",
-     "kaynakca": [
-      {
-       "ad": "BM Genel Kurulu, ES-10/19 sayılı karar, 21 Aralık 2017",
-       "tur": "birincil",
-       "ad_en": "UN General Assembly Resolution ES-10/19, 21 December 2017"
-      }
-     ]
-    },
-    {
      "ref": "2022-05-11",
      "gorsel": "sirin-nasira",
      "kaynakca": [
@@ -5478,41 +5526,117 @@
      ]
     },
     {
-     "yeni": true,
-     "tarih": "1969-08-21",
-     "baslik": "Mescid-i Aksa yandı",
-     "baslik_en": "Al-Aqsa burns",
-     "metin": "21 Ağustos 1969 sabahı Avustralyalı Denis Michael Rohan, Mağaribe Kapısı’ndan girdiği Mescid-i Aksa’nın kıble mescidini ateşe verdi. Selahaddin Eyyubi’nin 1187’de Kudüs’ü geri aldığında koydurduğu sekiz asırlık minber yandı. BM Güvenlik Konseyi 271 sayılı kararla İsrail’i kınadı; ABD çekimser kaldı. Müslüman devletler birkaç hafta sonra Rabat’ta toplandı ve İslam Konferansı Örgütü bu zirveden doğdu. Başbakan Golda Meir’e atfedilen, ama kaynağı gösterilemeyen bir söze göre o gece uyuyamamış, ertesi gün Arapların her yönden geleceğini düşünmüştü. O gün kimse gelmedi. Gelenler, 7 Ekim 2023 sabahı geldi.",
-     "metin_en": "On the morning of 21 August 1969 the Australian Denis Michael Rohan entered al-Aqsa through the Moroccans’ Gate and set fire to the qibla prayer hall. The eight-century-old minbar that Saladin had installed when he retook Jerusalem in 1187 burned. The UN Security Council condemned Israel in Resolution 271; the United States abstained. Muslim states met in Rabat a few weeks later, and the Organisation of the Islamic Conference was born of that summit. According to words attributed to Prime Minister Golda Meir, for which no source has been produced, she could not sleep that night, thinking the Arabs would come from every direction the next day. No one came that day. Those who came, came on the morning of 7 October 2023.",
-     "vurgu": [
-      "O gün kimse gelmedi. Gelenler, 7 Ekim 2023 sabahı geldi."
+     "tur": "biyografi",
+     "et": "sehit",
+     "sira": "1995-10-26~b",
+     "kisi": "Fethi Şikaki",
+     "kisi_en": "Fathi Shiqaqi",
+     "yillar": "1951–1995",
+     "ozet": "İslami Cihad’ın kurucusu. Nasırcı bir Arap milliyetçisi olarak başladı; 1967 yenilgisinden sonra İslami harekete geçti, İran devriminin ardından Müslüman Kardeşler’den kopup tevhidi bir İslam çizgisinde kendi hareketini kurdu.",
+     "ozet_en": "The founder of Islamic Jihad. He began as a Nasserist Arab nationalist, turned to the Islamic movement after the 1967 defeat, and after the Iranian revolution broke with the Muslim Brotherhood to found his own movement along a unifying (tawhidi) Islamic line.",
+     "satirlar": [
+      [
+       "1951",
+       "Refah’ta, 1948’de Remle yakınlarındaki Zernuka köyünden sürülmüş bir mülteci ailede doğdu; UNRWA okullarında okudu."
+      ],
+      [
+       "1967’ye kadar",
+       "Gençliğinde siyasete ilgi duydu ve Nasırcı Arap milliyetçiliğine yöneldi."
+      ],
+      [
+       "1967–1968",
+       "Nekse inançlarını sorgulamasına yol açtı; Şeyh Ahmed Yasin’le tanışıp Müslüman Kardeşler’e katıldı."
+      ],
+      [
+       "1968–1974",
+       "Birzeit’te matematik okudu, Kudüs’te öğretmenlik yaptı."
+      ],
+      [
+       "1974",
+       "Mısır’da Zekazik Üniversitesi’nde tıp okumaya başladı."
+      ],
+      [
+       "1979",
+       "İran devriminden sonra “Humeyni: İslami ve Alternatif Çözüm” kitabını yazdı, Müslüman Kardeşler’le bağını kopardı; siyasi ve İslami faaliyetleri yüzünden Mısır’da tutuklandı."
+      ],
+      [
+       "1980–1981",
+       "Zekazik’teki Filistinli arkadaşlarıyla İslami Cihad’ın çekirdeğini kurdu; gizlice Filistin’e döndü, Kudüs’te Augusta Victoria Hastanesi’nde hekimlik yaptı."
+      ],
+      [
+       "1983 ve 1986",
+       "İsrail tarafından tutuklandı; ikinci tutukluluğunda hapis cezasına çarptırıldı. Hareket 1984’te onun önderliğinde silahlı mücadeleye başladı."
+      ],
+      [
+       "1 Ağustos 1988",
+       "Cezası bitmeden Lübnan’a sürüldü; Şam’a yerleşti."
+      ],
+      [
+       "26 Ekim 1995",
+       "Libya’dan dönerken Malta’da, kaldığı otelin önünde Mossad tarafından vurularak şehit edildi; Şam’da Yermük kampındaki şehitliğe gömüldü."
+      ]
      ],
-     "vurgu_en": [
-      "No one came that day. Those who came, came on the morning of 7 October 2023."
-     ],
-     "gorseller": [
-      "aksa-minber",
-      "aksa-minber-kapi"
+     "satirlar_en": [
+      [
+       "1951",
+       "Born in Rafah to a refugee family expelled in 1948 from Zarnuqa near Ramla; attended UNRWA schools."
+      ],
+      [
+       "Until 1967",
+       "Drawn to politics young, he leaned toward Nasserist Arab nationalism."
+      ],
+      [
+       "1967–1968",
+       "The Naksa made him re-examine his beliefs; introduced to Sheikh Ahmed Yassin, he joined the Muslim Brotherhood."
+      ],
+      [
+       "1968–1974",
+       "Studied mathematics at Birzeit and taught in Jerusalem."
+      ],
+      [
+       "1974",
+       "Began studying medicine at Zagazig University in Egypt."
+      ],
+      [
+       "1979",
+       "After the Iranian revolution he wrote “Khomeini: The Islamic and Alternative Solution” and broke with the Brotherhood; he was arrested in Egypt for his political and Islamic activity."
+      ],
+      [
+       "1980–1981",
+       "With Palestinian colleagues at Zagazig he formed the core of Islamic Jihad; he returned secretly to Palestine and worked as a doctor at the Augusta Victoria Hospital in Jerusalem."
+      ],
+      [
+       "1983 and 1986",
+       "Arrested by Israel; sentenced to prison the second time. Under his leadership the movement began armed struggle in 1984."
+      ],
+      [
+       "1 August 1988",
+       "Deported to Lebanon before the end of his sentence; settled in Damascus."
+      ],
+      [
+       "26 October 1995",
+       "Shot dead by Mossad outside his hotel in Malta on his way back from Libya; buried in the martyrs’ cemetery of the Yarmouk camp in Damascus."
+      ]
      ],
      "kaynaklar": [
       {
-       "ad": "Al Jazeera Net (Arapça)",
-       "url": "https://www.ajnet.me/encyclopedia/2016/8/21/كيف-أحرق-المسجد-الأقصى-عام-1969"
+       "ad": "PalQuest: Fathi Shiqaqi",
+       "url": "https://palquest.org/en/node/14247"
       },
       {
-       "ad": "BM UNISPAL, 1969 yazışmaları",
-       "url": "https://www.un.org/unispal/?p=178356"
+       "ad": "Al Jazeera Net Ansiklopedisi (Arapça)",
+       "url": "https://www.aljazeera.net/encyclopedia/2014/12/6/فتحي-الشقاقي"
       },
       {
-       "ad": "The New Arab",
-       "url": "https://www.newarab.com/analysis/fifty-years-after-they-burned-al-aqsa"
+       "ad": "Encyclopedia.com",
+       "url": "https://www.encyclopedia.com/politics/dictionaries-thesauruses-pictures-and-press-releases/shiqaqi-fathi-1951-1995"
       }
      ],
      "kaynakca": []
     }
    ],
    "ad_en": "The rebirth of the Islamic movements",
-   "tez_en": "Where the left and nationalism stalled, a new generation emerged from mosques, charities and universities. The Mujamma founded by Sheikh Ahmed Yassin in Gaza became Hamas with the Intifada; Islamic Jihad organised along a line influenced by the Iranian revolution. Together with Hezbollah in Lebanon, Ansarullah in Yemen and Iran, a front later called the “axis of resistance” took shape.",
+   "tez_en": "The revolution in Iran in 1979 came at a moment when the left and Arab nationalism had stalled. A new generation emerged from mosques, charities and universities. The Mujamma founded by Sheikh Ahmed Yassin in Gaza became Hamas with the Intifada; Islamic Jihad reorganised itself along the lines of a unifying (tawhidi) Islam. Together with Hezbollah in Lebanon, Ansarullah in Yemen and Iran, a front later called the “axis of resistance” took shape.",
    "gecis_en": "On 7 October this front took the stage as a whole.",
    "gorsel": "satila-sokak",
    "acilis": "1980"
@@ -5539,14 +5663,8 @@
      "tarih_ad_en": "1993–2005",
      "baslik": "Otobüsler ve kafeler: bombalı eylemler dönemi",
      "baslik_en": "Buses and cafés: the era of bombings",
-     "metin": "Kassam Tugayları 1993’ten 2000’lerin ortasına kadar İsrail kentlerinde otobüsleri, durakları, pazar yerlerini ve lokantaları hedef alan bombalı eylemler düzenledi; ölenlerin çoğu sivildi. İlk eylem 16 Nisan 1993’te Mehola Kavşağı’ndaydı. Büyük dalga, 25 Şubat 1994’te bir yerleşimcinin El-Halil’deki İbrahim Camii’nde namaz kılan 29 Filistinliyi öldürmesinin ardından geldi: Hamas, katliamın kırkıncı gününde Afula’da (8 ölü) ve bir hafta sonra Hadera’da (5 ölü) otobüsleri vurdu ve bunları katliama misilleme olarak sundu. Ekim 1994’te Tel Aviv’de bir otobüste 22 kişi öldü. İkinci İntifada’da en ağır kayıplar Kudüs’teki Sbarro lokantasında (Ağustos 2001, 15 ölü) ve Netanya’daki Park Oteli’nde (Mart 2002, 30 ölü) verildi. Uluslararası Af Örgütü daha 1994’te Hamas’a sivillere saldırmaktan koşulsuz vazgeçmesi çağrısı yaptı.",
-     "metin_en": "From 1993 to the mid-2000s the Qassam Brigades carried out bombings in Israeli cities targeting buses, bus stops, markets and restaurants; most of the dead were civilians. The first was at Mehola Junction on 16 April 1993. The great wave came after a settler killed 29 Palestinians at prayer in the Ibrahimi Mosque in Hebron on 25 February 1994: on the fortieth day after the massacre Hamas struck buses in Afula (8 dead) and a week later in Hadera (5 dead), presenting them as retaliation. In October 1994, 22 people were killed on a bus in Tel Aviv. In the Second Intifada the heaviest tolls came at the Sbarro restaurant in Jerusalem (August 2001, 15 dead) and the Park Hotel in Netanya (March 2002, 30 dead). As early as 1994 Amnesty International called on Hamas to stop attacking civilians unconditionally.",
-     "vurgu": [
-      "ölenlerin çoğu sivildi"
-     ],
-     "vurgu_en": [
-      "most of the dead were civilians"
-     ],
+     "metin": "Kassam Tugayları 1993’ten 2000’lerin ortasına kadar İsrail kentlerinde otobüsleri, durakları, pazar yerlerini ve lokantaları hedef alan bombalı eylemler düzenledi. İlk eylem 16 Nisan 1993’te Mehola Kavşağı’ndaydı. Büyük dalga, 25 Şubat 1994’te bir yerleşimcinin El-Halil’deki İbrahim Camii’nde namaz kılan 29 Filistinliyi öldürmesinin ardından geldi: Hamas, katliamın kırkıncı gününde Afula’da (8 ölü) ve bir hafta sonra Hadera’da (5 ölü) otobüsleri vurdu ve bunları katliama misilleme olarak sundu. Ekim 1994’te Tel Aviv’de bir otobüste 22 kişi öldü. İkinci İntifada’da en ağır kayıplar Kudüs’teki Sbarro lokantasında (Ağustos 2001, 15 ölü) ve Netanya’daki Park Oteli’nde (Mart 2002, 30 ölü) verildi. Uluslararası Af Örgütü daha 1994’te Hamas’a sivillere saldırmaktan koşulsuz vazgeçmesi çağrısı yaptı.",
+     "metin_en": "From 1993 to the mid-2000s the Qassam Brigades carried out bombings in Israeli cities targeting buses, bus stops, markets and restaurants. The first was at Mehola Junction on 16 April 1993. The great wave came after a settler killed 29 Palestinians at prayer in the Ibrahimi Mosque in Hebron on 25 February 1994: on the fortieth day after the massacre Hamas struck buses in Afula (8 dead) and a week later in Hadera (5 dead), presenting them as retaliation. In October 1994, 22 people were killed on a bus in Tel Aviv. In the Second Intifada the heaviest tolls came at the Sbarro restaurant in Jerusalem (August 2001, 15 dead) and the Park Hotel in Netanya (March 2002, 30 dead). As early as 1994 Amnesty International called on Hamas to stop attacking civilians unconditionally.",
      "kaynaklar": [
       {
        "ad": "İsrail Devlet Arşivi",
@@ -5571,7 +5689,7 @@
      "metin": "Mısır sınırındaki Refah kapısını tutan İsrail karakolunun altına kazılan yaklaşık 250 metrelik tünele 1,5 ton patlayıcı yerleştirildi. Patlamanın ardından iki savaşçı karakola girdi. Beş İsrail askeri öldürüldü, karakol yıkıldı. Eylemi Kassam Tugayları ve Fetih’e bağlı Fetih Kartalları ortak üstlendi; Kartallar savaşçılarından Muhayyed el-Ağa’nın şehit düştüğünü açıkladı ve eylemi Arafat’ın ölümüne karşılık olarak sundu.",
      "metin_en": "About 1.5 tonnes of explosives were placed in a roughly 250-metre tunnel dug under the Israeli outpost guarding the Rafah crossing on the Egyptian border. After the blast two fighters stormed the outpost. Five Israeli soldiers were killed and the outpost was destroyed. The Qassam Brigades and the Fatah Hawks, linked to Fatah, claimed the attack jointly; the Hawks announced that their fighter Muhayyed al-Agha had been martyred and presented the attack as a response to Arafat’s death.",
      "gorseller": [
-      "refah-tunel-2009"
+      "refah-kapisi"
      ],
      "kaynaklar": [
       {
@@ -5743,7 +5861,8 @@
      ],
      "kaynakca": []
     }
-   ]
+   ],
+   "gorsel": "refah-tunel-2009"
   },
   {
    "anahtar": "dayanisma",
@@ -6196,6 +6315,16 @@
       }
      ],
      "kaynakca": []
+    },
+    {
+     "ref": "2017-12-06",
+     "kaynakca": [
+      {
+       "ad": "BM Genel Kurulu, ES-10/19 sayılı karar, 21 Aralık 2017",
+       "tur": "birincil",
+       "ad_en": "UN General Assembly Resolution ES-10/19, 21 December 2017"
+      }
+     ]
     }
    ]
   },
@@ -6349,7 +6478,8 @@
      ],
      "kaynakca": []
     }
-   ]
+   ],
+   "gorsel": "filistin-bayragi"
   },
   {
    "anahtar": "enerji",
