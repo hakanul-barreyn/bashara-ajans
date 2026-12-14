@@ -19,9 +19,8 @@ import re
 import ekler
 
 SAKLA_GUN = 14
-KURAL_SURUM = 2
-CEVIRI_SURUM = 2   # tam çeviri kuralı değişince artır   # yazım kuralları değişince artır: eldeki açıklamalar yeni kurallarla yeniden yazılır
-PARTI = 8   # tam çeviri uzun: bir çağrıda 8 açıklama
+KURAL_SURUM = 2   # yazım kuralları değişince artır: eldeki açıklamalar yeni kurallarla yeniden yazılır
+PARTI = 20
 
 TARAF = {"Hamas (resmî kanal)": ("Hamas", "Hamas"), "FHKC Gazze": ("FHKC (Gazze)", "PFLP (Gaza)"),
          "İslami Cihad (kanal)": ("İslami Cihad", "Islamic Jihad")}
@@ -38,16 +37,12 @@ Her biri için, bizim haber dilimizle kısa bir haber yaz. Kurallar:
 - İsrail ordusu için "işgal ordusu" yazma; "İsrail ordusu" yaz. Taraf İsrail'i nasıl nitelediyse tırnak içinde aktarabilirsin.
 - Verilmeyen bilgi, rakam, yer, isim ekleme. Rakamları açıklamada nasılsa öyle ver ve sahibine bağla.
 - "baslik_tr": en çok 110 karakter. "ozet_tr": 1-3 cümle, en çok 400 karakter. İngilizcesi "baslik_en", "ozet_en".
-- "ceviri_tr": açıklamanın TAM Türkçe çevirisi, paragraf paragraf bir liste. Haber değeri olan hiçbir cümleyi, iddiayı, rakamı, yeri,
-  ismi, talebi ve tutumu atlama, kısaltma, özetleme; sırayı koru. Yalnızca slogan, dua, ayet, övgü, tehdit, intikam yemini ve şiddet
-  çağrısı çevrilmez; çıkardığın yere "[…]" koy. Örgütün kendi sıfatları yerine yukarıdaki tarafsız karşılıkları kullan
-  ("şehit" → "öldürülen", "mücahitler" → "savaşçılar", "işgal ordusu" → "İsrail ordusu"). "ceviri_en": aynısının İngilizcesi.
 - "tur": "askeri" (saldırı/çatışma iddiası), "siyasi" (müzakere, ateşkes, esir takası, siyasi tutum), "insani" (yardım, sağlık, yıkım)
   ya da "diger".
 - "metin_uygun": özgün metin sivillere yönelik öldürme/saldırı çağrısı, sivillere tehdit ya da bir topluluğa karşı nefret çağrısı
   içeriyorsa false, yoksa true. (Askerî iddia ya da İsrail'i sert dille kınama tek başına false sebebi değildir.)
 Yalnızca şu JSON'u döndür: {"aciklamalar": [{"no": 0, "atla": false, "baslik_tr": "...", "ozet_tr": "...", "baslik_en": "...",
-"ozet_en": "...", "ceviri_tr": ["...", "..."], "ceviri_en": ["..."], "tur": "...", "metin_uygun": true}]}"""
+"ozet_en": "...", "tur": "...", "metin_uygun": true}]}"""
 
 # Açıklamaların başındaki besmele ve ayet kalıbı: kırpılan metinde haber kısmını itiyordu
 BESMELE = re.compile(r"^[\s🔴*]*(بسم الله الرحم[ـٰ]?ن الرحيم|بسم الله الرَّحمن الرَّحيم)[\s*]*(\*?\s*[\"“«]?[^\n]{0,300}?[\"”»]\*?\s*\[[^\]]{1,30}\])?[\s*]*")
@@ -60,19 +55,6 @@ def ozgun_temizle(t):
 
 
 YASAK = re.compile(r"\b(şehit|şehadet|mücahit|kahraman|zafer|intikam|işgal ordusu)\w*", re.I)
-
-
-_YERINE = [(re.compile(r"\bişgal ordusu", re.I), "İsrail ordusu"), (re.compile(r"\bşehitler", re.I), "öldürülenler"),
-           (re.compile(r"\bşehit (oldu|düştü)", re.I), "öldürüldü"), (re.compile(r"\bşehit verdi", re.I), "kayıp verdi"), (re.compile(r"\bşehit", re.I), "öldürülen"),
-           (re.compile(r"\bmücahitlerimiz", re.I), "savaşçılarımız"), (re.compile(r"\bmücahitler", re.I), "savaşçılar"),
-           (re.compile(r"\bmücahit", re.I), "savaşçı")]
-
-
-def _yasak_temizle(t):
-    """Çeviride örgütün kendi sıfatları kalmışsa tarafsız karşılığı; kalan övgü ve intikam sözcükleri […] olur."""
-    for r, y in _YERINE:
-        t = r.sub(y, t)
-    return re.sub(r"\b(kahraman|intikam|şehadet)\w*", "[…]", t, flags=re.I)
 
 
 def _taraf(ad):
@@ -97,16 +79,11 @@ def guncelle(kok, haberler, kaynaklar, simdi, anahtar="", model="", log=print, s
         k = kmap.get(h.get("kaynak")) or {}
         if not k.get("silahli") or "t.me/" not in (k.get("url") or "") or h.get("tarih", "") < sinir:
             continue
-        if h["id"] in atlanan or (h["id"] in eldeki and eldeki[h["id"]].get("ceviri_surum") == CEVIRI_SURUM):
-            continue   # tam çevirisi olmayan eski kayıtlar yeniden yazılır (eski hâli yenisi gelene kadar kalır)
+        if h["id"] in atlanan or h["id"] in eldeki:
+            continue
         govde = (ham or {}).get(h["id"]) or h.get("giris") or ""
         bas = h.get("baslik_orj") or ""
         tam = (govde if bas.rstrip("…").strip()[:60] in govde else bas + " " + govde).strip()
-        eski_orj = (eldeki.get(h["id"]) or {}).get("orj") or ""
-        if len(eski_orj) > len(tam):
-            tam = eski_orj   # tam metin yalnızca toplandığı turda bellekte; eski kayıtta saklanan özgün metin daha uzunsa o
-        elif h["id"] in eldeki and len(tam) < 400 and not (ham or {}).get(h["id"]):
-            continue         # eski kayıt, elde yalnızca kırpık başlık var: yeniden yazmak bilgiyi azaltır
         metin = BESMELE.sub(" ", tam).strip()
         if len(metin) < 25:
             continue
@@ -136,11 +113,6 @@ def guncelle(kok, haberler, kaynaklar, simdi, anahtar="", model="", log=print, s
                                "tur": c.get("tur") if c.get("tur") in ("askeri", "siyasi", "insani") else "diger",
                                "baslik": bt, "ozet": ot,
                                "baslik_en": ekler.guvenli(c.get("baslik_en"))[:160], "ozet_en": ekler.guvenli(c.get("ozet_en"))[:560]}
-            cev = {d: [ekler.guvenli(x)[:2500] for x in (c.get("ceviri_" + d) or []) if isinstance(x, str) and ekler.guvenli(x)][:40] for d in ("tr", "en")}
-            eldeki[h["id"]]["ceviri"] = [_yasak_temizle(x) for x in cev["tr"]]
-            eldeki[h["id"]]["ceviri_surum"] = CEVIRI_SURUM
-            if cev["en"]:
-                eldeki[h["id"]]["ceviri_en"] = cev["en"]
             if orj and c.get("metin_uygun") is True:
                 eldeki[h["id"]]["orj"] = max(orj, ozgun_temizle(eski.get("orj") or ""), key=len)
                 eldeki[h["id"]]["orj_dil"] = h.get("dil") or "ar"
