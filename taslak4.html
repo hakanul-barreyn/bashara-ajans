@@ -86,9 +86,12 @@
   </section>
 
   <!-- videolar: editörün habere eklediği YouTube videoları; kapak izinle yüklenir (site/onay.js), kart habere gider -->
-  <section class="t4-bolum t4-solbas" id="videolar" aria-labelledby="t4VidBas" hidden>
-    <header class="t4-bas"><i class="t4-serit"></i><h2 id="t4VidBas" data-tr="Videolar" data-en="Videos">Videolar</h2><span class="t4-ar" lang="ar" dir="rtl" aria-hidden="true">فيديو</span></header>
-    <div class="t4-videolar" id="t4Videolar"></div>
+  <section class="t4-bolum t4-beyazbant t4-vidbant" id="videolar" aria-labelledby="t4VidBas" hidden>
+    <div class="t4-beyazbant-ic genis t4-vidbant-ic">
+      <header class="t4-bas"><i class="t4-serit"></i><h2 id="t4VidBas" data-tr="Videolar" data-en="Videos">Videolar</h2><span class="t4-ar" lang="ar" dir="rtl" aria-hidden="true">فيديو</span>
+        <p class="t4-vid-alt" data-tr="Olayın kendisi: editörün haberlere eklediği görüntüler" data-en="The event itself: footage our editors attached to the stories">Olayın kendisi: editörün haberlere eklediği görüntüler</p></header>
+      <div class="t4-videolar" id="t4Videolar"></div>
+    </div>
   </section>
 
   <!-- anlatılar: solda kim nasıl yazdı (kamplar yan yana, tek tek), sağda tarafların açıklamaları (ince akış) -->
@@ -189,7 +192,7 @@
 
 <script src="site/sayac.js?v=202611112340"></script>
 <script src="site/hesap-ortak.js?v=202612102100"></script>
-<script src="site/taslak4.js?v=22"></script>
+<script src="site/taslak4.js?v=23"></script>
 <script src="site/onay.js?v=2" defer></script>
 </body>
 </html>
