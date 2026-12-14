@@ -208,6 +208,55 @@ _VIDEO_YASAK = re.compile(r"qass?am|kassam|القسام|saraya|سرايا|hezbol
 _YT = re.compile(r"(?:youtube\.com/(?:watch\?(?:.*&)?v=|shorts/|embed/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})")
 
 
+def _video_denetle(yt, kaynaklar, simdi):
+    """YouTube'dan videonun başlığını ve kanalını okur (oEmbed); gömülemiyorsa ya da kanal yasaklıysa hata döndürür.
+    Döndürür: (kayıt, None) ya da (None, hata metni)"""
+    import urllib.parse as up
+    try:
+        with urllib.request.urlopen("https://www.youtube.com/oembed?format=json&url=" + up.quote(f"https://www.youtube.com/watch?v={yt}"), timeout=20) as r:
+            o = json.load(r)
+    except Exception:
+        return None, "Bu video gömülemiyor: silinmiş, gizli ya da kanalı gömmeye izin vermiyor."
+    kanal, kanal_url, baslik = o.get("author_name") or "", o.get("author_url") or "", o.get("title") or ""
+    silahli = [k.get("ad", "") for k in kaynaklar.values() if k.get("silahli")]
+    if _VIDEO_YASAK.search(" ".join((kanal, kanal_url))) or any(a and a.lower() in kanal.lower() for a in silahli):
+        return None, f"Bu kanalın videosu eklenmez: {_e(kanal)} (silahlı grup ya da ordu sözcülüğü kanalı)."
+    return {"yt": yt, "baslik": baslik[:200], "kanal": kanal[:100], "kanal_url": kanal_url, "tarih": simdi.isoformat()}, None
+
+
+def video_secki(kok, kaynaklar, simdi, log=print):
+    """Depodaki video-secki.json (editör seçkisi, geçmiş haberler dahil) → data/video.json. Telegram komutuyla aynı denetim.
+    Seçkiden çıkarılan video sitede de kalkar; Telegram'la eklenenlere dokunulmaz."""
+    try:
+        S = json.load(open(os.path.join(kok, "video-secki.json"), encoding="utf-8")).get("videolar", [])
+    except (OSError, ValueError):
+        return
+    yol = os.path.join(kok, "data", "video.json")
+    try:
+        L = json.load(open(yol, encoding="utf-8"))
+    except (OSError, ValueError):
+        L = {"videolar": {}}
+    istenen = {x["haber"]: x["yt"] for x in S if isinstance(x, dict) and x.get("haber") and re.fullmatch(r"[A-Za-z0-9_-]{11}", x.get("yt", ""))}
+    degisti = False
+    for hid, v in list(L["videolar"].items()):
+        if v.get("secki") and istenen.get(hid) != v.get("yt"):
+            L["videolar"].pop(hid); degisti = True
+    for hid, yt in istenen.items():
+        if L["videolar"].get(hid, {}).get("yt") == yt:
+            continue
+        kayit, hata = _video_denetle(yt, kaynaklar, simdi)
+        if hata:
+            log(f"Video seçkisi: {hid} {yt} eklenmedi: {re.sub(r'<[^>]+>', '', hata)}")
+            continue
+        kayit["secki"] = True
+        L["videolar"][hid] = kayit; degisti = True
+        log(f"Video seçkisi: {hid} ← {kayit['kanal']}: {kayit['baslik'][:60]}")
+    if degisti:
+        os.makedirs(os.path.dirname(yol), exist_ok=True)
+        with open(yol, "w", encoding="utf-8") as f:
+            json.dump(L, f, ensure_ascii=False, indent=1)
+
+
 def _video_komut(komut, geri, kok, haberler, kaynaklar, simdi):
     """Habere YouTube videosu (data/video.json). Video YouTube'un oynatıcısıyla gömülür; görsel indirilmez."""
     yol = os.path.join(kok, "data", "video.json")
@@ -231,19 +280,12 @@ def _video_komut(komut, geri, kok, haberler, kaynaklar, simdi):
         return "Biçim: /video &lt;haber bağlantısı ya da kimliği&gt; &lt;YouTube bağlantısı&gt;"
     if not hid:
         return "Haber bulunamadı. Sitedeki haber bağlantısını ya da 12 haneli kimliği yaz (haber son iki gün içinde olmalı)."
-    yt = m.group(1)
-    import urllib.parse as up
-    try:
-        with urllib.request.urlopen("https://www.youtube.com/oembed?format=json&url=" + up.quote(f"https://www.youtube.com/watch?v={yt}"), timeout=20) as r:
-            o = json.load(r)
-    except Exception:
-        return "Bu video gömülemiyor: silinmiş, gizli ya da kanalı gömmeye izin vermiyor."
-    kanal, kanal_url, baslik = o.get("author_name") or "", o.get("author_url") or "", o.get("title") or ""
-    silahli = [k.get("ad", "") for k in kaynaklar.values() if k.get("silahli")]
-    if _VIDEO_YASAK.search(" ".join((kanal, kanal_url))) or any(a and a.lower() in kanal.lower() for a in silahli):
-        return f"Bu kanalın videosu eklenmez: {_e(kanal)} (silahlı grup ya da ordu sözcülüğü kanalı)."
-    L["videolar"][hid] = {"yt": yt, "baslik": baslik[:200], "kanal": kanal[:100], "kanal_url": kanal_url, "tarih": simdi.isoformat()}
+    kayit, hata = _video_denetle(m.group(1), kaynaklar, simdi)
+    if hata:
+        return hata
+    L["videolar"][hid] = kayit
     kaydet()
+    baslik, kanal = kayit["baslik"], kayit["kanal"]
     return (f"🎬 Video eklendi:\n{_haber_satiri(haberler[hid], kaynaklar)}\n{_e(kanal)}: {_e(baslik)}\n"
             "Haber sayfasında ve aynı olayın öbür haberlerinde, bir sonraki güncellemede görünür.")
 
@@ -310,6 +352,10 @@ def calistir(kok, durum, olaylar, haberler, kaynaklar_liste, simdi, log=print):
     token = m.group(0) if m else ""
     yonetici = re.sub(r"\D", "", os.environ.get("TELEGRAM_YONETICI", ""))
     veri = _oku(kok)
+    try:
+        video_secki(kok, {k["id"]: k for k in kaynaklar_liste}, simdi, log)
+    except Exception as e:
+        log(f"Video seçkisi atlandı: {type(e).__name__}")
     veri.setdefault("etiketler", {})
     kay = durum.setdefault("_dogrulama", {"offset": 0, "oneriler": {}})
     kaynaklar = {k["id"]: k for k in kaynaklar_liste}

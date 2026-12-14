@@ -26,6 +26,16 @@
       var M = EN && a.metin_en ? a.metin_en : a.metin;
       if (M) M.forEach(function (p) { li.appendChild(el("p", null, p)); });
       else li.appendChild(el("p", null, EN && a.ozet_en ? a.ozet_en : a.ozet));
+      // açıklamanın tam çevirisi (slogan, dua, tehdit ve şiddet çağrısı çevrilmez, yerinde […] olur)
+      var C = EN && a.ceviri_en && a.ceviri_en.length ? a.ceviri_en : a.ceviri;
+      if (!M && C && C.length) {
+        var cv = el("div", "ac-ceviri");
+        cv.appendChild(el("p", "ac-ceviri-bas", (EN ? "Full statement, translated · " : "Açıklamanın tam çevirisi · ") + (EN ? a.taraf_en : a.taraf)));
+        C.forEach(function (p) { cv.appendChild(el("p", null, p)); });
+        cv.appendChild(el("p", "ac-ceviri-not", EN ? "The group’s claims, unverified. Slogans, prayers, threats and calls to violence are not translated […]."
+          : "Örgütün iddiaları; doğrulanmadı. Slogan, dua, tehdit ve şiddet çağrısı çevrilmedi […]."));
+        li.appendChild(cv);
+      }
       if (a.orj) li.appendChild(ozgunKutu(a));
       if (a.kaynaklar && a.kaynaklar.length) {
         var k = el("p", "ac-kaynak", EN ? "Context: " : "Bağlam: ");
