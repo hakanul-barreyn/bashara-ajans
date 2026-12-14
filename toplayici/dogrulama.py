@@ -247,14 +247,15 @@ def video_secki(kok, kaynaklar, simdi, log=print):
         L = {"videolar": {}}
     istenen = {x["haber"]: x["yt"] for x in S if isinstance(x, dict) and x.get("haber") and re.fullmatch(r"[A-Za-z0-9_-]{11}", x.get("yt", ""))}
     bas = {x["haber"]: int(x.get("bas") or 0) for x in S if isinstance(x, dict) and x.get("haber")}
+    dikey = {x["haber"]: bool(x.get("dikey")) for x in S if isinstance(x, dict) and x.get("haber")}
     degisti = False
     for hid, v in list(L["videolar"].items()):
         if v.get("secki") and istenen.get(hid) != v.get("yt"):
             L["videolar"].pop(hid); degisti = True
     for hid, yt in istenen.items():
         if L["videolar"].get(hid, {}).get("yt") == yt:
-            if L["videolar"][hid].get("bas", 0) != bas.get(hid, 0):
-                L["videolar"][hid]["bas"] = bas.get(hid, 0); degisti = True
+            if L["videolar"][hid].get("bas", 0) != bas.get(hid, 0) or bool(L["videolar"][hid].get("dikey")) != dikey.get(hid, False):
+                L["videolar"][hid]["bas"] = bas.get(hid, 0); L["videolar"][hid]["dikey"] = dikey.get(hid, False); degisti = True
             continue
         kayit, hata = _video_denetle(yt, kaynaklar, simdi)
         if hata:
@@ -262,6 +263,7 @@ def video_secki(kok, kaynaklar, simdi, log=print):
             continue
         kayit["secki"] = True
         kayit["bas"] = bas.get(hid, 0)
+        kayit["dikey"] = dikey.get(hid, False)
         L["videolar"][hid] = kayit; degisti = True
         log(f"Video seçkisi: {hid} ← {kayit['kanal']}: {kayit['baslik'][:60]}")
     if degisti:
@@ -297,6 +299,7 @@ def _video_komut(komut, geri, kok, haberler, kaynaklar, simdi):
     if hata:
         return hata
     kayit["bas"] = _saniye(geri)
+    kayit["dikey"] = "/shorts/" in geri
     L["videolar"][hid] = kayit
     kaydet()
     baslik, kanal = kayit["baslik"], kayit["kanal"]

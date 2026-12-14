@@ -1,6 +1,12 @@
 {
- "_not": "Editör seçkisi: habere YouTube videosu (geçmiş haberler dahil). 'haber': olaydaki herhangi bir haberin kimliği; video olayın bütün haber sayfalarında görünür. Toplayıcı her turda videoyu YouTube'dan denetler (gömülebiliyor mu, kanal yasaklı mı); geçmeyen eklenmez. Satırı silince video sitede de kalkar. 'bas': videonun başlayacağı saniye (manşette bu saniyeden 20 saniyelik parça sessiz döngüde oynar).",
+ "_not": "Editör seçkisi: habere YouTube videosu (geçmiş haberler dahil). 'haber': olaydaki herhangi bir haberin kimliği; video olayın bütün haber sayfalarında görünür. Toplayıcı her turda videoyu YouTube'dan denetler (gömülebiliyor mu, kanal yasaklı mı); geçmeyen eklenmez. Satırı silince video sitede de kalkar. 'bas': videonun başlayacağı saniye (manşette bu saniyeden 20 saniyelik parça sessiz döngüde oynar). 'dikey': true → Shorts (9:16) video; manşette kutuyu dolduracak şekilde büyütülür.",
  "videolar": [
+  {
+   "haber": "124b35fb779d",
+   "yt": "7TXahZLbQ5Y",
+   "dikey": true,
+   "olay": "İsrail'de 7 Ekim saldırısı için devlet soruşturma komisyonu"
+  },
   {
    "haber": "cce6b99eb26c",
    "yt": "qxlUYCiWILU",

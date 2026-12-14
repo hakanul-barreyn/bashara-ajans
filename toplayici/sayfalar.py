@@ -1264,7 +1264,7 @@ def yaz(kok, haberler, kaynaklar, simdi, log=print):
             ad_h = (sayfa_hedef or {}).get((olay or {}).get("id")) or ad
             eski_k = VIDEO_KART.get(m_v.group(1))
             if not eski_k or ad_h == ad or h.get("tarih", "") > eski_k["tarih"]:
-                VIDEO_KART[m_v.group(1)] = {"yt": m_v.group(1), "bas": int(vk.get("bas") or 0), "kanal": vk.get("kanal"), "video": vk.get("baslik"),
+                VIDEO_KART[m_v.group(1)] = {"yt": m_v.group(1), "bas": int(vk.get("bas") or 0), "dikey": bool(vk.get("dikey")), "kanal": vk.get("kanal"), "video": vk.get("baslik"),
                                             "baslik": (olay or {}).get("baslik") or h.get("baslik_tr") or h.get("baslik_orj"),
                                             "baslik_en": (olay or {}).get("baslik_en") or h.get("baslik_en"), "sayfa": "h/" + ad_h,
                                             "tarih": h.get("tarih", ""), "eklendi": vk.get("tarih", ""), "olay": (olay or {}).get("id"),

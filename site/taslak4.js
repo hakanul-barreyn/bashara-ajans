@@ -566,6 +566,7 @@
     function sigdir() {
       var w = kap.clientWidth, h = kap.clientHeight; if (!w || !h) return;
       var W = Math.max(w, h * 16 / 9), H = W * 9 / 16; if (H < h) { H = h; W = H * 16 / 9; }
+      if (v.dikey) { H = Math.max(h, w * 16 / 9); W = H * 16 / 9; }   // Shorts: oynatıcıda 9:16 görüntü ortada; görüntünün eni kutuyu kaplasın
       fr.style.width = W + "px"; fr.style.height = H + "px";
     }
     sigdir(); if (window.ResizeObserver) new ResizeObserver(sigdir).observe(kap); else addEventListener("resize", sigdir);
