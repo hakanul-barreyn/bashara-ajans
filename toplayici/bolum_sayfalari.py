@@ -35,7 +35,7 @@ E = lambda x: html.escape(str(x or ""), quote=True)
 LD_KURUM = {"@context": "https://schema.org", "@graph": [
     {"@type": "NewsMediaOrganization", "@id": SITE + "#kurum", "name": "Alboroto", "alternateName": ["Alboroto News", "Alboroto Haber", "alborotonews"],
      "url": SITE, "logo": {"@type": "ImageObject", "url": SITE + "site/simge-512.png", "width": 512, "height": 512},
-     "description": f"Gazze, Filistin ve bölge haberlerini {YAYIN} yayının diliyle karşılaştıran ve basın dilini ölçen bağımsız haber ve araştırma sitesi.",
+     "description": f"Gazze, Filistin ve bölge haberlerini {YAYIN} yayından derleyip karşılaştıran bağımsız haber sitesi.",
      "email": "iletisim@alborotonews.com", "correctionsPolicy": SITE + "duzeltmeler.html", "ethicsPolicy": SITE + "hakkimizda.html",
      "knowsLanguage": ["tr", "en"], "foundingDate": "2026"},
     {"@type": "WebSite", "@id": SITE + "#site", "name": "Alboroto", "alternateName": ["Alboroto News", "Alboroto Haber"], "url": SITE,
@@ -47,47 +47,47 @@ AR_BAS = {"gundem": "أهم الأخبار", "dosyalar": "تطورات", "gorus"
 
 # ad, data-sayfa, başlık (title), açıklama, sayfa başlığı TR/EN, giriş TR/EN, şerit rengi, içerik kutusu
 SAYFALAR = [
-    ("gundem.html", "gundem", "Gündem: dünya basınının bugün en çok yazdığı Filistin ve bölge haberleri",
-     "Gazze, Batı Şeria, Kudüs, Lübnan, Yemen, İran ve bölgeden olaylar; her olayda kaç yayının nasıl yazdığı yan yana.",
+    ("gundem.html", "gundem", "Gündem: Son Dakika Bölge Haberleri",
+     "Gazze, Batı Şeria, Kudüs, Lübnan, Yemen ve İran'dan günün öne çıkan haberleri.",
      ("Gündem", "Top stories"), ("Dünya basınının son iki günde en çok yazdığı olaylar. Her olayın kendi sayfasında kimin nasıl yazdığı yan yana.",
                                  "The events the world's press covered most in the last two days. Each event page compares who wrote what."),
      "", '<div class="t4-mozaik uc" id="t4GundemListe">{on}</div>'),
-    ("dosyalar.html", "dosyalar", "Gelişmeler: Gazze ateşkesi, Batı Şeria, Lübnan, İran ve bölgede süren olaylar",
-     "Haftalardır süren olayların gelişme sırası: her dosyada son gelişmeler, olay ağacı ve kaynaklar.",
+    ("dosyalar.html", "dosyalar", "Gelişmeler: Gazze Ateşkesi, Batı Şeria, Lübnan",
+     "Süren olayların son gelişmeleri, tarih sırasıyla ve kaynaklarıyla.",
      ("Gelişmeler", "Developments"), ("Haftalardır süren olaylar, gelişme sırasıyla. Her dosyanın kendi sayfasında olay ağacı ve kaynaklar var.",
                                              "Stories that have been running for weeks, in order. Each has its own page with the story tree and sources."),
      "kirmizi", '<div class="t4-mozaik uc t4-dosyalar" id="t4Dosyalar">{on}</div>'),
-    ("gorus.html", "gorus", "Görüş ve analiz: bölge basını ve düşünce kuruluşlarından yorumlar, Türkçe",
-     "Arap, İsrail, Türk ve Batı basınından analiz ve görüş yazıları ile düşünce kuruluşlarının değerlendirmeleri, Türkçe başlıklarla.",
+    ("gorus.html", "gorus", "Görüş ve Analiz",
+     "Bölge basınından ve düşünce kuruluşlarından analiz ve köşe yazıları, Türkçe başlıklarla.",
      ("Görüş ve analiz", "Opinion and analysis"), ("Bölge basınından ve düşünce kuruluşlarından son iki haftanın analiz ve görüş yazıları; başlıklar Türkçe, yazılar kaynağında.",
                                                     "Analysis and opinion from the region's press and think tanks over the last two weeks; articles at their source."),
      "kisa", '<div class="t4-gorus" id="t4Gorus"></div>'),
-    ("bolgeler.html", "bolgeler", "Bölgeler: Gazze, Kudüs, Batı Şeria, Lübnan, Yemen, İran, Suriye, Irak, İsrail",
-     "Her bölgenin bugünkü olayları ve son başlıkları, dünya basınından.",
+    ("bolgeler.html", "bolgeler", "Bölgeler: Gazze, Kudüs, Lübnan, Yemen, İran Haberleri",
+     "Gazze, Kudüs, Batı Şeria, Lübnan, Yemen, İran, Suriye ve Irak'tan son haberler.",
      ("Bölgeler", "Regions"), ("Her bölgenin bugünkü olayları ve son başlıkları.", "Today's events and latest headlines for each region."),
      "", '<div class="t4-bolgeler" id="t4Bolgeler"></div>'),
-    ("karsilastirmalar.html", "karsilastirma", "Karşılaştırmalar: aynı olay, farklı kamplardan başlıklar",
-     "Gündemdeki olayları Türk, İsrail, Arap, İran ve Batı basını nasıl yazdı? Aynı olayın başlıkları yan yana, kaynağın kendi kelimeleriyle.",
+    ("karsilastirmalar.html", "karsilastirma", "Karşılaştırmalar: Aynı Olay, Farklı Basın",
+     "Bir olayı Türk, Arap, İsrail, İran ve Batı basını nasıl manşet yaptı? Başlıklar yan yana.",
      ("Kim nasıl yazdı", "Who wrote what"), ("Aynı olay, farklı kamplardan başlıklar. Her kamptan bir başlık; başlıklar kaynağın kendi kelimeleriyle.",
                                             "One story, headlines from different camps, in each outlet’s own words."),
      "kisa", '<section class="t4-soylem" id="t4Soylem" hidden></section><div id="t4Kars"></div>'),
-    ("dunya-basini.html", "dunya", "Dünya basını: ABD, Avrupa, Malezya, Endonezya ve Afrika'dan Filistin haberleri, Türkçe",
-     "ABD, İngiltere, Fransa, Almanya, İtalya, İspanya, Malezya, Endonezya ve Afrika basınının Filistin ve bölgeye dair son haberleri, Türkçe başlıklarla.",
+    ("dunya-basini.html", "dunya", "Dünya Basını: Filistin Haberleri",
+     "ABD, Avrupa, Asya, Afrika ve Latin Amerika basınından Filistin ve bölge haberleri, Türkçe.",
      ("Dünya basını", "World press"), ("On iki ülke ve bölgenin basınından Gazze-Filistin ve bölge başlıkları, ABD'den Latin Amerika'ya. Başlıklar Türkçe, haberler kaynağında.",
                                        "Gaza, Palestine and regional headlines from the press of twelve countries and regions, from the US to Latin America."),
      "kisa", '<div class="t4-dunya" id="t4Dunya"></div>'),
-    ("bm.html", "bm", "BM'de bu hafta: Birleşmiş Milletler oylamaları ve gündemi, Türkçe",
-     "Genel Kurul ve Güvenlik Konseyi oylamaları, UNRWA, DSÖ, UNICEF, OCHA ve BM kuruluşlarının Filistin ve bölgeye dair açıklamaları, Türkçe.",
+    ("bm.html", "bm", "BM Haberleri: Birleşmiş Milletler'de Filistin",
+     "Genel Kurul ve Güvenlik Konseyi oylamaları, UNRWA ve BM kuruluşlarının Filistin açıklamaları.",
      ("BM'de bu hafta", "UN this week"), ("Genel Kurul ve Güvenlik Konseyi oylamaları, BM kuruluşlarının raporları ve açıklamaları. Türkiye'de Türkçe izlenemeyen gündem, tek sayfada.",
                                           "General Assembly and Security Council votes, UN agency reports and statements, in one place."),
      "", '<div class="t4-bm" id="t4Bm"></div>'),
-    ("insan.html", "insan", "İnsan: Gazze, Batı Şeria, Kudüs ve Lübnan'dan hayatlar",
-     "Rakamların arkasındaki hayatlar: Filistin ve bölgeden insan hikâyeleri, dünya basınından seçilmiş.",
+    ("insan.html", "insan", "İnsan: Gazze'den Hayat Hikâyeleri",
+     "Gazze, Batı Şeria, Kudüs ve Lübnan'dan insan hikâyeleri.",
      ("İnsan", "People"), ("Rakamların arkasındaki hayatlar: Filistin ve bölgeden, editör seçkisiyle.",
                                              "The lives behind the numbers, from Palestine and the region, selected by our editors."),
      "kisa", '<div class="t4-mozaik uc" id="t4Insan"></div>'),
-    ("kultur.html", "kultur", "El-Turas: Filistin sanatı, mirası, edebiyatı",
-     "Filistin sanatı, mirası ve edebiyatı ile bölgenin kültür gündemi; UNESCO kararları, sergiler, filmler, kitaplar.",
+    ("kultur.html", "kultur", "Kültür: Filistin Sanatı, Mirası ve Edebiyatı",
+     "Filistin sanatı, edebiyatı ve kültürel mirası; sergiler, filmler, kitaplar.",
      ("El-Turas", "Al-Turath"), ("Filistin sanatı, mirası, edebiyatı ve bölgenin kültür gündemi.",
                                                "Palestinian art, heritage and literature, and the region's cultural agenda."),
      "kisa", '<div class="t4-kultur" id="t4Kultur"></div><div class="tr-kalici" id="turas"></div><script src="site/sayfa-turas.js?v=2" defer></script>'),
@@ -104,10 +104,10 @@ def oku(yol, v=None):
 def bas_blok(ad, baslik, aciklama, resim=None):
     adres = SITE + ("" if ad == "index.html" else ad)
     r = resim or SITE + "site/paylas-amblem.png"
-    return (f'<title>{html.escape(baslik, quote=False)} | Alboroto</title>\n'
+    return (f'<title>{html.escape(baslik if ad == "index.html" else baslik + " - Alboroto Haber", quote=False)}</title>\n'
             f'<meta name="description" content="{E(aciklama)}">\n'
             f'<link rel="canonical" href="{E(adres)}">\n'
-            '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Alboroto News">\n'
+            '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Alboroto">\n'
             f'<meta property="og:title" content="{E(baslik)}">\n<meta property="og:description" content="{E(aciklama)}">\n'
             f'<meta property="og:url" content="{E(adres)}">\n<meta property="og:image" content="{E(r)}">\n'
             '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
@@ -276,8 +276,8 @@ def uret():
         return re.sub(r"<!--BAS-->.*?<!--/BAS-->", lambda _m: blok, s, flags=re.S)
 
     # ana sayfa
-    s = bas_koy(kaynak, bas_blok("index.html", "Alboroto Haber: Filistin ve bölge haberleri, dünya basını yan yana",
-                                 f"Alboroto Haber (Alboroto News): Gazze, Filistin ve bölge haberleri. {YAYIN} yayının haberini yan yana koyar, kimin neyi nasıl yazdığını ölçer.")
+    s = bas_koy(kaynak, bas_blok("index.html", "Alboroto Haber - Son Dakika Gazze ve Filistin Haberleri",
+                                 "Gazze, Filistin ve bölgeden son dakika haberler. Aynı olayı Türk, Arap, İsrail ve dünya basını nasıl verdi, yan yana okuyun.")
                 + f'\n<script type="application/ld+json">{json.dumps(LD_KURUM, ensure_ascii=False)}</script>')
     s = s.replace('<body class="t4">', '<body class="t4" data-sayfa="ana">', 1)
     s = s.replace('<b data-sayac="gun">—</b>', f'<b data-sayac="gun">{gun}</b>')
