@@ -85,6 +85,12 @@
     <div class="t4-mozaik uc t4-dosyalar" id="t4Dosyalar"></div>
   </section>
 
+  <!-- videolar: editörün habere eklediği YouTube videoları; kapak izinle yüklenir (site/onay.js), kart habere gider -->
+  <section class="t4-bolum t4-solbas" id="videolar" aria-labelledby="t4VidBas" hidden>
+    <header class="t4-bas"><i class="t4-serit"></i><h2 id="t4VidBas" data-tr="Videolar" data-en="Videos">Videolar</h2><span class="t4-ar" lang="ar" dir="rtl" aria-hidden="true">فيديو</span></header>
+    <div class="t4-videolar" id="t4Videolar"></div>
+  </section>
+
   <!-- anlatılar: solda kim nasıl yazdı (kamplar yan yana, tek tek), sağda tarafların açıklamaları (ince akış) -->
   <section class="t4-bolum t4-solbas" id="anlatilar" aria-labelledby="t4AnlBas" hidden>
     <header class="t4-bas"><i class="t4-serit"></i><h2 id="t4AnlBas" data-tr="Anlatılar" data-en="Narratives">Anlatılar</h2><span class="t4-ar" lang="ar" dir="rtl" aria-hidden="true">روايات</span>
@@ -174,7 +180,7 @@
       <a href="kaynaklar.html" data-tr="Kaynaklar" data-en="Sources">Kaynaklar</a><a href="duzeltmeler.html" data-tr="Düzeltmeler" data-en="Corrections">Düzeltmeler</a>
       <a href="arsiv.html" data-tr="Arşiv" data-en="Archive">Arşiv</a><a href="raporlar.html" data-tr="Raporlar" data-en="Reports">Raporlar</a>
       <a href="almanak.html" data-tr="Almanak" data-en="Almanac">Almanak</a><a href="tarihce.html" data-tr="Tarihçe" data-en="History">Tarihçe</a>
-      <a href="aciklamalar.html" data-tr="Açıklamalar" data-en="Statements">Açıklamalar</a><a href="data/rss.xml">RSS</a>
+      <a href="aciklamalar.html" data-tr="Açıklamalar" data-en="Statements">Açıklamalar</a><a href="data/rss.xml">RSS</a><a href="#" data-cerez data-tr="Video kapağı izni" data-en="Video thumbnail consent">Video kapağı izni</a>
     </nav>
     <p class="t4-eposta"><span data-tr="İletişim, düzeltme ve cevap hakkı:" data-en="Contact, corrections and right of reply:">İletişim, düzeltme ve cevap hakkı:</span> <b>iletisim@alborotonews.com</b></p>
     <p class="t4-alt-not" data-tr="Paylaşılan her haber görüşümüzü yansıtmaz; haberler basın dilini karşılaştırmak için paylaşılır. Özetler ve çeviriler yapay zekâyla yazılır, kaynağın yerine geçmez; her haberde orijinaline bağlantı var. Saatler TSİ." data-en="Sharing a story does not mean we endorse it. Summaries and translations are written with AI and do not replace the source; every story links to its original. Times are UTC+3.">Paylaşılan her haber görüşümüzü yansıtmaz; haberler basın dilini karşılaştırmak için paylaşılır. Özetler ve çeviriler yapay zekâyla yazılır, kaynağın yerine geçmez; her haberde orijinaline bağlantı var. Saatler TSİ.</p>
@@ -183,6 +189,7 @@
 
 <script src="site/sayac.js?v=202611112340"></script>
 <script src="site/hesap-ortak.js?v=202612102100"></script>
-<script src="site/taslak4.js?v=20"></script>
+<script src="site/taslak4.js?v=21"></script>
+<script src="site/onay.js?v=1" defer></script>
 </body>
 </html>

@@ -18,6 +18,7 @@ import kim_nerede
 import marka
 
 SAKLA_GUN = 7
+VIDEO_KART = {}   # ana sayfa video şeridi: yt → sayfası üretilen haber
 VIDEO = {}   # data/video.json: editörün /video komutuyla habere eklediği YouTube videoları (haber kimliği → kayıt)
 
 
@@ -30,10 +31,12 @@ def _video(h, olay, dil):
         return ""
     oynat = "Videoyu oynat" if dil == "tr" else "Play video"
     not_ = ("Oynatınca YouTube’dan yüklenir" if dil == "tr" else "Loads from YouTube when played")
-    return (f'<figure class="mk-video" data-yt="{_e(v["yt"])}"><button type="button" class="mk-video-ac" aria-label="{_e(oynat)}: {_e(v.get("baslik"))}">'
+    bas = int(v.get("bas") or 0)
+    return (f'<figure class="mk-video" data-yt="{_e(v["yt"])}"' + (f' data-bas="{bas}"' if bas > 0 else "") + '><button type="button" class="mk-video-ac" aria-label="{_e(oynat)}: {_e(v.get("baslik"))}">'
             f'<span class="mk-video-ok" aria-hidden="true">▶</span><span class="mk-video-bas">{_e(v.get("baslik"))}</span>'
             f'<span class="mk-video-not">{_e(oynat)} · {_e(not_)}</span></button>'
-            f'<figcaption>{_e(v.get("kanal"))} · YouTube</figcaption></figure>')
+            f'<figcaption>{_e(v.get("kanal"))} · YouTube' + (f' · {bas // 60}:{bas % 60:02d}’den itibaren' if bas > 0 and dil == "tr" else f' · from {bas // 60}:{bas % 60:02d}' if bas > 0 else "")
+            + (' · <a href="#" data-cerez>Kapak izni</a>' if dil == "tr" else ' · <a href="#" data-cerez>Thumbnail consent</a>') + '</figcaption></figure>')
 AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 CSP = ("default-src 'self'; script-src 'self' https://gc.zgo.at https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; "
        "font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https://zbshaber.goatcounter.com https://tiles.openfreemap.org; worker-src blob:; frame-src https://www.youtube-nocookie.com; "
@@ -1019,6 +1022,7 @@ def sayfa(h, k, M, site, surum, dg=None, olay=None, kmap=None, sayfa_var=(), fot
 <script src="../site/dil.js{v}"></script>
 <script src="../site/marka.js{v}"></script>
 <script src="../site/sayfa-haber.js{v}" defer></script>
+<script src="../site/onay.js{v}" defer></script>
 </head>
 <body class="mk-govde">
 <header class="mk-bas mk-ust4">
@@ -1121,7 +1125,7 @@ def yaz(kok, haberler, kaynaklar, simdi, log=print):
     # Sürüm, dosyaların içeriğinden: CSS/JS değişince tarayıcı eskisini önbellekten kullanmaz
     import hashlib
     hs = hashlib.md5()
-    for f in ("stil.css", "haber.css", "dil.js", "marka.js", "sayfa-haber.js"):
+    for f in ("stil.css", "haber.css", "dil.js", "marka.js", "sayfa-haber.js", "onay.js"):
         try:
             hs.update(open(os.path.join(kok, "site", f), "rb").read())
         except OSError:
@@ -1223,6 +1227,7 @@ def yaz(kok, haberler, kaynaklar, simdi, log=print):
     except Exception as e:
         log(f"Gündem listesi yazılamadı: {e}")
     harita_of, og_of = {}, {}
+    VIDEO_KART.clear()
     tut, yeni = set(), 0
     for h in haberler:
         k = kmap.get(h.get("kaynak"))
@@ -1253,6 +1258,16 @@ def yaz(kok, haberler, kaynaklar, simdi, log=print):
                 og_of[olay["id"]] = paylasim_gorseli(kok, olay, kmap)
             hr, og = harita_of[olay["id"]], og_of[olay["id"]]
         metin = sayfa(h, k, M, site, surum, etiketler.get(h["id"]), olay, kmap, sayfa_var, foto, digerler, tum, sayfa_hedef, hr, og)
+        m_v = re.search(r'data-yt="([A-Za-z0-9_-]{11})"', metin)
+        if m_v:
+            vk = next((v for v in VIDEO.values() if v.get("yt") == m_v.group(1)), {})
+            ad_h = (sayfa_hedef or {}).get((olay or {}).get("id")) or ad
+            eski_k = VIDEO_KART.get(m_v.group(1))
+            if not eski_k or ad_h == ad or h.get("tarih", "") > eski_k["tarih"]:
+                VIDEO_KART[m_v.group(1)] = {"yt": m_v.group(1), "bas": int(vk.get("bas") or 0), "kanal": vk.get("kanal"), "video": vk.get("baslik"),
+                                            "baslik": (olay or {}).get("baslik") or h.get("baslik_tr") or h.get("baslik_orj"),
+                                            "baslik_en": (olay or {}).get("baslik_en") or h.get("baslik_en"), "sayfa": "h/" + ad_h,
+                                            "tarih": h.get("tarih", ""), "eklendi": vk.get("tarih", "")}
         yol = os.path.join(d, ad)
         try:
             if open(yol, encoding="utf-8").read() == metin:
@@ -1275,6 +1290,12 @@ def yaz(kok, haberler, kaynaklar, simdi, log=print):
         if ad.endswith(".html") and ad not in tut and os.path.isfile(yol) and (os.path.getmtime(yol) < eski or ad in silahli_sayfa):
             os.remove(yol)
             silinen += 1
+    try:
+        with open(os.path.join(kok, "data", "video-kart.json"), "w", encoding="utf-8") as f:
+            json.dump({"guncellendi": simdi.isoformat(), "videolar": sorted(VIDEO_KART.values(), key=lambda x: x.get("eklendi") or x["tarih"], reverse=True)[:12]},
+                      f, ensure_ascii=False, separators=(",", ":"))
+    except OSError:
+        pass
     try:
         n1, n2 = site_haritasi(d, haberler, sayfa_hedef, olay_of, site, simdi)
         log(f"Site haritası: {n1} haber sayfası, son 48 saatte {n2}")

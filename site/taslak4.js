@@ -529,6 +529,20 @@
     kok.parentNode.insertBefore(sar, kok.nextSibling);
     return B.slice(0, n).concat(A.slice(0, n)).map(function (x) { return x.id; });
   }
+  // ---- videolar: data/video-kart.json (haber sayfaları üretilirken yazılır); kapak yalnızca izinle (site/onay.js)
+  function videolarCiz(d) {
+    var kok = $("t4Videolar"); if (!kok) return; kok.textContent = "";
+    var L = ((d && d.videolar) || []).filter(function (v) { return /^[A-Za-z0-9_-]{11}$/.test(v.yt || "") && v.sayfa && (!EN || v.baslik_en); }).slice(0, 4);
+    var bol = kok.closest("section"); if (bol) bol.hidden = !L.length;
+    L.forEach(function (v) {
+      var a = el("a", "t4-kart t4-vid"); a.href = v.sayfa;
+      var k = el("span", "t4-vid-kapak"); k.setAttribute("data-yt-kapak", v.yt); k.appendChild(el("span", "t4-vid-ok", "▶"));
+      if (v.bas > 0) k.appendChild(el("span", "t4-vid-sure", Math.floor(v.bas / 60) + ":" + ("0" + v.bas % 60).slice(-2)));
+      a.append(k, el("span", "t4-baslik", EN ? v.baslik_en : v.baslik), el("span", "t4-meta", (v.kanal || "YouTube") + " · " + once(v.tarih)));
+      kok.appendChild(a);
+    });
+    if (window.albVideoOnay) window.albVideoOnay();
+  }
   function gorusCiz(d) {
     var kok = $("t4Gorus"); if (!kok) return; kok.textContent = "";
     var eski = kok.parentNode.querySelector(".t4-par"); if (eski) eski.remove();
@@ -536,7 +550,7 @@
     var T = ((d && d.analizler) || []).filter(function (a) { var b = temiz(EN ? a.baslik_en : a.baslik_tr); return b && !YABANCI.test(b) && !FOTO_ALTI.test(b) && !(K[a.kaynak] || {}).geri && (K[a.kaynak] || {}).katman !== "veri" && !(SAYFA === "ana" && GERI_PLAN[a.kaynak]); })
       .sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
     var kullanildi = {};
-    gorusParalel(T, kok, N(2, 8)).forEach(function (id) { kullanildi[id] = 1; });
+    gorusParalel(T, kok, SAYFA === "ana" ? 0 : 8).forEach(function (id) { kullanildi[id] = 1; });   // ana sayfada ek satır yok
     var L = T.filter(function (a) { return new Date(a.tarih) > sinir && !kullanildi[a.id]; })
       .filter(function (a) { gor[a.kaynak] = (gor[a.kaynak] || 0) + 1; return gor[a.kaynak] <= N(1, 3); });
     // önce düşünce kuruluşları ve uluslararası ilişkiler yayınları, sonra bölge basını, en son izlenen yayınlar;
@@ -1228,6 +1242,7 @@
         .then(function (R) { aciklamaAnaCiz(R[0], R[1]); });
       var TAKIP = (((r[3] && r[3].dosyalar) || []).filter(function (x) { return x.gelismeler && x.gelismeler.length && (Date.now() - new Date(takipSon(x))) / 36e5 < 72; }));
       TAKIP_L = TAKIP; dosyalarCiz(TAKIP); gundemSerit(TAKIP); gorusCiz(r[6]);
+      if ($("t4Videolar")) al("data/video-kart.json").then(videolarCiz);
       al("data/haberler-ilk.json").then(function (d) {
         var L = ((d && d.haberler) || []).sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
         L.forEach(function (h) { HABER[h.id] = h; });

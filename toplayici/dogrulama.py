@@ -208,6 +208,15 @@ _VIDEO_YASAK = re.compile(r"qass?am|kassam|القسام|saraya|سرايا|hezbol
 _YT = re.compile(r"(?:youtube\.com/(?:watch\?(?:.*&)?v=|shorts/|embed/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})")
 
 
+def _saniye(url):
+    """YouTube bağlantısındaki başlangıç: t=95, t=95s, t=1m35s, start=95 → saniye"""
+    m = re.search(r"[?&#](?:t|start)=(?:(\d+)h)?(?:(\d+)m)?(\d+)?s?\b", url or "")
+    if not m or not any(m.groups()):
+        return 0
+    s_, d_, n_ = (int(x or 0) for x in m.groups())
+    return s_ * 3600 + d_ * 60 + n_
+
+
 def _video_denetle(yt, kaynaklar, simdi):
     """YouTube'dan videonun başlığını ve kanalını okur (oEmbed); gömülemiyorsa ya da kanal yasaklıysa hata döndürür.
     Döndürür: (kayıt, None) ya da (None, hata metni)"""
@@ -237,18 +246,22 @@ def video_secki(kok, kaynaklar, simdi, log=print):
     except (OSError, ValueError):
         L = {"videolar": {}}
     istenen = {x["haber"]: x["yt"] for x in S if isinstance(x, dict) and x.get("haber") and re.fullmatch(r"[A-Za-z0-9_-]{11}", x.get("yt", ""))}
+    bas = {x["haber"]: int(x.get("bas") or 0) for x in S if isinstance(x, dict) and x.get("haber")}
     degisti = False
     for hid, v in list(L["videolar"].items()):
         if v.get("secki") and istenen.get(hid) != v.get("yt"):
             L["videolar"].pop(hid); degisti = True
     for hid, yt in istenen.items():
         if L["videolar"].get(hid, {}).get("yt") == yt:
+            if L["videolar"][hid].get("bas", 0) != bas.get(hid, 0):
+                L["videolar"][hid]["bas"] = bas.get(hid, 0); degisti = True
             continue
         kayit, hata = _video_denetle(yt, kaynaklar, simdi)
         if hata:
             log(f"Video seçkisi: {hid} {yt} eklenmedi: {re.sub(r'<[^>]+>', '', hata)}")
             continue
         kayit["secki"] = True
+        kayit["bas"] = bas.get(hid, 0)
         L["videolar"][hid] = kayit; degisti = True
         log(f"Video seçkisi: {hid} ← {kayit['kanal']}: {kayit['baslik'][:60]}")
     if degisti:
@@ -283,6 +296,7 @@ def _video_komut(komut, geri, kok, haberler, kaynaklar, simdi):
     kayit, hata = _video_denetle(m.group(1), kaynaklar, simdi)
     if hata:
         return hata
+    kayit["bas"] = _saniye(geri)
     L["videolar"][hid] = kayit
     kaydet()
     baslik, kanal = kayit["baslik"], kayit["kanal"]
@@ -302,7 +316,7 @@ def _komut(metin, kim, kok, veri, haberler, kaynaklar, simdi, site):
                 "/oneriler: bekleyen çelişki ve doğrulanmamış iddia önerileri gelsin\n\n"
                 "Kişi fotoğrafları (Gündem görselleri için):\n/foto Ad, diğer yazılış = &lt;Commons dosya bağlantısı&gt;\n"
                 "/fotolar: listeyi göster\n/fotosil Ad: o kişinin bütün fotoğraflarını sil (ya da /fotosil Ad 2: yalnızca ikincisini)\n\n"
-                "Haber videosu:\n/video &lt;haber&gt; &lt;YouTube bağlantısı&gt;\n/videolar: son eklenenler\n/videosil &lt;haber&gt;")
+                "Haber videosu:\n/video &lt;haber&gt; &lt;YouTube bağlantısı&gt; (bağlantıda t=95 varsa video 95. saniyeden açılır)\n/videolar: son eklenenler\n/videosil &lt;haber&gt;")
     if komut in ("/brifing", "/bulten", "/bülten"):
         depo, jeton = os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GITHUB_TOKEN", "")
         if not depo or not jeton:
