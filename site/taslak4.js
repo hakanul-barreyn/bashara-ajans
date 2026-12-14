@@ -522,13 +522,9 @@
     T.forEach(function (a) { if (!son[a.kaynak]) son[a.kaynak] = a; });   // T tarihe göre yeniden eskiye sıralı
     var B = PAR_BOLGE.map(function (i) { return son[i]; }).filter(Boolean), A = PAR_ABD.map(function (i) { return son[i]; }).filter(Boolean);
     var n = Math.min(B.length, A.length, adet); if (n < 1) return [];
+    // ayrım görünmez: kartlar bölge, Amerika, bölge, Amerika… diye dizilir, başlık yok
     var sar = el("div", "t4-par" + (SAYFA === "ana" ? " ana" : ""));
-    [[t("Bölgeden", "From the region"), "من المنطقة", B, "bolge"], [t("Amerika’dan", "From America"), "من أمريكا", A, "abd"]].forEach(function (z) {
-      var kol = el("div", "t4-par-kol " + z[3]), bas = el("h3", "t4-par-bas");
-      bas.append(el("span", null, z[0]), el("span", "t4-par-ar", z[1])); kol.appendChild(bas);
-      var liste = el("div", "t4-par-liste"); z[2].slice(0, n).forEach(function (x) { liste.appendChild(gorusKart(x)); }); kol.appendChild(liste);
-      sar.appendChild(kol);
-    });
+    for (var i = 0; i < n; i++) { sar.appendChild(gorusKart(B[i])); sar.appendChild(gorusKart(A[i])); }
     kok.parentNode.insertBefore(sar, kok.nextSibling);
     return B.slice(0, n).concat(A.slice(0, n)).map(function (x) { return x.id; });
   }

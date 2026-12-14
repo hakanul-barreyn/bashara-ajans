@@ -17,12 +17,25 @@ import sys
 
 KOK = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 and __name__ == "__main__" else os.path.join(os.path.dirname(__file__), ".."))
 SITE = "https://alborotonews.com/"
+
+
+def _yayin_sayisi():
+    """Açıklamalardaki yayın sayısı kaynak listesinden (silahlı grup kanalları sayılmaz), onluğa yuvarlanır."""
+    try:
+        L = json.load(open(os.path.join(KOK, "kaynaklar.json"), encoding="utf-8"))
+        L = L if isinstance(L, list) else L.get("kaynaklar", [])
+        return f"{len([k for k in L if not k.get('silahli')]) // 10 * 10}'ü aşkın"
+    except Exception:
+        return "yüzlerce"
+
+
+YAYIN = _yayin_sayisi()
 E = lambda x: html.escape(str(x or ""), quote=True)
 
 LD_KURUM = {"@context": "https://schema.org", "@graph": [
     {"@type": "NewsMediaOrganization", "@id": SITE + "#kurum", "name": "Alboroto", "alternateName": ["Alboroto News", "Alboroto Haber", "alborotonews"],
      "url": SITE, "logo": {"@type": "ImageObject", "url": SITE + "site/simge-512.png", "width": 512, "height": 512},
-     "description": "Gazze, Filistin ve bölge haberlerini 240 yayının diliyle karşılaştıran ve basın dilini ölçen bağımsız haber ve araştırma sitesi.",
+     "description": f"Gazze, Filistin ve bölge haberlerini {YAYIN} yayının diliyle karşılaştıran ve basın dilini ölçen bağımsız haber ve araştırma sitesi.",
      "email": "iletisim@alborotonews.com", "correctionsPolicy": SITE + "duzeltmeler.html", "ethicsPolicy": SITE + "hakkimizda.html",
      "knowsLanguage": ["tr", "en"], "foundingDate": "2026"},
     {"@type": "WebSite", "@id": SITE + "#site", "name": "Alboroto", "alternateName": ["Alboroto News", "Alboroto Haber"], "url": SITE,
@@ -263,8 +276,8 @@ def uret():
         return re.sub(r"<!--BAS-->.*?<!--/BAS-->", lambda _m: blok, s, flags=re.S)
 
     # ana sayfa
-    s = bas_koy(kaynak, bas_blok("index.html", "Alboroto: Filistin ve bölge haberleri, dünya basını yan yana",
-                                 "Alboroto (Alboroto News): Gazze, Filistin ve bölge haberleri. 240 yayının haberini yan yana koyar, kimin neyi nasıl yazdığını ölçer.")
+    s = bas_koy(kaynak, bas_blok("index.html", "Alboroto Haber: Filistin ve bölge haberleri, dünya basını yan yana",
+                                 f"Alboroto Haber (Alboroto News): Gazze, Filistin ve bölge haberleri. {YAYIN} yayının haberini yan yana koyar, kimin neyi nasıl yazdığını ölçer.")
                 + f'\n<script type="application/ld+json">{json.dumps(LD_KURUM, ensure_ascii=False)}</script>')
     s = s.replace('<body class="t4">', '<body class="t4" data-sayfa="ana">', 1)
     s = s.replace('<b data-sayac="gun">—</b>', f'<b data-sayac="gun">{gun}</b>')

@@ -247,8 +247,14 @@ def bolumler():
     bs.uret()
 
 
+def tarihce():
+    """Tarihçenin arama motorlarının okuyabildiği sabit sürümü: tarihce/<kuşak>.html ve tarihce.html'de dizin (toplayici/tarihce_statik.py)."""
+    import tarihce_statik
+    tarihce_statik.uret(KOK)
+
+
 if __name__ == "__main__":
-    for f in (spotlar, manset, panel, bolumler, on_ciz, surumle):   # önce sayfalar ve ön çizim, sonra sürüm (sürüm bütün HTML'lere)
+    for f in (spotlar, manset, panel, bolumler, tarihce, on_ciz, surumle):   # önce sayfalar ve ön çizim, sonra sürüm (sürüm bütün HTML'lere)
         try:
             f()
         except Exception as e:   # noqa: BLE001

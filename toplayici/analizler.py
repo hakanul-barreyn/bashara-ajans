@@ -51,19 +51,21 @@ def _dil(h, k):
 def _uygun(h, k):
     if k and k.get("dusunce"):
         metin = (h.get("baslik_orj") or "") + " " + (h.get("baslik_tr") or "") + " " + (h.get("ozet_tr") or "")[:300]
-        if not CEKIRDEK.search(metin.lower()) or BULTEN.search(_baslik(h)):
+        if not CEKIRDEK.search(metin.lower().replace("i̇", "i")) or BULTEN.search(_baslik(h)):   # "İran".lower() → "i̇ran"
             return False
     return (k and h.get("nitelik") == "analiz" and not h.get("atla") and not k.get("silahli")
             and h.get("ilgili", True)
             and str(h.get("url", "")).startswith(("https://", "http://"))
-            and not h.get("ozet_spot"))      # spot (ilk paragraf) özeti arşivde tutulmaz
+            and (not h.get("ozet_spot") or bool(k.get("dusunce"))))
+    # spot (ilk paragraf) özeti arşivde tutulmaz; ama SETA, İRAM gibi Türk düşünce kuruluşlarının yazıları
+    # yalnızca spotlu geldiği için onlar başlığıyla girer (spot _kayit'ta atılır)
 
 
 def _kayit(h, k):
     a = {"id": h["id"], "kaynak": k["id"], "kurum": k.get("ad"), "url": h["url"], "tarih": h.get("tarih"),
          "dusunce": bool(k.get("dusunce")) or None, "ulke": k.get("ulke")}
     for f in ALANLAR:
-        if h.get(f):
+        if h.get(f) and not (h.get("ozet_spot") and f.startswith("ozet")):
             a[f] = h[f]
     if a.get("baslik_orj"):
         a["baslik_orj"] = _baslik(h)
