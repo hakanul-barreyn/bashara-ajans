@@ -202,6 +202,52 @@ def _foto_komut(komut, geri, kok, simdi):
             "Başlığında bu ad geçen Gündem haberlerinde kullanılacak; şiddet ve müstehcenlik denetimi yine yapılır.")
 
 
+# Silahlı grupların ve ordu sözcülüklerinin kanalları: videoları gömülmez
+_VIDEO_YASAK = re.compile(r"qass?am|kassam|القسام|saraya|سرايا|hezbollah|hizbullah|حزب ?الله|al-?manar|المنار|ansarallah|houthi|"
+                          r"\bidf|israel defense forces|tzahal|hamas|islamic ?jihad|צה\"?ל|\bmuqawama\b|المقاومة الإسلامية", re.I)
+_YT = re.compile(r"(?:youtube\.com/(?:watch\?(?:.*&)?v=|shorts/|embed/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})")
+
+
+def _video_komut(komut, geri, kok, haberler, kaynaklar, simdi):
+    """Habere YouTube videosu (data/video.json). Video YouTube'un oynatıcısıyla gömülür; görsel indirilmez."""
+    yol = os.path.join(kok, "data", "video.json")
+    try:
+        L = json.load(open(yol, encoding="utf-8"))
+    except (OSError, ValueError):
+        L = {"videolar": {}}
+    def kaydet():
+        with open(yol, "w", encoding="utf-8") as f:
+            json.dump(L, f, ensure_ascii=False, indent=1)
+    if komut == "/videolar":
+        e = sorted(L["videolar"].items(), key=lambda x: x[1].get("tarih", ""), reverse=True)[:15]
+        return "\n".join(f"<code>{i}</code> {_e(v.get('kanal'))}: {_e(v.get('baslik'))[:70]}" for i, v in e) or "Henüz video yok."
+    m = _YT.search(geri)
+    hid = _haber_kimligi(_YT.sub("", geri) if m else geri, haberler)
+    if komut == "/videosil":
+        if hid and L["videolar"].pop(hid, None):
+            kaydet(); return f"Video kaldırıldı: <code>{hid}</code>"
+        return "Bu haberde video yok."
+    if not m:
+        return "Biçim: /video &lt;haber bağlantısı ya da kimliği&gt; &lt;YouTube bağlantısı&gt;"
+    if not hid:
+        return "Haber bulunamadı. Sitedeki haber bağlantısını ya da 12 haneli kimliği yaz (haber son iki gün içinde olmalı)."
+    yt = m.group(1)
+    import urllib.parse as up
+    try:
+        with urllib.request.urlopen("https://www.youtube.com/oembed?format=json&url=" + up.quote(f"https://www.youtube.com/watch?v={yt}"), timeout=20) as r:
+            o = json.load(r)
+    except Exception:
+        return "Bu video gömülemiyor: silinmiş, gizli ya da kanalı gömmeye izin vermiyor."
+    kanal, kanal_url, baslik = o.get("author_name") or "", o.get("author_url") or "", o.get("title") or ""
+    silahli = [k.get("ad", "") for k in kaynaklar.values() if k.get("silahli")]
+    if _VIDEO_YASAK.search(" ".join((kanal, kanal_url))) or any(a and a.lower() in kanal.lower() for a in silahli):
+        return f"Bu kanalın videosu eklenmez: {_e(kanal)} (silahlı grup ya da ordu sözcülüğü kanalı)."
+    L["videolar"][hid] = {"yt": yt, "baslik": baslik[:200], "kanal": kanal[:100], "kanal_url": kanal_url, "tarih": simdi.isoformat()}
+    kaydet()
+    return (f"🎬 Video eklendi:\n{_haber_satiri(haberler[hid], kaynaklar)}\n{_e(kanal)}: {_e(baslik)}\n"
+            "Haber sayfasında ve aynı olayın öbür haberlerinde, bir sonraki güncellemede görünür.")
+
+
 def _komut(metin, kim, kok, veri, haberler, kaynaklar, simdi, site):
     """Yönetici komutunu uygular. Döndürür: yanıt metni"""
     parca = metin.strip().split(maxsplit=1)
@@ -213,7 +259,8 @@ def _komut(metin, kim, kok, veri, haberler, kaynaklar, simdi, site):
                 "/brifing: X hesabın için gündem ve tweet taslakları şimdi gelsin\n"
                 "/oneriler: bekleyen çelişki ve doğrulanmamış iddia önerileri gelsin\n\n"
                 "Kişi fotoğrafları (Gündem görselleri için):\n/foto Ad, diğer yazılış = &lt;Commons dosya bağlantısı&gt;\n"
-                "/fotolar: listeyi göster\n/fotosil Ad: o kişinin bütün fotoğraflarını sil (ya da /fotosil Ad 2: yalnızca ikincisini)")
+                "/fotolar: listeyi göster\n/fotosil Ad: o kişinin bütün fotoğraflarını sil (ya da /fotosil Ad 2: yalnızca ikincisini)\n\n"
+                "Haber videosu:\n/video &lt;haber&gt; &lt;YouTube bağlantısı&gt;\n/videolar: son eklenenler\n/videosil &lt;haber&gt;")
     if komut in ("/brifing", "/bulten", "/bülten"):
         depo, jeton = os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GITHUB_TOKEN", "")
         if not depo or not jeton:
@@ -228,6 +275,8 @@ def _komut(metin, kim, kok, veri, haberler, kaynaklar, simdi, site):
             return f"Brifing başlatılamadı ({_e(type(e).__name__)})."
     if komut in ("/foto", "/fotolar", "/fotosil"):
         return _foto_komut(komut, geri, kok, simdi)
+    if komut in ("/video", "/videolar", "/videosil"):
+        return _video_komut(komut, geri, kok, haberler, kaynaklar, simdi)
     if komut == "/liste":
         e = sorted(veri["etiketler"].items(), key=lambda x: x[1].get("tarih", ""), reverse=True)[:15]
         if not e:

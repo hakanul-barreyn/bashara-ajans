@@ -18,9 +18,25 @@ import kim_nerede
 import marka
 
 SAKLA_GUN = 7
+VIDEO = {}   # data/video.json: editörün /video komutuyla habere eklediği YouTube videoları (haber kimliği → kayıt)
+
+
+def _video(h, olay, dil):
+    """Editörün eklediği YouTube videosu. Tıklanmadan YouTube'dan hiçbir şey yüklenmez (kapak görseli de);
+    tıklanınca youtube-nocookie oynatıcısı gelir (sayfa-haber.js). Videonun kendisi ve kapağı yükleyen kanalındır."""
+    ids = [h.get("id")] + [x.get("id") for x in (olay or {}).get("haberler", [])]
+    v = next((VIDEO[i] for i in ids if i in VIDEO), None)
+    if not v or not re.fullmatch(r"[A-Za-z0-9_-]{11}", v.get("yt", "")):
+        return ""
+    oynat = "Videoyu oynat" if dil == "tr" else "Play video"
+    not_ = ("Oynatınca YouTube’dan yüklenir" if dil == "tr" else "Loads from YouTube when played")
+    return (f'<figure class="mk-video" data-yt="{_e(v["yt"])}"><button type="button" class="mk-video-ac" aria-label="{_e(oynat)}: {_e(v.get("baslik"))}">'
+            f'<span class="mk-video-ok" aria-hidden="true">▶</span><span class="mk-video-bas">{_e(v.get("baslik"))}</span>'
+            f'<span class="mk-video-not">{_e(oynat)} · {_e(not_)}</span></button>'
+            f'<figcaption>{_e(v.get("kanal"))} · YouTube</figcaption></figure>')
 AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 CSP = ("default-src 'self'; script-src 'self' https://gc.zgo.at https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; "
-       "font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https://zbshaber.goatcounter.com https://tiles.openfreemap.org; worker-src blob:; "
+       "font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https://zbshaber.goatcounter.com https://tiles.openfreemap.org; worker-src blob:; frame-src https://www.youtube-nocookie.com; "
        "object-src 'none'; base-uri 'self'; form-action 'none'")
 
 
@@ -898,7 +914,7 @@ def _makale(h, k, olay, kmap, dil, foto, dg, harita, sayfa_var, tum, sayfa_hedef
             + f'<div class="mk-kunye">{kunye}</div>'
             + (f'<p class="mk-gec">⏱ {_e(gec.strip())}</p>' if gec else "")
             + _dogrulama_blogu(dg, dil)
-            + paylas + kapak + denge
+            + paylas + kapak + _video(h, olay, dil) + denge
             + f'<div class="mk-metin">{govde}{alinti}</div>'
             + _onceki(olay, tum or {}, sayfa_hedef or {}, dil)
             + anlatim + _olgular(olay, kmap, dil) + _fark(olay or {}, kmap, dil) + _kim_nasil(olay, h, kmap, sayfa_var, dil)
@@ -1095,6 +1111,10 @@ def yaz(kok, haberler, kaynaklar, simdi, log=print):
         etiketler = json.load(open(os.path.join(kok, "data", "dogrulama.json"), encoding="utf-8")).get("etiketler", {})
     except Exception:
         etiketler = {}
+    try:
+        VIDEO.clear(); VIDEO.update(json.load(open(os.path.join(kok, "data", "video.json"), encoding="utf-8")).get("videolar", {}))
+    except Exception:
+        pass
     d = os.path.join(kok, "data", "h")
     os.makedirs(d, exist_ok=True)
     sinir = (simdi - dt.timedelta(days=SAKLA_GUN)).isoformat()

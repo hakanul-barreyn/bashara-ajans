@@ -331,3 +331,17 @@
   function izle(m) { if (m) okuyan.observe(m); }
   izle(ilk);
 })();
+
+// Haber videosu: tıklanınca youtube-nocookie oynatıcısı yüklenir (öncesinde YouTube'a istek gitmez)
+(function () {
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".mk-video-ac"); if (!b) return;
+    var f = b.parentNode, id = f.getAttribute("data-yt"); if (!/^[A-Za-z0-9_-]{11}$/.test(id || "")) return;
+    var i = document.createElement("iframe");
+    i.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&modestbranding=1";
+    i.title = b.querySelector(".mk-video-bas") ? b.querySelector(".mk-video-bas").textContent : "YouTube";
+    i.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; i.allowFullscreen = true;
+    i.referrerPolicy = "strict-origin-when-cross-origin";
+    f.replaceChild(i, b);
+  });
+})();
