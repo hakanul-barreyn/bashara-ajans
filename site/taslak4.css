@@ -783,3 +783,9 @@ a.t4-eski-git{display:inline-block;text-decoration:none}
 .t4-manset.dikey-video .t4-mvid-sahne{width:100%!important;box-shadow:none}
 /* kaçırdıysanız video kapağı: oynamaz */
 .t4-kayan .t4-kac-vid{aspect-ratio:6/7;border-radius:12px}
+
+/* manşette yatay video: kutu tam 16:9, kırpılmaz; başlık yanında üstten hizalı */
+.t4-manset.yatay-video .t4-gorsel{aspect-ratio:16/9;height:auto;min-height:0;max-height:none}
+@media (min-width:760px){
+  .t4-manset.yatay-video{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}
+}

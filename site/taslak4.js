@@ -551,7 +551,7 @@
     var git = el("a", "t4-mvid-dugme", "▶ " + t("Videoyu sesli izle", "Watch with sound")); git.href = v.sayfa; f.appendChild(git);
     if (!izinVar() || !hareketOlur()) return;
     var kap = el("div", "t4-mvid"); f.insertBefore(kap, git);
-    if (v.dikey) kok.classList.add("dikey-video");   // dikey video: kutu da dikey ve büyük (yanlar doldurulmaz)
+    kok.classList.add(v.dikey ? "dikey-video" : "yatay-video");   // kutu videonun kendi oranını alır (9:16 ya da 16:9); başlık ona göre yerleşir
     sessizDongu(kap, v);
     var ad = f.querySelector("figcaption"); if (ad) ad.textContent = t("Video: ", "Video: ") + (v.kanal || "YouTube") + " · YouTube";
     else f.appendChild(el("figcaption", null, t("Video: ", "Video: ") + (v.kanal || "YouTube") + " · YouTube"));
