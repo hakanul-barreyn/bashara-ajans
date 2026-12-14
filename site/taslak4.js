@@ -568,10 +568,12 @@
     }
     function sigdir() {
       if (!fr) return;
-      var w = sahne.clientWidth, h = sahne.clientHeight; if (!w || !h) return;
-      var W, H;
-      if (v.dikey) { H = h; W = h * 16 / 9; sahne.style.width = Math.min(kap.clientWidth, h * 9 / 16) + "px"; }   // görüntü 9:16, oynatıcı 16:9
-      else { W = Math.max(w, h * 16 / 9); H = W * 9 / 16; if (H < h) { H = h; W = H * 16 / 9; } }
+      var W, H, w, h;
+      if (v.dikey) {   // görüntü 9:16, oynatıcı 16:9: orta alan görüntünün eninde
+        h = kap.clientHeight; if (!h) return;
+        sahne.style.width = Math.min(kap.clientWidth, h * 9 / 16) + "px"; H = h; W = h * 16 / 9;
+      } else {
+        w = sahne.clientWidth; h = sahne.clientHeight; if (!w || !h) return; W = Math.max(w, h * 16 / 9); H = W * 9 / 16; if (H < h) { H = h; W = H * 16 / 9; } }
       fr.style.width = W + "px"; fr.style.height = H + "px";
     }
     function komut(fn, args) { try { fr && fr.contentWindow.postMessage(JSON.stringify({ event: "command", func: fn, args: args || [] }), "*"); } catch (e) {} }
