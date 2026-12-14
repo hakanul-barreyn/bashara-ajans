@@ -768,7 +768,7 @@ def kaynak_isle(k, durum):
         return k, d, og[:KAYNAK_BASINA]
     if k.get("sadece_telegram"):
         # Yalnızca Telegram kanalı olan kaynak: site keşfi yok, doğrudan kanalın açık sayfası okunur
-        tg = cek_telegram(k["sadece_telegram"], 4000 if k.get("resmi_grup") else 700)
+        tg = cek_telegram(k["sadece_telegram"], 5000 if k.get("silahli") else 4000 if k.get("resmi_grup") else 700)   # örgüt açıklamasının tamamı çevrilir
         d.update({"yontem": None, "telegram": k["sadece_telegram"], "surum": KESIF_SURUMU, "son_oge": len(tg)})
         d.setdefault("kesif", SIMDI.isoformat())
         if tg:

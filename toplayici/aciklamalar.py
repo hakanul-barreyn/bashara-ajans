@@ -19,7 +19,8 @@ import re
 import ekler
 
 SAKLA_GUN = 14
-KURAL_SURUM = 2   # yazım kuralları değişince artır: eldeki açıklamalar yeni kurallarla yeniden yazılır
+KURAL_SURUM = 2
+CEVIRI_SURUM = 2   # tam çeviri kuralı değişince artır   # yazım kuralları değişince artır: eldeki açıklamalar yeni kurallarla yeniden yazılır
 PARTI = 8   # tam çeviri uzun: bir çağrıda 8 açıklama
 
 TARAF = {"Hamas (resmî kanal)": ("Hamas", "Hamas"), "FHKC Gazze": ("FHKC (Gazze)", "PFLP (Gaza)"),
@@ -61,6 +62,19 @@ def ozgun_temizle(t):
 YASAK = re.compile(r"\b(şehit|şehadet|mücahit|kahraman|zafer|intikam|işgal ordusu)\w*", re.I)
 
 
+_YERINE = [(re.compile(r"\bişgal ordusu", re.I), "İsrail ordusu"), (re.compile(r"\bşehitler", re.I), "öldürülenler"),
+           (re.compile(r"\bşehit (oldu|düştü)", re.I), "öldürüldü"), (re.compile(r"\bşehit verdi", re.I), "kayıp verdi"), (re.compile(r"\bşehit", re.I), "öldürülen"),
+           (re.compile(r"\bmücahitlerimiz", re.I), "savaşçılarımız"), (re.compile(r"\bmücahitler", re.I), "savaşçılar"),
+           (re.compile(r"\bmücahit", re.I), "savaşçı")]
+
+
+def _yasak_temizle(t):
+    """Çeviride örgütün kendi sıfatları kalmışsa tarafsız karşılığı; kalan övgü ve intikam sözcükleri […] olur."""
+    for r, y in _YERINE:
+        t = r.sub(y, t)
+    return re.sub(r"\b(kahraman|intikam|şehadet)\w*", "[…]", t, flags=re.I)
+
+
 def _taraf(ad):
     return TARAF.get(ad) or (re.sub(r"\s*\((resmî kanal|kanal)\)", "", ad or "").strip(),) * 2
 
@@ -83,11 +97,16 @@ def guncelle(kok, haberler, kaynaklar, simdi, anahtar="", model="", log=print, s
         k = kmap.get(h.get("kaynak")) or {}
         if not k.get("silahli") or "t.me/" not in (k.get("url") or "") or h.get("tarih", "") < sinir:
             continue
-        if h["id"] in atlanan or (h["id"] in eldeki and "ceviri" in eldeki[h["id"]]):
+        if h["id"] in atlanan or (h["id"] in eldeki and eldeki[h["id"]].get("ceviri_surum") == CEVIRI_SURUM):
             continue   # tam çevirisi olmayan eski kayıtlar yeniden yazılır (eski hâli yenisi gelene kadar kalır)
         govde = (ham or {}).get(h["id"]) or h.get("giris") or ""
         bas = h.get("baslik_orj") or ""
         tam = (govde if bas.rstrip("…").strip()[:60] in govde else bas + " " + govde).strip()
+        eski_orj = (eldeki.get(h["id"]) or {}).get("orj") or ""
+        if len(eski_orj) > len(tam):
+            tam = eski_orj   # tam metin yalnızca toplandığı turda bellekte; eski kayıtta saklanan özgün metin daha uzunsa o
+        elif h["id"] in eldeki and len(tam) < 400 and not (ham or {}).get(h["id"]):
+            continue         # eski kayıt, elde yalnızca kırpık başlık var: yeniden yazmak bilgiyi azaltır
         metin = BESMELE.sub(" ", tam).strip()
         if len(metin) < 25:
             continue
@@ -112,16 +131,18 @@ def guncelle(kok, haberler, kaynaklar, simdi, anahtar="", model="", log=print, s
                 atlanan.add(h["id"])
                 continue
             tr_ad, en_ad = _taraf(k["ad"])
+            eski = eldeki.get(h["id"]) or {}
             eldeki[h["id"]] = {"id": h["id"], "taraf": tr_ad, "taraf_en": en_ad, "tarih": h["tarih"],
                                "tur": c.get("tur") if c.get("tur") in ("askeri", "siyasi", "insani") else "diger",
                                "baslik": bt, "ozet": ot,
                                "baslik_en": ekler.guvenli(c.get("baslik_en"))[:160], "ozet_en": ekler.guvenli(c.get("ozet_en"))[:560]}
             cev = {d: [ekler.guvenli(x)[:2500] for x in (c.get("ceviri_" + d) or []) if isinstance(x, str) and ekler.guvenli(x)][:40] for d in ("tr", "en")}
-            eldeki[h["id"]]["ceviri"] = cev["tr"] if not YASAK.search(" ".join(cev["tr"])) else []
-            if cev["en"] and eldeki[h["id"]]["ceviri"]:
+            eldeki[h["id"]]["ceviri"] = [_yasak_temizle(x) for x in cev["tr"]]
+            eldeki[h["id"]]["ceviri_surum"] = CEVIRI_SURUM
+            if cev["en"]:
                 eldeki[h["id"]]["ceviri_en"] = cev["en"]
             if orj and c.get("metin_uygun") is True:
-                eldeki[h["id"]]["orj"] = orj
+                eldeki[h["id"]]["orj"] = max(orj, ozgun_temizle(eski.get("orj") or ""), key=len)
                 eldeki[h["id"]]["orj_dil"] = h.get("dil") or "ar"
             yeni += 1
     elif bekleyen and not anahtar:
