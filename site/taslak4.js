@@ -458,8 +458,8 @@
   }
   function dosyalarCiz(TAKIP) {
     var kok = $("t4Dosyalar"); if (!kok) return; kok.textContent = ""; bankaBirak("dosya");
-    kok.className = "t4-dos-serit" + (SAYFA === "ana" ? "" : " izgara");
-    var L = TAKIP.concat(DOS_L).slice(0, N(8, 99)), enSon = "";
+    kok.className = "t4-dos-serit izgara" + (SAYFA === "ana" ? " uc3" : "");
+    var L = TAKIP.concat(DOS_L).slice(0, N(6, 99)), enSon = "";
     L.forEach(function (x, sira) {
       var a = el("a", "t4-kart t4-dos-kart"), ic = el("div", "t4-dos-ic"); a.href = dosyaAdres(x);
       var f = dosyaGorsel(x, 560); if (f) a.appendChild(f); a.appendChild(ic);
@@ -486,7 +486,7 @@
       kok.appendChild(a); void sira;
     });
     basCanli("t4DosBas", DOS_GUN || enSon);
-    if (SAYFA === "ana" && !kok.parentNode.querySelector(".t4-kaydir")) {
+    if (false && SAYFA === "ana" && !kok.parentNode.querySelector(".t4-kaydir")) {   // 3+3 ızgarada kaydırma düğmesi gerekmiyor
       var k = el("div", "t4-kaydir");
       [["‹", -1, t("Geri", "Back")], ["›", 1, t("İleri", "Forward")]].forEach(function (z) {
         var b = el("button", null, z[0]); b.type = "button"; b.setAttribute("aria-label", z[2]);
@@ -504,16 +504,51 @@
   }
 
   // ---- görüş ve analiz
+  // Bölge ile Amerika yan yana: her iki sütunda sabit kaynaklar (her kaynağın son yazısı), iki sütun hep eşit sayıda kart.
+  // Sıra elle verilir; bölge sütununda Al-Zaytouna gibi Arap ve Türk düşünce kuruluşları başta.
+  var PAR_BOLGE = [253, 254, 255, 251, 252, 256, 244, 245, 246, 249, 250, 280, 1, 26, 32, 30],
+      PAR_ABD = [282, 266, 261, 178, 283, 262, 278, 276, 78, 17, 290, 288],
+      BOLGE_ULKE = /^(Filistin|Lübnan|Katar|Türkiye|Mısır|Ürdün|Suriye|Irak|İran|Suudi Arabistan|BAE|Kuveyt|Bahreyn|Umman|Yemen|Cezayir|Fas|Tunus|Libya|Sudan)$/,
+      BOLGE_DIS = { 252: 1, 256: 1, 280: 1, 29: 1, 30: 1, 145: 1, 32: 1, 16: 1, 28: 1, 128: 1 };   // bölgenin sesi olup bölge dışında yayımlananlar
+  function yakaBolge(id) { var k = K[id] || {}; return BOLGE_DIS[id] ? "bolge" : BOLGE_ULKE.test(k.ulke || "") ? "bolge" : k.ulke === "ABD" ? "abd" : "diger"; }
+  function gorusKart(x, cls) {
+    var a = dis(el("a", "t4-kart t4-par-kart" + (cls ? " " + cls : ""))); a.href = x.url;
+    var ust = el("span", "t4-alt-satir"); ust.append(logo(x.kaynak, 40, true), el("span", "t4-kunye-yazi", x.kurum)); a.appendChild(ust);
+    a.append(el("span", "t4-baslik", temiz(EN ? x.baslik_en : x.baslik_tr)), el("span", "t4-meta", (x.dusunce && x.dusunce !== "None" ? t("Düşünce kuruluşu · ", "Think tank · ") : "") + once(x.tarih)));
+    return a;
+  }
+  function gorusParalel(T, kok, adet) {
+    var son = {};
+    T.forEach(function (a) { if (!son[a.kaynak]) son[a.kaynak] = a; });   // T tarihe göre yeniden eskiye sıralı
+    var B = PAR_BOLGE.map(function (i) { return son[i]; }).filter(Boolean), A = PAR_ABD.map(function (i) { return son[i]; }).filter(Boolean);
+    var n = Math.min(B.length, A.length, adet); if (n < 1) return [];
+    var sar = el("div", "t4-par" + (SAYFA === "ana" ? " ana" : ""));
+    [[t("Bölgeden", "From the region"), "من المنطقة", B, "bolge"], [t("Amerika’dan", "From America"), "من أمريكا", A, "abd"]].forEach(function (z) {
+      var kol = el("div", "t4-par-kol " + z[3]), bas = el("h3", "t4-par-bas");
+      bas.append(el("span", null, z[0]), el("span", "t4-par-ar", z[1])); kol.appendChild(bas);
+      var liste = el("div", "t4-par-liste"); z[2].slice(0, n).forEach(function (x) { liste.appendChild(gorusKart(x)); }); kol.appendChild(liste);
+      sar.appendChild(kol);
+    });
+    kok.parentNode.insertBefore(sar, kok.nextSibling);
+    return B.slice(0, n).concat(A.slice(0, n)).map(function (x) { return x.id; });
+  }
   function gorusCiz(d) {
     var kok = $("t4Gorus"); if (!kok) return; kok.textContent = "";
+    var eski = kok.parentNode.querySelector(".t4-par"); if (eski) eski.remove();
     var sinir = Date.now() - N(5, 14) * 864e5, gor = {};
-    var L = ((d && d.analizler) || []).filter(function (a) { var b = temiz(EN ? a.baslik_en : a.baslik_tr); return b && !YABANCI.test(b) && !FOTO_ALTI.test(b) && new Date(a.tarih) > sinir && !(K[a.kaynak] || {}).geri && (K[a.kaynak] || {}).katman !== "veri"; })
-      .sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); })
+    var T = ((d && d.analizler) || []).filter(function (a) { var b = temiz(EN ? a.baslik_en : a.baslik_tr); return b && !YABANCI.test(b) && !FOTO_ALTI.test(b) && !(K[a.kaynak] || {}).geri && (K[a.kaynak] || {}).katman !== "veri"; })
+      .sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
+    var kullanildi = {};
+    gorusParalel(T, kok, N(2, 8)).forEach(function (id) { kullanildi[id] = 1; });
+    var L = T.filter(function (a) { return new Date(a.tarih) > sinir && !kullanildi[a.id]; })
       .filter(function (a) { gor[a.kaynak] = (gor[a.kaynak] || 0) + 1; return gor[a.kaynak] <= N(1, 3); });
-    // önce uluslararası ilişkiler yayınları (oncelik) ve düşünce kuruluşları, sonra bölge basını, en son izlenen yayınlar
-    function sinif(a) { var k = K[a.kaynak] || {}; return k.oncelik ? 0 : (k.dusunce || a.dusunce) ? 1 : k.tur === "izle" ? 3 : 2; }
+    // önce düşünce kuruluşları ve uluslararası ilişkiler yayınları, sonra bölge basını, en son izlenen yayınlar;
+    // Amerikan yayınları ana bölümün üçte birini geçmez (sütunlardaki eşitlik ayrıca korunuyor)
+    function sinif(a) { var k = K[a.kaynak] || {}; return ((k.dusunce || a.dusunce) ? 0 : k.oncelik ? 2 : k.tur === "izle" ? 6 : 4) + (yakaBolge(a.kaynak) === "bolge" ? 0 : 1); }
     L = L.map(function (a, i) { return [sinif(a), i, a]; }).sort(function (p, q) { return p[0] - q[0] || p[1] - q[1]; })
-      .map(function (x) { return x[2]; }).slice(0, N(7, 300));
+      .map(function (x) { return x[2]; });
+    var hedef = N(7, 300), abdSinir = Math.floor(hedef / 3), abd = 0;
+    L = L.filter(function (a) { if (yakaBolge(a.kaynak) !== "abd") return true; abd += 1; return abd <= abdSinir; }).slice(0, hedef);
     L.forEach(function (x, i) {
       var tur = x.dusunce && x.dusunce !== "None" ? t("Düşünce kuruluşu", "Think tank") : t("Analiz", "Analysis");
       var a = dis(el("a", "t4-kart " + (i === 0 ? "bas" : i % 7 === 4 ? "koyu" : "yazar"))); a.href = x.url;
@@ -523,7 +558,7 @@
       a.append( el("span", "t4-baslik", temiz(EN ? x.baslik_en : x.baslik_tr)), el("span", "t4-tur", tur), el("span", "t4-meta", (x.ulke ? x.ulke + " · " : "") + once(x.tarih)));
       kok.appendChild(a);
     });
-    kok.closest("section").hidden = !L.length;
+    kok.closest("section").hidden = !L.length && !kok.parentNode.querySelector(".t4-par");
     sayfala(kok, 42, 24);
     if (SAYFA === "gorus") eskiGorus(d, 14);
   }
