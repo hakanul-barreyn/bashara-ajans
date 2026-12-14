@@ -731,35 +731,48 @@
       sahne.appendChild(olay);
     }
 
-    // (2) ülke şeridi
-    var esik = new Date(Date.now() - 864e5).toISOString(), satirlar = [];
+    // (2) ülke şeridi: son iki günde takip ettiğimiz yayınların bölge haberleri içinde Gazze-Filistin başlıkları.
+    // Payda ülkenin bütün basını değil, yalnız bölgeye dair topladığımız haberler; bu yüzden yüzde değil "4 / 9" gösterilir.
+    // Ölçüme yalnız ana sayfada kart olan yayınlar değil, ölçüm katmanındakiler de (AP, Reuters, BBC, CNN…) girer.
+    // 8 haberden ya da 2 yayından azı "yetersiz veri" sayılır, sıralamaya girmez.
+    var esik = new Date(Date.now() - 2 * 864e5).toISOString(), satirlar = [];
+    var olc = Object.keys(HABER).map(function (i) { return HABER[i]; }).filter(function (h) { return cevrili(h) && sayilir(h.kaynak) && h.ilgili !== false; })
+      .sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
     DUNYA.forEach(function (g) {
-      var hs = tum.filter(function (h) { return dunyaUye(g, K[h.kaynak]); });
+      var hs = olc.filter(function (h) { return dunyaUye(g, K[h.kaynak]); });
       if (!hs.length) return;
       var gun = hs.filter(function (h) { return String(h.tarih) >= esik; }), gz = gun.filter(function (h) { return GAZZE_RE.test(baslikH(h)); });
       var yayin = {}; gun.forEach(function (h) { yayin[h.kaynak] = 1; });
-      satirlar.push({ g: g, hs: hs, gun: gun, gz: gz, pay: gun.length ? gz.length / gun.length : 0, yayin: Object.keys(yayin).length,
+      var ny = Object.keys(yayin).length;
+      satirlar.push({ g: g, hs: hs, gun: gun, gz: gz, yeter: gun.length >= 8 && ny >= 2, pay: gun.length ? gz.length / gun.length : 0, yayin: ny,
         son: gz[0] || hs.filter(function (h) { return GAZZE_RE.test(baslikH(h)); })[0] || null });
     });
-    satirlar.sort(function (a, b) { return b.pay - a.pay || b.gun.length - a.gun.length; });
+    satirlar.sort(function (a, b) { return (b.yeter - a.yeter) || b.pay - a.pay || b.gun.length - a.gun.length; });
     if (satirlar.length) {
       var ser = el("div", "t4-db-serit");
-      ser.appendChild(el("div", "t4-db-etiket", t("Son 24 saat · Gazze-Filistin haberlerinin payı", "Last 24 hours · share of Gaza-Palestine stories")));
+      ser.appendChild(el("div", "t4-db-etiket", t("Son 48 saat · Dünya basınının bölge haberlerinde Gazze-Filistin", "Last 48 hours · Gaza-Palestine in world press coverage of the region")));
+      var bs = el("div", "t4-db-sutun");
+      bs.append(el("span", null, ""), el("span", null, t("Gazze / bölge haberi", "Gaza / regional")), el("span", null, t("Son Gazze başlığı", "Latest Gaza headline")));
+      ser.appendChild(bs);
       satirlar.forEach(function (x) {
-        var az = x.gun.length < 3 || x.yayin < 2, yuzde = Math.round(x.pay * 100);
-        var sat = el("details", "t4-db-sat" + (az ? " az" : "")), ozt = el("summary");
-        var cub = el("span", "t4-db-cubuk"), dol = el("i"); dol.style.width = yuzde + "%"; cub.appendChild(dol);
-        var met = el("span", "t4-db-m");
-        met.appendChild(el("b", null, x.gun.length ? "%" + yuzde : "–"));
-        met.appendChild(document.createTextNode(" · " + (x.son ? baslikH(x.son) : t("son 24 saatte Gazze başlığı yok", "no Gaza headline in 24 hours"))));
-        if (az) met.appendChild(el("span", "t4-db-not", t(" · az veri", " · thin data")));
-        ozt.append(el("span", "t4-db-ulke", gAd(x.g)), cub, met); sat.appendChild(ozt);
-        var ul = el("ul"); (x.gz.length ? x.gz : x.hs).slice(0, 5).forEach(function (h) { ul.appendChild(dSatirLink(h)); });
+        var sat = el("details", "t4-db-sat" + (x.yeter ? "" : " az")), ozt = el("summary");
+        var say = el("span", "t4-db-say");
+        if (x.yeter) { say.append(el("b", null, String(x.gz.length)), document.createTextNode(" / " + x.gun.length)); }
+        else say.appendChild(el("span", "t4-db-not", t("yetersiz veri", "too few")));
+        var met = el("span", "t4-db-m", x.son ? baslikH(x.son) : t("son 48 saatte Gazze başlığı yok", "no Gaza headline in 48 hours"));
+        ozt.append(el("span", "t4-db-ulke", gAd(x.g)), say, met); sat.appendChild(ozt);
+        var ul = el("ul");
+        ul.appendChild(el("li", "t4-db-kim", t(x.yayin + " yayından " + x.gun.length + " bölge haberi: ", x.gun.length + " regional stories from " + x.yayin + " outlets: ")
+          + Object.keys(x.gun.reduce(function (o, h) { o[(K[h.kaynak] || {}).ad || h.kaynak] = 1; return o; }, {})).join(", ")));
+        (x.gz.length ? x.gz : x.hs).slice(0, 5).forEach(function (h) { ul.appendChild(dSatirLink(h)); });
         if (derin) { var git = el("li", "t4-db-git"), ga = el("a", null, t("Ülkenin bütün başlıkları ↓", "All headlines ↓")); ga.href = "#" + x.g[2]; git.appendChild(ga); ul.appendChild(git); }
         sat.appendChild(ul); ser.appendChild(sat);
       });
-      ser.appendChild(el("p", "t4-db-dip", t("Pay: o ülkenin basınındaki bölge haberleri içinde Gazze-Filistin başlıklarının oranı. Az yayınlı ülkelerde oran oynaktır. Satıra dokununca başlıklar açılır.",
-        "Share of Gaza-Palestine headlines among each country's regional coverage. Volatile where few outlets are tracked. Tap a row for headlines.")));
+      ser.appendChild(el("p", "t4-db-dip", t("Sayılar ülke basınının tamamını değil, o ülkeden takip ettiğimiz yayınların bölgeye dair haberlerini kapsar. "
+        + "“4 / 9”: bu yayınların son iki günde bölge üzerine yayımladığı 9 haberin 4’ünün başlığında Gazze ya da Filistin geçiyor. "
+        + "8 haberden ya da 2 yayından azı sıralamaya girmez. Satıra dokununca yayınlar ve başlıklar açılır.",
+        "Counts cover only the regional stories of the outlets we track in each country, not its whole press. “4 / 9”: 4 of the 9 regional stories these outlets ran in two days mention Gaza or Palestine in the headline. "
+        + "Fewer than 8 stories or 2 outlets are not ranked. Tap a row for outlets and headlines.")));
       sahne.appendChild(ser);
     }
 
