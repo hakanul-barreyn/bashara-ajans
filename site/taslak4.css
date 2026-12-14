@@ -767,7 +767,19 @@ a.t4-eski-git{display:inline-block;text-decoration:none}
 /* dikey (Shorts) video: ortada tam boy, iki yan bulanık kapak */
 .t4-mvid.dikey{display:flex;justify-content:center}
 .t4-mvid-ark{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(26px) brightness(.55);transform:scale(1.1)}
-.t4-mvid-sahne{position:relative;height:100%;overflow:hidden;flex:none;box-shadow:0 0 40px rgba(0,0,0,.5)}
+.t4-mvid-sahne{display:block;margin:0 auto;position:relative;height:100%;overflow:hidden;flex:none;box-shadow:0 0 40px rgba(0,0,0,.5)}
 /* kaçırdıysanız doğrudan alt kuşağa bağlanır */
 .t4-sayfa:has(> .t4-kacirma:last-child){padding-bottom:0}
 .t4-kacirma .t4-beyazbant-ic{border-radius:0;padding-bottom:40px}
+
+/* manşette dikey video: kutu dikey ve büyük */
+.t4-manset.dikey-video .t4-gorsel{aspect-ratio:9/16;height:min(70svh,640px);width:auto;max-width:100%;max-height:none;margin:0 auto;min-height:0}
+@media (min-width:760px){
+  .t4-manset.dikey-video{grid-template-columns:auto minmax(0,1fr);align-items:start}
+  .t4-manset.dikey-video .t4-gorsel{height:clamp(440px,72svh,680px);max-height:none}
+}
+.t4-manset.dikey-video .t4-mvid.dikey{display:block}
+.t4-manset.dikey-video .t4-mvid-ark{display:none}
+.t4-manset.dikey-video .t4-mvid-sahne{width:100%!important;box-shadow:none}
+/* kaçırdıysanız video kapağı: oynamaz */
+.t4-kayan .t4-kac-vid{aspect-ratio:6/7;border-radius:12px}
