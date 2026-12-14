@@ -763,3 +763,11 @@ a.t4-eski-git{display:inline-block;text-decoration:none}
 .t4-mvid-dugme{position:absolute;left:14px;bottom:42px;z-index:2;background:#b3261e;color:#fff!important;font:700 .84rem/1 var(--sans,system-ui);padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .t4-mvid-dugme:hover{background:#d0342b}
 .t4-manset figure figcaption{z-index:2}
+
+/* dikey (Shorts) video: ortada tam boy, iki yan bulanık kapak */
+.t4-mvid.dikey{display:flex;justify-content:center}
+.t4-mvid-ark{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(26px) brightness(.55);transform:scale(1.1)}
+.t4-mvid-sahne{position:relative;height:100%;overflow:hidden;flex:none;box-shadow:0 0 40px rgba(0,0,0,.5)}
+/* kaçırdıysanız doğrudan alt kuşağa bağlanır */
+.t4-sayfa:has(> .t4-kacirma:last-child){padding-bottom:0}
+.t4-kacirma .t4-beyazbant-ic{border-radius:0;padding-bottom:40px}

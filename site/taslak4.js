@@ -557,21 +557,42 @@
   }
   // YouTube videosunu kutuyu kaplayacak boyda, sessiz ve döngüde oynatır (verilen saniyeden 20 saniyelik parça)
   var DONGU = {};
+  // Sayfayı yavaşlatmasın diye: oynatıcı sayfa yüklendikten sonra ve kutu ekrana gelince kurulur; ekrandan çıkınca durur.
+  // Dikey (Shorts) video büyütülmez: ortada tam boyunda oynar, iki yanı kapağın bulanık hâliyle dolar.
   function sessizDongu(kap, v) {
-    var bas = v.bas || 0, fr = el("iframe"); DONGU[v.yt] = 1;
-    fr.src = "https://www.youtube-nocookie.com/embed/" + v.yt + "?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&enablejsapi=1" + (bas ? "&start=" + bas : "");
-    fr.title = t("Sessiz video: ", "Muted video: ") + (v.video || ""); fr.tabIndex = -1; fr.setAttribute("aria-hidden", "true");
-    fr.allow = "autoplay; encrypted-media; picture-in-picture";
-    kap.appendChild(fr);
+    var bas = v.bas || 0, fr = null, sahne = kap, gorunur = false, zaman = null; DONGU[v.yt] = 1;
+    if (v.dikey) {
+      kap.classList.add("dikey");
+      var ark = el("span", "t4-mvid-ark"); ark.style.backgroundImage = "url(https://i.ytimg.com/vi/" + v.yt + "/hqdefault.jpg)"; kap.appendChild(ark);
+      sahne = el("span", "t4-mvid-sahne"); kap.appendChild(sahne);
+    }
     function sigdir() {
-      var w = kap.clientWidth, h = kap.clientHeight; if (!w || !h) return;
-      var W = Math.max(w, h * 16 / 9), H = W * 9 / 16; if (H < h) { H = h; W = H * 16 / 9; }
-      if (v.dikey) { H = Math.max(h, w * 16 / 9); W = H * 16 / 9; }   // Shorts: oynatıcıda 9:16 görüntü ortada; görüntünün eni kutuyu kaplasın
+      if (!fr) return;
+      var w = sahne.clientWidth, h = sahne.clientHeight; if (!w || !h) return;
+      var W, H;
+      if (v.dikey) { H = h; W = h * 16 / 9; sahne.style.width = Math.min(kap.clientWidth, h * 9 / 16) + "px"; }   // görüntü 9:16, oynatıcı 16:9
+      else { W = Math.max(w, h * 16 / 9); H = W * 9 / 16; if (H < h) { H = h; W = H * 16 / 9; } }
       fr.style.width = W + "px"; fr.style.height = H + "px";
     }
-    sigdir(); if (window.ResizeObserver) new ResizeObserver(sigdir).observe(kap); else addEventListener("resize", sigdir);
-    function komut(fn, args) { try { fr.contentWindow.postMessage(JSON.stringify({ event: "command", func: fn, args: args || [] }), "*"); } catch (e) {} }
-    setInterval(function () { if (!document.hidden) { komut("seekTo", [bas, true]); komut("playVideo"); } }, 20000);
+    function komut(fn, args) { try { fr && fr.contentWindow.postMessage(JSON.stringify({ event: "command", func: fn, args: args || [] }), "*"); } catch (e) {} }
+    function kur() {
+      if (fr) return;
+      fr = el("iframe");
+      fr.src = "https://www.youtube-nocookie.com/embed/" + v.yt + "?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&enablejsapi=1" + (bas ? "&start=" + bas : "");
+      fr.title = t("Sessiz video: ", "Muted video: ") + (v.video || ""); fr.tabIndex = -1; fr.setAttribute("aria-hidden", "true");
+      fr.allow = "autoplay; encrypted-media; picture-in-picture";
+      sahne.appendChild(fr); sigdir();
+      if (window.ResizeObserver) new ResizeObserver(sigdir).observe(kap); else addEventListener("resize", sigdir);
+      zaman = setInterval(function () { if (gorunur && !document.hidden) { komut("seekTo", [bas, true]); komut("playVideo"); } }, 20000);
+    }
+    function bekle(f) { if (document.readyState === "complete") setTimeout(f, 1200); else addEventListener("load", function () { setTimeout(f, 1200); }, { once: true }); }
+    bekle(function () {
+      if (!window.IntersectionObserver) { gorunur = true; return kur(); }
+      new IntersectionObserver(function (E) {
+        gorunur = E[0].isIntersecting;
+        if (gorunur) { if (!fr) kur(); else komut("playVideo"); } else komut("pauseVideo");
+      }, { rootMargin: "200px 0px" }).observe(kap);
+    });
   }
   function hareketOlur() { return !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) && !(navigator.connection && navigator.connection.saveData); }
   // ---- videolar: data/video-kart.json (haber sayfaları üretilirken yazılır); kapak yalnızca izinle (site/onay.js)
