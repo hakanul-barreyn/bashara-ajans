@@ -1263,12 +1263,18 @@ def yaz(kok, haberler, kaynaklar, simdi, log=print):
             vk = next((v for v in VIDEO.values() if v.get("yt") == m_v.group(1)), {})
             ad_h = (sayfa_hedef or {}).get((olay or {}).get("id")) or ad
             eski_k = VIDEO_KART.get(m_v.group(1))
+            if eski_k:   # aynı video birden çok olayda: manşet eşleşmesi için olay ve haber kimlikleri birikir
+                eski_k["olaylar"] = list(dict.fromkeys(eski_k.get("olaylar", []) + [(olay or {}).get("id")]))[:20]
+                eski_k["haberler"] = list(dict.fromkeys(eski_k["haberler"] + [h["id"]] + [x.get("id") for x in (olay or {}).get("haberler", []) if x.get("id")]))[:300]
             if not eski_k or ad_h == ad or h.get("tarih", "") > eski_k["tarih"]:
+                birik = {k: eski_k[k] for k in ("olaylar", "haberler")} if eski_k else {}
                 VIDEO_KART[m_v.group(1)] = {"yt": m_v.group(1), "bas": int(vk.get("bas") or 0), "dikey": bool(vk.get("dikey")), "kanal": vk.get("kanal"), "video": vk.get("baslik"),
                                             "baslik": (olay or {}).get("baslik") or h.get("baslik_tr") or h.get("baslik_orj"),
                                             "baslik_en": (olay or {}).get("baslik_en") or h.get("baslik_en"), "sayfa": "h/" + ad_h,
-                                            "tarih": h.get("tarih", ""), "eklendi": vk.get("tarih", ""), "olay": (olay or {}).get("id"),
+                                            "tarih": h.get("tarih", ""), "eklendi": vk.get("tarih", ""), "olay": (olay or {}).get("id"), "olaylar": [(olay or {}).get("id")],
                                             "haberler": list(dict.fromkeys([h["id"]] + [x.get("id") for x in (olay or {}).get("haberler", []) if x.get("id")]))[:60]}
+                for k_, v_ in birik.items():
+                    VIDEO_KART[m_v.group(1)][k_] = list(dict.fromkeys(v_ + VIDEO_KART[m_v.group(1)][k_]))
         yol = os.path.join(d, ad)
         try:
             if open(yol, encoding="utf-8").read() == metin:

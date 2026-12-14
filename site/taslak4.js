@@ -539,7 +539,7 @@
   function mansetBul(L) {
     if (!MANSET_K) return null;
     return (L || []).filter(function (x) {
-      return (MANSET_K.olay && x.olay === MANSET_K.olay) || (x.haberler || []).some(function (i) { return MANSET_K.haber.indexOf(i) >= 0; });
+      return (MANSET_K.olay && (x.olay === MANSET_K.olay || (x.olaylar || []).indexOf(MANSET_K.olay) >= 0)) || (x.haberler || []).some(function (i) { return MANSET_K.haber.indexOf(i) >= 0; });
     })[0] || null;
   }
   function mansetVideo(L) {
