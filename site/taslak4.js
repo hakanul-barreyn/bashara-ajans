@@ -347,6 +347,7 @@
     bankaBirak("manset");
     var o = M.olay && OL.filter(function (x) { return x.id === M.olay; })[0];
     if (o) KUL[o.id] = 1;
+    MANSET_K = { olay: M.olay || null, haber: [M.aj, M.jp].concat(M.satirlar || []).map(function (h) { return h && h.id; }).filter(Boolean) };
     function bas(h) { return temiz((EN ? h.en || h.tr : h.tr || h.en) || ""); }
     var metin = bas(M.aj) + " · " + bas(M.jp) + " · " + (M.aj.en || "") + " " + (M.jp.en || "");
     var f = null;
@@ -391,6 +392,7 @@
     kok.classList.remove("gorselsiz");
     var o = OL[0]; if (!o) { kok.appendChild(el("p", "t4-bos", t("Veri şu an okunamadı.", "Data could not be loaded."))); return; }
     KUL[o.id] = 1; bankaBirak("manset");
+    MANSET_K = { olay: o.id, haber: [] };
     var f = olayFoto(o, 1400, "manset"); if (f) kok.appendChild(f);
     var m = el("div", "t4-manset-m"), a = el("a"); a.href = olayAdres(o);
     var b = bolgeO(o); if (b) m.appendChild(el("span", "t4-yer", bolgeAd(b)));
@@ -529,6 +531,38 @@
     kok.parentNode.insertBefore(sar, kok.nextSibling);
     return B.slice(0, n).concat(A.slice(0, n)).map(function (x) { return x.id; });
   }
+  // ---- manşet videosu: manşet olayına editörün eklediği video sessiz, döngüde, GIF gibi oynar (yalnızca video kapağı izni varsa;
+  // hareket azaltma tercihinde ve veri tasarrufu açıkken oynamaz). Verilen saniyeden 20 saniyelik parça; her 20 saniyede başa sarılır.
+  // İzin yoksa manşet fotoğrafının üstünde "Video" düğmesi habere gider.
+  var MANSET_K = null;
+  function izinVar() { try { return localStorage.getItem("alb-video-onay") === "evet"; } catch (e) { return false; } }
+  function mansetVideo(L) {
+    var kok = $("t4Manset"); if (!kok || !MANSET_K || kok.querySelector(".t4-mvid,.t4-mvid-dugme")) return;
+    var v = (L || []).filter(function (x) {
+      return (MANSET_K.olay && x.olay === MANSET_K.olay) || (x.haberler || []).some(function (i) { return MANSET_K.haber.indexOf(i) >= 0; });
+    })[0];
+    if (!v || !/^[A-Za-z0-9_-]{11}$/.test(v.yt || "")) return;
+    var f = kok.querySelector("figure");
+    if (!f) { f = el("figure", "t4-gorsel t4-mvid-bos"); kok.insertBefore(f, kok.firstChild); kok.classList.remove("gorselsiz"); }
+    var git = el("a", "t4-mvid-dugme", "▶ " + t("Videoyu sesli izle", "Watch with sound")); git.href = v.sayfa; f.appendChild(git);
+    var hareket = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) && !(navigator.connection && navigator.connection.saveData);
+    if (!izinVar() || !hareket) return;
+    var bas = v.bas || 0, kap = el("div", "t4-mvid"), fr = el("iframe");
+    fr.src = "https://www.youtube-nocookie.com/embed/" + v.yt + "?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&enablejsapi=1" + (bas ? "&start=" + bas : "");
+    fr.title = t("Manşet videosu (sessiz): ", "Lead video (muted): ") + (v.video || ""); fr.tabIndex = -1; fr.setAttribute("aria-hidden", "true");
+    fr.allow = "autoplay; encrypted-media; picture-in-picture";
+    kap.appendChild(fr); f.insertBefore(kap, git);
+    var ad = f.querySelector("figcaption"); if (ad) ad.textContent = t("Video: ", "Video: ") + (v.kanal || "YouTube") + " · YouTube";
+    else f.appendChild(el("figcaption", null, t("Video: ", "Video: ") + (v.kanal || "YouTube") + " · YouTube"));
+    function sigdir() {   // 16:9 videoyu kutuyu kaplayacak boyda ortala
+      var w = kap.clientWidth, h = kap.clientHeight; if (!w || !h) return;
+      var W = Math.max(w, h * 16 / 9), H = W * 9 / 16; if (H < h) { H = h; W = H * 16 / 9; }
+      fr.style.width = W + "px"; fr.style.height = H + "px";
+    }
+    sigdir(); if (window.ResizeObserver) new ResizeObserver(sigdir).observe(kap); else addEventListener("resize", sigdir);
+    function komut(fn, args) { try { fr.contentWindow.postMessage(JSON.stringify({ event: "command", func: fn, args: args || [] }), "*"); } catch (e) {} }
+    setInterval(function () { if (!document.hidden) { komut("seekTo", [bas, true]); komut("playVideo"); } }, 20000);
+  }
   // ---- videolar: data/video-kart.json (haber sayfaları üretilirken yazılır); kapak yalnızca izinle (site/onay.js)
   function videolarCiz(d) {
     var kok = $("t4Videolar"); if (!kok) return; kok.textContent = "";
@@ -542,7 +576,14 @@
       kok.appendChild(a);
     });
     if (window.albVideoOnay) window.albVideoOnay();
+    VKART = (d && d.videolar) || [];
+    mansetVideo(VKART);
   }
+  var VKART = [];
+  window.addEventListener("alb-onay", function () {   // izin sayfa açıkken verildi: manşet videosu başlasın
+    var kok = $("t4Manset"); if (!kok || kok.querySelector(".t4-mvid")) return;
+    kok.querySelectorAll(".t4-mvid-dugme").forEach(function (x) { x.remove(); }); mansetVideo(VKART);
+  });
   function gorusCiz(d) {
     var kok = $("t4Gorus"); if (!kok) return; kok.textContent = "";
     var eski = kok.parentNode.querySelector(".t4-par"); if (eski) eski.remove();

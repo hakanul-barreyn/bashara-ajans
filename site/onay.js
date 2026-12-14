@@ -27,7 +27,7 @@
       : "Bu sayfadaki video kapakları YouTube’dan (Google) yüklenir. İzin verirseniz IP adresiniz ve tarayıcı bilgileriniz Google’a iletilir. Videoyu oynattığınızda YouTube çerez kullanabilir.";
     var kab = document.createElement("button"); kab.type = "button"; kab.className = "alb-onay-evet"; kab.textContent = EN ? "Accept" : "Kabul et";
     var red = document.createElement("button"); red.type = "button"; red.className = "alb-onay-hayir"; red.textContent = EN ? "Decline" : "Reddet";
-    kab.onclick = function () { yaz("evet"); d.remove(); kapaklar(); };
+    kab.onclick = function () { yaz("evet"); d.remove(); kapaklar(); try { window.dispatchEvent(new Event("alb-onay")); } catch (e) {} };
     red.onclick = function () { yaz("hayir"); d.remove(); };
     var dg = document.createElement("div"); dg.className = "alb-onay-dugme"; dg.append(red, kab);
     d.append(p, dg); document.body.appendChild(d);

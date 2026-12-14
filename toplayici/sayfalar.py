@@ -1267,7 +1267,8 @@ def yaz(kok, haberler, kaynaklar, simdi, log=print):
                 VIDEO_KART[m_v.group(1)] = {"yt": m_v.group(1), "bas": int(vk.get("bas") or 0), "kanal": vk.get("kanal"), "video": vk.get("baslik"),
                                             "baslik": (olay or {}).get("baslik") or h.get("baslik_tr") or h.get("baslik_orj"),
                                             "baslik_en": (olay or {}).get("baslik_en") or h.get("baslik_en"), "sayfa": "h/" + ad_h,
-                                            "tarih": h.get("tarih", ""), "eklendi": vk.get("tarih", "")}
+                                            "tarih": h.get("tarih", ""), "eklendi": vk.get("tarih", ""), "olay": (olay or {}).get("id"),
+                                            "haberler": list(dict.fromkeys([h["id"]] + [x.get("id") for x in (olay or {}).get("haberler", []) if x.get("id")]))[:60]}
         yol = os.path.join(d, ad)
         try:
             if open(yol, encoding="utf-8").read() == metin:
