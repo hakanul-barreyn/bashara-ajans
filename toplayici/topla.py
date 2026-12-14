@@ -1771,6 +1771,11 @@ def main():
             log(f"Hesap profilleri: {ekler.hesap_yaz(KOK, tut, SIMDI)} yayın")
         except Exception as e:
             log(f"Hesap profilleri yazılamadı: {e}")
+        try:   # video seçkisi sayfalardan önce: eklenen video aynı turda sayfaya girer
+            import dogrulama as _dg
+            _dg.video_secki(KOK, {k["id"]: k for k in kaynaklar}, SIMDI, log)
+        except Exception as e:
+            log(f"Video seçkisi atlandı: {type(e).__name__}")
         sayfalar.yaz(KOK, tut, kaynaklar, SIMDI, log=log)
         if dosya_veri:
             try:
