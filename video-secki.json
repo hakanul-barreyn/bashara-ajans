@@ -2,7 +2,7 @@
  "_not": "Editör seçkisi: habere YouTube videosu (geçmiş haberler dahil). 'haber': olaydaki herhangi bir haberin kimliği; video olayın bütün haber sayfalarında görünür. Toplayıcı her turda videoyu YouTube'dan denetler (gömülebiliyor mu, kanal yasaklı mı); geçmeyen eklenmez. Satırı silince video sitede de kalkar.",
  "videolar": [
   {"haber": "4c0590a39ca6", "yt": "g_w1f7xvnCU", "olay": "UNESCO Raporu: Gazze'deki Gazeteciler Arşivlerinin Önemli Kısmını Kaybetti"},
-  {"haber": "5a5980120e79", "yt": "rK_q6-59MpA", "olay": "Gazze'de şiddetli yağışlar çadır kamplarını ve barınakları su altında bıraktı"},
+  {"haber": "9ce8f27ed773", "yt": "rK_q6-59MpA", "olay": "Şiddetli yağışlar Gazze'de yerinden edilme çadırlarını su altında bıraktı"},
   {"haber": "ae9bf2e2447e", "yt": "hzvt2hwrJt0", "olay": "İsrail'de Eisenkot Hükümeti Güvenoyu Aldı"},
   {"haber": "d8c81d971ca1", "yt": "uM1T7X88IDc", "olay": "Tel Aviv'de Yeni Hükümet Karşıtı ve Destekçi Gösterilerde Arbede Çıktı"}
  ]
