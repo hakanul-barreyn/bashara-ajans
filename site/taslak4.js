@@ -506,9 +506,10 @@
   // ---- görüş ve analiz
   // Bölge ile Amerika yan yana: her iki sütunda sabit kaynaklar (her kaynağın son yazısı), iki sütun hep eşit sayıda kart.
   // Sıra elle verilir; bölge sütununda Al-Zaytouna gibi Arap ve Türk düşünce kuruluşları başta.
-  var PAR_BOLGE = [253, 254, 255, 251, 252, 256, 244, 245, 246, 249, 250, 280, 1, 26, 32, 30],
+  var PAR_BOLGE = [253, 254, 255, 251, 252, 256, 244, 245, 249, 250, 280, 1, 26, 32, 30],
       PAR_ABD = [282, 266, 261, 178, 283, 262, 278, 276, 78, 17, 290, 288],
       BOLGE_ULKE = /^(Filistin|Lübnan|Katar|Türkiye|Mısır|Ürdün|Suriye|Irak|İran|Suudi Arabistan|BAE|Kuveyt|Bahreyn|Umman|Yemen|Cezayir|Fas|Tunus|Libya|Sudan)$/,
+      GERI_PLAN = { 246: 1 },   // İRAM: öngörüleri tutmadı; ana sayfada yok, görüş sayfasında en sonda
       BOLGE_DIS = { 252: 1, 256: 1, 280: 1, 29: 1, 30: 1, 145: 1, 32: 1, 16: 1, 28: 1, 128: 1 };   // bölgenin sesi olup bölge dışında yayımlananlar
   function yakaBolge(id) { var k = K[id] || {}; return BOLGE_DIS[id] ? "bolge" : BOLGE_ULKE.test(k.ulke || "") ? "bolge" : k.ulke === "ABD" ? "abd" : "diger"; }
   function gorusKart(x, cls) {
@@ -532,7 +533,7 @@
     var kok = $("t4Gorus"); if (!kok) return; kok.textContent = "";
     var eski = kok.parentNode.querySelector(".t4-par"); if (eski) eski.remove();
     var sinir = Date.now() - N(5, 14) * 864e5, gor = {};
-    var T = ((d && d.analizler) || []).filter(function (a) { var b = temiz(EN ? a.baslik_en : a.baslik_tr); return b && !YABANCI.test(b) && !FOTO_ALTI.test(b) && !(K[a.kaynak] || {}).geri && (K[a.kaynak] || {}).katman !== "veri"; })
+    var T = ((d && d.analizler) || []).filter(function (a) { var b = temiz(EN ? a.baslik_en : a.baslik_tr); return b && !YABANCI.test(b) && !FOTO_ALTI.test(b) && !(K[a.kaynak] || {}).geri && (K[a.kaynak] || {}).katman !== "veri" && !(SAYFA === "ana" && GERI_PLAN[a.kaynak]); })
       .sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)); });
     var kullanildi = {};
     gorusParalel(T, kok, N(2, 8)).forEach(function (id) { kullanildi[id] = 1; });
@@ -540,7 +541,7 @@
       .filter(function (a) { gor[a.kaynak] = (gor[a.kaynak] || 0) + 1; return gor[a.kaynak] <= N(1, 3); });
     // önce düşünce kuruluşları ve uluslararası ilişkiler yayınları, sonra bölge basını, en son izlenen yayınlar;
     // Amerikan yayınları ana bölümün üçte birini geçmez (sütunlardaki eşitlik ayrıca korunuyor)
-    function sinif(a) { var k = K[a.kaynak] || {}; return ((k.dusunce || a.dusunce) ? 0 : k.oncelik ? 2 : k.tur === "izle" ? 6 : 4) + (yakaBolge(a.kaynak) === "bolge" ? 0 : 1); }
+    function sinif(a) { var k = K[a.kaynak] || {}; return ((k.dusunce || a.dusunce) ? 0 : k.oncelik ? 2 : k.tur === "izle" ? 6 : 4) + (yakaBolge(a.kaynak) === "bolge" ? 0 : 1) + (GERI_PLAN[a.kaynak] ? 20 : 0); }
     L = L.map(function (a, i) { return [sinif(a), i, a]; }).sort(function (p, q) { return p[0] - q[0] || p[1] - q[1]; })
       .map(function (x) { return x[2]; });
     var hedef = N(7, 300), abdSinir = Math.floor(hedef / 3), abd = 0;
