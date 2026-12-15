@@ -39,26 +39,18 @@
   }
   // Özgün metin: düğmeyle açılır; yalnızca metin (bağlantılar ve kanal adresleri toplayıcıda ayıklandı). Okur kopyalayıp kendisi çevirebilir.
   var DIL_AD = { ar: ["Arapça", "Arabic"], en: ["İngilizce", "English"], he: ["İbranice", "Hebrew"], fa: ["Farsça", "Persian"], tr: ["Türkçe", "Turkish"] };
-  function parcala(t, n) {
-    var P = [], g = "";
-    String(t).split(/(\n+|(?<=[.!؟?。])\s+)/).forEach(function (x) {
-      if (!x) return;
-      if ((g + x).length > n && g.trim()) { P.push(g.trim()); g = ""; }
-      g += x;
-      while (g.length > n) { P.push(g.slice(0, n)); g = g.slice(n); }
-    });
-    if (g.trim()) P.push(g.trim());
-    return P;
-  }
   function gceviri(t) { return "https://translate.google.com/?sl=auto&tl=" + (EN ? "en" : "tr") + "&op=translate&text=" + encodeURIComponent(t); }
+  // Google'ın sayfa çevirisi: açıklamanın özgün metin sayfası (data/aciklama/<kimlik>.html) bütünüyle, tek sayfada çevrilir
+  function gceviriSayfa(id) {
+    return "https://alborotonews-com.translate.goog/data/aciklama/" + id + ".html?_x_tr_sl=auto&_x_tr_tl=" + (EN ? "en" : "tr") + "&_x_tr_hl=" + (EN ? "en" : "tr") + "&_x_tr_pto=wapp";
+  }
   function ceviriDugme(a) {
-    var d = el("div", "ac-gcev"), P = parcala(a.orj, 1200);
-    P.forEach(function (p, i) {
-      var l = el("a", "ac-gcev-dugme", (EN ? "Read in Google Translate" : "Google Çeviri'de oku") + (P.length > 1 ? " (" + (i + 1) + "/" + P.length + ")" : "") + " ↗");
-      l.href = gceviri(p); l.target = "_blank"; l.rel = "noopener noreferrer"; d.appendChild(l);
-    });
-    d.appendChild(el("p", "ac-gcev-not", EN ? "The group’s own statement, unverified. The translation is Google’s machine translation, not Alboroto’s."
-      : "Örgütün kendi açıklaması; doğrulanmadı. Çeviri Google'ın makine çevirisidir, Alboroto'nun değil."));
+    var d = el("div", "ac-gcev");
+    var l = el("a", "ac-gcev-dugme", (EN ? "Read in Google Translate" : "Google Çeviri'de oku") + " ↗");
+    l.href = /^[0-9a-f]{12}$/.test(a.id || "") ? gceviriSayfa(a.id) : gceviri(a.orj.slice(0, 1200)); l.target = "_blank"; l.rel = "noopener noreferrer";
+    d.appendChild(l);
+    d.appendChild(el("p", "ac-gcev-not", EN ? "The group’s own statement in full, unverified. The translation is Google’s machine translation, not Alboroto’s."
+      : "Örgütün açıklamasının tamamı; doğrulanmadı. Çeviri Google'ın makine çevirisidir, Alboroto'nun değil."));
     return d;
   }
   function ozgunKutu(a) {

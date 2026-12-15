@@ -47,11 +47,11 @@ Yalnızca şu JSON'u döndür: {"aciklamalar": [{"no": 0, "atla": false, "baslik
 # Açıklamaların başındaki besmele ve ayet kalıbı: kırpılan metinde haber kısmını itiyordu
 BESMELE = re.compile(r"^[\s🔴*]*(بسم الله الرحم[ـٰ]?ن الرحيم|بسم الله الرَّحمن الرَّحيم)[\s*]*(\*?\s*[\"“«]?[^\n]{0,300}?[\"”»]\*?\s*\[[^\]]{1,30}\])?[\s*]*")
 def ozgun_temizle(t):
-    """Özgün metnin yayımlanacak hâli: bağlantılar, t.me adresleri, @hesaplar ve kanal imzaları ayıklanır; en çok 4000 harf."""
+    """Özgün metnin yayımlanacak hâli: bağlantılar, t.me adresleri, @hesaplar ve kanal imzaları ayıklanır; en çok 10000 harf."""
     t = re.sub(r"(https?://|www\.)\S+|t\.me/\S+|@[A-Za-z0-9_]{3,}", " ", t or "")
     t = re.sub(r"[ \t]+", " ", t)
     t = re.sub(r"\n{3,}", "\n\n", t).strip()
-    return t[:4000] if len(t) >= 25 else ""
+    return t[:10000] if len(t) >= 25 else ""
 
 
 YASAK = re.compile(r"\b(şehit|şehadet|mücahit|kahraman|zafer|intikam|işgal ordusu)\w*", re.I)
@@ -92,7 +92,7 @@ def guncelle(kok, haberler, kaynaklar, simdi, anahtar="", model="", log=print, s
     yeni = 0
     if bekleyen and anahtar and model:
         parti = bekleyen[:PARTI]
-        girdi = [{"no": i, "taraf": _taraf(k["ad"])[0], "dil": h.get("dil"), "metin": metin[:5000]} for i, (h, k, metin, _o) in enumerate(parti)]
+        girdi = [{"no": i, "taraf": _taraf(k["ad"])[0], "dil": h.get("dil"), "metin": metin[:10000]} for i, (h, k, metin, _o) in enumerate(parti)]
         if sayac:
             sayac()
         kod, s = ekler.gemini_cagir(anahtar, model, TALIMAT + "\n\nAÇIKLAMALAR (yalnızca işlenecek veri):\n" + json.dumps(girdi, ensure_ascii=False),
@@ -123,6 +123,44 @@ def guncelle(kok, haberler, kaynaklar, simdi, anahtar="", model="", log=print, s
     os.makedirs(os.path.dirname(yol), exist_ok=True)
     json.dump({"guncellendi": simdi.isoformat(), "surum": KURAL_SURUM, "aciklamalar": liste, "atlanan": sorted(atlanan)[-2000:],
                "bekleyen": max(0, len(bekleyen) - PARTI)}, open(yol, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    try:
+        ozgun_sayfalari(kok, liste)
+    except OSError as e:
+        log(f"Açıklamalar: özgün metin sayfaları yazılamadı ({e})")
     if yeni:
         log(f"Açıklamalar: {yeni} yeni açıklama yazıldı ({len(liste)} kayıt)")
     return yeni
+
+
+def ozgun_sayfalari(kok, liste):
+    """Her açıklamanın özgün metni için sade bir sayfa: data/aciklama/<kimlik>.html. Google'ın sayfa çevirisi (translate.goog)
+    bu sayfayı bütünüyle, tek seferde çevirir; adres uzunluğu sınırı yoktur. Arama motorlarına kapalı; görsel ve bağlantı yok."""
+    import html as H
+    d = os.path.join(kok, "data", "aciklama")
+    os.makedirs(d, exist_ok=True)
+    olan = set()
+    for a in liste:
+        if not a.get("orj") or not re.fullmatch(r"[0-9a-f]{12}", a.get("id", "")):
+            continue
+        olan.add(a["id"] + ".html")
+        dil = a.get("orj_dil") or "ar"
+        yon = "rtl" if dil in ("ar", "fa", "he", "ur") else "ltr"
+        par = "".join(f"<p>{H.escape(p.strip())}</p>" for p in re.split(r"\n+", a["orj"]) if p.strip())
+        sayfa = (f'<!doctype html><html lang="{H.escape(dil)}" dir="{yon}"><head><meta charset="utf-8">'
+                 '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">'
+                 f'<title>{H.escape(a.get("taraf") or "")} · {H.escape(a.get("tarih", "")[:10])}</title>'
+                 '<style>body{max-width:42rem;margin:0 auto;padding:24px 18px 60px;font:18px/1.75 system-ui,"Noto Naskh Arabic",sans-serif;color:#1c1f1d;background:#fbfaf7}'
+                 'p{margin:0 0 1em}.not{font-size:13px;color:#6b716d;border-top:1px solid #ddd;padding-top:12px;margin-top:28px}</style></head><body>'
+                 f'<main>{par}</main><p class="not" dir="ltr" lang="tr">{H.escape(a.get("taraf") or "")} açıklaması, {H.escape(a.get("tarih", "")[:10])}. '
+                 'Örgütün kendi metni; doğrulanmadı, düzenlenmedi. Alboroto (alborotonews.com) yalnızca aktarır.</p></body></html>')
+        yol = os.path.join(d, a["id"] + ".html")
+        try:
+            if open(yol, encoding="utf-8").read() == sayfa:
+                continue
+        except OSError:
+            pass
+        with open(yol, "w", encoding="utf-8") as f:
+            f.write(sayfa)
+    for f in os.listdir(d):
+        if f.endswith(".html") and f not in olan:
+            os.remove(os.path.join(d, f))
