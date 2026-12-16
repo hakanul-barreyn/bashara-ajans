@@ -1297,6 +1297,34 @@ def yaz(kok, haberler, kaynaklar, simdi, log=print):
         if ad.endswith(".html") and ad not in tut and os.path.isfile(yol) and (os.path.getmtime(yol) < eski or ad in silahli_sayfa):
             os.remove(yol)
             silinen += 1
+    # Bu turda sayfası işlenmeyen haberlerin videoları kaybolmasın: önceki listeden, sayfası hâlâ duran ve seçkide
+    # (data/video.json) kalan videolar geri eklenir. Yoksa bant yalnız bu turun haberlerini gösterip birkaç karta iniyordu.
+    try:
+        eski_l = json.load(open(os.path.join(kok, "data", "video-kart.json"), encoding="utf-8")).get("videolar") or []
+    except (OSError, ValueError):
+        eski_l = []
+    secki_yt = {v.get("yt") for v in VIDEO.values()}
+    for v in eski_l:
+        if v.get("yt") in VIDEO_KART or v.get("yt") not in secki_yt:
+            continue
+        if v.get("sayfa") and os.path.isfile(os.path.join(d, os.path.basename(v["sayfa"]))):
+            VIDEO_KART[v["yt"]] = v
+    # Seçkideki video listede hâlâ yoksa (haberi akıştan düşmüş, sayfası duruyor): kartı sayfanın kendisinden kur
+    for hid, rec in VIDEO.items():
+        yt = rec.get("yt")
+        if not yt or yt in VIDEO_KART:
+            continue
+        yol_h = os.path.join(d, f"{hid}.html")
+        try:
+            m_s = open(yol_h, encoding="utf-8").read()
+        except OSError:
+            continue
+        if f'data-yt="{yt}"' not in m_s:
+            continue
+        m_t = re.search(r"<title>([^<]+)</title>", m_s)
+        VIDEO_KART[yt] = {"yt": yt, "bas": int(rec.get("bas") or 0), "dikey": bool(rec.get("dikey")), "kanal": rec.get("kanal"), "video": rec.get("baslik"),
+                          "baslik": html.unescape(m_t.group(1)).strip() if m_t else rec.get("baslik"), "baslik_en": None, "sayfa": f"h/{hid}.html",
+                          "tarih": rec.get("tarih", ""), "eklendi": rec.get("tarih", ""), "olay": None, "olaylar": [], "haberler": [hid]}
     try:
         with open(os.path.join(kok, "data", "video-kart.json"), "w", encoding="utf-8") as f:
             json.dump({"guncellendi": simdi.isoformat(), "videolar": sorted(VIDEO_KART.values(), key=lambda x: x.get("eklendi") or x["tarih"], reverse=True)[:12]},

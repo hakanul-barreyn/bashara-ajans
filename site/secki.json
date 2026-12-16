@@ -1,7 +1,34 @@
 {
  "_aciklama": "Elle seçilen insan hikâyeleri ve kültür-sanat haberleri. Yalnızca başlık, bağlantı ve denetimden geçmiş görsel (gorsel_ok) tutulur; haber metni tutulmaz. 30 günden eski kayıtlar sayfada gösterilmez.",
- "guncelleme": "2026-12-10",
+ "guncelleme": "2026-12-17",
  "insan": [
+  {
+   "id": "804984aa9e29",
+   "k": 25,
+   "u": "https://www.aljazeera.com/video/newsfeed/2026/12/16/gaza-families-struggle-to-survive-winter-as-rain-floods-displacement-tents",
+   "t": "2026-12-16T12:00:00+00:00",
+   "b": "Gazze'de yerinden edilmiş aileler, yağmurun bastığı çadırlarda kışı atlatmaya çalışıyor",
+   "be": "Gaza families struggle to survive winter as rain floods displacement tents",
+   "bolge": "Gazze"
+  },
+  {
+   "id": "1eb94663e635",
+   "k": 35,
+   "u": "https://www.thenationalnews.com/news/mena/2026/12/10/gazas-winter-death-toll-mounts-before-onset-of-colder-weather/",
+   "t": "2026-12-10T10:00:00+00:00",
+   "b": "Beş günlük Mecdi Dahman, Han Yunus'ta ailesinin çadırında soğuktan hayatını kaybetti",
+   "be": "Five-day-old Majdi Dahman died of cold in his family's tent in Khan Younis",
+   "bolge": "Gazze"
+  },
+  {
+   "id": "563fa2fbd154",
+   "k": 32,
+   "u": "https://www.middleeasteye.net/news/we-survived-war-now-we-are-drowning-rain-gazas-displaced-face-winter-floods",
+   "t": "2026-12-06T13:45:00+00:00",
+   "b": "\"Savaştan kurtulduk, şimdi yağmurda boğuluyoruz\": Gazze'de yerinden edilmişler selle boğuşuyor",
+   "be": "\"We survived the war, now we are drowning in rain\": Gaza's displaced face winter floods",
+   "bolge": "Gazze"
+  },
   {
    "id": "f3aac4c1fb5d",
    "k": 25,
@@ -87,6 +114,33 @@
   }
  ],
  "kultur": [
+  {
+   "id": "041b9ac9a57f",
+   "k": 12,
+   "u": "https://alquds.com/en/posts/285231",
+   "t": "2026-12-11T00:05:00+00:00",
+   "b": "Filistinli yazar Muhammed Cebaiti, \"Gazze'ye Posta Yok\" romanıyla Necip Mahfuz Edebiyat Madalyası'nı kazandı",
+   "be": "Palestinian novelist Mohammed Jebaiti wins the Naguib Mahfouz Medal for \"No Mail to Gaza\"",
+   "bolge": "Filistin"
+  },
+  {
+   "id": "3a0f1963f5d1",
+   "k": 34,
+   "u": "https://www.arabnews.com/art-culture/ramallah-art-fair-returns-for-6th-edition-with-echoes-across-borders-3015442",
+   "t": "2026-12-06T14:47:00+00:00",
+   "b": "Ramallah Sanat Fuarı altıncı kez açılıyor: Batı Şeria, Kudüs, Gazze ve diasporadan 43 Filistinli sanatçı",
+   "be": "Ramallah Art Fair returns for its sixth edition with 43 Palestinian artists from the West Bank, Jerusalem, Gaza and the diaspora",
+   "bolge": "Batı Şeria"
+  },
+  {
+   "id": "e89d1235e86c",
+   "k": 16,
+   "u": "https://www.middleeastmonitor.com/20261203-exhibition-in-doha-showcases-architectural-projects-for-gaza-reconstruction/",
+   "t": "2026-12-03T18:36:00+00:00",
+   "b": "Doha'da sergi: Gazze'nin yeniden inşası ve Filistin mirasının korunması için mimari projeler",
+   "be": "Exhibition in Doha showcases architectural projects for rebuilding Gaza and preserving Palestinian heritage",
+   "bolge": "Gazze"
+  },
   {
    "id": "aea4935a9b5c",
    "k": 221,

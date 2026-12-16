@@ -722,10 +722,11 @@ a.t4-eski-git{display:inline-block;text-decoration:none}
   .t4-db-sat ul{padding-left:0}
 }
 
-/* video bandı: koyu, sinematik; solda büyük video (izinle sessiz döngü), sağda liste */
-.t4-vidbant-ic{background:#101513;color:#f1efe8}
-.t4-vidbant .t4-bas h2{color:#f6f4ee}.t4-vidbant .t4-ar{color:#7fc4a0}.t4-vidbant .t4-serit{filter:brightness(1.6)}
-.t4-vid-alt{margin:0;font:500 .9rem/1.4 var(--sans);color:#a9b2ad}
+/* video bandı: varsayılan beyaz kuşak; KUSAK ayarında "koyu" verilirse sinematik koyu fon (site/taslak4.js) */
+.t4-vidbant.fon-koyu .t4-vidbant-ic{background:#101513;color:#f1efe8}
+.t4-vidbant.fon-koyu .t4-bas h2{color:#f6f4ee}.t4-vidbant.fon-koyu .t4-ar{color:#7fc4a0}.t4-vidbant.fon-koyu .t4-serit{filter:brightness(1.6)}
+.t4-vid-alt{margin:0;font:500 .9rem/1.4 var(--sans);color:var(--soluk)}
+.fon-koyu .t4-vid-alt{color:#a9b2ad}
 .t4-videolar{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 @media (min-width:1000px){.t4-videolar{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:28px;align-items:start}}
 .t4-vid{text-decoration:none;color:inherit;min-width:0}
@@ -738,13 +739,16 @@ a.t4-eski-git{display:inline-block;text-decoration:none}
 .t4-vid-etiket{align-self:flex-start;background:#b3261e;color:#fff;font:800 .74rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:4px}
 .t4-vid.buyuk .t4-vid-bas{font:700 clamp(1.3rem,2.6vw,2.15rem)/1.15 var(--serif);color:#fff;text-wrap:balance;max-width:28ch;text-shadow:0 2px 14px rgba(0,0,0,.45)}
 .t4-vid.buyuk:hover .t4-vid-bas{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.t4-vid-kanal{font:500 .8rem/1.3 var(--sans);color:#b9c1bc}
+.t4-vid-kanal{font:500 .8rem/1.3 var(--sans);color:var(--soluk)}
+.t4-vid.buyuk .t4-vid-kanal,.fon-koyu .t4-vid-kanal{color:#b9c1bc}
 .t4-vid-liste{display:flex;flex-direction:column;gap:16px}
-.t4-vid.kucuk{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:14px;align-items:start;padding-bottom:16px;border-bottom:1px solid rgba(241,239,232,.12)}
+.t4-vid.kucuk{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:14px;align-items:start;padding-bottom:16px;border-bottom:1px solid var(--cizgi)}
+.fon-koyu .t4-vid.kucuk{border-bottom-color:rgba(241,239,232,.12)}
 .t4-vid.kucuk:last-child{border-bottom:0;padding-bottom:0}
 .t4-vid.kucuk .t4-vid-kapak{border-radius:6px}
 .t4-vid-m{display:flex;flex-direction:column;gap:6px;min-width:0}
-.t4-vid.kucuk .t4-vid-bas{font:600 1rem/1.3 var(--serif);color:#f6f4ee}
+.t4-vid.kucuk .t4-vid-bas{font:600 1.02rem/1.3 var(--serif);color:var(--murekkep)}
+.fon-koyu .t4-vid.kucuk .t4-vid-bas{color:#f6f4ee}
 .t4-vid.kucuk:hover .t4-vid-bas{text-decoration:underline}
 .t4-vid-ok{position:absolute;left:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:#b3261e;color:#fff;display:grid;place-items:center;font-size:12px;padding-left:2px;box-sizing:border-box}
 .t4-vid-sure{position:absolute;right:8px;bottom:8px;background:rgba(10,14,12,.82);color:#fff;font:700 .7rem/1 var(--sans);padding:4px 6px;border-radius:4px}
@@ -797,3 +801,37 @@ a.t4-eski-git{display:inline-block;text-decoration:none}
 /* gelişmeler kartında video kapağı */
 .t4-dos-kart .t4-dos-vid{aspect-ratio:16/9;border-radius:0;width:100%}
 @media (max-width:600px){.t4-vid.buyuk .t4-vid-kapak{aspect-ratio:auto;min-height:min(110vw,440px)}.t4-vid.buyuk .t4-vid-kapak .t4-vid-ust{position:absolute}}
+
+/* kuşak ayarı (KUSAK, site/taslak4.js): sarmalayıcısı olmayan bölüm kenardan kenara beyaz ya da koyu fona oturur */
+body.t4{overflow-x:clip}
+.t4-bolum.fon-beyaz:not(.t4-beyazbant),.t4-bolum.fon-koyu:not(.t4-beyazbant){position:relative;isolation:isolate;padding-top:36px;padding-bottom:40px}
+.t4-bolum.fon-beyaz:not(.t4-beyazbant)::before,.t4-bolum.fon-koyu:not(.t4-beyazbant)::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:var(--kart);z-index:-1}
+.t4-bolum.fon-koyu:not(.t4-beyazbant)::before{background:var(--koyu)}
+.t4-bolum.fon-koyu:not(.t4-beyazbant){color:#eef1ef}
+.t4-bolum.fon-koyu .t4-bas h2{color:#f6f4ee}.t4-bolum.fon-koyu .t4-ar{color:#7fc4a0}.t4-bolum.fon-koyu .t4-bas-not{color:#b9c1bc}
+/* beyaz kuşaktaki kartlar zeminden ayrılsın */
+.fon-beyaz .t4-kart{background:var(--zemin)}
+
+/* söylem analizi (ana sayfa) */
+.t4-sy-ana{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:980px){.t4-sy-ana{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:44px;align-items:start}}
+.t4-sy-ana-metin{min-width:0}
+.t4-sy-ana-bas{display:block;font:700 clamp(1.35rem,2.2vw,1.85rem)/1.2 var(--serif);color:var(--murekkep);text-decoration:none;text-wrap:balance;margin:6px 0 12px}
+.t4-sy-ana-bas:hover{text-decoration:underline;text-underline-offset:4px}
+.t4-sy-ana .t4-sy-p{max-width:64ch}
+.t4-sy-ana-kamp{min-width:0;display:flex;flex-direction:column;gap:10px;border-left:3px solid var(--vurgu-acik);padding-left:20px}
+.t4-sy-kamp-bas{margin:0 0 4px;font:700 .78rem/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--soluk)}
+.t4-sy-kamp-sat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font:500 .86rem/1.3 var(--sans)}
+.t4-sy-kamp-ad{position:relative;padding-left:14px;min-width:0}
+.t4-sy-kamp-ad::before{content:"";position:absolute;left:0;top:.35em;width:8px;height:8px;border-radius:50%;background:var(--kamp)}
+.t4-sy-kamp-sat .t4-sy-cubuk{display:block;height:8px;background:var(--zemin);border-radius:4px;overflow:hidden}
+.t4-sy-kamp-sat .t4-sy-cubuk i{display:block;height:100%;background:#b3261e;border-radius:4px}
+.t4-sy-kamp-sat b{text-align:right;font-variant-numeric:tabular-nums}
+
+/* son haberler: kartın bağlı olduğu süren dosya (Gelişmeler kuşağının yerine) */
+.t4-son-dos{display:inline-block;align-self:flex-start;margin:0 0 6px;font:700 .72rem/1.2 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--vurgu)}
+.t4-son-dos.canli{color:#b3261e}
+.t4-son-dos.canli::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#b3261e;margin-right:6px;vertical-align:1px}
+
+/* geniş (yazı biçiminde) logo yuvarlak içinde nefes alsın */
+.lg.genis img{padding:16%;box-sizing:border-box}

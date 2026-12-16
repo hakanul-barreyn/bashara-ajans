@@ -1780,7 +1780,29 @@ def main():
             _dg.video_secki(KOK, {k["id"]: k for k in kaynaklar}, SIMDI, log)
         except Exception as e:
             log(f"Video seçkisi atlandı: {type(e).__name__}")
-        sayfalar.yaz(KOK, tut, kaynaklar, SIMDI, log=log)
+        # Videosu olan ama akıştan düşmüş haberler de sayfaya yeniden yazılsın: video ancak sayfaya girerse
+        # bantta ve haber sayfasında görünür. Kayıt, son 10 günün arşivinden (data/arsiv) alınır.
+        sayfa_L = tut
+        try:
+            v_hid = set((json.load(open(os.path.join(KOK, "data", "video.json"), encoding="utf-8")).get("videolar") or {}).keys())
+            v_eksik = v_hid - {h["id"] for h in tut}
+            ek_h = []
+            for g in range(11):
+                if not v_eksik:
+                    break
+                yol_a = os.path.join(KOK, "data", "arsiv", (SIMDI - dt.timedelta(days=g)).strftime("%Y-%m-%d") + ".json")
+                try:
+                    for x in json.load(open(yol_a, encoding="utf-8")):
+                        if x.get("id") in v_eksik:
+                            ek_h.append(x); v_eksik.discard(x["id"])
+                except (OSError, ValueError):
+                    pass
+            if ek_h:
+                sayfa_L = tut + ek_h
+                log(f"Videolu eski haber sayfası yeniden yazılacak: {len(ek_h)}")
+        except Exception as e:
+            log(f"Videolu eski haberler atlandı: {type(e).__name__}")
+        sayfalar.yaz(KOK, sayfa_L, kaynaklar, SIMDI, log=log)
         if dosya_veri:
             try:
                 log(f"Dosya sayfaları: {dosyalar.sayfalar_yaz(KOK, dosya_veri, marka.site(), sayfalar.surum(KOK), dosya_d, dosya_bilgi, SIMDI)}")

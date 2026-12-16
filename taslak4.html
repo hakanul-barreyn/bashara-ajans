@@ -74,15 +74,8 @@
   <!-- son haberler: başlık üstte -->
   <section class="t4-bolum t4-ustbas" aria-labelledby="t4SonBas">
     <header class="t4-bas"><i class="t4-serit"></i><h2 id="t4SonBas" data-tr="Son haberler" data-en="Latest news">Son haberler</h2><span class="t4-ar" lang="ar" dir="rtl" aria-hidden="true">آخر الأخبار</span>
-      <nav><a href="akis.html" data-tr="Bütün akış" data-en="Full stream">Bütün akış</a></nav></header>
+      <nav><a href="akis.html" data-tr="Bütün akış" data-en="Full stream">Bütün akış</a><a href="dosyalar.html" data-tr="Süren dosyalar" data-en="Ongoing stories">Süren dosyalar</a><a href="olaylar.html" data-tr="Olay arşivi" data-en="Event archive">Olay arşivi</a></nav></header>
     <div class="t4-mozaik dort" id="t4Son"></div>
-  </section>
-
-  <!-- süren dosyalar -->
-  <section class="t4-bolum t4-solbas" id="dosyalar" aria-labelledby="t4DosBas">
-    <header class="t4-bas"><i class="t4-serit kirmizi"></i><h2 id="t4DosBas" data-tr="Gelişmeler" data-en="Developments">Gelişmeler</h2><span class="t4-ar" lang="ar" dir="rtl" aria-hidden="true">تطورات</span>
-      <nav><a href="dosyalar.html" data-tr="Bütün dosyalar" data-en="All stories">Bütün dosyalar</a><a href="olaylar.html" data-tr="Olay arşivi" data-en="Event archive">Olay arşivi</a></nav></header>
-    <div class="t4-mozaik uc t4-dosyalar" id="t4Dosyalar"></div>
   </section>
 
   <!-- videolar: editörün habere eklediği YouTube videoları; kapak izinle yüklenir (site/onay.js), kart habere gider -->
@@ -100,6 +93,14 @@
       <p class="t4-bas-not" data-tr="Basın aynı olayı nasıl yazdı, taraflar ne dedi." data-en="How the press wrote the same story, and what the parties said.">Basın aynı olayı nasıl yazdı, taraflar ne dedi.</p>
       <nav><a href="karsilastirmalar.html" data-tr="Karşılaştırmalar" data-en="Comparisons">Karşılaştırmalar</a><a href="aciklamalar.html" data-tr="Açıklamalar" data-en="Statements">Açıklamalar</a></nav></header>
     <div class="t4-anl"><div class="t4-anl-kars" id="t4KarsAna"></div><aside class="t4-anl-ac" id="t4AcAna" aria-label="Tarafların açıklamaları"></aside></div>
+  </section>
+
+  <!-- söylem analizi: haftalık not, editör onaylıysa görünür (toplayici/soylem.py) -->
+  <section class="t4-bolum t4-solbas" id="soylem" aria-labelledby="t4SyBas" hidden>
+    <header class="t4-bas"><i class="t4-serit kisa"></i><h2 id="t4SyBas" data-tr="Söylem analizi" data-en="Discourse analysis">Söylem analizi</h2><span class="t4-ar" lang="ar" dir="rtl" aria-hidden="true">تحليل الخطاب</span>
+      <p class="t4-bas-not" data-tr="Haftanın başlıkları kamp kamp: kim faili yazdı, kim bağlam verdi." data-en="The week's headlines by camp: who named the perpetrator, who gave context.">Haftanın başlıkları kamp kamp: kim faili yazdı, kim bağlam verdi.</p>
+      <nav><a href="karsilastirmalar.html" data-tr="Notun tamamı" data-en="Full note">Notun tamamı</a></nav></header>
+    <div class="t4-sy-ana" id="t4SyAna"></div>
   </section>
 
   <!-- tam boy görsel bandı: tarihçe -->

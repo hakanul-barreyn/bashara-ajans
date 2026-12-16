@@ -38,6 +38,10 @@
 
   // ---- yayınlar
   var K = {}, LOGO = {};
+  // KUŞAK AYARI: ana sayfada hangi bölüm hangi fonda. "beyaz": kenardan kenara beyaz kuşak (Kaçırdıysanız gibi),
+  // "koyu": koyu kuşak, yazılmayan bölüm sayfanın gri zemininde kalır. Anahtar, bölümün id'si.
+  var KUSAK = { videolar: "beyaz", soylem: "beyaz" };
+  Object.keys(KUSAK).forEach(function (id) { var s = document.getElementById(id); if (s) s.classList.add("fon-" + KUSAK[id]); });
   // sayilir: ölçümlere ve karşılaştırmalara giren yayın; onde: ana sayfada kart olarak gösterilen yayın.
   // kaynaklar.json "katman": "veri" olan yayınlar (Türk ve Batı ana akımı, ajanslar) yalnızca ölçümde kullanılır.
   function sayilir(id) { var k = K[id]; return !!k && !k.geri && !k.silahli && !k.dusunce; }
@@ -68,7 +72,7 @@
     var host = ""; try { host = new URL(k.url).hostname; } catch (e) { /* adres yok */ }
     var g = host && "https://www.google.com/s2/favicons?domain=" + host + "&sz=128", ddg = host && "https://icons.duckduckgo.com/ip3/" + host + ".ico";
     var u = lg && lg.url, buyuk = u && ((lg.boy || 0) >= 96 || /\.svg(\?|$)/i.test(u));
-    return [buyuk && AK(u, w), g && AK(g, w), u && !buyuk && AK(u, w), ddg && AK(ddg, w), k.bolge !== "İsrail" && ddg].filter(Boolean);
+    return [k.logo && AK(k.logo, w), k.logo, buyuk && AK(u, w), g && AK(g, w), u && !buyuk && AK(u, w), ddg && AK(ddg, w), k.bolge !== "İsrail" && ddg].filter(Boolean);
   }
   function logoYukle(img, L, tamam) {   // 40 pikselden küçük gelen simge yedekte tutulur, daha iyisi aranır
     var i = 0, yedek = ""; img.src = L[0];
@@ -80,7 +84,7 @@
     };
   }
   function logo(id, px, yuvarlak) {
-    var k = K[id] || {}, s = el("span", "lg" + (yuvarlak ? " yuvarlak" : "")); s.style.setProperty("--lg", (px || 18) + "px");
+    var k = K[id] || {}, s = el("span", "lg" + (yuvarlak ? " yuvarlak" : "") + (k.logo_genis ? " genis" : "")); s.style.setProperty("--lg", (px || 18) + "px");
     s.style.setProperty("--renk", H.KAMP_RENK[H.kampAd(k)] || "#7b847e"); s.setAttribute("aria-hidden", "true"); s.appendChild(el("i", null, harf(k.ad)));
     var L = logoSira(k, LOGO[id], vekil, px > 40 ? 192 : 96);
     if (L.length) {
@@ -425,9 +429,30 @@
     diz(kok, A.slice(0, 16), DESEN.dort, 5, function (h) { return haberPlan(h, "son"); }, function (h, boy, f) {
       GOR_H[h.id] = 1; return haberKart(h, boy, f);
     });
+    sonDosya();
+  }
+  // Gelişmeler kuşağı kalktı: son haberlerdeki haber süren bir dosyaya bağlıysa kartın üstünde dosyanın adı ve canlılığı
+  var HDOS = null;
+  function sonDosya() {
+    if (!HDOS) return;
+    document.querySelectorAll("#t4Son .t4-kart[data-hid]").forEach(function (a) {
+      var x = HDOS[a.getAttribute("data-hid")]; if (!x || a.querySelector(".t4-son-dos")) return;
+      var canli = (x.sicak || 0) >= 2 && x.son && (Date.now() - new Date(x.son + "T12:00:00Z")) / 36e5 < 48;
+      var e = el("span", "t4-son-dos" + (canli ? " canli" : ""), (canli ? t("Canlı · ", "Live · ") : t("Dosya · ", "Story · ")) + kisaAd(EN ? x.ad_en || x.ad : x.ad));
+      var ic = a.querySelector("div"); if (ic) ic.insertBefore(e, ic.firstChild);
+    });
+  }
+  function dosyaHaritasi(olaylar, dosyalar) {
+    var OM = {}; (olaylar || []).forEach(function (o) { OM[o.id] = o; }); HDOS = {};
+    (dosyalar || []).forEach(function (x) {
+      (x.dallar || []).forEach(function (d) { (d.olaylar || []).forEach(function (e) {
+        var o = OM[e.a]; (o && o.haberler || []).forEach(function (hid) { if (!HDOS[hid]) HDOS[hid] = x; });
+      }); });
+    });
+    sonDosya();
   }
   function haberKart(h, boy, f) {
-    var a = el("a", "t4-kart"), ic = el("div"); a.href = hAdres(h);
+    var a = el("a", "t4-kart"), ic = el("div"); a.href = hAdres(h); a.setAttribute("data-hid", h.id);
     var b = boy !== "k" && bolgeOf(baslikH(h)); if (b) ic.appendChild(el("span", "t4-yer", bolgeAd(b)));
     ic.append(el("span", "t4-baslik", baslikH(h)), kaynakSatir(h.kaynak, h.tarih));
     if (f) { a.classList.add("gorselli"); a.appendChild(f); } a.appendChild(ic); return a;
@@ -678,9 +703,9 @@
     L = L.filter(function (a) { if (yakaBolge(a.kaynak) !== "abd") return true; abd += 1; return abd <= abdSinir; }).slice(0, hedef);
     L.forEach(function (x, i) {
       var tur = x.dusunce && x.dusunce !== "None" ? t("Düşünce kuruluşu", "Think tank") : t("Analiz", "Analysis");
-      var a = dis(el("a", "t4-kart " + (i === 0 ? "bas" : i % 7 === 4 ? "koyu" : "yazar"))); a.href = x.url;
+      var a = dis(el("a", "t4-kart " + (i === 0 ? "bas" : "yazar"))); a.href = x.url;
       if (i === 0) { var ust = el("span", "t4-alt-satir"); ust.append(logo(x.kaynak, 56, true), el("span", "t4-kunye-yazi", x.kurum)); a.appendChild(ust); }
-      else if (i % 7 !== 4) a.appendChild(logo(x.kaynak, 84, true));
+      else a.appendChild(logo(x.kaynak, 84, true));
       if (i !== 0) a.appendChild(el("span", "t4-kunye-yazi", x.kurum));
       a.append( el("span", "t4-baslik", temiz(EN ? x.baslik_en : x.baslik_tr)), el("span", "t4-tur", tur), el("span", "t4-meta", (x.ulke ? x.ulke + " · " : "") + once(x.tarih)));
       kok.appendChild(a);
@@ -1050,6 +1075,27 @@
     }
     al("data/soylem/" + L[0].hafta + ".json").then(function (n) { if (n) ciz(n); });
   }
+  // Söylem analizi (ana sayfa): haftanın notunun özeti; tamamı Karşılaştırmalar sayfasında. Not yoksa bölüm gizli kalır.
+  function soylemAna(liste) {
+    var kok = $("t4SyAna"), L = (liste && liste.notlar) || []; if (!kok || EN || !L.length) return;
+    al("data/soylem/" + L[0].hafta + ".json").then(function (n) {
+      if (!n || !n.baslik) return; kok.textContent = "";
+      var sol = el("div", "t4-sy-ana-metin"), sag = el("div", "t4-sy-ana-kamp");
+      sol.appendChild(el("p", "t4-sy-meta", n.ad + " · " + n.olay + " olay, " + n.baslik_sayisi + " başlık"));
+      var h = el("a", "t4-sy-ana-bas", n.baslik); h.href = "karsilastirmalar.html"; sol.appendChild(h);
+      if ((n.giris || [])[0]) sol.appendChild(el("p", "t4-sy-p", n.giris[0]));
+      if ((n.bulgular || []).length) { var ul = el("ul", "t4-sy-bulgu"); n.bulgular.slice(0, 3).forEach(function (x) { ul.appendChild(el("li", null, x)); }); sol.appendChild(ul); }
+      sag.appendChild(el("p", "t4-sy-kamp-bas", "Ölüm ve yıkım başlıklarında faili yazmayanlar"));
+      (n.kamplar || []).filter(function (k) { return k.edilgen != null && k.fail_n >= 10; }).sort(function (p, q) { return q.edilgen - p.edilgen; }).slice(0, 6).forEach(function (k) {
+        var sat = el("div", "t4-sy-kamp-sat"), i = el("i"); i.style.width = k.edilgen + "%";
+        var c = el("span", "t4-sy-cubuk"); c.appendChild(i);
+        var ad = el("span", "t4-sy-kamp-ad", k.kamp); ad.style.setProperty("--kamp", H.KAMP_RENK[k.kamp] || "#6b746f");
+        sat.append(ad, c, el("b", null, "%" + k.edilgen)); sag.appendChild(sat);
+      });
+      sag.appendChild(el("p", "t4-sy-not", "Yapay zekâ sayılara dayanarak yazdı, editör onayladı."));
+      kok.append(sol, sag); $("soylem").hidden = false;
+    });
+  }
   // Anlatılar bandı (ana sayfa): Kim nasıl yazdı ile tarafların açıklamaları tek bölümde
   function anlatiGoster() { var s = $("anlatilar"); if (s) s.hidden = false; }
   // karşılaştırmalar tek tek: üstte "Kim nasıl yazdı · 1/3" ve oklar
@@ -1363,10 +1409,12 @@
       NOT_ONAY = (r[4] && r[4].not_onay) || {}; SPOT = r[5] || {};
       DOS_GUN = (r[1] && r[1].guncellendi) || "";
       DOS_L = ((r[1] && r[1].dosyalar) || []).slice().sort(function (p, q) { return (q.sicak || 0) - (p.sicak || 0) || String(q.son).localeCompare(String(p.son)); });
+      dosyaHaritasi(r[0] && r[0].olaylar, DOS_L);
       OL = (((r[0] && r[0].olaylar) || []).filter(function (o) { return kampSay(o.kaynaklar).n >= 2 && bolgeO(o) && (!EN || o.baslik_en); })).sort(function (a, b) { return puan(b) - puan(a); });
       mansetCiz(); enCokCiz(); gundemListeCiz(); devamCiz(); eskiBaglanti(); dunyaCiz();
       if (SAYFA === "karsilastirma") al("data/karsilastirmalar.json").then(karsSayfaCiz, function () { karsSayfaCiz(null); });
       if (SAYFA === "karsilastirma") al("data/soylem/liste.json").then(soylemCiz);
+      if ($("t4SyAna")) al("data/soylem/liste.json").then(soylemAna, function () {});
       if ($("t4KarsAna")) al("data/karsilastirmalar.json").then(function (d) { karsSayfaCiz(d, "t4KarsAna", true); }, function () { karsSayfaCiz(null, "t4KarsAna", true); });
       if ($("t4AcAna")) Promise.all([al("data/aciklamalar.json"), al("site/aciklama-haber.json?v=1")].map(function (p) { return p.catch(function () { return null; }); }))
         .then(function (R) { aciklamaAnaCiz(R[0], R[1]); });
