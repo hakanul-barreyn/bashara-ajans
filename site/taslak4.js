@@ -40,7 +40,7 @@
   var K = {}, LOGO = {};
   // KUŞAK AYARI: ana sayfada hangi bölüm hangi fonda. "beyaz": kenardan kenara beyaz kuşak (Kaçırdıysanız gibi),
   // "koyu": koyu kuşak, yazılmayan bölüm sayfanın gri zemininde kalır. Anahtar, bölümün id'si.
-  var KUSAK = { videolar: "beyaz", soylem: "beyaz" };
+  var KUSAK = { videolar: "beyaz", soylem: "beyaz", bolgeler: "beyaz" };
   Object.keys(KUSAK).forEach(function (id) { var s = document.getElementById(id); if (s) s.classList.add("fon-" + KUSAK[id]); });
   // sayilir: ölçümlere ve karşılaştırmalara giren yayın; onde: ana sayfada kart olarak gösterilen yayın.
   // kaynaklar.json "katman": "veri" olan yayınlar (Türk ve Batı ana akımı, ajanslar) yalnızca ölçümde kullanılır.
@@ -1143,11 +1143,11 @@
       var hs = tum.filter(function (h) { return uygun(h) && (derin || !GOR_H[h.id]) && grupB(bolgeOf(baslikH(h))) === g; });
       if (!ev.length && hs.length < 2) return;
       if (derin) { kok.appendChild(bolgeDerin(g, ev, hs)); return; }
-      var s = el("div", "t4-bolge"), h3 = el("h3"), ha = el("a", null, EN ? g[1] : g[0]); ha.href = "bolgeler.html#" + g[2]; h3.appendChild(ha); s.appendChild(h3);
+      var s = el("div", "t4-bolge"), h3 = el("h3"), ha = el("a", null, EN ? g[1] : g[0]); s.setAttribute("data-bolge", g[2]); ha.href = "bolgeler.html#" + g[2]; h3.appendChild(ha); s.appendChild(h3);
       var k = el("div", "t4-kart"), ana = el("a");
       var gor = {};
-      if (ev.length) { ana.href = olayAdres(ev[0]); var f = olayFoto(ev[0], 600, "bolge"); if (f) ana.appendChild(f); var d = el("div"); d.style.padding = "12px 14px 4px"; d.appendChild(el("span", "t4-baslik", obas(ev[0]))); ana.appendChild(d); }
-      else { var h0 = hs.shift(); ana.href = hAdres(h0); var f2 = haberGorsel(h0, 600, "bolge"); if (f2) ana.appendChild(f2); var d2 = el("div"); d2.style.padding = "12px 14px 4px"; d2.appendChild(el("span", "t4-baslik", baslikH(h0))); ana.appendChild(d2); }
+      if (ev.length) { ana.href = olayAdres(ev[0]); var f = olayFoto(ev[0], 600, "bolge"); if (f) ana.appendChild(f); var d = el("div", "t4-bolge-ana"); d.appendChild(el("span", "t4-baslik", obas(ev[0]))); ana.appendChild(d); }
+      else { var h0 = hs.shift(); ana.href = hAdres(h0); var f2 = haberGorsel(h0, 600, "bolge"); if (f2) ana.appendChild(f2); var d2 = el("div", "t4-bolge-ana"); d2.appendChild(el("span", "t4-baslik", baslikH(h0))); ana.appendChild(d2); }
       k.appendChild(ana);
       var ul = el("ul");
       ev.slice(1, 3).forEach(function (o) { var li = el("li"), a = el("a"); a.href = olayAdres(o); a.appendChild(el("span", "t4-baslik", obas(o))); li.appendChild(a); ul.appendChild(li); });
@@ -1155,7 +1155,7 @@
         var li = el("li"), a = el("a"); a.href = hAdres(h); a.appendChild(el("span", "t4-baslik", baslikH(h))); li.appendChild(a); ul.appendChild(li);
       });
       var dz = bolgeDosyalari(g)[0];
-      if (dz) { var li2 = el("li"), a2 = el("a"); a2.href = dosyaAdres(dz); a2.append(el("span", "t4-suruyor", t("Süren dosya", "Ongoing story")), el("br"), el("span", "t4-baslik", EN ? dz.ad_en || dz.ad : dz.ad)); li2.appendChild(a2); ul.appendChild(li2); }
+      if (dz) { var li2 = el("li", "t4-bolge-dos"), a2 = el("a"); a2.href = dosyaAdres(dz); a2.append(el("span", "t4-suruyor", t("Süren dosya", "Ongoing story")), el("br"), el("span", "t4-baslik", EN ? dz.ad_en || dz.ad : dz.ad)); li2.appendChild(a2); ul.appendChild(li2); }
       k.appendChild(ul); s.appendChild(k); kok.appendChild(s);
     });
     if (derin) return;

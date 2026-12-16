@@ -835,3 +835,44 @@ body.t4{overflow-x:clip}
 
 /* geniş (yazı biçiminde) logo yuvarlak içinde nefes alsın */
 .lg.genis img{padding:16%;box-sizing:border-box}
+
+/* bölgeler: beyaz kuşak, kart yerine sütun; sütunlar ince çizgiyle ayrılır, her bölgenin üstünde kendi renginde şerit */
+#bolgeler .t4-bolgeler{gap:40px 0}
+#bolgeler .t4-bolge{--b-renk:var(--vurgu);min-width:0;display:flex;flex-direction:column;padding:0 22px;border-left:1px solid var(--cizgi)}
+#bolgeler .t4-bolge[data-bolge="filistin"]{--b-renk:#1f6e4b}
+#bolgeler .t4-bolge[data-bolge="lubnan"]{--b-renk:#b3261e}
+#bolgeler .t4-bolge[data-bolge="yemen"]{--b-renk:#8a5a12}
+#bolgeler .t4-bolge[data-bolge="iran"]{--b-renk:#2f5f8a}
+#bolgeler .t4-bolge[data-bolge="suriye"]{--b-renk:#5b6b2e}
+#bolgeler .t4-bolge[data-bolge="irak"]{--b-renk:#7a4a8c}
+#bolgeler .t4-bolge[data-bolge="israil"]{--b-renk:#4a5560}
+#bolgeler .t4-bolge>h3{margin:0 0 14px;padding-top:12px;border-top:4px solid var(--b-renk);font:700 1.45rem/1.15 var(--serif);color:var(--b-renk)}
+#bolgeler .t4-bolge>h3 a{color:inherit;text-decoration:none}
+#bolgeler .t4-bolge>h3 a::after{content:" →";font:500 .95rem var(--sans);opacity:0;transition:opacity .2s}
+#bolgeler .t4-bolge>h3 a:hover::after{opacity:.8}
+#bolgeler .t4-bolge>.t4-kart{background:none!important;box-shadow:none;border-radius:0;padding:0;overflow:visible;flex:1;display:flex;flex-direction:column}
+#bolgeler .t4-bolge .t4-gorsel{border-radius:8px;overflow:hidden;aspect-ratio:3/2}
+#bolgeler .t4-bolge-ana{padding:14px 0 6px}
+#bolgeler .t4-bolge-ana .t4-baslik{font:700 1.18rem/1.28 var(--serif);text-wrap:balance}
+#bolgeler .t4-bolge .t4-kart>a:hover .t4-baslik,#bolgeler .t4-bolge li a:hover .t4-baslik{text-decoration:underline;text-underline-offset:3px}
+#bolgeler .t4-bolge ul{padding:0;flex:1;display:flex;flex-direction:column}
+#bolgeler .t4-bolge li a{padding:12px 0;border-top:1px solid var(--cizgi)}
+#bolgeler .t4-bolge li:first-child a{border-top:1px solid var(--cizgi)}
+#bolgeler .t4-bolge li .t4-baslik{font:500 .97rem/1.4 var(--serif)}
+#bolgeler .t4-bolge-dos{margin-top:auto}
+#bolgeler .t4-bolge-dos a{margin-top:6px;padding:12px 14px!important;border:0!important;border-radius:8px;background:var(--zemin)}
+#bolgeler .t4-bolge-dos .t4-suruyor{color:var(--b-renk);font-size:.64rem}
+#bolgeler .t4-bolge-dos br{display:none}
+#bolgeler .t4-bolge-dos .t4-baslik{display:block;margin-top:3px;font-weight:600}
+#bolgeler .t4-bolge-bag{border-radius:10px;background:var(--vurgu-acik)!important;padding:20px!important;flex:none}
+/* ilk sütunda sol çizgi ve iç boşluk yok */
+#bolgeler .t4-bolge:first-child{border-left:0;padding-left:0}
+@media (min-width:600px) and (max-width:999px){
+  #bolgeler .t4-bolge:nth-child(2n+1){border-left:0;padding-left:0}
+  #bolgeler .t4-bolge:nth-child(2n){padding-right:0}
+}
+@media (min-width:1000px){
+  #bolgeler .t4-bolge:nth-child(4n+1){border-left:0;padding-left:0}
+  #bolgeler .t4-bolge:nth-child(4n){padding-right:0}
+}
+@media (max-width:599px){#bolgeler .t4-bolge{border-left:0;padding:0}}
