@@ -465,6 +465,8 @@
     L.forEach(function (x, sira) {
       var a = el("a", "t4-kart t4-dos-kart"), ic = el("div", "t4-dos-ic"); a.href = dosyaAdres(x);
       var f = dosyaGorsel(x, 560); if (f) a.appendChild(f); a.appendChild(ic);
+      var oid = []; (x.dallar || []).forEach(function (d) { (d.olaylar || []).forEach(function (e) { if (e.a) oid.push(e.a); }); });
+      if (oid.length) a.setAttribute("data-olaylar", oid.join(" "));
       var sonT = x.takip ? takipSon(x) : (x.son ? x.son + "T12:00:00Z" : "");
       if (sonT > enSon) enSon = sonT;
       var saatOnce = sonT ? (Date.now() - new Date(sonT)) / 36e5 : 999;
@@ -487,6 +489,7 @@
       }
       kok.appendChild(a); void sira;
     });
+    gelismeVideo();
     basCanli("t4DosBas", DOS_GUN || enSon);
     if (false && SAYFA === "ana" && !kok.parentNode.querySelector(".t4-kaydir")) {   // 3+3 ızgarada kaydırma düğmesi gerekmiyor
       var k = el("div", "t4-kaydir");
@@ -609,7 +612,7 @@
     // büyük video: başlık görüntünün üstünde; izin varsa sessiz döngüde oynar
     var v0 = L[0]; if (!v0) { mansetVideo(VKART); return; }
     var A = el("a", "t4-vid buyuk"); A.href = v0.sayfa;
-    var K0 = el("span", "t4-vid-kapak"); K0.setAttribute("data-yt-kapak", v0.yt);
+    var K0 = vidKapak(v0, !(izinVar() && hareketOlur()));
     var ust = el("span", "t4-vid-ust");
     ust.append(el("span", "t4-vid-etiket", "▶ " + t("Video", "Video") + (sure(v0) ? " · " + sure(v0) + t("’den", "") : "")),
       el("span", "t4-vid-bas", EN ? v0.baslik_en : v0.baslik), el("span", "t4-vid-kanal", (v0.kanal || "YouTube") + " · " + once(v0.tarih)));
@@ -619,7 +622,7 @@
     var Y = el("div", "t4-vid-liste");
     L.slice(1).forEach(function (v) {
       var a = el("a", "t4-vid kucuk"); a.href = v.sayfa;
-      var k = el("span", "t4-vid-kapak"); k.setAttribute("data-yt-kapak", v.yt); k.appendChild(el("span", "t4-vid-ok", "▶"));
+      var k = vidKapak(v, true); k.appendChild(el("span", "t4-vid-ok", "▶"));
       if (sure(v)) k.appendChild(el("span", "t4-vid-sure", sure(v)));
       var m = el("span", "t4-vid-m"); m.append(el("span", "t4-vid-bas", EN ? v.baslik_en : v.baslik), el("span", "t4-vid-kanal", (v.kanal || "YouTube") + " · " + once(v.tarih)));
       a.append(k, m); Y.appendChild(a);
@@ -627,9 +630,30 @@
     if (Y.children.length) kok.appendChild(Y);
     if (window.albVideoOnay) window.albVideoOnay();
     VKART = (d && d.videolar) || [];
-    mansetVideo(VKART); kacirmaVideo();
+    mansetVideo(VKART); kacirmaVideo(); gelismeVideo();
   }
   var VKART = [];
+  // ortak video kapağı. anim: YouTube'un videodan aldığı karelerle hareketli kapak (oynatıcı yok; site/onay.js)
+  function vidKapak(v, anim) {
+    var k = el("span", "t4-vid-kapak" + (v.dikey ? " dikey" : "")); k.setAttribute("data-yt-kapak", v.yt);
+    if (anim) k.setAttribute("data-yt-anim", "");
+    return k;
+  }
+  // gelişmeler: dosyanın olaylarından birine bağlı video varsa kart görseli hareketli video kapağına döner
+  function gelismeVideo() {
+    if (!VKART.length) return;
+    var kul = {}, mv = mansetBul(VKART); if (mv) kul[mv.yt] = 1;
+    document.querySelectorAll(".t4-dos-kart[data-olaylar]").forEach(function (a) {
+      if (a.querySelector(".t4-dos-vid")) return;
+      var oid = a.getAttribute("data-olaylar").split(" ");
+      var v = VKART.filter(function (x) { return !kul[x.yt] && (!EN || x.baslik_en) && (x.olaylar || [x.olay]).some(function (o) { return oid.indexOf(o) >= 0; }); })[0];
+      if (!v) return; kul[v.yt] = 1;
+      var k = vidKapak(v, true); k.classList.add("t4-dos-vid");
+      k.append(el("span", "t4-vid-etk", "▶ " + t("Video", "Video")), el("span", "t4-vid-kanal-chip", v.kanal || "YouTube"));
+      var f = a.querySelector(".t4-gorsel"); if (f) f.replaceWith(k); else a.insertBefore(k, a.firstChild);
+    });
+    if (window.albVideoOnay) window.albVideoOnay();
+  }
   window.addEventListener("alb-onay", function () {   // izin sayfa açıkken verildi: manşet videosu başlasın
     var kok = $("t4Manset");
     if (kok && !kok.querySelector(".t4-mvid")) kok.querySelectorAll(".t4-mvid-dugme").forEach(function (x) { x.remove(); });
@@ -1191,7 +1215,7 @@
       if (a.querySelector(".t4-vid-kapak")) return;
       var hid = a.getAttribute("data-hid"), v = VKART.filter(function (x) { return (x.haberler || []).indexOf(hid) >= 0; })[0];
       if (!v) return;
-      var k = el("span", "t4-vid-kapak t4-kac-vid"); k.setAttribute("data-yt-kapak", v.yt); k.appendChild(el("span", "t4-vid-ok", "▶"));
+      var k = vidKapak(v, false); k.classList.add("t4-kac-vid"); k.appendChild(el("span", "t4-vid-ok", "▶"));
       k.appendChild(el("span", "t4-vid-sure", t("Video · ", "Video · ") + (v.kanal || "YouTube")));
       var eski = a.querySelector("figure, .t4-gorsel"); if (eski) a.replaceChild(k, eski); else a.insertBefore(k, a.firstChild);
     });

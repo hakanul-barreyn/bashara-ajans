@@ -730,8 +730,8 @@ a.t4-eski-git{display:inline-block;text-decoration:none}
 @media (min-width:1000px){.t4-videolar{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:28px;align-items:start}}
 .t4-vid{text-decoration:none;color:inherit;min-width:0}
 .t4-vid-kapak{position:relative;display:block;aspect-ratio:16/9;max-width:100%;overflow:hidden;background:#1d2522;border-radius:8px;isolation:isolate}
-.t4-vid-kapak img.yt-kapak{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s ease}
-.t4-vid:hover img.yt-kapak{transform:scale(1.03)}
+.t4-vid-kapak .yt-katman{transition:transform .5s ease}
+.t4-vid:hover .t4-vid-kapak .yt-katman,.t4-dos-kart:hover .t4-vid-kapak .yt-katman{transform:scale(1.03)}
 .t4-vid.buyuk .t4-vid-kapak::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(8,11,10,0) 40%,rgba(8,11,10,.88));pointer-events:none}
 .t4-vid.buyuk .t4-mvid{z-index:-1}
 .t4-vid-ust{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;gap:8px;padding:clamp(16px,3vw,30px)}
@@ -789,3 +789,11 @@ a.t4-eski-git{display:inline-block;text-decoration:none}
 @media (min-width:760px){
   .t4-manset.yatay-video{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}
 }
+
+/* ortak video kapağı: üstte kırmızı "Video" etiketi, altta kanal; hareketli kapakta kareler (site/onay.js) */
+.t4-vid-etk{position:absolute;top:10px;left:10px;z-index:1;background:#b3261e;color:#fff;font:800 .68rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border-radius:4px;display:inline-flex;gap:5px;align-items:center}
+.t4-vid-kanal-chip{position:absolute;left:10px;bottom:10px;z-index:1;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(10,14,12,.78);color:#fff;font:600 .7rem/1 var(--sans);padding:5px 7px;border-radius:4px}
+.t4-vid-kapak.kapakli::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,11,10,.25),rgba(8,11,10,0) 30%,rgba(8,11,10,0) 60%,rgba(8,11,10,.55));pointer-events:none}
+/* gelişmeler kartında video kapağı */
+.t4-dos-kart .t4-dos-vid{aspect-ratio:16/9;border-radius:0;width:100%}
+@media (max-width:600px){.t4-vid.buyuk .t4-vid-kapak{aspect-ratio:auto;min-height:min(110vw,440px)}.t4-vid.buyuk .t4-vid-kapak .t4-vid-ust{position:absolute}}
