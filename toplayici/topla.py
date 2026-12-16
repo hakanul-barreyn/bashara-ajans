@@ -1527,8 +1527,10 @@ def main():
         # Aynı olayı anlatan haberleri saatte bir kümele ve çerçeve notu yazdır
         son_olay = tarih_coz(durum.get("_olay_son"))
         bekle = tarih_coz(durum.get("_gemini_bekle"))
+        # Kümeleme 2 saatten eskiyse süre bütçesi aşılmış olsa da çalışır: haber çekmek bütçeyi yiyince Gündem ve manşet günlerce eski kalıyordu
+        olay_bayat = not son_olay or SIMDI - son_olay >= dt.timedelta(hours=2)
         if model and not (bekle and bekle > SIMDI) and (not son_olay or SIMDI - son_olay >= dt.timedelta(minutes=55) or durum.get("_olay_surum") != 8) \
-                and time.time() - BASLANGIC < CALISMA_SURESI:
+                and time.time() - BASLANGIC < (CALISMA_SURESI + 300 if olay_bayat else CALISMA_SURESI):
             gunluk_istek(durum, 1)
             sonuc = ekler.olaylari_kumele(anahtar, model, kume_adaylari(eski.values(), kmap), SIMDI,
                                           tr_mi=lambda h: tr_durum(kmap.get(h.get("kaynak"))))
@@ -1551,6 +1553,8 @@ def main():
                 log("Olay kümeleme: Gemini kotası doldu")
             else:
                 log(f"Olay kümeleme yapılamadı ({sonuc})")
+        elif model and olay_bayat:
+            log(f"Olay kümeleme atlandı: son kümeleme {son_olay}, süre {int(time.time() - BASLANGIC)} sn")
     elif not anahtar:
         log("GEMINI_API_KEY yok; özet yazılmadı")
 
