@@ -864,7 +864,7 @@ def sayfalar_yaz(kok, veri, site_adres, surum, d=None, bilgi=None, simdi=None):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://zbshaber.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="theme-color" content="#faf8f4">
+<meta name="theme-color" content="#f0f3f6">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{_e(ds["ad"])} | Alboroto dosyası</title>
 <meta name="description" content="{_e(aciklama)}">
@@ -945,7 +945,7 @@ def sayfalar_yaz(kok, veri, site_adres, surum, d=None, bilgi=None, simdi=None):
     dizin = f'''<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="theme-color" content="#faf8f4"><title>Takip edilen dosyalar | Alboroto</title>
+<meta name="theme-color" content="#f0f3f6"><title>Takip edilen dosyalar | Alboroto</title>
 <meta name="description" content="Süren büyük olaylar, dallarıyla birlikte: her gelişme, onu haber yapan yayınların karşılaştırmasıyla.">
 <link rel="canonical" href="{_e(site_adres)}d/"><link rel="icon" href="../site/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&family=JetBrains+Mono:wght@500&display=swap">

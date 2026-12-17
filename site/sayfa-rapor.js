@@ -161,7 +161,7 @@
   // takvim: yıl yıl haftalık kareler
   function takvim(v) {
     var k = $("g-takvim"), H = v.haftalik;
-    var renk = function (p, g) { if (p == null) return "#ebe9e3"; var a = Math.min(1, p / 80); return (g === "bolge" ? "rgba(31,122,82," : "rgba(138,109,59,") + (0.08 + 0.92 * a).toFixed(2) + ")"; };
+    var renk = function (p, g) { if (p == null) return "#e6eaee"; var a = Math.min(1, p / 80); return (g === "bolge" ? "rgba(31,122,82," : "rgba(138,109,59,") + (0.08 + 0.92 * a).toFixed(2) + ")"; };
     var yillar = {}; H.forEach(function (h) { var yl = h.hafta.slice(0, 4); (yillar[yl] = yillar[yl] || []).push(h); });
     Object.keys(yillar).sort().forEach(function (yil) {
       var blok = el("div", "rp-takvim-yil"); blok.appendChild(el("b", null, yil));
@@ -296,7 +296,7 @@
     var en = Math.max.apply(0, Y.map(function (o) { return o.olum_haberi; })) || 1;
     gr.forEach(function (g, i) {
       var yo = P.t + satir * i + satir / 2, xs = Y.filter(function (o) { return o.grup === g && deger(o) != null; }).sort(function (p, q) { return deger(p) - deger(q); });
-      if (i) s.appendChild(sv("line", { x1: 0, x2: W, y1: P.t + satir * i, y2: P.t + satir * i, stroke: "#ebe9e3" }));
+      if (i) s.appendChild(sv("line", { x1: 0, x2: W, y1: P.t + satir * i, y2: P.t + satir * i, stroke: "#e6eaee" }));
       var ad = sv("text", { x: 0, y: yo - 4, "class": "rp-serit-ad" }); ad.textContent = AD[g]; s.appendChild(ad);
       var n = sv("text", { x: 0, y: yo + 13, "class": "rp-eksen" }); n.textContent = xs.length + T(" yayın", " outlets"); s.appendChild(n);
       var m = ortanca(xs.map(deger));

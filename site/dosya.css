@@ -1,6 +1,6 @@
 /* Dosyalar (süren olaylar): ana sayfa şeridi, kartlardaki "Dosya › dal" satırı ve d/<kimlik>.html sayfaları.
-   Renkler sitenin beyaz bandıyla aynı aile: zemin #faf8f4, mürekkep #141816, soluk #5d6560, çizgi #e3dfd6, yeşil #1f6e4b. */
-:root{--ds-zemin:#faf8f4;--ds-kagit:#fff;--ds-murekkep:#141816;--ds-ink2:#2f3532;--ds-soluk:#5d6560;--ds-cizgi:#e3dfd6;--ds-yuzey:#f1eee7;
+   Renkler sitenin beyaz bandıyla aynı aile: zemin #f0f3f6, mürekkep #141816, soluk #5d6560, çizgi #e2e6ea, yeşil #1f6e4b. */
+:root{--ds-zemin:#f0f3f6;--ds-kagit:#fff;--ds-murekkep:#141816;--ds-ink2:#2f3532;--ds-soluk:#5d6560;--ds-cizgi:#e2e6ea;--ds-yuzey:#e9ecef;
   --ds-yesil:#1f6e4b;--ds-sicak:#b3261e;--ds-surer:#a8660a;--ds-sessiz:#8a918c;--ds-serif:"Source Serif 4",Georgia,serif;--ds-mono:"JetBrains Mono",ui-monospace,monospace}
 
 /* rozetler */
@@ -28,7 +28,7 @@ a.dosya-satir em.ds-geri{flex-basis:100%}
    Kartın alt yarısındaki küçük ağaç: her dal son 14 günde bir çizgi, her olay bir nokta (dosya sayfasının özeti). */
 .dosya-bolum{grid-column:1/-1;margin:38px 0 34px;min-width:0;--dk-koyu:#0f1311}
 /* koyu panel: başlık ve kartlar tek bir modül; arka planda ince ağaç çizgileri */
-.dsb-ic{position:relative;isolation:isolate;overflow:hidden;border-radius:3px;padding:30px 30px 30px;color:#f4f2ec;
+.dsb-ic{position:relative;isolation:isolate;overflow:hidden;border-radius:3px;padding:30px 30px 30px;color:#edf0f3;
   background:radial-gradient(90% 120% at 100% 0%,rgba(43,138,94,.28) 0%,transparent 55%),radial-gradient(70% 90% at 0% 100%,rgba(201,48,44,.18) 0%,transparent 60%),#0c100e}
 .dsb-ic::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 72px)}
 .dsb-bas{display:flex;justify-content:space-between;align-items:end;gap:20px 28px;margin-bottom:24px;flex-wrap:wrap}
@@ -42,12 +42,12 @@ a.dosya-satir em.ds-geri{flex-basis:100%}
 .dsb-sayi{display:grid;gap:2px;padding-left:14px;border-left:1px solid rgba(255,255,255,.18)}
 .dsb-sayi b{font:700 1.7rem/1 var(--ds-serif);color:#fff;font-variant-numeric:tabular-nums}
 .dsb-sayi small{font:500 .66rem var(--ds-mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(244,242,236,.6)}
-.dsb-tum{font:700 .86rem "Plus Jakarta Sans",system-ui,sans-serif;color:#0c100e;background:#f4f2ec;text-decoration:none;padding:10px 16px;border-radius:3px;white-space:nowrap}
+.dsb-tum{font:700 .86rem "Plus Jakarta Sans",system-ui,sans-serif;color:#0c100e;background:#edf0f3;text-decoration:none;padding:10px 16px;border-radius:3px;white-space:nowrap}
 .dsb-tum:hover{background:#3ddc97}
 .dosya-bolum .dsk{box-shadow:0 0 0 1px rgba(255,255,255,.07)}
 @media (prefers-reduced-motion:reduce){.dsb-canli{animation:none}}
 .dsb-izgara{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);grid-auto-rows:minmax(0,auto);gap:14px}
-.dsk{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:3px;background:var(--dk-koyu);color:#f4f2ec;text-decoration:none;isolation:isolate;min-height:300px}
+.dsk{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:3px;background:var(--dk-koyu);color:#edf0f3;text-decoration:none;isolation:isolate;min-height:300px}
 .dsk-buyuk{grid-row:span 2;min-height:560px}
 .dsk:focus-visible{outline:3px solid var(--ds-yesil);outline-offset:3px}
 .dsk-kapak{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#1b2420}
@@ -79,9 +79,9 @@ a.dosya-satir em.ds-geri{flex-basis:100%}
 .dsk-basliklar li{display:grid;gap:1px;padding-left:10px;border-left:2px solid #9aa39e}
 .dsk-basliklar li.dsk-sicak{border-left-color:#ff6b5e}
 .dsk-basliklar li.dsk-suruyor{border-left-color:#f0b44c}
-.dsk-basliklar b{font:600 .8rem/1.3 "Plus Jakarta Sans",system-ui,sans-serif;color:#f4f2ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsk-basliklar b{font:600 .8rem/1.3 "Plus Jakarta Sans",system-ui,sans-serif;color:#edf0f3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dsk-basliklar small{font:500 .64rem var(--ds-mono);color:rgba(244,242,236,.62)}
-.dosya-bolum .dsk-basliklar b{color:#f4f2ec}
+.dosya-bolum .dsk-basliklar b{color:#edf0f3}
 /* uydu kapağı: renkleri bastırmadan, alt yarısı koyu */
 .dsk-kapak.dsk-uydu img{object-position:50% 50%;filter:saturate(.9) contrast(1.05)}
 .dsk-kapak.dsk-uydu .dsk-kunye{max-width:70%;text-align:right}
@@ -181,7 +181,7 @@ a.dosya-satir em.ds-geri{flex-basis:100%}
 .br-lejant span{color:var(--ds-soluk);font:500 .74rem var(--ds-mono)}
 .br-agac{display:grid;gap:12px}
 .br-agac .ds-secili{margin:0}
-.br-icindekiler{position:sticky;top:61px;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:-24px 0;background:linear-gradient(var(--ds-zemin) 75%,rgba(250,248,244,0));scrollbar-width:none}
+.br-icindekiler{position:sticky;top:61px;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:-24px 0;background:linear-gradient(var(--ds-zemin) 75%,rgba(240,243,246,0));scrollbar-width:none}
 .br-icindekiler::-webkit-scrollbar{display:none}
 .br-icindekiler a{flex:none;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--ds-cizgi);border-radius:3px;background:var(--ds-kagit);font:600 .8rem "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ds-murekkep);text-decoration:none;white-space:nowrap}
 .br-icindekiler a:hover{border-color:var(--ds-murekkep)}
@@ -257,7 +257,7 @@ a.br-baslik:hover{text-decoration:underline;text-underline-offset:3px}
 }
 .dosya-bolum .dsb-tum{color:#0c100e}
 .dosya-bolum .dsb-bas h2,.dosya-bolum .dsb-sayi b,.dosya-bolum .dsk h3{color:#fff}
-.dosya-bolum .dsk,.dosya-bolum .dsk:hover{color:#f4f2ec;text-decoration:none}
+.dosya-bolum .dsk,.dosya-bolum .dsk:hover{color:#edf0f3;text-decoration:none}
 
 /* ---------- Takip edilen dosyalar: açık zemin, gazete düzeni (site/dosya-serit.js) ---------- */
 .dsg{border-top:3px solid var(--ink);padding-top:12px}
@@ -302,15 +302,15 @@ a.br-baslik:hover{text-decoration:underline;text-underline-offset:3px}
 .dsd{max-width:1100px}
 .dsd h1{margin:0 0 6px;font:700 clamp(1.8rem,3.4vw,2.6rem)/1.1 var(--ds-serif,"Source Serif 4",Georgia,serif);color:var(--ds-murekkep,#141816)}
 .dsd-giris{max-width:42rem;margin:0 0 18px;color:#4a514d;line-height:1.55}
-.dsd-sekme{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-top:3px solid #141816;border-bottom:1px solid #e3dfd6;margin-bottom:6px}
+.dsd-sekme{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-top:3px solid #141816;border-bottom:1px solid #e2e6ea;margin-bottom:6px}
 .dsd-sekme button{font:600 .82rem "Plus Jakarta Sans",system-ui,sans-serif;padding:7px 12px;border:1px solid #d9d4c9;border-radius:2px;background:#fff;color:#141816;cursor:pointer}
 .dsd-sekme button[aria-pressed="true"]{background:#141816;color:#fff;border-color:#141816}
 .dsd-liste{display:grid}
-.dsd-kart{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid #e3dfd6;color:inherit;text-decoration:none}
+.dsd-kart{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid #e2e6ea;color:inherit;text-decoration:none}
 .dsd-kart[hidden]{display:none}
 .dsd-kart h2{margin:0 0 8px;font:700 1.5rem/1.2 var(--ds-serif,"Source Serif 4",Georgia,serif);color:#141816;text-wrap:balance}
 .dsd-kart:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.dsd{--serif:"Source Serif 4",Georgia,serif;--ink:#141816;--ink2:#3d4340;--soluk:#6b716d;--kirmizi:#c8352c;--cizgi:#e3dfd6;--yuzey2:#ece8df;--bg:#faf8f4}
+.dsd{--serif:"Source Serif 4",Georgia,serif;--ink:#141816;--ink2:#3d4340;--soluk:#6b716d;--kirmizi:#c8352c;--cizgi:#e2e6ea;--yuzey2:#e2e5e8;--bg:#f0f3f6}
 @media (max-width:760px){.dsd-kart{grid-template-columns:1fr;gap:12px}}
 
 /* elle yazılmış arka plan (site/dosya-arka.json → yayin_hazirla.dosya_sayfalari) */

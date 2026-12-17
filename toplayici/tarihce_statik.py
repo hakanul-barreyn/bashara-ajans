@@ -72,7 +72,7 @@ def _kart(o, donum):
             f'<p>{E(o.get("metin"))}</p>{_kaynaklar(o)}</article>')
 
 
-STIL = """body{margin:0;background:#f3f0e8;color:#1c1f1d;font:18px/1.65 "Source Serif 4",Georgia,serif}
+STIL = """body{margin:0;background:#f0f3f6;color:#1c1f1d;font:18px/1.65 "Source Serif 4",Georgia,serif}
 main{max-width:760px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 60px}
 header.ts-ust{font:600 15px/1.4 system-ui,sans-serif;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid #ddd6c6}
 header.ts-ust a{color:#0d5a3c;text-decoration:none;margin-right:14px}

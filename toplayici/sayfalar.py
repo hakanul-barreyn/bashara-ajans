@@ -697,13 +697,13 @@ def _marka_satiri(F):
     """Paylaşım kartının alt satırı: renkli amblem, harf şekline çevrilmiş ALBOROTO yazısı ve slogan (yazı tipi gerekmez)."""
     try:
         import marka_gorsel
-        yz, w = marka_gorsel.yazi_ic("#f6f3ec")
+        yz, w = marka_gorsel.yazi_ic("#eef1f4")
         cap = 27
         return (f'<g transform="translate(70 546) scale(.46)">{marka_gorsel.renkli_ic("og")}</g>'
                 f'<g transform="translate(128 553) scale({cap / 100})">{yz}</g>'
                 f'<text x="{128 + w * cap / 100 + 20:.0f}" y="580" font-family="{F}" font-weight="500" font-size="24" fill="#8d9792">Haberin haberi</text>')
     except Exception:
-        return (f'<text x="70" y="580" font-family="{F}" font-weight="900" font-size="30" fill="#f6f3ec">Alboroto</text>'
+        return (f'<text x="70" y="580" font-family="{F}" font-weight="900" font-size="30" fill="#eef1f4">Alboroto</text>'
                 f'<text x="250" y="580" font-family="{F}" font-weight="500" font-size="24" fill="#8d9792">Haberin haberi</text>')
 
 
@@ -742,7 +742,7 @@ def paylasim_gorseli(kok, olay, kmap):
            f'<stop stop-color="#ff3b55" stop-opacity=".25"/><stop offset="1" stop-color="#ff3b55" stop-opacity="0"/></radialGradient></defs>'
            f'<rect width="1200" height="630" fill="#0b0d0c"/><rect width="1200" height="630" fill="url(#g)"/><rect width="1200" height="630" fill="url(#r)"/>'
            f'<text x="70" y="100" font-family="{F}" font-weight="900" font-size="26" letter-spacing="3" fill="#ffc247">KİM NASIL YAZDI · {n} YAYIN</text>'
-           + "".join(f'<text x="70" y="{190 + i * boy * 1.12:.0f}" font-family="{F}" font-weight="900" font-size="{boy}" fill="#f6f3ec">{_e(t)}</text>'
+           + "".join(f'<text x="70" y="{190 + i * boy * 1.12:.0f}" font-family="{F}" font-weight="900" font-size="{boy}" fill="#eef1f4">{_e(t)}</text>'
                      for i, t in enumerate(sat))
            + (f'<clipPath id="c"><rect x="70" y="520" width="1060" height="14" rx="7"/></clipPath><g clip-path="url(#c)">{cub}</g>' if cub else "")
            + _marka_satiri(F) + '</svg>')
@@ -1025,7 +1025,7 @@ def sayfa(h, k, M, site, surum, dg=None, olay=None, kmap=None, sayfa_var=(), fot
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#faf8f4">
+<meta name="theme-color" content="#f0f3f6">
 <title>{_e(baslik_sekme)} | {_e(M["ad"])}</title>
 <meta name="description" content="{_e(aciklama)}">
 <link rel="canonical" href="{_e(kanon)}">

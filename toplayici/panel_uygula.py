@@ -117,15 +117,15 @@ def kabuk(baslik, aciklama, adres, govde, kanon_tur="article", yayin=None):
 <style>
 .yz-ust{{font:700 .78rem/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1f6e4b;margin:0 0 12px}}
 .yz-spot{{font-family:"Source Serif 4",Georgia,serif;font-size:1.28rem;line-height:1.5;color:#3d4541;margin:16px 0 0;max-width:62ch}}
-.yz-imza{{font:500 .9rem/1.4 "Plus Jakarta Sans",system-ui,sans-serif;color:#6a716d;margin:18px 0 0;padding-bottom:18px;border-bottom:1px solid #e4e1d9}}
+.yz-imza{{font:500 .9rem/1.4 "Plus Jakarta Sans",system-ui,sans-serif;color:#6a716d;margin:18px 0 0;padding-bottom:18px;border-bottom:1px solid #e2e6ea}}
 .yz-imza b{{color:#161a18}}
 .mk-metin h2.yz-ara{{font-family:"Source Serif 4",Georgia,serif;font-size:1.45rem;margin:1.6em 0 .5em}}
 .mk-metin blockquote{{margin:1.4em 0;padding:4px 0 4px 18px;border-left:3px solid #1f6e4b;color:#3d4541;font-style:italic}}
 .mk-metin ul{{padding-left:1.2em}}.mk-metin a{{color:#1f6e4b}}
-.yz-kaynak{{margin-top:30px;padding-top:16px;border-top:1px solid #e4e1d9;font:500 .85rem/1.6 "Plus Jakarta Sans",system-ui,sans-serif;color:#6a716d}}
+.yz-kaynak{{margin-top:30px;padding-top:16px;border-top:1px solid #e2e6ea;font:500 .85rem/1.6 "Plus Jakarta Sans",system-ui,sans-serif;color:#6a716d}}
 .yz-kaynak ol{{padding-left:1.2em;margin:6px 0 0}}.yz-kaynak a{{color:#1f6e4b;word-break:break-word}}
 .yz-liste{{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:0;max-width:760px}}
-.yz-liste li{{border-top:1px solid #e4e1d9;padding:18px 0}}.yz-liste a{{color:inherit;text-decoration:none}}
+.yz-liste li{{border-top:1px solid #e2e6ea;padding:18px 0}}.yz-liste a{{color:inherit;text-decoration:none}}
 .yz-liste h2{{margin:4px 0 6px;font-family:"Source Serif 4",Georgia,serif;font-size:1.35rem;line-height:1.25}}
 .yz-liste p{{margin:0;color:#3d4541}}
 </style>

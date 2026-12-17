@@ -116,10 +116,10 @@
     var X = function (g) { return P.s + (W - P.s - P.sg) * (Date.parse(g) - t0) / (t1 - t0); }, Y = function (y) { return P.u + (H - P.u - P.a) * (1 - Math.min(y, ust) / ust); };
     var s = sv("svg", { viewBox: "0 0 " + W + " " + H, class: "rp-svg", role: "img", "aria-label": tt("Okur ilgisi ve basın tepkisi, olay olay", "Reader interest and press response, event by event") });
     [0, 50, 100, 150, 200, 300, 400].filter(function (y) { return y <= ust; }).forEach(function (y) {
-      s.appendChild(sv("line", { x1: P.s, x2: W - P.sg, y1: Y(y), y2: Y(y), stroke: y === 100 ? "#7f857f" : "#e3dfd3", "stroke-dasharray": y === 100 ? "4 4" : "" }));
+      s.appendChild(sv("line", { x1: P.s, x2: W - P.sg, y1: Y(y), y2: Y(y), stroke: y === 100 ? "#7f857f" : "#e2e6ea", "stroke-dasharray": y === 100 ? "4 4" : "" }));
       var x = sv("text", { x: P.s - 6, y: Y(y) + 4, "text-anchor": "end", "font-size": 10, fill: "#7f857f" }); x.textContent = y; s.appendChild(x);
     });
-    for (var yil = +ol[0].gun.slice(0, 4) + 1; yil <= +ol[ol.length - 1].gun.slice(0, 4); yil++) { var xx = X(yil + "-01-01"); s.appendChild(sv("line", { x1: xx, x2: xx, y1: P.u, y2: H - P.a, stroke: "#e3dfd3" })); var yt = sv("text", { x: xx + 4, y: H - P.a + 16, "font-size": 10, fill: "#7f857f" }); yt.textContent = yil; s.appendChild(yt); }
+    for (var yil = +ol[0].gun.slice(0, 4) + 1; yil <= +ol[ol.length - 1].gun.slice(0, 4); yil++) { var xx = X(yil + "-01-01"); s.appendChild(sv("line", { x1: xx, x2: xx, y1: P.u, y2: H - P.a, stroke: "#e2e6ea" })); var yt = sv("text", { x: xx + 4, y: H - P.a + 16, "font-size": 10, fill: "#7f857f" }); yt.textContent = yil; s.appendChild(yt); }
     seri.forEach(function (sr) {
       var d = ""; ol.forEach(function (o) { var y = sr[3](o); if (y == null) return; d += (d ? "L" : "M") + X(o.gun).toFixed(1) + "," + Y(y).toFixed(1); });
       s.appendChild(sv("path", { d: d, fill: "none", stroke: sr[1], "stroke-width": sr[0] === "okur" ? 3 : 2.2, "stroke-dasharray": sr[0] === "bolge" ? "5 4" : "" }));
@@ -155,7 +155,7 @@
       var W2 = 760, H2 = 240;
       var s2 = sv("svg", { viewBox: "0 0 " + W2 + " " + H2, class: "rp-svg", role: "img" });
       var X2 = function (i) { return P.s + (W2 - P.s - P.sg) * i / (aylar.length - 1); }, Y2 = function (y) { return P.u + (H2 - P.u - P.a) * (1 - Math.min(y, 100) / 100); };
-      [0, 50, 100].forEach(function (y) { s2.appendChild(sv("line", { x1: P.s, x2: W2 - P.sg, y1: Y2(y), y2: Y2(y), stroke: "#e3dfd3" })); var x = sv("text", { x: P.s - 6, y: Y2(y) + 4, "text-anchor": "end", "font-size": 10, fill: "#7f857f" }); x.textContent = y; s2.appendChild(x); });
+      [0, 50, 100].forEach(function (y) { s2.appendChild(sv("line", { x1: P.s, x2: W2 - P.sg, y1: Y2(y), y2: Y2(y), stroke: "#e2e6ea" })); var x = sv("text", { x: P.s - 6, y: Y2(y) + 4, "text-anchor": "end", "font-size": 10, fill: "#7f857f" }); x.textContent = y; s2.appendChild(x); });
       var cizgi = function (dizi, renk, kalin, kesik) {
         var en = Math.max.apply(null, dizi.filter(function (x) { return x != null; })) || 1, d = "";
         dizi.forEach(function (x, i) { if (x == null) return; d += (d ? "L" : "M") + X2(i).toFixed(1) + "," + Y2(100 * x / en).toFixed(1); });

@@ -95,7 +95,7 @@
       '@keyframes kt-pano-cik{to{opacity:0;transform:translateY(-40px) scale(.96)}}' +
       '@keyframes kt-salla{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}' +
       '@keyframes kt-dus{to{transform:translateY(110vh) rotate(720deg)}}' +
-      '#kutlama .kt-cubuk{width:min(240px,70%);height:4px;border-radius:4px;background:#e4e2db;overflow:hidden;margin-top:8px}' +
+      '#kutlama .kt-cubuk{width:min(240px,70%);height:4px;border-radius:4px;background:#dcdfe2;overflow:hidden;margin-top:8px}' +
       '#kutlama .kt-cubuk i{display:block;height:100%;width:40%;background:' + YESIL + ';border-radius:4px;animation:kt-cubuk 1.3s ease-in-out infinite}' +
       '#kutlama.kt-hata .kt-cubuk{display:none}#kutlama.kt-hata p{color:' + KIRMIZI + '}' +
       '@keyframes kt-cubuk{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}' +

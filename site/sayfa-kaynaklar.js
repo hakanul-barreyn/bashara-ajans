@@ -55,7 +55,7 @@
       const W=520,Hh=150,L=160,R=12,T=12,B=26,x=i=>L+(W-L-R)*i/(ks.length-1),y=v=>T+(Hh-T-B)*v/2,ort=k=>H[k].reduce((a,b)=>a+b,0)/H[k].length;
       const gun=k=>new Date(k+"T12:00:00Z").toLocaleDateString("tr-TR",{day:"numeric",month:"short",year:"2-digit"});
       let svg='<svg viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="Haftalık eğilim grafiği">';
-      [[0,"Filistin bakışı",BR.filistin],[1,"aktarım",BR.aktarim],[2,"İsrail / ABD bakışı",BR.israil]].forEach(([v,ad,r])=>{svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e0dfd8"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="'+r+'">'+ad+'</text>';});
+      [[0,"Filistin bakışı",BR.filistin],[1,"aktarım",BR.aktarim],[2,"İsrail / ABD bakışı",BR.israil]].forEach(([v,ad,r])=>{svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#d9dcdf"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="'+r+'">'+ad+'</text>';});
       svg+='<path d="'+ks.map((k,i)=>(i?"L":"M")+x(i).toFixed(1)+","+y(ort(k)).toFixed(1)).join("")+'" fill="none" stroke="#1d2421" stroke-width="2" stroke-linejoin="round"/>';
       ks.forEach((k,i)=>{svg+='<circle cx="'+x(i).toFixed(1)+'" cy="'+y(ort(k)).toFixed(1)+'" r="4" fill="#1d2421"><title>'+gun(k)+' haftası: '+H[k].length+' başlık, ortalama '+ort(k).toFixed(2).replace(".",",")+'</title></circle>';});
       svg+='<text x="'+L+'" y="'+(Hh-6)+'" font-size="11" fill="#6b716d">'+gun(ks[0])+'</text><text x="'+(W-R)+'" y="'+(Hh-6)+'" text-anchor="end" font-size="11" fill="#6b716d">'+gun(ks[ks.length-1])+'</text></svg>';
