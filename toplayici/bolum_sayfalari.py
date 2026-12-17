@@ -238,6 +238,49 @@ def arka_html(bloklar, en=False):
                + (f'<p class="t4-takip-kaynak">{"Sources" if en else "Kaynaklar"}: {kw}</p>' if kw else "") + "</section>")
     return f'<div class="t4-takip-arka"><h2>{"Background" if en else "Arka plan"}</h2>{ap}</div>' if ap else ""
 
+
+def oto_dosya_sayfalari(kaynak, bas_koy):
+    """Otomatik dosyaların sayfaları (dosyalar.py → data/d → d/) kendi "mk" kabuğuyla geliyor. Okur iki ayrı tasarım görmesin diye
+    içeriği (main.br) taslak4 kabuğuna, elle takip edilen dosyalarla (takip_sayfalari) aynı düzene taşır: solda başlık, sağda beyaz kart.
+    İçerik ve dosya.js aynen kalır; d/index.html (dosya listesi) dokunulmaz."""
+    klasor = os.path.join(KOK, "d")
+    if not os.path.isdir(klasor):
+        return []
+    cikti = []
+    for dosya_ad in sorted(os.listdir(klasor)):
+        if not dosya_ad.endswith(".html") or dosya_ad == "index.html":
+            continue
+        s = open(os.path.join(klasor, dosya_ad), encoding="utf-8").read()
+        if "<!--T4KABUK-->" in s or '<main class="br">' not in s:
+            continue
+        did = dosya_ad[:-5]
+        ad = f"d/{dosya_ad}"
+        govde = s[s.index('<main class="br">') + len('<main class="br">'):s.index("</main>")]
+        sonra = s[s.index("</main>") + len("</main>"):s.rindex("</body>")]
+        # <base href="../"> altında göreli adresler kökten çözülür: ../x → x, sayfa içi #çapa → d/<kimlik>.html#çapa
+        def duzelt(t):
+            t = t.replace('href="../', 'href="').replace('src="../', 'src="')
+            return re.sub(r'href="#', f'href="{ad}#', t)
+        govde, sonra = duzelt(govde), duzelt(sonra)
+        m = re.search(r"<h1>(.*?)</h1>", govde, re.S)
+        baslik = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))) if m else did
+        md = re.search(r'<meta name="description" content="([^"]*)"', s)
+        mi = re.search(r'<meta property="og:image" content="([^"]*)"', s)
+        aciklama = html.unescape(md.group(1)) if md else baslik
+        bas = bas_koy(kaynak, bas_blok(ad, baslik, aciklama, html.unescape(mi.group(1)) if mi else None))
+        css = re.findall(r'<link rel="stylesheet" href="\.\./(site/(?:haber|dosya)\.css[^"]*)">', s)
+        bas = bas.replace("<head>", '<head>\n<base href="../">', 1).replace('<body class="t4">', '<body class="t4" data-sayfa="dosya">', 1)
+        bas = bas.replace("</head>", "".join(f'<link rel="stylesheet" href="{c}">\n' for c in css) + "</head>", 1)
+        ana = (f'<main class="t4-sayfa t4-bolum-sayfa">\n  <section class="t4-bolum t4-solbas" aria-labelledby="t4SayfaBas">\n'
+               f'    <header class="t4-bas"><i class="t4-serit kirmizi"></i><span class="t4-canli">Süren dosya</span>'
+               f'<h1 id="t4SayfaBas">{E(baslik)}</h1>'
+               f'<nav><a href="dosyalar.html" data-tr="Bütün dosyalar" data-en="All stories">Bütün dosyalar</a></nav></header>\n'
+               f'    <div class="t4-kart t4-oto"><!--T4KABUK--><div class="br">{govde}</div></div>\n  </section>\n</main>')
+        bas = re.sub(r'<main class="t4-sayfa">.*?</main>', lambda _m: ana, bas, count=1, flags=re.S)
+        bas = bas.replace("</body>", sonra + "</body>", 1)
+        cikti.append((ad, _menu_isaretle(bas, "dosyalar.html")))
+    return cikti
+
 def takip_sayfalari(kaynak, bas_koy):
     """Elle takip edilen dosyalar (site/takip.json) için taslak4 kabuğunda bir sayfa: özet ve tarih sırasıyla gelişmeler,
     her gelişmenin kaynakları. Sayfa d/ altında durduğu için göreli adresler <base href="../"> ile köke bağlanır."""
@@ -325,6 +368,7 @@ def uret():
                f'    {kutu.replace("{on}", on)}\n  </section>\n</main>')
         s = re.sub(r'<main class="t4-sayfa">.*?</main>', lambda _m: ana, s, count=1, flags=re.S)
         yaz.append((ad, _menu_isaretle(s, ad)))
+    yaz += oto_dosya_sayfalari(kaynak, bas_koy)
     yaz += takip_sayfalari(kaynak, bas_koy)
     for ad, s in yaz:
         os.makedirs(os.path.dirname(os.path.join(KOK, ad)) or KOK, exist_ok=True)

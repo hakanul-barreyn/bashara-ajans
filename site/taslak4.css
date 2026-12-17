@@ -901,3 +901,10 @@ body.t4{overflow-x:clip}
 }
 .t4-takip-ap.kaynakca ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font:400 .95rem/1.5 var(--serif)}
 .t4-takip-ap.kaynakca a{text-decoration:underline;text-underline-offset:2px}
+
+/* otomatik dosya sayfası taslak4 kabuğunda (bolum_sayfalari.oto_dosya_sayfalari): renk ve yazı takip dosyalarıyla aynı */
+.t4-oto{padding:24px 26px;--ds-zemin:var(--kagit,#fff);--ds-kagit:#fff;--ds-serif:var(--serif);--ds-sicak:var(--kirmizi);--ds-yesil:var(--vurgu)}
+.t4-oto .br{max-width:none;padding:0;gap:36px;font-family:var(--sans)}
+.t4-oto .br-kapak h1{display:none}
+.t4-oto .br-kapak{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px}
+@media (max-width:900px){.t4-oto .br-kapak{grid-template-columns:minmax(0,1fr)}.t4-oto{padding:18px 16px}}
