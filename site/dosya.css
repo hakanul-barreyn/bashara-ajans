@@ -312,3 +312,14 @@ a.br-baslik:hover{text-decoration:underline;text-underline-offset:3px}
 .dsd-kart:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .dsd{--serif:"Source Serif 4",Georgia,serif;--ink:#141816;--ink2:#3d4340;--soluk:#6b716d;--kirmizi:#c8352c;--cizgi:#e3dfd6;--yuzey2:#ece8df;--bg:#faf8f4}
 @media (max-width:760px){.dsd-kart{grid-template-columns:1fr;gap:12px}}
+
+/* elle yazılmış arka plan (site/dosya-arka.json → yayin_hazirla.dosya_sayfalari) */
+.br-arka .t4-takip-arka{display:flex;flex-direction:column;gap:24px;padding:0 0 28px;border-bottom:1px solid var(--ds-cizgi)}
+.br-arka .t4-takip-arka>h2{margin:0}
+.br-arka .t4-takip-ap h3{margin:0 0 8px;font:700 1.25rem/1.3 var(--ds-serif)}
+.br-arka .t4-takip-ap p{margin:0 0 10px;font:400 1.02rem/1.65 var(--ds-serif);color:var(--ds-ink2);max-width:70ch}
+.br-arka .t4-takip-kaynak{font:400 .82rem/1.5 system-ui,sans-serif!important;color:var(--ds-soluk)!important}
+.br-arka .t4-takip-kaynak a,.br-arka .kaynakca a{text-decoration:underline;text-underline-offset:2px}
+.br-arka .t4-takip-ap.okuma{padding:16px 18px;border-left:3px solid var(--ds-sicak);background:var(--ds-yuzey);border-radius:0 8px 8px 0}
+.br-arka .t4-takip-okuma{display:inline-block;margin:0 0 6px;font:700 .7rem system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ds-sicak)}
+.br-arka .kaynakca ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font:400 .95rem/1.5 var(--ds-serif)}

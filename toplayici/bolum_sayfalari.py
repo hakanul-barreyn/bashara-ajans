@@ -218,6 +218,26 @@ def _tarih(t, en=False):
     return f"{d.day} {(AY_EN if en else AY_TR)[d.month - 1]} {d.year}"
 
 
+
+def arka_html(bloklar, en=False):
+    """Bir dosyanın "Arka plan" bölümü: tarihî ve siyasi zemin. okuma: True olan bölüm Alboroto'nun yorumudur ve öyle etiketlenir;
+    kaynakca: True olan bölüm analizlerin listesidir. Hem elle takip edilen dosyalar (site/takip.json) hem otomatik dosyalar
+    (site/dosya-arka.json, yayin_hazirla.dosya_sayfalari) bunu kullanır."""
+    ap = ""
+    for blk in bloklar or []:
+        bas = E(blk.get("b_en" if en else "b") or blk.get("b"))
+        if blk.get("kaynakca"):
+            li = "".join(f'<li><a href="{E(k.get("u"))}" target="_blank" rel="noopener">{E(k.get("ad"))}</a></li>' for k in (blk.get("liste") or []) if k.get("u"))
+            ap += f'<section class="t4-takip-ap kaynakca"><h3>{bas}</h3><ul>{li}</ul></section>'
+            continue
+        pp = blk.get("p_en" if en else "p") or blk.get("p") or []
+        kw = " · ".join(f'<a href="{E(k.get("u"))}" target="_blank" rel="noopener">{E(k.get("ad"))}</a>' for k in (blk.get("w") or []) if k.get("u"))
+        et = (f'<span class="t4-takip-okuma">{"Alboroto reading" if en else "Alboroto okuması"}</span>' if blk.get("okuma") else "")
+        ap += (f'<section class="t4-takip-ap{" okuma" if blk.get("okuma") else ""}">{et}<h3>{bas}</h3>'
+               + "".join(f"<p>{E(p_)}</p>" for p_ in pp)
+               + (f'<p class="t4-takip-kaynak">{"Sources" if en else "Kaynaklar"}: {kw}</p>' if kw else "") + "</section>")
+    return f'<div class="t4-takip-arka"><h2>{"Background" if en else "Arka plan"}</h2>{ap}</div>' if ap else ""
+
 def takip_sayfalari(kaynak, bas_koy):
     """Elle takip edilen dosyalar (site/takip.json) için taslak4 kabuğunda bir sayfa: özet ve tarih sırasıyla gelişmeler,
     her gelişmenin kaynakları. Sayfa d/ altında durduğu için göreli adresler <base href="../"> ile köke bağlanır."""
@@ -240,16 +260,7 @@ def takip_sayfalari(kaynak, bas_koy):
                           + (f'<p class="t4-takip-kaynak">{"Sources" if en else "Kaynaklar"}: {w}</p>' if w else "") + "</li>")
             oz = x.get("ozet_en" if en else "ozet") or ""
             # arka plan: dosyanın tarihî ve siyasi zemini; "okuma": True olan bölüm Alboroto'nun yorumudur ve öyle etiketlenir
-            ap = ""
-            for blk in x.get("arka_plan") or []:
-                pp = blk.get("p_en" if en else "p") or blk.get("p") or []
-                kw = " · ".join(f'<a href="{E(k.get("u"))}" target="_blank" rel="noopener">{E(k.get("ad"))}</a>' for k in (blk.get("w") or []) if k.get("u"))
-                et = (f'<span class="t4-takip-okuma">{"Alboroto reading" if en else "Alboroto okuması"}</span>' if blk.get("okuma") else "")
-                ap += (f'<section class="t4-takip-ap{" okuma" if blk.get("okuma") else ""}">{et}<h3>{E(blk.get("b_en" if en else "b") or blk.get("b"))}</h3>'
-                       + "".join(f"<p>{E(p_)}</p>" for p_ in pp)
-                       + (f'<p class="t4-takip-kaynak">{"Sources" if en else "Kaynaklar"}: {kw}</p>' if kw else "") + "</section>")
-            if ap:
-                ap = f'<div class="t4-takip-arka"><h2>{"Background" if en else "Arka plan"}</h2>{ap}</div>'
+            ap = arka_html(x.get("arka_plan"), en)
             return (f'<div class="t4-dil-{"en" if en else "tr"}" lang="{"en" if en else "tr"}">'
                     + (f'<p class="t4-takip-ozet">{E(oz)}</p>' if oz else "")
                     + ap

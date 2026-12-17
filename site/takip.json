@@ -1178,6 +1178,260 @@
      ]
     }
    ]
+  },
+  {
+   "id": "bati-seria-intifada",
+   "takip": true,
+   "bolge": "Batı Şeria",
+   "bolge_en": "West Bank",
+   "ad": "3. İntifadayı beklerken",
+   "ad_en": "Waiting for the third intifada",
+   "ozet": "Ocak 2025'te başlayan Demir Duvar operasyonu Cenin, Tulkerim ve Nur Şems kamplarını boşalttı; 1967'den bu yana tek operasyonda yaşanan en büyük yerinden edilme oldu. Ağustos 2025'te onaylanan E1 planı Doğu Kudüs'ü Batı Şeria'dan koparıyor. 2026'da yerleşimci saldırıları en yüksek düzeyine çıktı: Filistinli gözlemcilere göre yılın ilk on ayında 4.871 saldırı kaydedildi. Kasım'da İsrail muhalefeti bile Batı Şeria'nın üçüncü intifadanın eşiğinde olduğunu söyledi. Bu dosya, o eşiğe giden adımları izliyor.",
+   "ozet_en": "Operation Iron Wall, launched in January 2025, emptied the Jenin, Tulkarm and Nur Shams camps, the largest displacement of Palestinians in a single operation since 1967. The E1 plan approved in August 2025 cuts East Jerusalem off from the West Bank. Settler attacks reached record levels in 2026: Palestinian monitors counted 4,871 in the first ten months. In November even Israel's opposition said the West Bank was on the brink of a third intifada. This file follows the steps toward that brink.",
+   "ozet_tarih": "2026-12-17T18:00:00+00:00",
+   "dallar": [
+    {
+     "id": "yerlesimci",
+     "ad": "Yerleşimci saldırıları",
+     "ad_en": "Settler attacks"
+    },
+    {
+     "id": "kamp",
+     "ad": "Demir Duvar ve kamplar",
+     "ad_en": "Iron Wall and the camps"
+    },
+    {
+     "id": "ilhak",
+     "ad": "E1 ve ilhak",
+     "ad_en": "E1 and annexation"
+    },
+    {
+     "id": "intifada",
+     "ad": "İntifada uyarıları",
+     "ad_en": "Intifada warnings"
+    }
+   ],
+   "ara": "yerleşimci|settler|مستوطن|intifada|انتفاضة|Cenin|Jenin|جنين|Tulkerim|Tulkarm|طولكرم|Nur Şems|Nur Shams|E1|ilhak|annex|ضم|karakol|outpost|بؤرة",
+   "dal_ara": [
+    [
+     "intifada",
+     "intifada|انتفاضة"
+    ],
+    [
+     "kamp",
+     "Cenin|Jenin|Tulkerim|Tulkarm|Nur Şems|Nur Shams|kamp|camp|مخيم"
+    ],
+    [
+     "ilhak",
+     "E1|ilhak|annex|ضم|egemenlik|sovereignty"
+    ],
+    [
+     "yerlesimci",
+     "."
+    ]
+   ],
+   "gelismeler": [
+    {
+     "id": "g1",
+     "t": "2025-01-21",
+     "dal": "kamp",
+     "adim": "Demir Duvar başladı",
+     "adim_en": "Iron Wall begins",
+     "b": "İsrail ordusu Cenin kampında \"Demir Duvar\" operasyonunu başlattı",
+     "be": "The Israeli army launches Operation \"Iron Wall\" in Jenin camp",
+     "m": [
+      "Gazze'de ateşkesin yürürlüğe girmesinden iki gün sonra başlayan operasyon Tulkerim, Nur Şems ve Fara kamplarına yayıldı. UNRWA, Şubat başında 40 bin Filistinli mültecinin yerinden edildiğini açıkladı.",
+      "UNRWA operasyonu ikinci intifadadan bu yana Batı Şeria'daki en uzun operasyon olarak niteledi. Human Rights Watch'a göre kamplar neredeyse tamamen boşaltıldı; bu, 1967 savaşından bu yana tek operasyondaki en büyük yerinden edilme."
+     ],
+     "me": [
+      "Starting two days after the Gaza ceasefire took effect, the operation spread to the Tulkarm, Nur Shams and Far'a camps. By early February UNRWA said 40,000 Palestine refugees had been displaced.",
+      "UNRWA called it the longest operation in the West Bank since the second intifada. Human Rights Watch says the camps were emptied of almost all residents, the largest displacement in a single operation since the 1967 war."
+     ],
+     "w": [
+      {
+       "ad": "UNRWA (BM UNISPAL)",
+       "u": "https://www.un.org/unispal/document/unrwa-large-scale-forced-displacement-unrwa-press-release-10feb25"
+      },
+      {
+       "ad": "Human Rights Watch",
+       "u": "https://hrw.org/node/392462"
+      },
+      {
+       "ad": "Al Jazeera",
+       "u": "https://www.aljazeera.com/news/2025/2/11/israeli-offensive-on-occupied-west-bank-forcibly-displaced-40000-un"
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "t": "2025-08-20",
+     "dal": "ilhak",
+     "adim": "E1 onaylandı",
+     "adim_en": "E1 approved",
+     "b": "İsrail, Batı Şeria'yı ikiye bölecek E1 yerleşim planına nihai onay verdi",
+     "be": "Israel gives final approval to the E1 settlement plan that would cut the West Bank in two",
+     "m": [
+      "Plan, Doğu Kudüs ile Maale Adumim yerleşimi arasında yaklaşık 3.400 konut öngörüyor. Yirmi yıldır ABD baskısıyla dondurulmuştu.",
+      "Maliye Bakanı Smotriç kararı Filistin'i tanıma hazırlığındaki Batılı ülkelere cevap olarak sundu: \"Bu gerçeklik Filistin devleti fikrini nihayet gömüyor.\""
+     ],
+     "me": [
+      "The plan foresees about 3,400 homes between East Jerusalem and the Maale Adumim settlement. It had been frozen for two decades under US pressure.",
+      "Finance Minister Smotrich framed it as a reply to Western states preparing to recognise Palestine: \"This reality finally buries the idea of a Palestinian state.\""
+     ],
+     "w": [
+      {
+       "ad": "NPR",
+       "u": "https://www.npr.org/2025/08/21/nx-s1-5509581/israel-west-bank-settlements"
+      },
+      {
+       "ad": "CBS News",
+       "u": "https://www.cbsnews.com/news/israeli-minister-says-settlement-construction-hes-okd-in-west-bank-finally-buries-the-idea-of-a-palestinian-state"
+      },
+      {
+       "ad": "Al Jazeera",
+       "u": "https://www.aljazeera.com/news/2025/8/20/israel-approves-settlement-plan-which-will-split-occupied-west-bank-in-half"
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "t": "2026-09-04",
+     "dal": "kamp",
+     "adim": "BM: kamplar boşaltıldı",
+     "adim_en": "UN: camps emptied",
+     "b": "BM İnsan Hakları Ofisi: Demir Duvar'ın amacı olabildiğince çok Filistinliyi sürmekti",
+     "be": "UN rights office: Iron Wall aimed to expel as many Palestinians as possible",
+     "m": [
+      "BM raporuna göre operasyon Ocak-Şubat 2025'te 102 Filistinliyi öldürdü ve üç kamptan 33 binden fazla kişiyi yerinden etti. Temmuz 2026 itibarıyla yaklaşık 33.362 kişi hâlâ evine dönemedi.",
+      "Ekim 2025'e kadar Cenin kampındaki yapıların yüzde 52'si, Nur Şems'tekilerin yüzde 48'i yıkıldı ya da hasar gördü."
+     ],
+     "me": [
+      "According to the UN report the operation killed 102 Palestinians in January-February 2025 and displaced more than 33,000 people from three camps. As of July 2026 about 33,362 were still unable to return.",
+      "By October 2025, 52 per cent of structures in Jenin camp and 48 per cent in Nur Shams had been destroyed or damaged."
+     ],
+     "w": [
+      {
+       "ad": "Al Jazeera",
+       "u": "https://aljazeera.com/news/2026/9/4/un-raises-ethnic-cleansing-concerns-over-israeli-west-bank-operation"
+      },
+      {
+       "ad": "UN News",
+       "u": "https://news.un.org/en/story/2026/09/1168282"
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "t": "2026-11-22",
+     "dal": "intifada",
+     "adim": "Muhalefet: intifada eşiğinde",
+     "adim_en": "Opposition: on the brink",
+     "b": "İsrail muhalefeti: yerleşimci saldırıları üçüncü intifadayı ateşleyebilir",
+     "be": "Israeli opposition: settler attacks could ignite a third intifada",
+     "m": [
+      "Hafta sonu köylerde araçların yakılıp evlere ırkçı sloganlar yazılmasının ardından Demokratlar lideri Yair Golan, Batı Şeria'nın üçüncü intifadanın eşiğinde olduğunu söyledi.",
+      "Eski genelkurmay başkanı Gadi Eizenkot saldırıları \"kelimenin tam anlamıyla Yahudi terörü\" olarak niteledi."
+     ],
+     "me": [
+      "After a weekend in which cars were torched and racist slogans scrawled on homes, Democrats leader Yair Golan said the West Bank was on the brink of a third intifada.",
+      "Former army chief Gadi Eisenkot called the attacks \"Jewish terrorism in every sense of the word\"."
+     ],
+     "w": [
+      {
+       "ad": "Jerusalem Post",
+       "u": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-915677"
+      },
+      {
+       "ad": "Middle East Online",
+       "u": "https://middle-east-online.com/en/settler-attacks-push-west-bank-towards-fresh-security-crisis"
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "t": "2026-12-01",
+     "dal": "yerlesimci",
+     "adim": "Kiliseler kundaklandı",
+     "adim_en": "Churches set on fire",
+     "b": "Yerleşimciler Batı Şeria'da üç Hristiyan dinî mekânını kundakladı",
+     "be": "Settlers set fire to three Christian religious sites in the West Bank",
+     "m": [
+      "BM İnsani İşler Ofisi'ne (OCHA) göre 2020'den bu yana yaklaşık 900 kundaklama saldırısı belgelendi; bunların dörtte birinden fazlası yalnızca 2026'da.",
+      "Uluslararası Af Örgütü, OCHA verisine dayanarak Ocak 2023-Ağustos 2026 arasında yerleşimci şiddeti yüzünden 49 topluluğun, 6 binden fazla kişinin tamamen yerinden edildiğini bildirdi."
+     ],
+     "me": [
+      "OCHA says about 900 arson attacks by settlers have been documented since 2020, over a quarter of them in 2026 alone.",
+      "Amnesty International, citing OCHA, says 49 communities with more than 6,000 residents were fully displaced by settler violence between January 2023 and August 2026."
+     ],
+     "w": [
+      {
+       "ad": "OCHA",
+       "u": "https://www.ochaopt.org/content/humanitarian-situation-report-3-december-2026"
+      },
+      {
+       "ad": "Amnesty International",
+       "u": "https://www.amnesty.org/en/latest/news/2026/12/states-must-pressure-newly-formed-israeli-government-to-end-state-driven-settler-violence/"
+      }
+     ]
+    },
+    {
+     "id": "g6",
+     "t": "2026-12-13",
+     "dal": "yerlesimci",
+     "adim": "Karakollar ve gözaltı",
+     "adim_en": "Outposts and detention",
+     "b": "Yeni hükümet üç karakolu boşalttı; saldırılar sürüyor",
+     "be": "The new government clears three outposts; the attacks continue",
+     "m": [
+      "İsrail üç yasa dışı yerleşim karakolunu boşalttığını ve dokuz şüpheliyi tutukladığını açıkladı. Savunma Bakanı Avigdor Liberman, şiddete başvuran yerleşimciler için idari gözaltıyı yeniden başlattı.",
+      "Aynı hafta sonu Haaretz, askerlerin seyrettiği sırada yerleşimcilerin köylere saldırdığını, ateş açtığını ve karakolları yeniden kurduğunu gösteren görüntüler yayımladı."
+     ],
+     "me": [
+      "Israel said it had cleared three illegal outposts and arrested nine suspects. Defence Minister Avigdor Liberman restored administrative detention for violent settlers.",
+      "The same weekend Haaretz published footage of settlers attacking villages, opening fire and re-establishing outposts while soldiers stood by."
+     ],
+     "w": [
+      {
+       "ad": "Next Century Foundation",
+       "u": "https://nextcenturyfoundation.org/gaza-information-index-15-december-2026"
+      },
+      {
+       "ad": "Haaretz",
+       "u": "https://www.haaretz.com/west-bank/2026-12-13/ty-article/.premium/settlers-attack-palestinians-in-several-west-bank-communities-over-weekend/000001a2-6bdf-d121-abae-ebdf86ac0000"
+      }
+     ]
+    }
+   ],
+   "arka_plan": [
+    {
+     "b": "Neden \"beklerken\"?",
+     "b_en": "Why \"waiting\"?",
+     "p": [
+      "Batı Şeria'da iki intifadanın ortak zemini bugün yeniden kuruluyor: toprak kaybı, yerinden edilme ve itibarı giderek zayıflayan bir Filistin yönetimi. Filistinli gözlemcilere göre 1 Ocak-26 Ekim 2026 arasında 4.871 yerleşimci saldırısı kaydedildi; İsrail seçimlerinden sonraki altı haftada 830 saldırı daha eklendi.",
+      "Foreign Policy Ocak 2026'da durumu şöyle özetledi: üçüncü intifada her zaman bir olasılık, patlamasa bile 2026 daha çok yerleşim, daha çok şiddet ve ilhaka doğru daha çok adım getirecek. Yılın sonunda bu tahmin tuttu.",
+      "Ama patlama henüz gelmedi. İsrailli güvenlik yetkilileri ve Filistin yönetiminin üst düzey isimleri, üçüncü bir intifadanın koşullarının şu an oluşmadığı görüşünde. Aynı değerlendirme bir uyarı da içeriyor: Harem-i Şerif'te çıkacak tek bir kriz, tabloyu saatler içinde değiştirebilir."
+     ],
+     "p_en": [
+      "The common ground of the two intifadas is being rebuilt in the West Bank: loss of land, displacement and a Palestinian leadership with ever less credibility. Palestinian monitors counted 4,871 settler attacks between 1 January and 26 October 2026, and 830 more in the six weeks after Israel's election.",
+      "Foreign Policy put it this way in January 2026: a third intifada is always a possibility, and even without one, 2026 would bring more settlements, more violence and more steps toward annexation. By year's end the forecast held.",
+      "But the explosion has not come. Israeli security officials and senior Palestinian Authority figures believe the conditions for a third intifada do not yet exist. The same assessment carries a warning: a single crisis at al-Haram al-Sharif could change the picture within hours."
+     ],
+     "w": [
+      {
+       "ad": "ARIJ",
+       "u": "https://www.arij.org/latest/post-israeli-election-west-bank-settlement-activities-and-related-israeli-measures/"
+      },
+      {
+       "ad": "Foreign Policy",
+       "u": "https://foreignpolicy.com/2026/01/01/trump-israel-hamas-hezbollah-iran-peace-gaza-2026/"
+      },
+      {
+       "ad": "JCFA",
+       "u": "https://jcfa.org/are-the-palestinians-about-to-launch-a-third-intifada/"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -240,6 +240,41 @@ def panel():
     panel_uygula.uygula(KOK)
 
 
+def dosya_sayfalari():
+    """Otomatik süren dosyaların sayfaları (dosyalar.py, veri dalında data/d/) kök d/ altına.
+    topla.yml bunu kendisi kopyalıyordu, hizli-yayin.yml kopyalamıyordu: her hızlı yayından sonra d/<dosya>.html 404 veriyordu.
+    Elle takip edilen dosyaların sayfaları (site/takip.json) sonra bolumler() ile aynı klasöre yazılır."""
+    import shutil
+    kay = os.path.join(KOK, "data", "d")
+    if not os.path.isdir(kay):
+        print("::warning::data/d yok: otomatik dosya sayfaları kopyalanamadı")
+        return
+    hedef = os.path.join(KOK, "d")
+    os.makedirs(hedef, exist_ok=True)
+    n = 0
+    for ad in os.listdir(kay):
+        if ad.endswith(".html"):
+            shutil.copyfile(os.path.join(kay, ad), os.path.join(hedef, ad)); n += 1
+    print(f"Dosya sayfaları: {n} sayfa d/ altına kopyalandı")
+    # elle yazılmış arka plan (site/dosya-arka.json): otomatik dosya sayfasında "Kim anlattı" bölümünün önüne
+    try:
+        import bolum_sayfalari as bs
+        A = json.load(open(os.path.join(KOK, "site", "dosya-arka.json"), encoding="utf-8"))
+    except Exception as e:   # noqa: BLE001
+        print(f"::warning::dosya-arka.json okunamadı: {e}")
+        return
+    for did, v in A.items():
+        yol = os.path.join(hedef, f"{did}.html")
+        if not os.path.exists(yol):
+            continue
+        s = open(yol, encoding="utf-8").read()
+        if "<!--ARKA-->" in s or '<section class="br-kim">' not in s:
+            continue
+        blok = f'<!--ARKA--><section class="br-arka">{bs.arka_html(v.get("arka_plan"))}</section>'
+        open(yol, "w", encoding="utf-8").write(s.replace('<section class="br-kim">', blok + '<section class="br-kim">', 1))
+        print(f"Arka plan eklendi: d/{did}.html")
+
+
 def bolumler():
     """Ana sayfa (index.html) ve bölüm sayfaları taslak4.html'den (toplayici/bolum_sayfalari.py)."""
     import bolum_sayfalari as bs
@@ -254,7 +289,7 @@ def tarihce():
 
 
 if __name__ == "__main__":
-    for f in (spotlar, manset, panel, bolumler, tarihce, on_ciz, surumle):   # önce sayfalar ve ön çizim, sonra sürüm (sürüm bütün HTML'lere)
+    for f in (spotlar, manset, panel, dosya_sayfalari, bolumler, tarihce, on_ciz, surumle):   # önce sayfalar ve ön çizim, sonra sürüm (sürüm bütün HTML'lere)
         try:
             f()
         except Exception as e:   # noqa: BLE001

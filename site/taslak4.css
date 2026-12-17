@@ -899,3 +899,5 @@ body.t4{overflow-x:clip}
   .t4-manset.dikey-video>.t4-gorsel{aspect-ratio:9/16;width:auto;height:clamp(440px,72svh,680px);max-height:none}
   .t4-manset.yatay-video>.t4-gorsel{aspect-ratio:16/9;max-height:none}
 }
+.t4-takip-ap.kaynakca ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font:400 .95rem/1.5 var(--serif)}
+.t4-takip-ap.kaynakca a{text-decoration:underline;text-underline-offset:2px}

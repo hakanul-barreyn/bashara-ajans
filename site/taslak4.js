@@ -1154,7 +1154,7 @@
       hs.filter(function (h) { if (gor[h.kaynak]) return false; gor[h.kaynak] = 1; return true; }).slice(0, Math.max(0, 2 - Math.max(0, ev.length - 1))).forEach(function (h) {
         var li = el("li"), a = el("a"); a.href = hAdres(h); a.appendChild(el("span", "t4-baslik", baslikH(h))); li.appendChild(a); ul.appendChild(li);
       });
-      var dz = bolgeDosyalari(g)[0];
+      var dz = bolgeDosyalari(g).map(function (x, i) { return [x, (dosyaSon(x) || [""])[0] || "", i]; }).sort(function (p, q) { return q[1].localeCompare(p[1]) || p[2] - q[2]; }).map(function (z) { return z[0]; })[0];   // bölgenin en son güncellenen dosyası
       if (dz) { var li2 = el("li", "t4-bolge-dos"), a2 = el("a"); a2.href = dosyaAdres(dz); a2.append(el("span", "t4-suruyor", t("Süren dosya", "Ongoing story")), el("br"), el("span", "t4-baslik", EN ? dz.ad_en || dz.ad : dz.ad)); li2.appendChild(a2); ul.appendChild(li2); }
       k.appendChild(ul); s.appendChild(k); kok.appendChild(s);
     });
