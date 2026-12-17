@@ -613,8 +613,8 @@
    "bolge_en": "Iraq",
    "ad": "Irak'ın merkezîleşmesi",
    "ad_en": "Iraq's centralisation",
-   "ozet": "Mayıs 2026'da göreve gelen Başbakan Ali ez-Zeydi, bütün silahları devletin elinde toplamayı hükümetinin önceliği yaptı; iktidardaki Şii ittifakı bunun için 30 Haziran 2027'yi son tarih olarak onayladı. Kasımda bir petrol kaçakçılığı soruşturması, Ketaib Hizbullah'ın 2014'ten beri tuttuğu Curf es-Sahar'ı hedefe koydu. Ordu bölgeye uzlaşmayla girdi, ama grup çekilmedi. 15 Aralık'ta Zeydi, Haşdi Şabi içindeki Cezire Harekât Komutanlığı'nı ve Ketaib Hizbullah'a bağlı üç tugayı feshetti; savaşçılara kamplara geçmeleri için 72 saat verdi. 17 Aralık'ta çekilme başladı.",
-   "ozet_en": "Prime Minister Ali al-Zaidi, in office since May 2026, made bringing all weapons under state control his government's priority; the ruling Shiite alliance endorsed 30 June 2027 as the deadline. In November an oil-smuggling probe put Jurf al-Sakhar, held by Kataib Hezbollah since 2014, in the spotlight. The army entered the area under a compromise, but the group stayed. On 15 December al-Zaidi dissolved the PMF's Jazeera Operations Command and three brigades tied to Kataib Hezbollah, giving fighters 72 hours to report to camps. On 17 December the withdrawal began.",
+   "ozet": "Irak'ın bugünkü dağınık yapısı 2003 işgalinin, ondan önce de Bağdat'ın Kürtlerle yaşadığı anlaşma ve katliamların ürünü. İşgal Irak devletini yıktı, Washington'ın öngörmediği biçimde İran'ın önünü açtı. İran'a yakın gruplar, 2016'da çıkan yasayla resmî bir güç olan Haşdi Şabi'nin içinde devletten maaş alıp kendi komuta zincirlerini korudu. Ketaib Hizbullah bunların en güçlüsü. Mayıs 2026'da göreve gelen Başbakan Ali ez-Zeydi, silahları devletin elinde toplamayı önceliği yaptı. 15 Aralık'ta Ketaib Hizbullah'a bağlı üç tugayı feshetti ve 72 saat süre verdi. 17 Aralık'ta çekilme başladı.",
+   "ozet_en": "Iraq's fragmented structure is a product of the 2003 invasion and, before it, of Baghdad's deals and massacres in its dealings with the Kurds. The invasion broke the Iraqi state and, in a way Washington did not foresee, opened the road for Iran. Iran-aligned groups drew state salaries inside the Popular Mobilisation Forces, made an official force by a 2016 law, while keeping their own chains of command. Kataib Hezbollah is the strongest of them. Prime Minister Ali al-Zaidi, in office since May 2026, made state control of weapons his priority. On 15 December he dissolved three Kataib Hezbollah-linked brigades with a 72-hour deadline. On 17 December the withdrawal began.",
    "ozet_tarih": "2026-12-17T12:00:00+00:00",
    "dallar": [
     {
@@ -776,6 +776,126 @@
       }
      ]
     }
+   ],
+   "arka_plan": [
+    {
+     "b": "Anlaşmalar ve katliamlarla kurulan bir adem-i merkeziyet",
+     "b_en": "A decentralisation built on deals and massacres",
+     "p": [
+      "Irak'ta yerinden yönetim bir reform olarak değil, yenilgilerden ve katliamlardan doğdu. 6 Mart 1975'te Saddam Hüseyin ile İran Şahı Cezayir'de anlaştı. Irak Şattülarap'ta toprak verdi, Şah da Kürt isyanına desteği kesti. Barzani'nin direnişi çöktü, liderler İran'a kaçtı.",
+      "1988'deki Enfal harekâtında Bağdat, Kürt köylerine karşı toplu infaz ve kimyasal silah kullandı. 16 Mart 1988'de Halepçe gazlandı. Human Rights Watch harekâtı soykırım olarak niteledi ve ölü sayısını 50 ile 100 bin arasında tahmin etti.",
+      "1991 ayaklanmasından sonra ABD, İngiltere ve Fransa kuzeyde bir \"güvenli bölge\" kurdu, 19 Nisan 1991'de uçuşa yasak bölge ilan edildi. Kürt bölgesi fiilen özerk hâle geldi.",
+      "2005 anayasası Irak'ı ilk kez federal devlet olarak tanımladı ve Kürdistan'ı mevcut yönetimiyle federal bölge saydı. Ama Kürdistan tek federal bölge olarak kaldı; Bağdat sonraki yıllarda bu özerkliği, özellikle petrol gelirini, geri almaya çalıştı."
+     ],
+     "p_en": [
+      "In Iraq, devolution came not as reform but out of defeats and massacres. On 6 March 1975 Saddam Hussein and the Shah of Iran made a deal in Algiers: Iraq gave ground on the Shatt al-Arab and the Shah cut off the Kurdish revolt. Barzani's resistance collapsed and its leaders fled to Iran.",
+      "In the 1988 Anfal campaign Baghdad used mass executions and chemical weapons against Kurdish villages. Halabja was gassed on 16 March 1988. Human Rights Watch called the campaign genocide and estimated 50,000 to 100,000 dead.",
+      "After the 1991 uprising the US, Britain and France set up a \"safe haven\" in the north, and a no-fly zone was imposed on 19 April 1991. The Kurdish region became autonomous in practice.",
+      "The 2005 constitution defined Iraq as a federal state for the first time and recognised Kurdistan, with its existing authorities, as a federal region. But Kurdistan stayed the only one, and Baghdad later worked to claw back that autonomy, above all its oil revenue."
+     ],
+     "w": [
+      {
+       "ad": "ABD Dışişleri arşivi (FRUS)",
+       "u": "https://history.state.gov/historicaldocuments/frus1969-76v27/d289"
+      },
+      {
+       "ad": "Human Rights Watch, 1993",
+       "u": "https://www.hrw.org/legacy/reports/1993/iraqanfal/"
+      },
+      {
+       "ad": "PBS Frontline",
+       "u": "https://www.pbs.org/frontlineworld/stories/iraq501/events_anfal.html"
+      },
+      {
+       "ad": "Human Rights Watch, 2007",
+       "u": "https://www.hrw.org/reports/2007/kurdistan0707/3.htm"
+      },
+      {
+       "ad": "MERIP",
+       "u": "https://merip.org/2023/04/two-decades-of-uneven-federalism-in-iraq/"
+      },
+      {
+       "ad": "Wilson Center",
+       "u": "https://www.wilsoncenter.org/article/iraq-demise-federalism"
+      }
+     ]
+    },
+    {
+     "b": "2003: devleti yıkan savaş",
+     "b_en": "2003: the war that broke the state",
+     "p": [
+      "Irak'ı Cumhuriyetçi Bush yönetimi işgal etti, ama savaş yetkisi iki partinin oyuyla çıktı. Ekim 2002'de Senato'daki Demokratların çoğunluğu (29'a 21) evet dedi. Joe Biden, Hillary Clinton ve John Kerry de evet oyu verenlerdendi.",
+      "Ürdün Kralı II. Abdullah Aralık 2004'te uyardı: İran'a yakın partiler Bağdat'ta iktidara gelirse İran'dan Irak'a, Suriye'ye ve Lübnan'a uzanan bir \"hilal\" doğabilirdi. O günlerde pek çok gözlemci bu uyarıyı abartılı buldu.",
+      "ABD Ordusu'nun 2019'da yayımlanan iki ciltlik Irak Savaşı çalışması sonucu açıkça yazdı: \"Cesaretlenmiş ve yayılmacı bir İran, tek galip gibi görünüyor.\" Irak, İran'ı dengeleyen ülke olmaktan çıktı. Tahran'ın etkisi Bağdat'tan Şam'a ve Beyrut'a, oradan Filistin direnişine destek veren bir hatta dönüştü."
+     ],
+     "p_en": [
+      "Iraq was invaded by the Republican Bush administration, but the war authorisation passed with votes from both parties. In October 2002 most Senate Democrats (29 to 21) voted yes, among them Joe Biden, Hillary Clinton and John Kerry.",
+      "In December 2004 King Abdullah II of Jordan warned that if pro-Iran parties came to power in Baghdad, a \"crescent\" could emerge stretching from Iran into Iraq, Syria and Lebanon. At the time many observers found the warning far-fetched.",
+      "The US Army's two-volume Iraq War study, published in 2019, put it plainly: \"an emboldened and expansionist Iran appears to be the only victor.\" Iraq stopped being Iran's counterweight. Tehran's influence became a line from Baghdad to Damascus and Beirut, and on to support for the Palestinian resistance."
+     ],
+     "w": [
+      {
+       "ad": "NPR",
+       "u": "https://www.npr.org/2023/03/25/1165953799/congress-repeal-iraq-war-aumf-vietnam"
+      },
+      {
+       "ad": "Democracy Now!",
+       "u": "https://www.democracynow.org/2012/10/11/headlines/october_11_2002_senate_votes_to_authorize_iraq_war"
+      },
+      {
+       "ad": "Washington Post (Global Policy Forum arşivi)",
+       "u": "https://archive.globalpolicy.org/component/content/article/168-general/36176.html"
+      },
+      {
+       "ad": "Hoover Institution",
+       "u": "https://www.hoover.org/sites/default/files/research/docs/balanche_iraniancorridor_pdf.pdf"
+      },
+      {
+       "ad": "Military Times",
+       "u": "https://www.militarytimes.com/news/your-army/2019/01/18/armys-long-awaited-iraq-war-study-finds-iran-was-the-only-winner-in-a-conflict-that-holds-many-lessons-for-future-wars"
+      },
+      {
+       "ad": "NPR",
+       "u": "https://www.npr.org/2019/01/22/687527749/u-s-army-war-college-says-iran-was-the%E2%80%A6"
+      }
+     ]
+    },
+    {
+     "b": "Devletin içinde bir güç: Ketaib Hizbullah",
+     "b_en": "A power inside the state: Kataib Hezbollah",
+     "p": [
+      "Haşdi Şabi, 2016 yasasıyla Irak devletinin resmî güvenlik aygıtının parçası oldu. Savunma ya da İçişleri Bakanlığı'na bağlı değil, \"bağımsız askerî oluşum\" sayıldı. Savaşçıları ordu ve polisle aynı maaş ve emekliliği aldı.",
+      "Ketaib Hizbullah bu yapıda 45., 46. ve 47. tugayları yönetti. Grubun komutanlarından Ebu Fedek 2021'de Haşdi Şabi'nin genelkurmay başkanı oldu. Maaşları Bağdat ödediği için İran'ın bu güçleri ayakta tutmak için ayrıca para harcaması gerekmedi.",
+      "Zeydi'nin hamlesi bu düğümü hedefliyor: tugayları dağıtıp savaşçıları başka birliklere aktararak, Ketaib Hizbullah'ın federal yapı içinde biriktirdiği gücü elinden almak ve Irak'ta silah taşıyan tek yapının devlet olmasını sağlamak. Grup karara karşı çıktı, ama 17 Aralık'ta çekilmeye başladı."
+     ],
+     "p_en": [
+      "A 2016 law made the Popular Mobilisation Forces formally part of Iraq's security apparatus, an \"independent military formation\" outside the defence and interior ministries. Its fighters got the same salaries and pensions as soldiers and police.",
+      "Kataib Hezbollah ran the 45th, 46th and 47th brigades within it. Abu Fadak, one of its commanders, became the PMF's chief of staff in 2021. Because Baghdad paid the salaries, Iran did not have to fund these forces itself.",
+      "Al-Zaidi's move targets that knot: by dissolving the brigades and moving the fighters to other units, he aims to strip Kataib Hezbollah of the power it built inside the federal structure and make the state the only armed actor in Iraq. The group rejected the order but began withdrawing on 17 December."
+     ],
+     "w": [
+      {
+       "ad": "EUAA",
+       "u": "https://euaa.europa.eu/country-guidance-iraq-2021/12-popular-mobilisation-units-and-tribal-mobilisation-militias"
+      },
+      {
+       "ad": "ecoi.net (Reuters)",
+       "u": "https://www.ecoi.net/en/document/1215596.html"
+      },
+      {
+       "ad": "Alhurra",
+       "u": "https://alhurra.com/en/37482"
+      },
+      {
+       "ad": "Middle East Institute",
+       "u": "https://mei.edu/ar/publication/iran-backed-militia-groups-will-receive-full-military-benefits-under-new-decree/"
+      },
+      {
+       "ad": "Jerusalem Post",
+       "u": "https://jpost.com/middle-east/article-918339"
+      }
+     ]
+    }
    ]
   },
   {
@@ -783,16 +903,21 @@
    "takip": true,
    "bolge": "Suriye",
    "bolge_en": "Syria",
-   "ad": "Güney Suriye'nin işgali",
-   "ad_en": "The occupation of southern Syria",
-   "ozet": "Esed rejimi 8 Aralık 2024'te düşünce İsrail ordusu, 1974 ayrılma anlaşmasıyla kurulan ve BM barış gücünün (UNDOF) gözettiği tampon bölgeye girdi, Hermon Dağı'nın Suriye tarafındaki zirveyi aldı. İsrail anlaşmanın çöktüğünü ilan etti. Şubat 2025'te Netanyahu Kuneytra, Dera ve Süveyda'nın yeni Suriye ordusundan tamamen arındırılmasını istedi ve askerlerin süresiz kalacağını söyledi. 16 Aralık 2026'da İsrail topçusu Hermon yakınındaki bir UNDOF tesisini vurdu, dört Nepalli barış gücü askeri öldü.",
-   "ozet_en": "When the Assad government fell on 8 December 2024, the Israeli army entered the buffer zone set up by the 1974 disengagement agreement and monitored by UN peacekeepers (UNDOF), and took the Syrian summit of Mount Hermon. Israel declared the agreement void. In February 2025 Netanyahu demanded the full demilitarisation of Quneitra, Daraa and Suwayda from the new Syrian army and said troops would stay indefinitely. On 16 December 2026 Israeli artillery hit a UNDOF facility near Mount Hermon, killing four Nepalese peacekeepers.",
+   "ad": "İsrail'in hedefi: Şam",
+   "ad_en": "Israel's target: Damascus",
+   "ozet": "Esed rejimi 8 Aralık 2024'te düşünce İsrail ordusu, 1974'ten beri BM barış gücünün (UNDOF) gözettiği tampon bölgeye girdi ve Hermon Dağı'nın Suriye tarafındaki zirveyi aldı. Şubat 2025'te Netanyahu, Kuneytra, Dera ve Süveyda'nın yeni Suriye ordusundan tamamen arındırılmasını istedi. Temmuz 2025'te İsrail uçakları Şam'ın ortasındaki Savunma Bakanlığı'nı vurdu. Bakan Smotriç'in sözleriyle hedef tampon bölgede bitmiyor: \"Kudüs'ün geleceği Şam'a kadar genişlemektir.\" 16 Aralık 2026'da İsrail topçusu Hermon yakınındaki bir UNDOF tesisini vurdu, dört Nepalli barış gücü askeri öldü.",
+   "ozet_en": "When the Assad government fell on 8 December 2024, the Israeli army entered the buffer zone monitored since 1974 by UN peacekeepers (UNDOF) and took the Syrian summit of Mount Hermon. In February 2025 Netanyahu demanded the full demilitarisation of Quneitra, Daraa and Suwayda. In July 2025 Israeli jets struck the Defence Ministry in central Damascus. In minister Smotrich's words the goal does not end at the buffer zone: \"the future of Jerusalem is to expand to Damascus.\" On 16 December 2026 Israeli artillery hit a UNDOF facility near Hermon, killing four Nepalese peacekeepers.",
    "ozet_tarih": "2026-12-17T12:00:00+00:00",
    "dallar": [
     {
      "id": "tampon",
      "ad": "Tampon bölge ve Hermon",
      "ad_en": "Buffer zone and Hermon"
+    },
+    {
+     "id": "sam",
+     "ad": "Şam'a darbeler",
+     "ad_en": "Strikes on Damascus"
     },
     {
      "id": "talep",
@@ -810,6 +935,10 @@
     [
      "bm",
      "UNDOF|barış gücü|peacekeep|BM|UN |الأمم|قوات حفظ"
+    ],
+    [
+     "sam",
+     "Şam|Damascus|دمشق"
     ],
     [
      "talep",
@@ -949,6 +1078,102 @@
       {
        "ad": "The Jewish Chronicle",
        "u": "https://www.thejc.com/news/israel/eisenkot-orders-inquiry-idf-strike-un-syria-cby08z7a"
+      }
+     ]
+    },
+    {
+     "id": "g6",
+     "t": "2025-07-16",
+     "dal": "sam",
+     "adim": "Şam'ın ortası vuruldu",
+     "adim_en": "Central Damascus hit",
+     "b": "İsrail, Şam'ın ortasındaki Suriye Savunma Bakanlığı'nı ve cumhurbaşkanlığı sarayının yakınını vurdu",
+     "be": "Israel strikes the Syrian Defence Ministry in central Damascus and the area near the presidential palace",
+     "m": [
+      "Saldırılar, Süveyda'da Dürzi gruplarla hükümet güçleri arasındaki çatışmalar sürerken geldi. İsrail, Dürzileri koruduğunu söyledi.",
+      "ABD yönetimi \"çatışmaların durmasını\" istedi; Suriye saldırıları tehlikeli bir tırmanış olarak kınadı."
+     ],
+     "me": [
+      "The strikes came as clashes between Druze groups and government forces continued in Suwayda. Israel said it was protecting the Druze.",
+      "The US administration called for \"the fighting to stop\"; Syria condemned the strikes as a dangerous escalation."
+     ],
+     "w": [
+      {
+       "ad": "PBS NewsHour (AP)",
+       "u": "https://www.pbs.org/newshour/world/israel-launches-airstrike-on-syrian-defense-ministry-in-heart-of-damascus"
+      },
+      {
+       "ad": "Al Jazeera",
+       "u": "https://www.aljazeera.com/news/2025/7/16/why-did-israel-bomb-syria-a-look-at-the-druze-and-the-violence-in-suwayda"
+      },
+      {
+       "ad": "CBS News",
+       "u": "https://www.cbsnews.com/news/israel-strikes-syria-damascus-amid-clashes-with-druze-us-concern"
+      }
+     ]
+    }
+   ],
+   "arka_plan": [
+    {
+     "b": "Kudüs'ten Şam'a",
+     "b_en": "From Jerusalem to Damascus",
+     "p": [
+      "Maliye Bakanı Bezalel Smotriç, Ekim 2024'te Arte'nin belgeselinde İsrail'in sınırlarının Ürdün Nehri'nin ötesine geçip geçmeyeceği sorulunca \"yavaş yavaş\" dedi ve ekledi: \"Kudüs'ün geleceğinin Şam'a kadar genişlemek olduğu yazılıdır.\"",
+      "Aynı söyleşide Smotriç bu devletin Ürdün, Lübnan, Mısır, Suriye, Irak ve Suudi Arabistan topraklarına uzanması gerektiğini söyledi. Ürdün Dışişleri Bakanlığı sözleri kınadı.",
+      "Bir yıl sonra İsrail ordusu tampon bölgedeydi, Hermon zirvesindeydi ve Şam'ın ortasını vuruyordu. Bu dosya, o sözün sahadaki karşılığını izliyor."
+     ],
+     "p_en": [
+      "In an Arte documentary in October 2024, finance minister Bezalel Smotrich was asked whether Israel's borders should go beyond the Jordan River. \"Little by little,\" he said, adding: \"It is written that the future of Jerusalem is to expand to Damascus.\"",
+      "In the same interview he said the state should extend into Jordan, Lebanon, Egypt, Syria, Iraq and Saudi Arabia. Jordan's foreign ministry condemned the remarks.",
+      "A year later the Israeli army was in the buffer zone, on the summit of Hermon and striking central Damascus. This file follows what those words mean on the ground."
+     ],
+     "w": [
+      {
+       "ad": "Middle East Eye",
+       "u": "https://www.middleeasteye.net/news/smotrich-calls-israels-borders-extend-damascus"
+      },
+      {
+       "ad": "The New Arab",
+       "u": "https://www.newarab.com/news/smotrich-calls-bit-bit-israeli-expansion-damascus"
+      },
+      {
+       "ad": "Middle East Monitor",
+       "u": "https://www.middleeastmonitor.com/20241013-smotrich-israels-future-is-to-expand-to-damascus/"
+      }
+     ]
+    },
+    {
+     "okuma": true,
+     "b": "3.000 yıllık hesap ve Roma'nın Şam'ı",
+     "b_en": "A 3,000-year reckoning and Rome's Damascus",
+     "p": [
+      "Trump, 13 Ekim 2025'te Şarm eş-Şeyh'te Gazze anlaşmasını imzalarken \"Bu noktaya gelmek 3.000 yıl sürdü\" dedi. Aynı gün Knesset'te çatışmayı \"bazıları 3.000 yıl diyor, bazıları 500 yıl\" diye anlattı ve bunu bütün çatışmaların \"atası\" saydı.",
+      "Bu anlatı, 1897'deki ilk Siyonist Kongre'yle ya da 1948'le başlayan bir sömürge meselesini antik çağdan beri süren bir dinler kavgasına çeviriyor. Sorunu tarihin dışına taşıyınca, onu \"çözen\" güç de tarihin üstüne yerleşiyor.",
+      "Bölgenin hafızasında bu rolün bir öncülü var. Roma generali Pompeius MÖ 64'te Suriye'yi ilhak etti, Şam Roma'nın Suriye eyaletine katıldı ve Roma yönetimi bölgede yedi yüzyıl sürdü.",
+      "Bizim okumamız şu: Washington, kendini Şam'ı yeniden \"düzene sokan\" bir Roma gibi konumlandırıyor; İsrail'in Şam'a yürüyüşü de bu \"yeni düzen\" anlatısının sahadaki ucu. Trump ne Roma'yı ne Şam'ı andı. Bu bağlantıyı biz kuruyoruz ve gelişmeleri bu gözle izliyoruz."
+     ],
+     "p_en": [
+      "Signing the Gaza deal in Sharm el-Sheikh on 13 October 2025, Trump said \"This took 3,000 years to get to this point.\" The same day in the Knesset he described the conflict as \"some people say 3,000 years, some people say 500 years\" and called it \"the granddaddy of them all\".",
+      "That story turns a colonial question that began with the first Zionist Congress in 1897, or with 1948, into a religious feud running since antiquity. Once the problem is placed outside history, the power that \"solves\" it is placed above history.",
+      "The region remembers a precedent for that role. The Roman general Pompey annexed Syria in 64 BC, Damascus became part of Rome's province of Syria, and Roman rule in the region lasted seven centuries.",
+      "Our reading: Washington casts itself as a Rome that puts Damascus back \"in order\", and Israel's push toward Damascus is the field end of that \"new order\" story. Trump mentioned neither Rome nor Damascus. The link is ours, and we follow the events through it."
+     ],
+     "w": [
+      {
+       "ad": "Mediaite",
+       "u": "https://www.mediaite.com/politics/watch-trump-marvels-this-took-3000-years-as-he-signs-gaza-peace-deal"
+      },
+      {
+       "ad": "CNN transcript",
+       "u": "https://prod.transcripts.cnn.com/show/cnc/date/2025-10-13/segment/02"
+      },
+      {
+       "ad": "Livius",
+       "u": "https://livius.org/articles/place/damascus"
+      },
+      {
+       "ad": "Cambridge Ancient History",
+       "u": "https://cambridge.org/core/books/cambridge-ancient-history/syria/34EC319B88A2DA350AFCE329A0C3C4A2"
       }
      ]
     }
