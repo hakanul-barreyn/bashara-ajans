@@ -486,7 +486,8 @@
   function dosyalarCiz(TAKIP) {
     var kok = $("t4Dosyalar"); if (!kok) return; kok.textContent = ""; bankaBirak("dosya");
     kok.className = "t4-dos-serit izgara" + (SAYFA === "ana" ? " uc3" : "");
-    var L = TAKIP.concat(DOS_L).slice(0, N(6, 99)), enSon = "";
+    function sonT0(x) { return x.takip ? takipSon(x) : (x.son ? x.son + "T12:00:00Z" : ""); }
+    var L = TAKIP.concat(DOS_L).sort(function (p, q) { return sonT0(q).localeCompare(sonT0(p)); }).slice(0, N(6, 99)), enSon = "";   // en son güncellenen önde
     L.forEach(function (x, sira) {
       var a = el("a", "t4-kart t4-dos-kart"), ic = el("div", "t4-dos-ic"); a.href = dosyaAdres(x);
       var f = dosyaGorsel(x, 560); if (f) a.appendChild(f); a.appendChild(ic);
@@ -1154,8 +1155,10 @@
       hs.filter(function (h) { if (gor[h.kaynak]) return false; gor[h.kaynak] = 1; return true; }).slice(0, Math.max(0, 2 - Math.max(0, ev.length - 1))).forEach(function (h) {
         var li = el("li"), a = el("a"); a.href = hAdres(h); a.appendChild(el("span", "t4-baslik", baslikH(h))); li.appendChild(a); ul.appendChild(li);
       });
-      var dz = bolgeDosyalari(g).map(function (x, i) { return [x, (dosyaSon(x) || [""])[0] || "", i]; }).sort(function (p, q) { return q[1].localeCompare(p[1]) || p[2] - q[2]; }).map(function (z) { return z[0]; })[0];   // bölgenin en son güncellenen dosyası
-      if (dz) { var li2 = el("li", "t4-bolge-dos"), a2 = el("a"); a2.href = dosyaAdres(dz); a2.append(el("span", "t4-suruyor", t("Süren dosya", "Ongoing story")), el("br"), el("span", "t4-baslik", EN ? dz.ad_en || dz.ad : dz.ad)); li2.appendChild(a2); ul.appendChild(li2); }
+      // bölgenin süren dosyaları: en fazla iki, en son güncellenen önde (Filistin'de Gazze ve Batı Şeria yan yana)
+      bolgeDosyalari(g).map(function (x, i) { return [x, (dosyaSon(x) || [""])[0] || "", i]; }).sort(function (p, q) { return q[1].localeCompare(p[1]) || p[2] - q[2]; }).slice(0, 2).forEach(function (z) {
+        var dz = z[0], li2 = el("li", "t4-bolge-dos"), a2 = el("a"); a2.href = dosyaAdres(dz); a2.append(el("span", "t4-suruyor", t("Süren dosya", "Ongoing story")), el("br"), el("span", "t4-baslik", EN ? dz.ad_en || dz.ad : dz.ad)); li2.appendChild(a2); ul.appendChild(li2);
+      });
       k.appendChild(ul); s.appendChild(k); kok.appendChild(s);
     });
     if (derin) return;
@@ -1418,7 +1421,11 @@
       if ($("t4KarsAna")) al("data/karsilastirmalar.json").then(function (d) { karsSayfaCiz(d, "t4KarsAna", true); }, function () { karsSayfaCiz(null, "t4KarsAna", true); });
       if ($("t4AcAna")) Promise.all([al("data/aciklamalar.json"), al("site/aciklama-haber.json?v=1")].map(function (p) { return p.catch(function () { return null; }); }))
         .then(function (R) { aciklamaAnaCiz(R[0], R[1]); });
-      var TAKIP = (((r[3] && r[3].dosyalar) || []).filter(function (x) { return x.gelismeler && x.gelismeler.length && (Date.now() - new Date(takipSon(x))) / 36e5 < 72; }));
+      // elle tutulan dosyalar uzun soluklu: son 30 günde gelişmesi olan görünür (eskiden 72 saatti, sessiz geçen birkaç gün dosyayı listeden düşürüyordu)
+      var TAKIP = (((r[3] && r[3].dosyalar) || []).filter(function (x) { return x.gelismeler && x.gelismeler.length && (Date.now() - new Date(takipSon(x))) / 36e5 < 24 * 30; }));
+      // "yerine": elle tutulan dosya aynı konudaki otomatik dosyanın yerini alır (ör. 3. İntifadayı beklerken → Batı Şeria'da yerleşimci saldırıları)
+      var YERINE = {}; TAKIP.forEach(function (x) { (x.yerine || []).forEach(function (id) { YERINE[id] = 1; }); });
+      DOS_L = DOS_L.filter(function (x) { return !YERINE[x.id]; });
       TAKIP_L = TAKIP; dosyalarCiz(TAKIP); gundemSerit(TAKIP); gorusCiz(r[6]);
       if ($("t4Videolar")) al("data/video-kart.json").then(videolarCiz);
       al("data/haberler-ilk.json").then(function (d) {

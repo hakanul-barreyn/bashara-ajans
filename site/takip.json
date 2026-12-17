@@ -611,10 +611,10 @@
    "takip": true,
    "bolge": "Irak",
    "bolge_en": "Iraq",
-   "ad": "Irak'ın merkezîleşmesi",
-   "ad_en": "Iraq's centralisation",
-   "ozet": "Irak'ın bugünkü dağınık yapısı 2003 işgalinin, ondan önce de Bağdat'ın Kürtlerle yaşadığı anlaşma ve katliamların ürünü. İşgal Irak devletini yıktı, Washington'ın öngörmediği biçimde İran'ın önünü açtı. İran'a yakın gruplar, 2016'da çıkan yasayla resmî bir güç olan Haşdi Şabi'nin içinde devletten maaş alıp kendi komuta zincirlerini korudu. Ketaib Hizbullah bunların en güçlüsü. Mayıs 2026'da göreve gelen Başbakan Ali ez-Zeydi, silahları devletin elinde toplamayı önceliği yaptı. 15 Aralık'ta Ketaib Hizbullah'a bağlı üç tugayı feshetti ve 72 saat süre verdi. 17 Aralık'ta çekilme başladı.",
-   "ozet_en": "Iraq's fragmented structure is a product of the 2003 invasion and, before it, of Baghdad's deals and massacres in its dealings with the Kurds. The invasion broke the Iraqi state and, in a way Washington did not foresee, opened the road for Iran. Iran-aligned groups drew state salaries inside the Popular Mobilisation Forces, made an official force by a 2016 law, while keeping their own chains of command. Kataib Hezbollah is the strongest of them. Prime Minister Ali al-Zaidi, in office since May 2026, made state control of weapons his priority. On 15 December he dissolved three Kataib Hezbollah-linked brigades with a 72-hour deadline. On 17 December the withdrawal began.",
+   "ad": "Irak'ın ABD tarafından merkezîleştirilmesi",
+   "ad_en": "Iraq's US-driven centralisation",
+   "ozet": "Irak'ın bugünkü dağınık yapısı, Bağdat'ın Kürtlerle yaşadığı anlaşma ve katliamların, sonra da 2003 işgalinin ürünü. İşgal devleti yıktı ve Washington'un öngörmediği biçimde İran'ın önünü açtı. Bugün aynı Washington, Irak'ı yeniden merkezde toplamaya zorluyor: Rubio'nun uyarılarının ardından Haşdi Şabi yasası yeniden yazıldı, dört Irak grubu ABD'nin terör listesine alındı. Mayıs 2026'da göreve gelen Başbakan Ali ez-Zeydi, 15 Aralık'ta Ketaib Hizbullah'a bağlı üç tugayı feshetti ve 72 saat süre verdi. 17 Aralık'ta çekilme başladı.",
+   "ozet_en": "Iraq's fragmented structure is a product of Baghdad's deals and massacres in its dealings with the Kurds, and then of the 2003 invasion. The invasion broke the state and, in a way Washington did not foresee, opened the road for Iran. Today the same Washington is pushing Iraq back toward the centre: after Rubio's warnings the PMF law was rewritten, and four Iraqi groups were put on the US terrorism list. Prime Minister Ali al-Zaidi, in office since May 2026, dissolved three Kataib Hezbollah-linked brigades on 15 December with a 72-hour deadline. On 17 December the withdrawal began.",
    "ozet_tarih": "2026-12-17T12:00:00+00:00",
    "dallar": [
     {
@@ -631,6 +631,16 @@
      "id": "tugay",
      "ad": "Tugayların feshi",
      "ad_en": "Dissolving the brigades"
+    },
+    {
+     "id": "abd",
+     "ad": "Washington'un baskısı",
+     "ad_en": "Washington's pressure"
+    },
+    {
+     "id": "tarih",
+     "ad": "Parçalanmanın geçmişi",
+     "ad_en": "How Iraq came apart"
     }
    ],
    "ara": "Curf|Jurf|جرف الصخر|جرف النصر|Ketaib|Kataib|Kata'ib|Kataeb|كتائب حزب الله|Haşdi|Haşd-i|Haşd|Popular Mobili|الحشد الشعبي|Zeydi|Zaidi|al-Zaidi|الزيدي|silahların devlet|weapons under state|حصر السلاح",
@@ -775,6 +785,291 @@
        "u": "https://www.newarab.com/news/iraqi-forces-encircle-kataib-hezbollah-base-deadline-nears"
       }
      ]
+    },
+    {
+     "id": "h01",
+     "t": "1975-03-06",
+     "dal": "tarih",
+     "adim": "Cezayir Anlaşması",
+     "adim_en": "Algiers Agreement",
+     "b": "Cezayir Anlaşması: Şah, Kürt isyanına desteği kesti",
+     "be": "Algiers Agreement: the Shah cuts off the Kurdish revolt",
+     "m": [
+      "Saddam Hüseyin ile İran Şahı Cezayir'de anlaştı. Irak Şattülarap'ta toprak verdi, Şah da Irak Kürtlerine bütün mali ve askerî yardımı kesti.",
+      "Kürt direnişi kısa sürede çöktü, liderleri İran'a kaçtı."
+     ],
+     "me": [
+      "Saddam Hussein and the Shah of Iran reached a deal in Algiers. Iraq gave ground on the Shatt al-Arab and the Shah cut off all financial and military aid to Iraq's Kurds.",
+      "The Kurdish resistance soon collapsed and its leaders fled to Iran."
+     ],
+     "w": [
+      {
+       "ad": "ABD Dışişleri arşivi (FRUS)",
+       "u": "https://history.state.gov/historicaldocuments/frus1969-76v27/d289"
+      },
+      {
+       "ad": "Springer",
+       "u": "https://rd.springer.com/chapter/10.1007/978-3-319-89947-3_7"
+      }
+     ]
+    },
+    {
+     "id": "h02",
+     "t": "1988-03-16",
+     "dal": "tarih",
+     "adim": "Halepçe ve Enfal",
+     "adim_en": "Halabja and Anfal",
+     "b": "Halepçe gazlandı; Enfal harekâtı Kürt köylerini hedef aldı",
+     "be": "Halabja is gassed; the Anfal campaign targets Kurdish villages",
+     "m": [
+      "1988'deki Enfal harekâtında Bağdat, Kürt köylerine karşı toplu infaz ve kimyasal silah kullandı; 16 Mart'ta Halepçe gazlandı.",
+      "Human Rights Watch harekâtı soykırım olarak niteledi ve ölü sayısını 50 ile 100 bin arasında tahmin etti."
+     ],
+     "me": [
+      "In the 1988 Anfal campaign Baghdad used mass executions and chemical weapons against Kurdish villages; Halabja was gassed on 16 March.",
+      "Human Rights Watch called the campaign genocide and estimated 50,000 to 100,000 dead."
+     ],
+     "w": [
+      {
+       "ad": "Human Rights Watch, 1993",
+       "u": "https://www.hrw.org/legacy/reports/1993/iraqanfal/"
+      },
+      {
+       "ad": "PBS Frontline",
+       "u": "https://www.pbs.org/frontlineworld/stories/iraq501/events_anfal.html"
+      }
+     ]
+    },
+    {
+     "id": "h03",
+     "t": "1991-04-19",
+     "dal": "tarih",
+     "adim": "Uçuşa yasak bölge",
+     "adim_en": "No-fly zone",
+     "b": "Kuzey Irak'ta uçuşa yasak bölge: Kürt bölgesi fiilen özerk",
+     "be": "No-fly zone in northern Iraq: the Kurdish region becomes autonomous in practice",
+     "m": [
+      "Körfez Savaşı'ndaki yenilginin ardından Mart 1991'de kuzeyde ve güneyde ayaklanma çıktı. ABD, İngiltere ve Fransa kuzeyde bir \"güvenli bölge\" kurdu; 19 Nisan'da uçuşa yasak bölge ilan edildi.",
+      "Kürt bölgesi bu korumayla Bağdat'tan fiilen ayrıldı."
+     ],
+     "me": [
+      "After the defeat in the Gulf War an uprising broke out in March 1991 in the north and south. The US, Britain and France set up a \"safe haven\" in the north; a no-fly zone was declared on 19 April.",
+      "Under that protection the Kurdish region separated from Baghdad in practice."
+     ],
+     "w": [
+      {
+       "ad": "Human Rights Watch, 2007",
+       "u": "https://www.hrw.org/reports/2007/kurdistan0707/3.htm"
+      }
+     ]
+    },
+    {
+     "id": "h04",
+     "t": "2002-10-11",
+     "dal": "tarih",
+     "adim": "Savaş yetkisi",
+     "adim_en": "War authorisation",
+     "b": "ABD Senatosu Irak'a savaş yetkisini 77'ye 23 oyla verdi",
+     "be": "The US Senate authorises war on Iraq, 77 to 23",
+     "m": [
+      "Cumhuriyetçi Bush yönetiminin istediği yetki iki partinin oyuyla çıktı; Senato'daki Demokratların çoğunluğu (29'a 21) evet dedi.",
+      "Evet diyenler arasında Joe Biden, Hillary Clinton ve John Kerry de vardı. İşgal Mart 2003'te başladı."
+     ],
+     "me": [
+      "The authorisation sought by the Republican Bush administration passed with votes from both parties; most Senate Democrats (29 to 21) voted yes.",
+      "Those voting yes included Joe Biden, Hillary Clinton and John Kerry. The invasion began in March 2003."
+     ],
+     "w": [
+      {
+       "ad": "NPR",
+       "u": "https://www.npr.org/2023/03/25/1165953799/congress-repeal-iraq-war-aumf-vietnam"
+      },
+      {
+       "ad": "Democracy Now!",
+       "u": "https://www.democracynow.org/2012/10/11/headlines/october_11_2002_senate_votes_to_authorize_iraq_war"
+      }
+     ]
+    },
+    {
+     "id": "h05",
+     "t": "2005-10-15",
+     "dal": "tarih",
+     "adim": "Federal anayasa",
+     "adim_en": "Federal constitution",
+     "b": "İşgal altında yazılan federal anayasa referandumla kabul edildi",
+     "be": "A federal constitution written under occupation is approved by referendum",
+     "m": [
+      "Anayasa Irak'ı ilk kez federal devlet olarak tanımladı ve federal bölgelere yürütme, yasama ve yargı yetkisi verdi; Kürdistan mevcut yönetimiyle federal bölge sayıldı.",
+      "Wilson Center'a göre ABD, işgal döneminde bu anayasanın yazılmasında büyük rol oynadı. Kürdistan tek federal bölge olarak kaldı."
+     ],
+     "me": [
+      "The constitution defined Iraq as a federal state for the first time and gave federal regions executive, legislative and judicial powers; Kurdistan was recognised with its existing authorities.",
+      "According to the Wilson Center, the US played a major role in writing it during the occupation. Kurdistan remained the only federal region."
+     ],
+     "w": [
+      {
+       "ad": "Human Rights Watch, 2007",
+       "u": "https://www.hrw.org/reports/2007/kurdistan0707/3.htm"
+      },
+      {
+       "ad": "Wilson Center",
+       "u": "https://www.wilsoncenter.org/article/iraq-demise-federalism"
+      }
+     ]
+    },
+    {
+     "id": "h06",
+     "t": "2016-11-26",
+     "dal": "tarih",
+     "adim": "Haşdi Şabi yasası",
+     "adim_en": "PMF law",
+     "b": "Haşdi Şabi yasası: milisler devletin resmî gücü oldu",
+     "be": "PMF law: the militias become an official state force",
+     "m": [
+      "Irak parlamentosu, IŞİD'e karşı savaşan Şii milis koalisyonunu ayrı bir askerî yapıya dönüştüren yasayı kabul etti; savaşçılar ordu ve polisle aynı maaş ve emekliliği alacaktı.",
+      "Haşdi Şabi, Savunma ya da İçişleri Bakanlığı'na bağlı olmayan \"bağımsız bir askerî oluşum\" sayıldı."
+     ],
+     "me": [
+      "Iraq's parliament passed a law turning the Shiite militia coalition that fought ISIS into a separate military corps, with salaries and pensions like the army and police.",
+      "The PMF was defined as an \"independent military formation\" outside the defence and interior ministries."
+     ],
+     "w": [
+      {
+       "ad": "ecoi.net (Reuters)",
+       "u": "https://www.ecoi.net/en/document/1215596.html"
+      },
+      {
+       "ad": "EUAA",
+       "u": "https://euaa.europa.eu/country-guidance-iraq-2021/12-popular-mobilisation-units-and-tribal-mobilisation-militias"
+      }
+     ]
+    },
+    {
+     "id": "h07",
+     "t": "2020-01-03",
+     "dal": "abd",
+     "adim": "Bağdat suikastı",
+     "adim_en": "Baghdad assassination",
+     "b": "ABD, Bağdat'ta Süleymani'yi ve Ketaib Hizbullah'ın kurucusu Mühendis'i öldürdü",
+     "be": "The US kills Soleimani and Kataib Hezbollah's founder Muhandis in Baghdad",
+     "m": [
+      "Bağdat havalimanı yakınındaki ABD İHA saldırısında Kudüs Gücü komutanı Kasım Süleymani ile Ketaib Hizbullah'ın kurucusu ve Haşdi Şabi'nin genelkurmay başkanı Ebu Mehdi el-Mühendis öldü.",
+      "İran 8 Ocak'ta Irak'taki Ayn el-Esad üssüne füzelerle karşılık verdi."
+     ],
+     "me": [
+      "A US drone strike near Baghdad airport killed Quds Force commander Qassem Soleimani and Abu Mahdi al-Muhandis, founder of Kataib Hezbollah and PMF chief of staff.",
+      "Iran answered on 8 January with missiles on Ain al-Asad base in Iraq."
+     ],
+     "w": [
+      {
+       "ad": "Al Jazeera",
+       "u": "https://www.aljazeera.com/news/2020/1/13/us-troops-clear-rubble-from-iraq-base-days-after-iran-strike"
+      },
+      {
+       "ad": "Alhurra",
+       "u": "https://alhurra.com/en/37482"
+      }
+     ]
+    },
+    {
+     "id": "h08",
+     "t": "2025-07-22",
+     "dal": "abd",
+     "adim": "Rubio'nun uyarısı",
+     "adim_en": "Rubio's warning",
+     "b": "Rubio, Haşdi Şabi yasası için Bağdat'ı uyardı",
+     "be": "Rubio warns Baghdad over the PMF law",
+     "m": [
+      "ABD Dışişleri Bakanı Marco Rubio, Başbakan Sudani'yle görüşmesinde yeni Haşdi Şabi yasasının \"İran nüfuzunu ve silahlı terör gruplarını kurumsallaştıracağı\" uyarısında bulundu.",
+      "Washington'un baskısıyla yasa o dönem meclisten geçmedi."
+     ],
+     "me": [
+      "In a call with Prime Minister Sudani, US Secretary of State Marco Rubio warned that the new PMF law would \"institutionalize Iranian influence and armed terrorist groups\".",
+      "Under Washington's pressure the law did not pass at the time."
+     ],
+     "w": [
+      {
+       "ad": "Washington Institute",
+       "u": "https://www.washingtoninstitute.org/policy-analysis/if-iraq-passes-new-pmf-law-us-response-should-be-severe"
+      },
+      {
+       "ad": "The New Arab",
+       "u": "https://www.newarab.com/analysis/how-pmf-law-could-shape-iraqs-political-trajectory"
+      }
+     ]
+    },
+    {
+     "id": "h09",
+     "t": "2026-09-17",
+     "dal": "abd",
+     "adim": "Terör listesi",
+     "adim_en": "Terrorism list",
+     "b": "ABD dört Irak grubunu yabancı terör örgütü ilan etti",
+     "be": "The US designates four Iraqi groups as foreign terrorist organisations",
+     "m": [
+      "ABD Dışişleri Bakanlığı Nuceba Hareketi'ni, Seyyid'üş-Şüheda Tugayları'nı, Ensarullah el-Evfiya'yı ve İmam Ali Tugayları'nı listeye aldı.",
+      "Rubio kararı, Bağdat'taki ABD Büyükelçiliği'ne ve ABD askerlerinin bulunduğu üslere yapılan saldırılara bağladı."
+     ],
+     "me": [
+      "The State Department listed the Nujaba Movement, Kataib Sayyid al-Shuhada, Ansar Allah al-Awfiya and the Imam Ali Brigades.",
+      "Rubio tied the decision to attacks on the US Embassy in Baghdad and on bases hosting US forces."
+     ],
+     "w": [
+      {
+       "ad": "Alhurra",
+       "u": "https://alhurra.com/en/5193"
+      }
+     ]
+    },
+    {
+     "id": "h10",
+     "t": "2026-10-07",
+     "dal": "abd",
+     "adim": "Yasa yeniden yazıldı",
+     "adim_en": "Law rewritten",
+     "b": "Bağdat, Haşdi Şabi yasasını ABD'nin itirazları üzerine yeniden yazdı",
+     "be": "Baghdad rewrites the PMF law after US objections",
+     "m": [
+      "The New Arab'ın kaynaklarına göre Washington'u kızdıran maddeler çıkarıldı: Haşdi Şabi'nin hareket serbestisi kısıtlanacak, şehirlerden uzak tutulacak, silah ve teşkilatta orduyla yarışamayacak.",
+      "Yeni yasa 2016 yasasının yerini alacak; Haşdi Şabi başbakana bağlı bağımsız bir kurum olarak kalacak."
+     ],
+     "me": [
+      "According to The New Arab's sources, the provisions that angered Washington were removed: the PMF's movement would be restricted, its forces kept away from cities and barred from rivalling the army.",
+      "The new law would replace the 2016 law; the PMF would remain an independent body reporting to the prime minister."
+     ],
+     "w": [
+      {
+       "ad": "The New Arab",
+       "u": "https://www.newarab.com/news/exclusive-iraq-revises-pmf-law-curb-powers-after-us-pressure"
+      }
+     ]
+    },
+    {
+     "id": "h11",
+     "t": "2026-12-16",
+     "dal": "abd",
+     "adim": "Baskının adı",
+     "adim_en": "Naming the pressure",
+     "b": "Arab News: tugayların dağıtılması Washington'un baskısı altında",
+     "be": "Arab News: the brigades are dissolved under Washington's pressure",
+     "m": [
+      "Arab News'e göre Zeydi'nin hamlesine Washington'un İran destekli milisleri silahsızlandırma baskısı eşlik ediyor; Zeydi Eylül'de ülke çapındaki süreyi 30 Haziran 2027'ye uzatmıştı.",
+      "The Media Line'a göre Washington'un Bağdat üzerindeki en büyük kozu, Irak'ın petrol gelirlerine erişimi."
+     ],
+     "me": [
+      "According to Arab News, al-Zaidi's move comes as Washington presses Baghdad to disarm Iran-backed militias; in September he extended the nationwide deadline to 30 June 2027.",
+      "According to The Media Line, Washington's main lever over Baghdad is Iraq's access to its oil revenues."
+     ],
+     "w": [
+      {
+       "ad": "Arab News",
+       "u": "https://www.arabnews.com/middle-east/can-al-zaidi-disarm-kataeb-hezbollah-without-tipping-iraq-into-armed-confrontation-3016683"
+      },
+      {
+       "ad": "The Media Line",
+       "u": "https://themedialine.org/by-region/iraq/iraq-between-washington-and-tehran-can-baghdad-chart-an-independent-course/"
+      }
+     ]
     }
    ],
    "arka_plan": [
@@ -866,12 +1161,12 @@
      "p": [
       "Haşdi Şabi, 2016 yasasıyla Irak devletinin resmî güvenlik aygıtının parçası oldu. Savunma ya da İçişleri Bakanlığı'na bağlı değil, \"bağımsız askerî oluşum\" sayıldı. Savaşçıları ordu ve polisle aynı maaş ve emekliliği aldı.",
       "Ketaib Hizbullah bu yapıda 45., 46. ve 47. tugayları yönetti. Grubun komutanlarından Ebu Fedek 2021'de Haşdi Şabi'nin genelkurmay başkanı oldu. Maaşları Bağdat ödediği için İran'ın bu güçleri ayakta tutmak için ayrıca para harcaması gerekmedi.",
-      "Zeydi'nin hamlesi bu düğümü hedefliyor: tugayları dağıtıp savaşçıları başka birliklere aktararak, Ketaib Hizbullah'ın federal yapı içinde biriktirdiği gücü elinden almak ve Irak'ta silah taşıyan tek yapının devlet olmasını sağlamak. Grup karara karşı çıktı, ama 17 Aralık'ta çekilmeye başladı."
+      "Zeydi'nin hamlesi, Washington'un baskısı altında, bu düğümü hedefliyor: tugayları dağıtıp savaşçıları başka birliklere aktararak, Ketaib Hizbullah'ın federal yapı içinde biriktirdiği gücü elinden almak ve Irak'ta silah taşıyan tek yapının devlet olmasını sağlamak. Grup karara karşı çıktı, ama 17 Aralık'ta çekilmeye başladı."
      ],
      "p_en": [
       "A 2016 law made the Popular Mobilisation Forces formally part of Iraq's security apparatus, an \"independent military formation\" outside the defence and interior ministries. Its fighters got the same salaries and pensions as soldiers and police.",
       "Kataib Hezbollah ran the 45th, 46th and 47th brigades within it. Abu Fadak, one of its commanders, became the PMF's chief of staff in 2021. Because Baghdad paid the salaries, Iran did not have to fund these forces itself.",
-      "Al-Zaidi's move targets that knot: by dissolving the brigades and moving the fighters to other units, he aims to strip Kataib Hezbollah of the power it built inside the federal structure and make the state the only armed actor in Iraq. The group rejected the order but began withdrawing on 17 December."
+      "Al-Zaidi's move, under Washington's pressure, targets that knot: by dissolving the brigades and moving the fighters to other units, he aims to strip Kataib Hezbollah of the power it built inside the federal structure and make the state the only armed actor in Iraq. The group rejected the order but began withdrawing on 17 December."
      ],
      "w": [
       {
@@ -893,6 +1188,10 @@
       {
        "ad": "Jerusalem Post",
        "u": "https://jpost.com/middle-east/article-918339"
+      },
+      {
+       "ad": "Arab News",
+       "u": "https://www.arabnews.com/middle-east/can-al-zaidi-disarm-kataeb-hezbollah-without-tipping-iraq-into-armed-confrontation-3016683"
       }
      ]
     }
@@ -1431,6 +1730,9 @@
       }
      ]
     }
+   ],
+   "yerine": [
+    "bati-seria-yerlesimci"
    ]
   }
  ]
