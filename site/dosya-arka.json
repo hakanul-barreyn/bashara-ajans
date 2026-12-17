@@ -1,242 +1,250 @@
 {
- "iran-abd-savasi": {
-  "arka_plan": [
-   {
-    "b": "1979'dan 1988'e: düşmanlık ve bekleyişin başlangıcı",
-    "b_en": "1979 to 1988: hostility and the start of the waiting",
-    "p": [
-     "İran-ABD düşmanlığı 1979 devrimiyle kuruldu, ama bugünkü savaşın mantığını anlamak için 1988 yazına bakmak gerekiyor. 3 Temmuz 1988'de USS Vincennes kruvazörü Hürmüz Boğazı üzerinde İran Havayolları'nın 655 sayılı yolcu uçağını iki füzeyle düşürdü. Uçaktaki 290 kişinin hepsi öldü; 66'sı çocuktu.",
-     "Tahran bu saldırıya askerî karşılık vermedi. Dönemin Meclis Başkanı ve savaşın fiilî yöneticisi Haşimi Rafsancani itidal çağrısı yaptı ve şiddetli bir misillemeye karşı çıktı. İran davayı BM Güvenlik Konseyi'ne taşıdı.",
-     "İki hafta sonra, 17 Temmuz 1988'de İran, Irak savaşını bitiren 598 sayılı kararı kabul ettiğini BM Genel Sekreteri'ne bildirdi. Humeyni kararı \"zehir içmekten daha ölümcül\" diye tarif etti. İran böylece ABD ile doğrudan savaşa girmek yerine Irak savaşını kapattı ve uzun bir bekleme dönemine girdi."
-    ],
-    "p_en": [
-     "Iran-US hostility was founded with the 1979 revolution, but the logic of today's war is clearer from the summer of 1988. On 3 July 1988 the cruiser USS Vincennes shot down Iran Air Flight 655 over the Strait of Hormuz with two missiles. All 290 people on board were killed; 66 were children.",
-     "Tehran did not answer militarily. Parliament Speaker Hashemi Rafsanjani, the de facto war manager, urged moderation and restraint and opposed violent retaliation. Iran took the case to the UN Security Council.",
-     "Two weeks later, on 17 July 1988, Iran notified the UN Secretary-General that it accepted Resolution 598, ending the war with Iraq. Khomeini called the decision \"more deadly than taking poison.\" Instead of fighting the US directly, Iran closed the Iraq war and entered a long period of waiting."
-    ],
-    "w": [
-     {
-      "ad": "Al-Monitor",
-      "u": "https://www.al-monitor.com/originals/2014/07/iran-media-remembers-us-shot-down-passenger-plane.html"
-     },
-     {
-      "ad": "Christian Science Monitor, 15 Temmuz 1988",
-      "u": "https://csmonitor.com/1988/0715/o1un.html"
-     },
-     {
-      "ad": "Washington Post, 9 Temmuz 1988",
-      "u": "https://www.washingtonpost.com/archive/politics/1988/07/09/iranian-urges-restraint-pending-un-session/22cd3659-383b-4af8-a9a4-afb357c96d38/"
-     },
-     {
-      "ad": "BM Barış Gücü: UNIIMOG",
-      "u": "https://peacekeeping.un.org/mission/past/uniimogbackgr.html"
-     },
-     {
-      "ad": "Christian Science Monitor, 22 Temmuz 1988",
-      "u": "https://proof.csmonitor.com/1988/0722/onico.html"
-     }
+  "iran-abd-savasi": {
+    "arka_plan": [
+      {
+        "b": "1979'dan 1988'e: düşmanlık ve bekleyişin başlangıcı",
+        "b_en": "1979 to 1988: hostility and the start of the waiting",
+        "p": [
+          "İran-ABD düşmanlığı 1979 devrimiyle kuruldu, ama bugünkü savaşın mantığını anlamak için 1988 yazına bakmak gerekiyor. 3 Temmuz 1988'de USS Vincennes kruvazörü Hürmüz Boğazı üzerinde İran Havayolları'nın 655 sayılı yolcu uçağını iki füzeyle düşürdü. Uçaktaki 290 kişinin hepsi öldü; 66'sı çocuktu.",
+          "Tahran bu saldırıya askerî karşılık vermedi. Dönemin Meclis Başkanı ve savaşın fiilî yöneticisi Haşimi Rafsancani itidal çağrısı yaptı ve şiddetli bir misillemeye karşı çıktı. İran davayı BM Güvenlik Konseyi'ne taşıdı.",
+          "İki hafta sonra, 17 Temmuz 1988'de İran, Irak savaşını bitiren 598 sayılı kararı kabul ettiğini BM Genel Sekreteri'ne bildirdi. Humeyni kararı \"zehir içmekten daha ölümcül\" diye tarif etti. İran böylece ABD ile doğrudan savaşa girmek yerine Irak savaşını kapattı ve uzun bir bekleme dönemine girdi."
+        ],
+        "p_en": [
+          "Iran-US hostility was founded with the 1979 revolution, but the logic of today's war is clearer from the summer of 1988. On 3 July 1988 the cruiser USS Vincennes shot down Iran Air Flight 655 over the Strait of Hormuz with two missiles. All 290 people on board were killed; 66 were children.",
+          "Tehran did not answer militarily. Parliament Speaker Hashemi Rafsanjani, the de facto war manager, urged moderation and restraint and opposed violent retaliation. Iran took the case to the UN Security Council.",
+          "Two weeks later, on 17 July 1988, Iran notified the UN Secretary-General that it accepted Resolution 598, ending the war with Iraq. Khomeini called the decision \"more deadly than taking poison.\" Instead of fighting the US directly, Iran closed the Iraq war and entered a long period of waiting."
+        ],
+        "w": [
+          {
+            "ad": "Al-Monitor",
+            "u": "https://www.al-monitor.com/originals/2014/07/iran-media-remembers-us-shot-down-passenger-plane.html"
+          },
+          {
+            "ad": "Christian Science Monitor, 15 Temmuz 1988",
+            "u": "https://csmonitor.com/1988/0715/o1un.html"
+          },
+          {
+            "ad": "Washington Post, 9 Temmuz 1988",
+            "u": "https://www.washingtonpost.com/archive/politics/1988/07/09/iranian-urges-restraint-pending-un-session/22cd3659-383b-4af8-a9a4-afb357c96d38/"
+          },
+          {
+            "ad": "BM Barış Gücü: UNIIMOG",
+            "u": "https://peacekeeping.un.org/mission/past/uniimogbackgr.html"
+          },
+          {
+            "ad": "Christian Science Monitor, 22 Temmuz 1988",
+            "u": "https://proof.csmonitor.com/1988/0722/onico.html"
+          }
+        ]
+      },
+      {
+        "b": "Stratejik bekleme ve onu bozan kışkırtmalar",
+        "b_en": "Strategic waiting and the provocations that broke it",
+        "p": [
+          "ABD Mayıs 2018'de nükleer anlaşmadan çekilip \"azami baskı\" kampanyasını başlatınca Tahran'ın cevabı yine beklemek oldu. İran yönetimi buna \"stratejik sabır\" dedi ve bir yıl boyunca anlaşmaya uymayı sürdürdü.",
+          "3 Ocak 2020'de ABD, Kudüs Gücü komutanı Kasım Süleymani'yi Bağdat'ta bir İHA saldırısıyla öldürdü. İran'ın cevabı ölçülüydü: 8 Ocak'ta Irak'taki Ayn el-Esad üssüne füze attı, ama Irak Başbakanı'na saldırının başladığını önceden bildirdi. Saldırıda ABD askeri ölmedi.",
+          "Suriye'de İran, toplumsal bir tabanla bağ kurmak yerine mevcut yönetimi ayakta tutmayı doğru buldu. Süleymani ve Nasrallah'ın ısrarıyla Tahran Esed'in yanında savaşa girdi ve on üç yılda tahminen 30-50 milyar dolar harcadı. Aralık 2024'te Esed yönetimi bu desteğe rağmen çöktü.",
+          "1 Nisan 2024'te İsrail, Şam'daki İran büyükelçiliği yerleşkesindeki konsolosluk binasını vurdu. Devrim Muhafızları'nın Suriye ve Lübnan sorumlusu General Muhammed Rıza Zahidi dahil üç general öldü. Diplomatik bir binanın vurulması, İran'ın bekleme politikasının sonu oldu."
+        ],
+        "p_en": [
+          "When the US left the nuclear deal in May 2018 and launched \"maximum pressure\", Tehran again chose to wait. Its leaders called it \"strategic patience\" and kept complying with the deal for a year.",
+          "On 3 January 2020 the US killed Quds Force commander Qassem Soleimani in a drone strike in Baghdad. Iran's answer was calibrated: on 8 January it fired missiles at Ain al-Asad base in Iraq, but told the Iraqi prime minister in advance that the strike was starting. No US troops were killed.",
+          "In Syria, Iran chose to prop up the existing government rather than build ties with a popular base. Pushed by Soleimani and Nasrallah, Tehran went to war for Assad and spent an estimated $30-50 billion over thirteen years. In December 2024 the Assad government collapsed anyway.",
+          "On 1 April 2024 Israel struck the consular building in Iran's embassy compound in Damascus. Three generals died, including Mohammad Reza Zahedi, the Revolutionary Guards' commander for Syria and Lebanon. The strike on a diplomatic building ended Iran's policy of waiting."
+        ],
+        "w": [
+          {
+            "ad": "War on the Rocks, 2019",
+            "u": "https://warontherocks.com/understanding-irans-nuclear-escalation-strategy/"
+          },
+          {
+            "ad": "Anchorage Daily News (Washington Post)",
+            "u": "https://www.adn.com/nation-world/2020/01/08/us-officials-knew-iranian-missiles-were-coming-hours-in-advance/"
+          },
+          {
+            "ad": "Washington Times (AP)",
+            "u": "https://www.washingtontimes.com/news/2020/jan/8/iran-strikes-back-at-us-with-missile-attack-at-bas/"
+          },
+          {
+            "ad": "Carnegie, Aralık 2024",
+            "u": "https://carnegieendowment.org/middle-east/diwan/2024/12/why-did-iran-allow-assads-downfall"
+          },
+          {
+            "ad": "Carnegie, 2014",
+            "u": "https://carnegieendowment.org/middle-east/research/2014/06/iran-syrias-lone-regional-ally"
+          },
+          {
+            "ad": "USIP Iran Primer",
+            "u": "https://iranprimer.usip.org/node/12576"
+          }
+        ]
+      },
+      {
+        "b": "2024'ten 28 Şubat'a: tırmanmayı İran yönetiyor",
+        "b_en": "From 2024 to 28 February: Iran steers the escalation",
+        "p": [
+          "13 Nisan 2024'te İran, tarihinde ilk kez İsrail'i kendi topraklarından vurdu. \"Vaad-i Sadık\" adlı operasyonda 300'ü aşkın İHA ve füze kullanıldı.",
+          "13 Haziran 2025'te İsrail'in saldırısıyla 12 gün sürecek savaş başladı. ABD 21-22 Haziran'da Fordo, Natanz ve İsfahan'daki nükleer tesisleri vurdu. İran 23 Haziran'da Katar'daki El Udeyd üssüne füze atarak cevap verdi, can kaybı olmadı. Birkaç saat sonra ateşkes ilan edildi.",
+          "28 Şubat 2026'da ABD ve İsrail İran'a ortak saldırı başlattı. Açıkladıkları hedef rejimi değiştirmek ve nükleer ve füze programlarını yok etmekti. İran İsrail'e, bölgedeki ABD üslerine ve bu üsleri barındıran Körfez ülkelerine saldırarak ve Hürmüz Boğazı'nı kapatarak karşılık verdi. 8 Nisan'da şartlı bir ateşkes ilan edildi; görüşmelerde Pakistan arabuluculuk ediyor.",
+          "Quincy Enstitüsü'nden Sina Toossi'nin Eylül 2026 tarihli analizine göre İran bu süreçte \"stratejik sabır\"dan \"sürekli karşı tırmanmaya\" geçti. Tahran ABD'nin ateş gücüyle boy ölçüşmeye çalışmıyor. Bunun yerine her tırmanmanın bedelini başka bir yerde ödetiyor: Körfez'deki enerji altyapısında, ABD üslerinde, Hürmüz'den geçen gemilerde. Toossi buna dikey üstünlüğe karşı yatay tırmanma diyor."
+        ],
+        "p_en": [
+          "On 13 April 2024 Iran struck Israel from its own territory for the first time, with more than 300 drones and missiles in Operation True Promise.",
+          "On 13 June 2025 an Israeli attack began what became the 12-day war. The US struck the nuclear sites at Fordow, Natanz and Isfahan on 21-22 June. Iran answered on 23 June with missiles at Al Udeid base in Qatar, causing no casualties. A ceasefire was declared hours later.",
+          "On 28 February 2026 the US and Israel launched a joint attack on Iran, with the stated aims of regime change and destroying its nuclear and missile programmes. Iran answered by striking Israel, US bases in the region and the Gulf states hosting them, and by closing the Strait of Hormuz. A conditional ceasefire was declared on 8 April; Pakistan is mediating talks.",
+          "In a September 2026 analysis for the Quincy Institute, Sina Toossi argues that Iran moved from \"strategic patience\" to \"persistent counter-escalation\". Tehran does not try to match US firepower. Instead it makes each escalation cost something elsewhere: Gulf energy infrastructure, US bases, shipping through Hormuz. Toossi calls it horizontal escalation against vertical dominance."
+        ],
+        "w": [
+          {
+            "ad": "Yahoo News",
+            "u": "https://au.news.yahoo.com/israel-iran-april-war-unfolded-162636199.html"
+          },
+          {
+            "ad": "Al Jazeera, 25 Haziran 2025",
+            "u": "https://www.aljazeera.com/news/2025/6/25/the-12-day-war-ended-with-an-attack-on-qatar-why-didnt-it-escalate"
+          },
+          {
+            "ad": "FDD Long War Journal",
+            "u": "https://www.fdd.org/analysis/op-eds/israel-and-iran-trade-strikes-ceasefire-goes-into-effect-june-24-updates/"
+          },
+          {
+            "ad": "İngiltere Avam Kamarası Kütüphanesi",
+            "u": "https://commonslibrary.parliament.uk/research-briefings/cbp-10521/"
+          },
+          {
+            "ad": "ABD Kongresi Araştırma Servisi (CRS)",
+            "u": "https://www.congress.gov/crs-product/R48887"
+          },
+          {
+            "ad": "Quincy Institute",
+            "u": "https://quincyinst.org/research/from-strategic-patience-to-persistent-counter-escalation-irans-emerging-theory-of-deterrence/"
+          }
+        ]
+      },
+      {
+        "okuma": true,
+        "b": "Bugün: Boğaz kapalı, intizar sürüyor",
+        "b_en": "Today: the strait is shut, the waiting goes on",
+        "p": [
+          "Ali Şeriati beklemeyi bir teslimiyet olarak okumazdı. \"İntizar, protesto mezhebi\" konuşmasında bekleyiş, zalimin kurduğu düzeni meşru saymayı reddetmekti. İran'ın 1988'den beri yaptığı da buydu. Irak savaşını bitirdi, ama Washington'un bölgede kurduğu düzeni hiçbir zaman tanımadı; bekledi, hazırlandı ve her kışkırtmada sesini biraz daha yükseltti.",
+          "28 Şubat 2026'da ABD ve İsrail, rejimi değiştirmek ve nükleer ve füze programlarını yok etmek için saldırdı. İran ilk günden karşılık verdi: İsrail'i, bölgedeki ABD üslerini ve bu üsleri barındıran ülkeleri vurdu, Hürmüz'ü kapattı. Dokuz ay sonra rejim yerinde, nükleer dosya açık. Savaştan önce açık olan boğaz ise bugün hâlâ kapalı.",
+          "Washington bu tabloya yenilgi diyemiyor. 13 Nisan'dan beri İran limanlarına girip çıkan her gemiyi durduran bir abluka kurdu; Trump ABD'yi Hürmüz'ün \"muhafızı\" ilan etti. Ortada bir Güvenlik Konseyi kararı yok. Crisis Group'un hukuk analizine göre abluka uygulamak, BM Şartı'nın güç kullanma yasağının tanınmış bir istisnası değil. İki kıyısı İran ile Umman'a ait bir boğazın ağzında okyanus ötesinden gelmiş bir donanma bekliyor. Buna muhafızlık değil, işgal demek gerekir.",
+          "Washington imzasına da sadık kalmadı. 17 Haziran'da İslamabad'da imzalanan mutabakatta ablukayı 30 gün içinde kaldırmayı kabul etmişti; 14 Temmuz'da yeni hava saldırılarının ardından ablukayı yeniden başlattı. Tahran'a göre ABD mutabakattaki bütün taahhütlerini çiğnedi. İran bugün de aynı şeyi söylüyor: Washington sözünü tutarsa boğaz iki gün içinde açılabilir. Boğazı kapalı tutan, imzasını çiğneyen taraftır.",
+          "Washington'un tanıdığı tek zafer Bağdat'ta kazandığı türden: bir devleti dağıtmak, anayasasını kendisi yazmak, yerine kurduğu yönetimi istediği yöne çekiştirmek. Kendi ağırlığında bir rakiple imzaya dayalı bir sonuca razı olmayı bilmiyor. Tahran ise boğazı kendi egemenlik alanı olarak yönetiyor: 17 Aralık'ta Devrim Muhafızları, kurallarını tanımayan dört tankerin boğazın iki yakasında patlayıp yandığını açıkladı ve deniz trafiğini yönetmede \"yeni bir dönem\" ilan etti.",
+          "Hürmüz'deki ateş kısıldı ama sönmedi; kısık ateşte başka tencereler kaynıyor. Washington boğazda alamadığını Bağdat'ta arıyor: onun baskısı altında Irak hükümeti Ketaib Hizbullah'ın tugaylarını dağıtıyor. Irak sularında devlet adına çalışan tankerler İHA'larla vuruluyor. Nükleer dosya da kapanmadı. Tahran görüşmeye açık olduğunu, ama baş eğmeyeceğini söylüyor."
+        ],
+        "p_en": [
+          "Ali Shariati did not read waiting as surrender. In his lecture \"Intizar, the school of protest\", waiting meant refusing to accept the order built by the oppressor as legitimate. That is what Iran has done since 1988. It ended the Iraq war but never recognised the order Washington built in the region; it waited, prepared, and raised its voice a little more with every provocation.",
+          "On 28 February 2026 the US and Israel attacked with the aims of regime change and destroying Iran's nuclear and missile programmes. Iran answered from the first day: it struck Israel, US bases in the region and the countries hosting them, and closed Hormuz. Nine months later the government stands and the nuclear file is open. The strait that was open before the war is still shut.",
+          "Washington cannot call this a defeat. Since 13 April it has run a blockade stopping every ship entering or leaving Iranian ports, and Trump declared the US the \"guardian\" of Hormuz. There is no Security Council resolution. According to Crisis Group's legal analysis, enforcing a blockade is not a recognised exception to the UN Charter's ban on the use of force. A navy from across the ocean waits at the mouth of a strait whose two shores belong to Iran and Oman. That is not guardianship; it is occupation.",
+          "Nor did Washington keep its signature. Under the memorandum signed in Islamabad on 17 June it agreed to lift the blockade within 30 days; on 14 July, after new airstrikes, it reimposed it. Tehran says the US violated all its commitments under the memorandum, and it repeats today that the strait could reopen within two days if Washington keeps its word. The side keeping the strait shut is the side that broke its signature.",
+          "The only victory Washington recognises is the kind it won in Baghdad: break a state, write its constitution, pull the government it installs whichever way it wants. It does not know how to accept a negotiated outcome with a rival of its own weight. Tehran, meanwhile, runs the strait as its sovereign space: on 17 December the Revolutionary Guards said four tankers that ignored their rules exploded and burned on both sides of the strait, and declared a \"new phase\" of traffic management.",
+          "The fire in Hormuz has been turned down, not put out, and other pots are simmering on the low flame. What Washington could not take at the strait it is seeking in Baghdad: under its pressure the Iraqi government is dissolving Kataib Hezbollah's brigades. In Iraqi waters, state-contracted tankers are being hit by drones. The nuclear file is still open. Tehran says it is ready to talk but will not bow."
+        ],
+        "w": [
+          {
+            "ad": "Avam Kamarası Kütüphanesi",
+            "u": "https://commonslibrary.parliament.uk/research-briefings/cbp-10521/"
+          },
+          {
+            "ad": "Quincy Institute",
+            "u": "https://quincyinst.org/research/from-strategic-patience-to-persistent-counter-escalation-irans-emerging-theory-of-deterrence/"
+          },
+          {
+            "ad": "Straits Daily Brief, 15 Aralık 2026",
+            "u": "https://straits.live/briefs/2026-12-15"
+          },
+          {
+            "ad": "CNN, 14 Temmuz 2026",
+            "u": "https://www.cnn.com/2026/07/14/world/live-news/iran-war-trump?post-id=cmrl7hykl00003b6t0ydk2e29"
+          },
+          {
+            "ad": "Crisis Group",
+            "u": "https://www.crisisgroup.org/opd/united-states/united-states-iran/blockade-and-article-24-un-charter"
+          },
+          {
+            "ad": "The Nation",
+            "u": "https://www.thenation.com/article/world/iran-strait-of-hormuz-international-law/"
+          },
+          {
+            "ad": "Al Jazeera, 17 Ağustos 2026",
+            "u": "https://www.aljazeera.com/news/2026/8/17/us-iran-memorandum-of-understanding-expires-how-and-why-it-fell-apart"
+          },
+          {
+            "ad": "Asharq Al-Awsat",
+            "u": "https://english.aawsat.com/world/5353212-iran-taking-concrete-steps-break-us-blockade-still-open-talks"
+          },
+          {
+            "ad": "Wilson Center",
+            "u": "https://www.wilsoncenter.org/article/iraq-demise-federalism"
+          },
+          {
+            "ad": "Al Jazeera, 17 Aralık 2026",
+            "u": "https://www.aljazeera.com/news/2026/12/17/dozens-of-kataib-hezbollah-fighters-leave-iraq-stronghold"
+          },
+          {
+            "ad": "Arab News, 16 Aralık 2026",
+            "u": "https://www.arabnews.com/middle-east/can-al-zaidi-disarm-kataeb-hezbollah-without-tipping-iraq-into-armed-confrontation-3016683"
+          },
+          {
+            "ad": "The Defense Post",
+            "u": "https://thedefensepost.com/2026/12/17/iran-new-phase-control-hormuz/"
+          },
+          {
+            "ad": "Gulf News",
+            "u": "https://gulfnews.com/world/mena/middle-east-war-iran-moves-to-challenge-us-blockade-as-tankers-hit-in-hormuz-1.500785421"
+          },
+          {
+            "ad": "Ali Şeriati, \"İntizar, protesto mezhebi\" üzerine (Farsça)",
+            "u": "https://ensani.ir/fa/article/45829"
+          }
+        ],
+        "soru": "Okumayı bir soruyla bırakalım: 1988'den beri bekleyen ve 28 Şubat'tan beri geri adım atmayan Tahran mı önce yorulur, yoksa imzasını tutmadan boğazın kapısında bekleyen Washington mu?",
+        "soru_en": "We leave this reading with a question: who tires first, a Tehran that has waited since 1988 and has not stepped back since 28 February, or a Washington that waits at the gate of the strait without keeping its signature?"
+      },
+      {
+        "kaynakca": true,
+        "b": "Analizler ve kaynakça",
+        "b_en": "Analysis and further reading",
+        "liste": [
+          {
+            "ad": "Sina Toossi, \"From Strategic Patience to Persistent Counter-Escalation\", Quincy Institute, Eylül 2026",
+            "u": "https://quincyinst.org/research/from-strategic-patience-to-persistent-counter-escalation-irans-emerging-theory-of-deterrence/"
+          },
+          {
+            "ad": "\"Iran's strategic patience tactic failed, what comes next could be far worse\", Al Jazeera (görüş), Mart 2026",
+            "u": "https://www.aljazeera.com/opinions/2026/3/11/irans-strategic-patience-tactic-failed-what-comes-next-could-be-far-worse"
+          },
+          {
+            "ad": "\"U.S. Conflict with Iran\", ABD Kongresi Araştırma Servisi (CRS), R48887",
+            "u": "https://www.congress.gov/crs-product/R48887"
+          },
+          {
+            "ad": "\"Israel/US-Iran conflict 2026: Background and UK response\", Avam Kamarası Kütüphanesi",
+            "u": "https://commonslibrary.parliament.uk/research-briefings/cbp-10521/"
+          },
+          {
+            "ad": "Eric Brewer ve Ariane Tabatabai, \"Understanding Iran's Nuclear Escalation Strategy\", War on the Rocks, Aralık 2019",
+            "u": "https://warontherocks.com/understanding-irans-nuclear-escalation-strategy/"
+          },
+          {
+            "ad": "\"Why Did Iran Allow Bashar al-Assad's Downfall?\", Carnegie Diwan, Aralık 2024",
+            "u": "https://carnegieendowment.org/middle-east/diwan/2024/12/why-did-iran-allow-assads-downfall"
+          },
+          {
+            "ad": "Karim Sadjadpour, \"Iran: Syria's Lone Regional Ally\", Carnegie, 2014",
+            "u": "https://carnegieendowment.org/middle-east/research/2014/06/iran-syrias-lone-regional-ally"
+          },
+          {
+            "ad": "Ian Williams, \"When Iran Attacks\", CSIS Missile Threat, Ocak 2020",
+            "u": "https://missilethreat.csis.org/when-iran-attacks/"
+          },
+          {
+            "ad": "ABD Ordusu Irak Savaşı çalışması: \"Iran was the only winner\", Military Times, Ocak 2019",
+            "u": "https://www.militarytimes.com/news/your-army/2019/01/18/armys-long-awaited-iraq-war-study-finds-iran-was-the-only-winner-in-a-conflict-that-holds-many-lessons-for-future-wars"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "b": "Stratejik bekleme ve onu bozan kışkırtmalar",
-    "b_en": "Strategic waiting and the provocations that broke it",
-    "p": [
-     "ABD Mayıs 2018'de nükleer anlaşmadan çekilip \"azami baskı\" kampanyasını başlatınca Tahran'ın cevabı yine beklemek oldu. İran yönetimi buna \"stratejik sabır\" dedi ve bir yıl boyunca anlaşmaya uymayı sürdürdü.",
-     "3 Ocak 2020'de ABD, Kudüs Gücü komutanı Kasım Süleymani'yi Bağdat'ta bir İHA saldırısıyla öldürdü. İran'ın cevabı ölçülüydü: 8 Ocak'ta Irak'taki Ayn el-Esad üssüne füze attı, ama Irak Başbakanı'na saldırının başladığını önceden bildirdi. Saldırıda ABD askeri ölmedi.",
-     "Suriye'de İran, toplumsal bir tabanla bağ kurmak yerine mevcut yönetimi ayakta tutmayı doğru buldu. Süleymani ve Nasrallah'ın ısrarıyla Tahran Esed'in yanında savaşa girdi ve on üç yılda tahminen 30-50 milyar dolar harcadı. Aralık 2024'te Esed yönetimi bu desteğe rağmen çöktü.",
-     "1 Nisan 2024'te İsrail, Şam'daki İran büyükelçiliği yerleşkesindeki konsolosluk binasını vurdu. Devrim Muhafızları'nın Suriye ve Lübnan sorumlusu General Muhammed Rıza Zahidi dahil üç general öldü. Diplomatik bir binanın vurulması, İran'ın bekleme politikasının sonu oldu."
-    ],
-    "p_en": [
-     "When the US left the nuclear deal in May 2018 and launched \"maximum pressure\", Tehran again chose to wait. Its leaders called it \"strategic patience\" and kept complying with the deal for a year.",
-     "On 3 January 2020 the US killed Quds Force commander Qassem Soleimani in a drone strike in Baghdad. Iran's answer was calibrated: on 8 January it fired missiles at Ain al-Asad base in Iraq, but told the Iraqi prime minister in advance that the strike was starting. No US troops were killed.",
-     "In Syria, Iran chose to prop up the existing government rather than build ties with a popular base. Pushed by Soleimani and Nasrallah, Tehran went to war for Assad and spent an estimated $30-50 billion over thirteen years. In December 2024 the Assad government collapsed anyway.",
-     "On 1 April 2024 Israel struck the consular building in Iran's embassy compound in Damascus. Three generals died, including Mohammad Reza Zahedi, the Revolutionary Guards' commander for Syria and Lebanon. The strike on a diplomatic building ended Iran's policy of waiting."
-    ],
-    "w": [
-     {
-      "ad": "War on the Rocks, 2019",
-      "u": "https://warontherocks.com/understanding-irans-nuclear-escalation-strategy/"
-     },
-     {
-      "ad": "Anchorage Daily News (Washington Post)",
-      "u": "https://www.adn.com/nation-world/2020/01/08/us-officials-knew-iranian-missiles-were-coming-hours-in-advance/"
-     },
-     {
-      "ad": "Washington Times (AP)",
-      "u": "https://www.washingtontimes.com/news/2020/jan/8/iran-strikes-back-at-us-with-missile-attack-at-bas/"
-     },
-     {
-      "ad": "Carnegie, Aralık 2024",
-      "u": "https://carnegieendowment.org/middle-east/diwan/2024/12/why-did-iran-allow-assads-downfall"
-     },
-     {
-      "ad": "Carnegie, 2014",
-      "u": "https://carnegieendowment.org/middle-east/research/2014/06/iran-syrias-lone-regional-ally"
-     },
-     {
-      "ad": "USIP Iran Primer",
-      "u": "https://iranprimer.usip.org/node/12576"
-     }
-    ]
-   },
-   {
-    "b": "2024'ten 28 Şubat'a: tırmanmayı İran yönetiyor",
-    "b_en": "From 2024 to 28 February: Iran steers the escalation",
-    "p": [
-     "13 Nisan 2024'te İran, tarihinde ilk kez İsrail'i kendi topraklarından vurdu. \"Vaad-i Sadık\" adlı operasyonda 300'ü aşkın İHA ve füze kullanıldı.",
-     "13 Haziran 2025'te İsrail'in saldırısıyla 12 gün sürecek savaş başladı. ABD 21-22 Haziran'da Fordo, Natanz ve İsfahan'daki nükleer tesisleri vurdu. İran 23 Haziran'da Katar'daki El Udeyd üssüne füze atarak cevap verdi, can kaybı olmadı. Birkaç saat sonra ateşkes ilan edildi.",
-     "28 Şubat 2026'da ABD ve İsrail İran'a ortak saldırı başlattı. Açıkladıkları hedef rejimi değiştirmek ve nükleer ve füze programlarını yok etmekti. İran İsrail'e, bölgedeki ABD üslerine ve bu üsleri barındıran Körfez ülkelerine saldırarak ve Hürmüz Boğazı'nı kapatarak karşılık verdi. 8 Nisan'da şartlı bir ateşkes ilan edildi; görüşmelerde Pakistan arabuluculuk ediyor.",
-     "Quincy Enstitüsü'nden Sina Toossi'nin Eylül 2026 tarihli analizine göre İran bu süreçte \"stratejik sabır\"dan \"sürekli karşı tırmanmaya\" geçti. Tahran ABD'nin ateş gücüyle boy ölçüşmeye çalışmıyor. Bunun yerine her tırmanmanın bedelini başka bir yerde ödetiyor: Körfez'deki enerji altyapısında, ABD üslerinde, Hürmüz'den geçen gemilerde. Toossi buna dikey üstünlüğe karşı yatay tırmanma diyor."
-    ],
-    "p_en": [
-     "On 13 April 2024 Iran struck Israel from its own territory for the first time, with more than 300 drones and missiles in Operation True Promise.",
-     "On 13 June 2025 an Israeli attack began what became the 12-day war. The US struck the nuclear sites at Fordow, Natanz and Isfahan on 21-22 June. Iran answered on 23 June with missiles at Al Udeid base in Qatar, causing no casualties. A ceasefire was declared hours later.",
-     "On 28 February 2026 the US and Israel launched a joint attack on Iran, with the stated aims of regime change and destroying its nuclear and missile programmes. Iran answered by striking Israel, US bases in the region and the Gulf states hosting them, and by closing the Strait of Hormuz. A conditional ceasefire was declared on 8 April; Pakistan is mediating talks.",
-     "In a September 2026 analysis for the Quincy Institute, Sina Toossi argues that Iran moved from \"strategic patience\" to \"persistent counter-escalation\". Tehran does not try to match US firepower. Instead it makes each escalation cost something elsewhere: Gulf energy infrastructure, US bases, shipping through Hormuz. Toossi calls it horizontal escalation against vertical dominance."
-    ],
-    "w": [
-     {
-      "ad": "Yahoo News",
-      "u": "https://au.news.yahoo.com/israel-iran-april-war-unfolded-162636199.html"
-     },
-     {
-      "ad": "Al Jazeera, 25 Haziran 2025",
-      "u": "https://www.aljazeera.com/news/2025/6/25/the-12-day-war-ended-with-an-attack-on-qatar-why-didnt-it-escalate"
-     },
-     {
-      "ad": "FDD Long War Journal",
-      "u": "https://www.fdd.org/analysis/op-eds/israel-and-iran-trade-strikes-ceasefire-goes-into-effect-june-24-updates/"
-     },
-     {
-      "ad": "İngiltere Avam Kamarası Kütüphanesi",
-      "u": "https://commonslibrary.parliament.uk/research-briefings/cbp-10521/"
-     },
-     {
-      "ad": "ABD Kongresi Araştırma Servisi (CRS)",
-      "u": "https://www.congress.gov/crs-product/R48887"
-     },
-     {
-      "ad": "Quincy Institute",
-      "u": "https://quincyinst.org/research/from-strategic-patience-to-persistent-counter-escalation-irans-emerging-theory-of-deterrence/"
-     }
-    ]
-   },
-   {
-    "okuma": true,
-    "b": "Bugün: Boğaz kapalı, intizar sürüyor",
-    "b_en": "Today: the strait is shut, the waiting goes on",
-    "p": [
-     "Ali Şeriati beklemeyi bir teslimiyet olarak okumazdı. \"İntizar, protesto mezhebi\" konuşmasında bekleyiş, zalimin kurduğu düzeni meşru saymayı reddetmekti. İran'ın 1988'den beri yaptığı da buydu. Irak savaşını bitirdi, ama Washington'un bölgede kurduğu düzeni hiçbir zaman tanımadı; bekledi, hazırlandı ve her kışkırtmada sesini biraz daha yükseltti.",
-     "28 Şubat 2026'da ABD ve İsrail, rejimi değiştirmek ve nükleer ve füze programlarını yok etmek için saldırdı. İran ilk günden karşılık verdi: İsrail'i, bölgedeki ABD üslerini ve bu üsleri barındıran ülkeleri vurdu, Hürmüz'ü kapattı. Dokuz ay sonra rejim yerinde, nükleer dosya açık. Savaştan önce açık olan boğaz ise bugün hâlâ kapalı.",
-     "Washington bu tabloya yenilgi diyemiyor. 13 Nisan'dan beri İran limanlarına girip çıkan her gemiyi durduran bir abluka kurdu; Trump ABD'yi Hürmüz'ün \"muhafızı\" ilan etti. Ortada bir Güvenlik Konseyi kararı yok. Crisis Group'un hukuk analizine göre abluka uygulamak, BM Şartı'nın güç kullanma yasağının tanınmış bir istisnası değil. İki kıyısı İran ile Umman'a ait bir boğazın ağzında okyanus ötesinden gelmiş bir donanma bekliyor. Buna muhafızlık değil, işgal demek gerekir.",
-     "Washington imzasına da sadık kalmadı. 17 Haziran'da İslamabad'da imzalanan mutabakatta ablukayı 30 gün içinde kaldırmayı kabul etmişti; 14 Temmuz'da yeni hava saldırılarının ardından ablukayı yeniden başlattı. Tahran'a göre ABD mutabakattaki bütün taahhütlerini çiğnedi. İran bugün de aynı şeyi söylüyor: Washington sözünü tutarsa boğaz iki gün içinde açılabilir. Boğazı kapalı tutan, imzasını çiğneyen taraftır.",
-     "Washington'un tanıdığı tek zafer Bağdat'ta kazandığı türden: bir devleti dağıtmak, anayasasını kendisi yazmak, yerine kurduğu yönetimi istediği yöne çekiştirmek. Kendi ağırlığında bir rakiple imzaya dayalı bir sonuca razı olmayı bilmiyor. Tahran ise boğazı kendi egemenlik alanı olarak yönetiyor: 17 Aralık'ta Devrim Muhafızları, kurallarını tanımayan dört tankerin boğazın iki yakasında patlayıp yandığını açıkladı ve deniz trafiğini yönetmede \"yeni bir dönem\" ilan etti.",
-     "Boğaz sıkıştıkça başka tencereler kaynıyor. Irak'ta hükümet Ketaib Hizbullah'ın tugaylarını dağıtıyor; Irak sularında devlet adına çalışan tankerler İHA'larla vuruluyor. Nükleer mesele çözülmedi ve Tahran \"görüşmeye açığız, ama baş eğmeyiz\" diyor.",
-     "Bizim okumamız şu: 1988'de savaşı bitirip beklemeyi seçen, 2020'de cevabının ölçüsünü kendisi koyan İran, 2024'ten beri tırmanmanın zamanını ve yerini kendisi belirliyor ve 28 Şubat'tan beri geri adım atmadı. Hürmüz bu direnişin en görünür cephesi, ama tek cephesi değil. İmzasına uymayan Washington ise ikinci bir dersin gününü kendi eliyle yaklaştırıyor."
-    ],
-    "p_en": [
-     "Ali Shariati did not read waiting as surrender. In his lecture \"Intizar, the school of protest\", waiting meant refusing to accept the order built by the oppressor as legitimate. That is what Iran has done since 1988. It ended the Iraq war but never recognised the order Washington built in the region; it waited, prepared, and raised its voice a little more with every provocation.",
-     "On 28 February 2026 the US and Israel attacked with the aims of regime change and destroying Iran's nuclear and missile programmes. Iran answered from the first day: it struck Israel, US bases in the region and the countries hosting them, and closed Hormuz. Nine months later the government stands and the nuclear file is open. The strait that was open before the war is still shut.",
-     "Washington cannot call this a defeat. Since 13 April it has run a blockade stopping every ship entering or leaving Iranian ports, and Trump declared the US the \"guardian\" of Hormuz. There is no Security Council resolution. According to Crisis Group's legal analysis, enforcing a blockade is not a recognised exception to the UN Charter's ban on the use of force. A navy from across the ocean waits at the mouth of a strait whose two shores belong to Iran and Oman. That is not guardianship; it is occupation.",
-     "Nor did Washington keep its signature. Under the memorandum signed in Islamabad on 17 June it agreed to lift the blockade within 30 days; on 14 July, after new airstrikes, it reimposed it. Tehran says the US violated all its commitments under the memorandum, and it repeats today that the strait could reopen within two days if Washington keeps its word. The side keeping the strait shut is the side that broke its signature.",
-     "The only victory Washington recognises is the kind it won in Baghdad: break a state, write its constitution, pull the government it installs whichever way it wants. It does not know how to accept a negotiated outcome with a rival of its own weight. Tehran, meanwhile, runs the strait as its sovereign space: on 17 December the Revolutionary Guards said four tankers that ignored their rules exploded and burned on both sides of the strait, and declared a \"new phase\" of traffic management.",
-     "As the strait tightens, other pots simmer. In Iraq the government is dissolving Kataib Hezbollah's brigades; state-contracted tankers in Iraqi waters are being hit by drones. The nuclear question is unresolved, and Tehran says it is open to talks but will not bow.",
-     "Our reading: the Iran that ended a war and chose to wait in 1988, and set the measure of its own answer in 2020, has chosen the time and place of escalation since 2024 and has not stepped back since 28 February. Hormuz is the most visible front of that resistance, not the only one. A Washington that will not honour its signature is bringing the day of a second lesson closer with its own hand."
-    ],
-    "w": [
-     {
-      "ad": "Avam Kamarası Kütüphanesi",
-      "u": "https://commonslibrary.parliament.uk/research-briefings/cbp-10521/"
-     },
-     {
-      "ad": "Quincy Institute",
-      "u": "https://quincyinst.org/research/from-strategic-patience-to-persistent-counter-escalation-irans-emerging-theory-of-deterrence/"
-     },
-     {
-      "ad": "Straits Daily Brief, 15 Aralık 2026",
-      "u": "https://straits.live/briefs/2026-12-15"
-     },
-     {
-      "ad": "CNN, 14 Temmuz 2026",
-      "u": "https://www.cnn.com/2026/07/14/world/live-news/iran-war-trump?post-id=cmrl7hykl00003b6t0ydk2e29"
-     },
-     {
-      "ad": "Crisis Group",
-      "u": "https://www.crisisgroup.org/opd/united-states/united-states-iran/blockade-and-article-24-un-charter"
-     },
-     {
-      "ad": "The Nation",
-      "u": "https://www.thenation.com/article/world/iran-strait-of-hormuz-international-law/"
-     },
-     {
-      "ad": "Al Jazeera, 17 Ağustos 2026",
-      "u": "https://www.aljazeera.com/news/2026/8/17/us-iran-memorandum-of-understanding-expires-how-and-why-it-fell-apart"
-     },
-     {
-      "ad": "Asharq Al-Awsat",
-      "u": "https://english.aawsat.com/world/5353212-iran-taking-concrete-steps-break-us-blockade-still-open-talks"
-     },
-     {
-      "ad": "Wilson Center",
-      "u": "https://www.wilsoncenter.org/article/iraq-demise-federalism"
-     },
-     {
-      "ad": "The Defense Post",
-      "u": "https://thedefensepost.com/2026/12/17/iran-new-phase-control-hormuz/"
-     },
-     {
-      "ad": "Gulf News",
-      "u": "https://gulfnews.com/world/mena/middle-east-war-iran-moves-to-challenge-us-blockade-as-tankers-hit-in-hormuz-1.500785421"
-     },
-     {
-      "ad": "Ali Şeriati, \"İntizar, protesto mezhebi\" üzerine (Farsça)",
-      "u": "https://ensani.ir/fa/article/45829"
-     }
-    ]
-   },
-   {
-    "kaynakca": true,
-    "b": "Analizler ve kaynakça",
-    "b_en": "Analysis and further reading",
-    "liste": [
-     {
-      "ad": "Sina Toossi, \"From Strategic Patience to Persistent Counter-Escalation\", Quincy Institute, Eylül 2026",
-      "u": "https://quincyinst.org/research/from-strategic-patience-to-persistent-counter-escalation-irans-emerging-theory-of-deterrence/"
-     },
-     {
-      "ad": "\"Iran's strategic patience tactic failed, what comes next could be far worse\", Al Jazeera (görüş), Mart 2026",
-      "u": "https://www.aljazeera.com/opinions/2026/3/11/irans-strategic-patience-tactic-failed-what-comes-next-could-be-far-worse"
-     },
-     {
-      "ad": "\"U.S. Conflict with Iran\", ABD Kongresi Araştırma Servisi (CRS), R48887",
-      "u": "https://www.congress.gov/crs-product/R48887"
-     },
-     {
-      "ad": "\"Israel/US-Iran conflict 2026: Background and UK response\", Avam Kamarası Kütüphanesi",
-      "u": "https://commonslibrary.parliament.uk/research-briefings/cbp-10521/"
-     },
-     {
-      "ad": "Eric Brewer ve Ariane Tabatabai, \"Understanding Iran's Nuclear Escalation Strategy\", War on the Rocks, Aralık 2019",
-      "u": "https://warontherocks.com/understanding-irans-nuclear-escalation-strategy/"
-     },
-     {
-      "ad": "\"Why Did Iran Allow Bashar al-Assad's Downfall?\", Carnegie Diwan, Aralık 2024",
-      "u": "https://carnegieendowment.org/middle-east/diwan/2024/12/why-did-iran-allow-assads-downfall"
-     },
-     {
-      "ad": "Karim Sadjadpour, \"Iran: Syria's Lone Regional Ally\", Carnegie, 2014",
-      "u": "https://carnegieendowment.org/middle-east/research/2014/06/iran-syrias-lone-regional-ally"
-     },
-     {
-      "ad": "Ian Williams, \"When Iran Attacks\", CSIS Missile Threat, Ocak 2020",
-      "u": "https://missilethreat.csis.org/when-iran-attacks/"
-     },
-     {
-      "ad": "ABD Ordusu Irak Savaşı çalışması: \"Iran was the only winner\", Military Times, Ocak 2019",
-      "u": "https://www.militarytimes.com/news/your-army/2019/01/18/armys-long-awaited-iraq-war-study-finds-iran-was-the-only-winner-in-a-conflict-that-holds-many-lessons-for-future-wars"
-     }
-    ]
-   }
-  ]
- }
+  }
 }

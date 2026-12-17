@@ -427,6 +427,7 @@ html[lang="en"] .t4-dil-tr,html:not([lang="en"]) .t4-dil-en{display:none}
 .t4-takip-ap p{margin:0 0 10px;font:400 1.02rem/1.65 var(--serif);max-width:70ch}
 .t4-takip-ap.okuma{padding:16px 18px;border-left:3px solid var(--kirmizi);background:var(--zemin,#f0f3f6);border-radius:0 8px 8px 0}
 .t4-takip-okuma{display:inline-block;margin:0 0 6px;font:700 .7rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--kirmizi)}
+.t4-takip-ap p.t4-takip-soru{margin:14px 0 4px;padding:10px 0 0;border-top:1px solid var(--cizgi,#dfe3e8);font-weight:700;font-style:italic}
 /* manşetteki iki başlık (Al Jazeera, Jerusalem Post): yayın adı solda, başlık sağda, saat en sonda */
 .t4-iki{display:flex;flex-direction:column;border-top:1px solid var(--cizgi)}
 .t4-iki-s{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:6px 14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--cizgi)}

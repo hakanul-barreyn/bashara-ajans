@@ -221,7 +221,7 @@ def _tarih(t, en=False):
 
 def arka_html(bloklar, en=False):
     """Bir dosyanın "Arka plan" bölümü: tarihî ve siyasi zemin. okuma: True olan bölüm Alboroto'nun yorumudur ve öyle etiketlenir;
-    kaynakca: True olan bölüm analizlerin listesidir. Hem elle takip edilen dosyalar (site/takip.json) hem otomatik dosyalar
+    kaynakca: True olan bölüm analizlerin listesidir; soru/soru_en okura bırakılan kapanış sorusudur. Hem elle takip edilen dosyalar (site/takip.json) hem otomatik dosyalar
     (site/dosya-arka.json, yayin_hazirla.dosya_sayfalari) bunu kullanır."""
     ap = ""
     for blk in bloklar or []:
@@ -235,6 +235,7 @@ def arka_html(bloklar, en=False):
         et = (f'<span class="t4-takip-okuma">{"Alboroto reading" if en else "Alboroto okuması"}</span>' if blk.get("okuma") else "")
         ap += (f'<section class="t4-takip-ap{" okuma" if blk.get("okuma") else ""}">{et}<h3>{bas}</h3>'
                + "".join(f"<p>{E(p_)}</p>" for p_ in pp)
+               + (f'<p class="t4-takip-soru">{E(blk.get("soru_en" if en else "soru") or blk.get("soru"))}</p>' if blk.get("soru") else "")
                + (f'<p class="t4-takip-kaynak">{"Sources" if en else "Kaynaklar"}: {kw}</p>' if kw else "") + "</section>")
     return f'<div class="t4-takip-arka"><h2>{"Background" if en else "Arka plan"}</h2>{ap}</div>' if ap else ""
 

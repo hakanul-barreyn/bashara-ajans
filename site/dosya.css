@@ -321,5 +321,6 @@ a.br-baslik:hover{text-decoration:underline;text-underline-offset:3px}
 .br-arka .t4-takip-kaynak{font:400 .82rem/1.5 system-ui,sans-serif!important;color:var(--ds-soluk)!important}
 .br-arka .t4-takip-kaynak a,.br-arka .kaynakca a{text-decoration:underline;text-underline-offset:2px}
 .br-arka .t4-takip-ap.okuma{padding:16px 18px;border-left:3px solid var(--ds-sicak);background:var(--ds-yuzey);border-radius:0 8px 8px 0}
+.br-arka .t4-takip-ap p.t4-takip-soru{margin:14px 0 4px;padding:10px 0 0;border-top:1px solid var(--ds-cizgi,#dfe3e8);font-weight:700;font-style:italic;color:var(--ds-murekkep)}
 .br-arka .t4-takip-okuma{display:inline-block;margin:0 0 6px;font:700 .7rem system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ds-sicak)}
 .br-arka .kaynakca ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font:400 .95rem/1.5 var(--ds-serif)}
