@@ -114,8 +114,8 @@
   function bolgeO(o) { return bolgeOf(o.baslik) || bolgeOf(o.yer_ad); }
   // gösterim grupları: Gazze, Kudüs ve Batı Şeria tek "Filistin" (eşleştirme ince, gösterim tek parça)
   var GRUP = [["Filistin", "Palestine", "filistin", ["Gazze", "Kudüs", "Batı Şeria"], ["Filistin"]], ["Lübnan", "Lebanon", "lubnan", ["Lübnan"], ["Lübnan"]],
-    ["Yemen", "Yemen", "yemen", ["Yemen"], ["Yemen"]], ["İran", "Iran", "iran", ["İran"], ["İran"]], ["Suriye", "Syria", "suriye", ["Suriye"], ["Suriye"]],
-    ["Irak", "Iraq", "irak", ["Irak"], ["Irak"]], ["İsrail", "Israel", "israil", ["İsrail"], ["İsrail"]]];
+    ["Yemen", "Yemen", "yemen", ["Yemen"], ["Yemen"]], ["İran", "Iran", "iran", ["İran"], ["İran"]], ["Şam/Suriye", "Damascus/Syria", "suriye", ["Suriye"], ["Suriye"]],
+    ["El-Cezire/Irak", "Al-Jazira/Iraq", "irak", ["Irak"], ["Irak"]], ["İsrail", "Israel", "israil", ["İsrail"], ["İsrail"]]];
   function grupB(b) { if (!b) return null; var k = typeof b === "string" ? b : b[0]; for (var i = 0; i < GRUP.length; i++) if (GRUP[i][3].indexOf(k) >= 0) return GRUP[i]; return null; }
   function bolgeAd(b) { var g = grupB(b); return g ? (EN ? g[1] : g[0]) : ""; }
 

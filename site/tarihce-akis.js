@@ -22,6 +22,7 @@
   function D2(o, k) { return EN && o[k + "_en"] ? o[k + "_en"] : o[k]; }
 
   Promise.all([
+    // DİKKAT: bu dört JSON tarihce.html'de <link rel="preload"> ile önden iniyor; ?v= değişirse orada da değiştir
     fetch("site/tarihce-akis.json?v=46").then(function (r) { return r.json(); }),
     fetch("site/donum.json?v=23").then(function (r) { return r.json(); }),
     fetch("site/tarihce-harita.json?v=3").then(function (r) { return r.json(); }),
@@ -679,7 +680,8 @@
         var im = new Image(); im.alt = (EN ? "Original page: " : "Özgün sayfa: ") + G.ad + ", " + (EN ? G.tarih_en : G.tarih) + ", " + (EN ? "p. " : "s. ") + S.no;
         im.onload = function () { kutu.style.setProperty("--oran", (im.naturalWidth / im.naturalHeight).toFixed(4)); };
         kutu.style.setProperty("--oran", "0.665");
-        im.src = S.gorsel; im.decoding = "async";
+        im.decoding = "async"; if (!kullanici) im.loading = "lazy";   // ilk açılışta tam sayfa görseli ekrana yaklaşınca insin
+        im.src = S.gorsel;
         var once = el("div", "kk-katman kk-once"); once.appendChild(im);
         var ceviri = el("div", "kk-katman kk-sonra ta-gz-ceviri");
         var bas = el("div", "ta-gz-kunye");
@@ -697,8 +699,8 @@
           S.tam.forEach(function (x) { ic.appendChild(el(x.tip === "baslik" ? "h5" : "p", "ta-gz-t-" + x.tip, EN ? x.en : x.tr)); });
           det.appendChild(ic); okuma.appendChild(det);
         }
-        // bir sonraki sayfanın görselini önceden yükle
-        if (G.sayfalar[i + 1]) { var on = new Image(); on.src = G.sayfalar[i + 1].gorsel; }
+        // bir sonraki sayfanın görselini önceden yükle (ilk açılışta değil)
+        if (kullanici && G.sayfalar[i + 1]) { var on = new Image(); on.src = G.sayfalar[i + 1].gorsel; }   // yalnızca okur sayfa çevirmeye başlayınca
       }
       raf.append(rafSerit, okuma);
       f.appendChild(raf);

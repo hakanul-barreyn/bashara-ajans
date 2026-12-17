@@ -605,6 +605,354 @@
      "The Cradle"
     ]
    }
+  },
+  {
+   "id": "irak-merkezilesme",
+   "takip": true,
+   "bolge": "Irak",
+   "bolge_en": "Iraq",
+   "ad": "Irak'ın merkezîleşmesi",
+   "ad_en": "Iraq's centralisation",
+   "ozet": "Mayıs 2026'da göreve gelen Başbakan Ali ez-Zeydi, bütün silahları devletin elinde toplamayı hükümetinin önceliği yaptı; iktidardaki Şii ittifakı bunun için 30 Haziran 2027'yi son tarih olarak onayladı. Kasımda bir petrol kaçakçılığı soruşturması, Ketaib Hizbullah'ın 2014'ten beri tuttuğu Curf es-Sahar'ı hedefe koydu. Ordu bölgeye uzlaşmayla girdi, ama grup çekilmedi. 15 Aralık'ta Zeydi, Haşdi Şabi içindeki Cezire Harekât Komutanlığı'nı ve Ketaib Hizbullah'a bağlı üç tugayı feshetti; savaşçılara kamplara geçmeleri için 72 saat verdi. 17 Aralık'ta çekilme başladı.",
+   "ozet_en": "Prime Minister Ali al-Zaidi, in office since May 2026, made bringing all weapons under state control his government's priority; the ruling Shiite alliance endorsed 30 June 2027 as the deadline. In November an oil-smuggling probe put Jurf al-Sakhar, held by Kataib Hezbollah since 2014, in the spotlight. The army entered the area under a compromise, but the group stayed. On 15 December al-Zaidi dissolved the PMF's Jazeera Operations Command and three brigades tied to Kataib Hezbollah, giving fighters 72 hours to report to camps. On 17 December the withdrawal began.",
+   "ozet_tarih": "2026-12-17T12:00:00+00:00",
+   "dallar": [
+    {
+     "id": "silah",
+     "ad": "Silahların devlete devri",
+     "ad_en": "Weapons under state control"
+    },
+    {
+     "id": "curf",
+     "ad": "Curf es-Sahar",
+     "ad_en": "Jurf al-Sakhar"
+    },
+    {
+     "id": "tugay",
+     "ad": "Tugayların feshi",
+     "ad_en": "Dissolving the brigades"
+    }
+   ],
+   "ara": "Curf|Jurf|جرف الصخر|جرف النصر|Ketaib|Kataib|Kata'ib|Kataeb|كتائب حزب الله|Haşdi|Haşd-i|Haşd|Popular Mobili|الحشد الشعبي|Zeydi|Zaidi|al-Zaidi|الزيدي|silahların devlet|weapons under state|حصر السلاح",
+   "dal_ara": [
+    [
+     "tugay",
+     "tugay|brigade|fesh|dissol|لواء|حل"
+    ],
+    [
+     "curf",
+     "Curf|Jurf|جرف"
+    ],
+    [
+     "silah",
+     "."
+    ]
+   ],
+   "gelismeler": [
+    {
+     "id": "g1",
+     "t": "2026-11-16",
+     "dal": "curf",
+     "adim": "Curf es-Sahar'a girme emri",
+     "adim_en": "Order to enter Jurf al-Sakhar",
+     "b": "Zeydi, petrol kaçakçılığı soruşturmasının ardından orduya Curf es-Sahar'a girme emri verdi",
+     "be": "Al-Zaidi orders forces into Jurf al-Sakhar after an oil-smuggling probe",
+     "m": [
+      "Hükümetin kurduğu soruşturma heyeti 13 Kasım'da askerî korumayla kısıtlı bölgeye girdi ve yasa dışı tesislerin varlığını doğruladı.",
+      "Zeydi ordu, federal polis ve Haşdi Şabi birliklerine bölgenin denetimini almalarını emretti; Ketaib Hizbullah'a çekilmesi için süre tanındı."
+     ],
+     "me": [
+      "A government investigative committee entered the restricted zone on 13 November under military escort and confirmed illicit facilities.",
+      "Al-Zaidi ordered the army, federal police and PMF units to take control of the area and gave Kataib Hezbollah a deadline to leave."
+     ],
+     "w": [
+      {
+       "ad": "Al Jazeera",
+       "u": "https://www.aljazeera.com/news/2026/11/18/what-is-iraqs-jurf-al-sakhar-and-what-is-behind-govt-push-to-control-it"
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "t": "2026-11-20",
+     "dal": "curf",
+     "adim": "Ordu bölgeye girdi",
+     "adim_en": "Army moves in",
+     "b": "Irak güvenlik güçleri uzlaşmayla Curf es-Sahar'a konuşlandı",
+     "be": "Iraqi forces deploy in Jurf al-Sakhar under a compromise",
+     "m": [
+      "Çatışma riski, Ketaib Hizbullah savaşçılarının hükümetin askerî gözetiminde bölgede kalmasına izin veren bir uzlaşmayla aşıldı.",
+      "Başkomutanlık sözcüsü, bu adımın silahların devlete devri için belirlenen 30 Haziran 2027 tarihini öne çekebileceğini söyledi."
+     ],
+     "me": [
+      "A confrontation was averted by a compromise letting Kataib Hezbollah fighters stay under government military oversight.",
+      "The commander-in-chief's spokesperson said the move could bring forward the 30 June 2027 deadline for state control of weapons."
+     ],
+     "w": [
+      {
+       "ad": "964media",
+       "u": "https://en.964media.com/56270/"
+      },
+      {
+       "ad": "Iran International",
+       "u": "https://www.iranintl.com/en/202612094498"
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "t": "2026-12-09",
+     "dal": "silah",
+     "adim": "Hükümet: dosya kapandı",
+     "adim_en": "Government: file closed",
+     "b": "Hükümet sözcüsü, silahların devlete devri dosyasının tamamlandığını açıkladı",
+     "be": "Government says the file on restricting weapons to the state is finalised",
+     "m": [
+      "Sözcü Haydar el-Abudi, geriye yalnızca personel sınıflandırması ve askerî teçhizatın depolanması gibi usul adımlarının kaldığını söyledi.",
+      "Hükümet, Aralık ortasından sonra hiçbir silahlı grubun Curf es-Sahar'da kalmayacağını belirtti."
+     ],
+     "me": [
+      "Spokesman Haider al-Aboudi said only procedural steps such as classifying personnel and storing equipment remained.",
+      "The government said no armed faction would remain in Jurf al-Sakhar past mid-December."
+     ],
+     "w": [
+      {
+       "ad": "Asharq Al-Awsat",
+       "u": "https://english.aawsat.com/arab-world/5350834-iraq-denies-any-armed-faction-will-remain-jurf-al-sakhar-past-mid-december"
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "t": "2026-12-15",
+     "dal": "tugay",
+     "adim": "Üç tugay feshedildi",
+     "adim_en": "Three brigades dissolved",
+     "b": "Zeydi, Ketaib Hizbullah'a bağlı üç tugayı ve Cezire Harekât Komutanlığı'nı feshetti",
+     "be": "Al-Zaidi dissolves three Kataib Hezbollah-linked brigades and the Jazeera Operations Command",
+     "m": [
+      "Haşdi Şabi'nin 45., 46. ve 47. tugayları ile bağlı oldukları Cezire Harekât Komutanlığı lağvedildi; savaşçılar başka birliklere aktarılacak.",
+      "Savaşçılara belirlenen kamplara geçmeleri, karargâh, silah ve araçlarını teslim etmeleri için 72 saat verildi. Ketaib Hizbullah karara karşı çıktı."
+     ],
+     "me": [
+      "The PMF's 45th, 46th and 47th brigades and their Jazeera Operations Command were abolished; fighters are to move to other units.",
+      "Fighters were given 72 hours to report to designated camps and hand over bases, weapons and vehicles. Kataib Hezbollah rejected the order."
+     ],
+     "w": [
+      {
+       "ad": "Yahoo News",
+       "u": "https://www.yahoo.com/news/world/articles/iraq-orders-three-kataib-hezbollah-172123255.html"
+      },
+      {
+       "ad": "Arab Times",
+       "u": "https://www.arabtimesonline.com/news/iraq-orders-dissolution-of-three-iran-backed-kataib-hezbollah-brigades/"
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "t": "2026-12-17",
+     "dal": "curf",
+     "adim": "Çekilme başladı",
+     "adim_en": "Withdrawal begins",
+     "b": "Ketaib Hizbullah savaşçıları Curf es-Sahar'dan çekilmeye başladı",
+     "be": "Kataib Hezbollah fighters begin leaving Jurf al-Sakhar",
+     "m": [
+      "Bir güvenlik yetkilisine göre savaşçılar Curf es-Sahar'dan ve Suriye sınırı yakınındaki mevzilerden ayrılmaya başladı.",
+      "Irak ordusu, Cuma günü dolan süre öncesinde kasabanın çevresini sardı."
+     ],
+     "me": [
+      "According to a security official, fighters started leaving Jurf al-Sakhar and positions near the Syrian border.",
+      "The Iraqi army surrounded the town ahead of the Friday deadline."
+     ],
+     "w": [
+      {
+       "ad": "The National",
+       "u": "https://www.thenationalnews.com/news/mena/2026/12/17/kataib-hezbollah-starts-withdrawal-after-iraqi-pms-order-to-dissolve-brigades/"
+      },
+      {
+       "ad": "The New Arab",
+       "u": "https://www.newarab.com/news/iraqi-forces-encircle-kataib-hezbollah-base-deadline-nears"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guney-suriye-isgali",
+   "takip": true,
+   "bolge": "Suriye",
+   "bolge_en": "Syria",
+   "ad": "Güney Suriye'nin işgali",
+   "ad_en": "The occupation of southern Syria",
+   "ozet": "Esed rejimi 8 Aralık 2024'te düşünce İsrail ordusu, 1974 ayrılma anlaşmasıyla kurulan ve BM barış gücünün (UNDOF) gözettiği tampon bölgeye girdi, Hermon Dağı'nın Suriye tarafındaki zirveyi aldı. İsrail anlaşmanın çöktüğünü ilan etti. Şubat 2025'te Netanyahu Kuneytra, Dera ve Süveyda'nın yeni Suriye ordusundan tamamen arındırılmasını istedi ve askerlerin süresiz kalacağını söyledi. 16 Aralık 2026'da İsrail topçusu Hermon yakınındaki bir UNDOF tesisini vurdu, dört Nepalli barış gücü askeri öldü.",
+   "ozet_en": "When the Assad government fell on 8 December 2024, the Israeli army entered the buffer zone set up by the 1974 disengagement agreement and monitored by UN peacekeepers (UNDOF), and took the Syrian summit of Mount Hermon. Israel declared the agreement void. In February 2025 Netanyahu demanded the full demilitarisation of Quneitra, Daraa and Suwayda from the new Syrian army and said troops would stay indefinitely. On 16 December 2026 Israeli artillery hit a UNDOF facility near Mount Hermon, killing four Nepalese peacekeepers.",
+   "ozet_tarih": "2026-12-17T12:00:00+00:00",
+   "dallar": [
+    {
+     "id": "tampon",
+     "ad": "Tampon bölge ve Hermon",
+     "ad_en": "Buffer zone and Hermon"
+    },
+    {
+     "id": "talep",
+     "ad": "Silahsızlandırma talebi",
+     "ad_en": "Demilitarisation demand"
+    },
+    {
+     "id": "bm",
+     "ad": "BM barış gücü",
+     "ad_en": "UN peacekeepers"
+    }
+   ],
+   "ara": "Kuneytra|Quneitra|القنيطرة|Hermon|Cebelişşeyh|Cebel-i Şeyh|Jabal al-Sheikh|جبل الشيخ|UNDOF|Dera|Daraa|درعا|Süveyda|Suwayda|Sweida|السويداء|tampon bölge|buffer zone|المنطقة العازلة|güney Suriye|southern Syria|جنوب سوريا",
+   "dal_ara": [
+    [
+     "bm",
+     "UNDOF|barış gücü|peacekeep|BM|UN |الأمم|قوات حفظ"
+    ],
+    [
+     "talep",
+     "silahsız|demilitar|منزوع"
+    ],
+    [
+     "tampon",
+     "."
+    ]
+   ],
+   "gelismeler": [
+    {
+     "id": "g1",
+     "t": "2024-12-08",
+     "dal": "tampon",
+     "adim": "Tampon bölgeye giriş",
+     "adim_en": "Entry into the buffer zone",
+     "b": "Esed'in düşüşünün ardından İsrail ordusu tampon bölgeye ve Hermon'un Suriye tarafına girdi",
+     "be": "After Assad's fall the Israeli army enters the buffer zone and the Syrian side of Mount Hermon",
+     "m": [
+      "İsrail ordusu, 1974'ten beri silahsız olan tampon bölgeye birlik konuşlandırdığını açıkladı ve ertesi sabah Hermon'un Suriye tarafına girdiğini doğruladı.",
+      "İsrail, Suriye ile 1974 ayrılma anlaşmasının çöktüğünü ilan etti."
+     ],
+     "me": [
+      "The Israeli army said it had deployed into the buffer zone, demilitarised since 1974, and the next morning confirmed it had entered the Syrian side of Mount Hermon.",
+      "Israel declared the 1974 disengagement agreement with Syria void."
+     ],
+     "w": [
+      {
+       "ad": "L'Orient Today",
+       "u": "https://today.lorientlejour.com/article/1438955/israeli-army-confirms-takeover-on-syrian-side-of-mount-hermon.html"
+      },
+      {
+       "ad": "Anadolu Ajansı",
+       "u": "https://aa.com.tr/en/middle-east/factbox-with-assad-gone-israel-captures-syria-buffer-zone-ends-border-agreement/3418903"
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "t": "2024-12-17",
+     "dal": "tampon",
+     "adim": "Hermon zirvesinde Netanyahu",
+     "adim_en": "Netanyahu on Hermon",
+     "b": "Netanyahu: askerler başka bir düzenleme bulunana kadar Hermon'da kalacak",
+     "be": "Netanyahu: troops will stay on Hermon until another arrangement is found",
+     "m": [
+      "Netanyahu, Hermon zirvesinde yaptığı açıklamada İsrail güçlerinin tampon bölgede ve zirvede, İsrail'in güvenliğini sağlayacak başka bir düzenleme bulunana kadar kalacağını söyledi."
+     ],
+     "me": [
+      "Speaking on the summit of Mount Hermon, Netanyahu said Israeli forces would stay in the buffer zone and on the summit until another arrangement ensuring Israel's security was found."
+     ],
+     "w": [
+      {
+       "ad": "PBS NewsHour (AP)",
+       "u": "https://www.pbs.org/newshour/world/netanyahu-enters-syrian-territory-to-tour-buffer-zone-seized-by-israel"
+      },
+      {
+       "ad": "CBC",
+       "u": "https://www.cbc.ca/news/israel-occupy-buffer-zone-syria-netanyahu-1.7413045"
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "t": "2025-02-23",
+     "dal": "talep",
+     "adim": "Üç vilayete silahsızlandırma talebi",
+     "adim_en": "Demilitarisation demand for three provinces",
+     "b": "Netanyahu, Kuneytra, Dera ve Süveyda'nın yeni Suriye ordusundan arındırılmasını istedi",
+     "be": "Netanyahu demands Quneitra, Daraa and Suwayda be cleared of the new Syrian army",
+     "m": [
+      "Netanyahu, yeni Suriye ordusunun Şam'ın güneyine girmesine izin vermeyeceklerini söyledi ve üç vilayetin tamamen silahsızlandırılmasını istedi.",
+      "Savunma Bakanı Katz, İsrail güçlerinin Hermon'da ve tampon bölgede süresiz kalacağını açıkladı."
+     ],
+     "me": [
+      "Netanyahu said Israel would not allow the new Syrian army south of Damascus and demanded the full demilitarisation of the three provinces.",
+      "Defence Minister Katz said Israeli forces would remain on Hermon and in the buffer zone indefinitely."
+     ],
+     "w": [
+      {
+       "ad": "Al Jazeera",
+       "u": "https://www.aljazeera.com/news/2025/2/23/israel-wont-allow-syria-military-forces-south-of-damascus-netanyahu"
+      },
+      {
+       "ad": "Anadolu Ajansı",
+       "u": "https://aa.com.tr/en/middle-east/netanyahu-says-israeli-army-to-stay-in-syria-buffer-zone-indefinitely-/3490981"
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "t": "2026-12-16",
+     "dal": "bm",
+     "adim": "UNDOF tesisi vuruldu",
+     "adim_en": "UNDOF facility hit",
+     "b": "İsrail topçusu Hermon yakınındaki bir UNDOF tesisini vurdu: dört Nepalli barış gücü askeri öldü",
+     "be": "Israeli artillery hits a UNDOF facility near Hermon, killing four Nepalese peacekeepers",
+     "m": [
+      "İsrail ordusu, bir operasyon sırasında atılan top mermisinin BM tesisine isabet ettiğini doğruladı ve olayı kaza olarak nitelendirdi; yaklaşık on barış gücü askeri yaralandı.",
+      "Şam olayı açık bir saldırı olarak kınadı. Suriye resmî haber ajansı SANA, İsrail güçlerinin Suriyeli ambulans ve sivil savunma ekiplerinin bölgeye ulaşmasını engellediğini bildirdi."
+     ],
+     "me": [
+      "The Israeli army confirmed an artillery shell fired during an operation hit the UN facility and called it accidental; about ten peacekeepers were wounded.",
+      "Damascus condemned it as a blatant attack. Syria's state news agency SANA said Israeli forces blocked Syrian ambulance and civil defence crews from reaching the site."
+     ],
+     "w": [
+      {
+       "ad": "Al Jazeera",
+       "u": "https://www.aljazeera.com/news/2026/12/16/israeli-military-inadvertently-fires-on-un-facility-in-southern-syria"
+      },
+      {
+       "ad": "Al-Monitor",
+       "u": "https://www.al-monitor.com/originals/2026/12/israeli-shelling-kills-4-un-peacekeepers-syria-wounds-10"
+      },
+      {
+       "ad": "Xinhua",
+       "u": "https://english.news.cn/20261217/9c1f3b2f0ec64662a470655ee9b6e819/c.html"
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "t": "2026-12-17",
+     "dal": "bm",
+     "adim": "Eizenkot soruşturma başlattı",
+     "adim_en": "Eisenkot orders inquiry",
+     "b": "Eizenkot, BM tesisine isabet için soruşturma başlatılmasını emretti",
+     "be": "Eisenkot orders an inquiry into the strike on the UN facility",
+     "m": [
+      "İsrail Başbakanı Gadi Eizenkot \"derin üzüntü\" bildirdi ve ayrıntılı bir soruşturma istedi. Merminin asıl hedefi açıklanmadı."
+     ],
+     "me": [
+      "Israeli Prime Minister Gadi Eisenkot expressed \"deep regret\" and ordered a thorough investigation. The intended target was not disclosed."
+     ],
+     "w": [
+      {
+       "ad": "The Jewish Chronicle",
+       "u": "https://www.thejc.com/news/israel/eisenkot-orders-inquiry-idf-strike-un-syria-cby08z7a"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

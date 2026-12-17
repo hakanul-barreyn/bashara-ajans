@@ -291,6 +291,34 @@ def _alan(u):
     return m.group(1) if m else ""
 
 
+BM_ALAN = re.compile(r"(^|\.)(un\.org|unrwa\.org|ohchr\.org|unicef\.org|who\.int|ocha\.org|unocha\.org)$")
+def _gceviri(u, dil):
+    """Sayfanın Google Çeviri vekili (translate.goog): metni biz barındırmayız, okur özgün sayfayı kendi dilinde okur."""
+    m = re.match(r"https?://([^/:?#]+)(.*)$", u or "")
+    if not m:
+        return ""
+    yol = m.group(2) or "/"
+    ek = "&" if "?" in yol else "?"
+    hedef = "tr" if dil == "tr" else "en"
+    return (f"https://{m.group(1).replace('-', '--').replace('.', '-')}.translate.goog{yol.split('#')[0]}{ek}"
+            f"_x_tr_sl=auto&_x_tr_tl={hedef}&_x_tr_hl={hedef}&_x_tr_pto=wapp")
+
+
+def _bm_blogu(urls, dil):
+    """BM'nin kendi metni (bülten, karar, açıklama): özgün sayfa ve Google Çeviri bağlantısı. Metni kopyalamayız."""
+    bm = [u for u in dict.fromkeys(urls) if u and BM_ALAN.search(_alan(u))][:3]
+    if not bm:
+        return ""
+    sat = "".join(f'<li><a href="{_e(u)}" target="_blank" rel="noopener">{_e(_alan(u))} ↗</a>'
+                  + (f' · <a href="{_e(_gceviri(u, dil))}" target="_blank" rel="noopener">'
+                     f'{"Google Çeviri&#39;de oku" if dil == "tr" else "Read in Google Translate"} ↗</a>' if dil == "tr" else "")
+                  + '</li>' for u in bm)
+    bas = "BM'nin kendi metni" if dil == "tr" else "The UN's own text"
+    acik = ("Birleşmiş Milletler'in bülten, karar ya da açıklama metni kendi sitesinde. Türkçesini Google Çeviri'yle okuyabilirsiniz."
+            if dil == "tr" else "The United Nations' own bulletin, resolution or statement, on its site.")
+    return f'<section class="hs-bolum hs-bm"><h2>{bas}</h2><p>{acik}</p><ul>{sat}</ul></section>'
+
+
 def _kim_nasil(olay, h, kmap, sayfa_var, dil):
     """Haberin ait olduğu olayı öteki yayınlar nasıl anlattı: kamp kamp, bakış, anlatım çipleri ve kısa betimleme."""
     if not olay or len(olay.get("haberler", [])) < 2:
@@ -903,6 +931,7 @@ def _makale(h, k, olay, kmap, dil, foto, dg, harita, sayfa_var, tum, sayfa_hedef
                      f'<a href="{_e(h["url"])}" target="_blank" rel="noopener">Telegram ↗</a></p>'
                      if (h.get("web") or {}).get("url", "").startswith("http") else
                      f'<a href="{_e(h["url"])}" target="_blank" rel="noopener">{_e(k.get("ad"))} ↗</a></p>'))
+    bm_blok = _bm_blogu([h.get("url") or "", (h.get("web") or {}).get("url") or ""] + [x.get("u") or "" for x in ((olay or {}).get("haberler") or [])], dil)
     anlatim = (f'<section class="hs-bolum"><h2>{"Kaynaklar nasıl anlattı" if dil == "tr" else "How the outlets framed it"}</h2><p>{_e(not_)}</p></section>'
                if not_ else "")
     paylas = (f'<div class="mk-paylas"><button type="button" data-paylas>{t["paylas"]}</button>'
@@ -920,7 +949,7 @@ def _makale(h, k, olay, kmap, dil, foto, dg, harita, sayfa_var, tum, sayfa_hedef
             + paylas + kapak + _video(h, olay, dil) + denge
             + f'<div class="mk-metin">{govde}{alinti}</div>'
             + _onceki(olay, tum or {}, sayfa_hedef or {}, dil)
-            + anlatim + _olgular(olay, kmap, dil) + _fark(olay or {}, kmap, dil) + _kim_nasil(olay, h, kmap, sayfa_var, dil)
+            + anlatim + bm_blok + _olgular(olay, kmap, dil) + _fark(olay or {}, kmap, dil) + _kim_nasil(olay, h, kmap, sayfa_var, dil)
             + _grafikler([_dil_terazisi(olay, kmap, dil), _soz(olay, kmap, dil), _fail_grafik(olay, kmap, dil), _rakam_grafik(olay, kmap, dil),
                           _zaman(olay, kmap, dil), _yayilis(olay, kmap, dil), _seyir(olay, tum or {}, dil)], dil)
             + (f'<div class="mk-etiket">{etiket}</div>' if etiket else "")

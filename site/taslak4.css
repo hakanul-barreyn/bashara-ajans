@@ -876,3 +876,10 @@ body.t4{overflow-x:clip}
   #bolgeler .t4-bolge:nth-child(4n){padding-right:0}
 }
 @media (max-width:599px){#bolgeler .t4-bolge{border-left:0;padding:0}}
+
+/* manşet: metin solda, görsel sağda (masaüstü) */
+@media (min-width:760px){
+  .t4-manset:not(.gorselsiz):not(.dikey-video){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+  .t4-manset>figure,.t4-manset>.t4-gorsel{order:2}
+  .t4-manset.dikey-video{grid-template-columns:minmax(0,1fr) auto}
+}
