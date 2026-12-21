@@ -22,6 +22,46 @@
   const SEKMELER = [["", "Gündem", "Top stories"], ["Gazze", "Gazze", "Gaza"], ["Batı Şeria", "Batı Şeria", "West Bank"], ["Kudüs", "Kudüs", "Jerusalem"],
     ["Lübnan", "Lübnan", "Lebanon"], ["Yemen", "Yemen", "Yemen"], ["İran", "İran", "Iran"], ["Suriye", "Suriye", "Syria"]];
   let dizin = null;
+  // elle manşet (site/manset-sabit.json): süresi dolana kadar otomatik manşetin yerine
+  let SAB = null;
+  const sabitGec = (S) => S && S.baslik && Date.parse(S.bitis) > Date.now();
+  function sabitArt(S) {
+    const art = el("article", "hb-manset hb-sabit");
+    if (S.gorsel) {
+      const f = el("figure", "hb-gorsel"); const im = document.createElement("img");
+      im.src = "https://wsrv.nl/?url=" + encodeURIComponent(S.gorsel) + "&w=900&we&output=webp&q=78"; im.alt = ""; im.referrerPolicy = "no-referrer";
+      if (S.odak) im.style.objectPosition = S.odak; im.onerror = () => f.remove(); f.appendChild(im);
+      if (S.yer) f.appendChild(el("span", "hb-yer", (EN() ? S.yer_en || S.yer : S.yer).toLocaleUpperCase(EN() ? "en" : "tr")));
+      const at = EN() ? S.gorsel_atif_en || S.gorsel_atif : S.gorsel_atif; if (at) f.appendChild(el("figcaption", null, at));
+      art.appendChild(f);
+    }
+    const ic = el("div", "hb-ic"); const a = el("a"); a.href = S.adres || "#";
+    a.appendChild(el("h2", "hb-mb", EN() ? S.baslik_en || S.baslik : S.baslik));
+    const sp = EN() ? S.spot_en || S.spot : S.spot; if (sp) a.appendChild(el("p", "hb-spot", sp));
+    a.appendChild(el("p", "hb-meta", "Alboroto · " + (S.satirlar || []).length + tt(" kaynak", " sources")));
+    ic.appendChild(a);
+    if ((S.satirlar || []).length) {
+      const cs = el("section", "hb-canli"); cs.setAttribute("aria-label", tt("Gelişmeler", "Latest"));
+      cs.appendChild(el("h2", null, tt("GELİŞMELER", "LATEST")));
+      S.satirlar.forEach((h) => {
+        const l = el("a"); l.href = h.u; l.target = "_blank"; l.rel = "noopener";
+        const t = el("time", null, h.z ? new Date(h.z).toLocaleTimeString(EN() ? "en-GB" : "tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" }) : ""); if (h.z) t.dateTime = h.z;
+        const s2 = el("span"); s2.appendChild(el("b", null, h.ad + ": ")); s2.appendChild(document.createTextNode(EN() ? h.be || h.b : h.b));
+        l.append(t, s2); cs.appendChild(l);
+      });
+      if (S.adres) { const tum = el("a", null, EN() ? S.adres_ad_en || "Full file →" : S.adres_ad || "Dosya →"); tum.href = S.adres; tum.style.cssText = "display:block;padding:10px 0;font-size:.82rem;font-weight:700;color:#1f6e4b"; cs.appendChild(tum); }
+      ic.appendChild(cs);
+    }
+    art.appendChild(ic); return art;
+  }
+  fetch("site/manset-sabit.json?t=" + Math.floor(Date.now() / 3e5)).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    SAB = d;
+    const kok = document.getElementById("haberOnce");
+    if (kok && sabitGec(SAB) && !kok.querySelector(".hb-sabit")) {   // sayfa önce çizildiyse sonradan yerleştir
+      const eski = kok.querySelector(".hb-manset"); const yeni = sabitArt(SAB);
+      if (eski) eski.replaceWith(yeni); else { const sd = kok.querySelector(".hb-sd") || kok.querySelector(".hb-bolgeler"); if (sd) sd.after(yeni); }
+    }
+  }).catch(() => {});
   fetch("data/yazi/dizin.json?t=" + Math.floor(Date.now() / 3e5)).then((r) => (r.ok ? r.json() : {})).then((d) => { dizin = d || {}; }).catch(() => { dizin = {}; });
 
   function bolgeBul(b, c) {
@@ -79,7 +119,7 @@
     // manşet: ilk 10 hikâyeden en çok yayının yazdığı, Filistin'deki olaylar öne
     const puan = (b) => b.yayinSayisi + (["Gazze", "Batı Şeria", "Kudüs"].includes((bolgeBul(b, c) || {}).anahtar) ? 4 : 0);
     const manset = hik.slice(0, 10).sort((a, b) => puan(b) - puan(a))[0];
-    const digerleri = hik.filter((b) => b !== manset);
+    const digerleri = hik.filter((b) => b !== manset || sabitGec(SAB));
 
     // üst çubuk
     const ust = el("header", "hb-ust");
@@ -110,8 +150,9 @@
       kok.appendChild(a);
     }
 
-    // manşet
-    if (manset) {
+    // manşet (elle manşet varsa o)
+    if (sabitGec(SAB)) kok.appendChild(sabitArt(SAB));
+    else if (manset) {
       const art = el("article", "hb-manset");
       const og = manset.olay && manset.olay.gorsel ? manset.olay : null;   // açık lisanslı gündem görseli (tam boy)
       const bl = bolgeBul(manset, c);

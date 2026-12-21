@@ -1,0 +1,19 @@
+{
+ "not": "Elle manşet: bitis zamanına kadar ana sayfada otomatik manşetin yerine geçer. Süresi dolunca kendiliğinden kalkar.",
+ "bitis": "2026-12-23T21:00:00Z",
+ "yer": "Irak", "yer_en": "Iraq",
+ "baslik": "Irak'ta ABD saldırısı: Ketaib Hizbullah komutanı ve İranlı danışmanlar şehit düştü",
+ "baslik_en": "US strike in Iraq kills a Kataib Hezbollah commander and Iranian advisers",
+ "spot": "Bağdat-Basra yolunda, Zi Kar'ın Batha bölgesinde vurulan araçta dört kişi hayatını kaybetti. Kaynaklar hedefi Ketaib Hizbullah komutanı Ebu Salih el-Halfi olarak gösteriyor. İran üç vatandaşının öldüğünü doğruladı. Bir ABD'li yetkili saldırıyı ABD'nin yaptığını açıkladı. Tahran, örgütün lideri Hamidavi'nin öldüğü haberini yalanladı.",
+ "spot_en": "Four people were killed when a car was hit in Dhi Qar's Batha area on the Baghdad-Basra road. Sources name the target as Kataib Hezbollah commander Abu Saleh al-Halfi; Iran confirmed three of its citizens were killed. A US official said US forces carried out the strike. Tehran denied reports that the group's leader Hamidawi was killed.",
+ "adres": "d/irak-merkezilesme.html",
+ "adres_ad": "Irak dosyası →", "adres_ad_en": "Iraq file →",
+ "gorsel": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Ur-Nassiriyah.jpg/1280px-Ur-Nassiriyah.jpg",
+ "gorsel_atif": "Zi Kar'da, Nasıriye yakınındaki Ur harabeleri, 2006 · M.Lubinski · CC BY-SA 2.0 · Wikimedia Commons",
+ "gorsel_atif_en": "Ruins of Ur near Nasiriyah, Dhi Qar, 2006 · M.Lubinski · CC BY-SA 2.0 · Wikimedia Commons",
+ "satirlar": [
+  {"ad": "Al Arabiya", "b": "Saldırının hedefi Ketaib Hizbullah komutanı Ebu Salih el-Halfi", "be": "Kataib Hezbollah commander Abu Saleh al-Halfi was the target", "u": "https://english.alarabiya.net/News/middle-east/2026/12/21/kataib-hezbollah-commander-suspected-irgc-advisers-targeted-in-iraq-attack", "z": "2026-12-21T17:00:00Z"},
+  {"ad": "Anadolu Ajansı", "b": "İran'ın Basra başkonsolosu: üç İran vatandaşı öldü", "be": "Iran's consul in Basra: three Iranian citizens killed", "u": "https://www.aa.com.tr/en/middle-east/3-iranians-killed-in-vehicle-explosion-in-southern-iraq/4166482", "z": "2026-12-21T19:00:00Z"},
+  {"ad": "Iran International", "b": "Nour News, Kaani'nin ve Hamidavi'nin öldüğü haberlerini yalanladı", "be": "Nour News denies Qaani and Hamidawi were killed", "u": "https://www.iranintl.com/en/liveblog/202612126297", "z": "2026-12-21T18:51:00Z"}
+ ]
+}

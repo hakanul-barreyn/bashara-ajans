@@ -613,9 +613,9 @@
    "bolge_en": "Iraq",
    "ad": "Irak'ın ABD tarafından merkezîleştirilmesi",
    "ad_en": "Iraq's US-driven centralisation",
-   "ozet": "Irak'ın bugünkü dağınık yapısı, Bağdat'ın Kürtlerle yaşadığı anlaşma ve katliamların, sonra da 2003 işgalinin ürünü. İşgal devleti yıktı ve Washington'un öngörmediği biçimde İran'ın önünü açtı. Bugün aynı Washington, Irak'ı yeniden merkezde toplamaya zorluyor: Rubio'nun uyarılarının ardından Haşdi Şabi yasası yeniden yazıldı, dört Irak grubu ABD'nin terör listesine alındı. Mayıs 2026'da göreve gelen Başbakan Ali ez-Zeydi, 15 Aralık'ta Ketaib Hizbullah'a bağlı üç tugayı feshetti ve 72 saat süre verdi. 17 Aralık'ta çekilme başladı.",
-   "ozet_en": "Iraq's fragmented structure is a product of Baghdad's deals and massacres in its dealings with the Kurds, and then of the 2003 invasion. The invasion broke the state and, in a way Washington did not foresee, opened the road for Iran. Today the same Washington is pushing Iraq back toward the centre: after Rubio's warnings the PMF law was rewritten, and four Iraqi groups were put on the US terrorism list. Prime Minister Ali al-Zaidi, in office since May 2026, dissolved three Kataib Hezbollah-linked brigades on 15 December with a 72-hour deadline. On 17 December the withdrawal began.",
-   "ozet_tarih": "2026-12-17T12:00:00+00:00",
+   "ozet": "Irak'ın bugünkü dağınık yapısı, Bağdat'ın Kürtlerle yaşadığı anlaşma ve katliamların, sonra da 2003 işgalinin ürünü. İşgal devleti yıktı ve Washington'un öngörmediği biçimde İran'ın önünü açtı. Bugün aynı Washington, Irak'ı yeniden merkezde toplamaya zorluyor: Rubio'nun uyarılarının ardından Haşdi Şabi yasası yeniden yazıldı, dört Irak grubu ABD'nin terör listesine alındı. Başbakan Ali ez-Zeydi 15 Aralık'ta Ketaib Hizbullah'a bağlı üç tugayı feshetti, 18 Aralık'ta Curf es-Sahar'a girdi. 21 Aralık'ta ABD, Zi Kar'da bir aracı vurdu: Ketaib Hizbullah komutanı Ebu Salih el-Halfi ve İranlı danışmanlar şehit düştü.",
+   "ozet_en": "Iraq's fragmented structure is a product of Baghdad's deals and massacres in its dealings with the Kurds, and then of the 2003 invasion. The invasion broke the state and, in a way Washington did not foresee, opened the road for Iran. Today the same Washington is pushing Iraq back toward the centre: after Rubio's warnings the PMF law was rewritten, and four Iraqi groups were put on the US terrorism list. Prime Minister Ali al-Zaidi dissolved three Kataib Hezbollah-linked brigades on 15 December and entered Jurf al-Sakhar on 18 December. On 21 December the US struck a car in Dhi Qar, killing Kataib Hezbollah commander Abu Saleh al-Halfi and Iranian advisers.",
+   "ozet_tarih": "2026-12-21T21:00:00+00:00",
    "dallar": [
     {
      "id": "silah",
@@ -641,9 +641,14 @@
      "id": "tarih",
      "ad": "Parçalanmanın geçmişi",
      "ad_en": "How Iraq came apart"
+    },
+    {
+     "id": "saldiri",
+     "ad": "Saldırılar ve İran",
+     "ad_en": "Strikes and Iran"
     }
    ],
-   "ara": "Curf|Jurf|جرف الصخر|جرف النصر|Ketaib|Kataib|Kata'ib|Kataeb|كتائب حزب الله|Haşdi|Haşd-i|Haşd|Popular Mobili|الحشد الشعبي|Zeydi|Zaidi|al-Zaidi|الزيدي|silahların devlet|weapons under state|حصر السلاح",
+   "ara": "Curf|Jurf|جرف الصخر|جرف النصر|Ketaib|Kataib|Kata'ib|Kataeb|كتائب حزب الله|Haşdi|Haşd-i|Haşd|Popular Mobili|الحشد الشعبي|Zeydi|Zaidi|al-Zaidi|الزيدي|silahların devlet|weapons under state|حصر السلاح|Halfi|Hilfi|Khalafi|Dhi Qar|Zi Kar|ذي قار|Nasiriyah|Nasıriye|Batha|Zilkan|Zilikan|Bashiqa",
    "dal_ara": [
     [
      "tugay",
@@ -1068,6 +1073,141 @@
       {
        "ad": "The Media Line",
        "u": "https://themedialine.org/by-region/iraq/iraq-between-washington-and-tehran-can-baghdad-chart-an-independent-course/"
+      }
+     ]
+    },
+    {
+     "id": "g6",
+     "t": "2026-12-15",
+     "dal": "silah",
+     "adim": "Türk üssü",
+     "adim_en": "Turkish base",
+     "b": "Irak askerî heyeti, devir için Türk ordusunun Zilikan üssünü gezdi",
+     "be": "An Iraqi military delegation tours Turkey's Zilkan base ahead of its handover",
+     "m": [
+      "Başkomutanlık Ofisi Direktörü Korgeneral Abdulemir eş-Şemmari, Ninova'nın Başika nahiyesindeki üssü güvenlik yetkilileriyle birlikte gezdi.",
+      "Ziyaret, Zeydi ile Erdoğan'ın 23 Eylül'de New York'ta vardığı kademeli devir anlaşmasının ardından geldi. Devir için tarih açıklanmadı."
+     ],
+     "me": [
+      "Lt Gen Abdul Amir al-Shammari, director of the Commander-in-Chief's office, toured the base in Nineveh's Bashiqa subdistrict with security officials.",
+      "The visit follows the gradual-handover deal Zaidi and Erdogan reached in New York on 23 September. No handover date was given."
+     ],
+     "w": [
+      {
+       "ad": "Shafaq News",
+       "u": "https://shafaq.com/en/Security/Iraqi-army-prepares-to-take-over-Turkish-base-near-Mosul"
+      }
+     ]
+    },
+    {
+     "id": "g7",
+     "t": "2026-12-18",
+     "dal": "curf",
+     "adim": "Başbakan Curf'ta",
+     "adim_en": "PM in Jurf",
+     "b": "Zeydi, 2014'ten bu yana Curf es-Sahar'a giden ilk başbakan oldu: \"Silahlı gruplara yer yok\"",
+     "be": "Zaidi becomes the first prime minister to visit Jurf al-Sakhar since 2014: \"No place for armed factions\"",
+     "m": [
+      "Feshedilen tugayların savaşçıları çekildi, bölgenin güvenliğini federal polis devraldı.",
+      "Zeydi, Haşdi Şabi Başkanı Falih el-Feyyaz'ın federal güçlerle ortak konuşlanma önerisini kabul etti; böylece bir çatışmanın önüne geçildi."
+     ],
+     "me": [
+      "Fighters from the dissolved brigades withdrew and the federal police took over security.",
+      "Zaidi accepted PMF chief Falih al-Fayyadh's proposal for a joint deployment with federal forces, averting a confrontation."
+     ],
+     "w": [
+      {
+       "ad": "Al Jazeera",
+       "u": "https://www.aljazeera.com/news/2026/12/18/iraqi-pm-to-visit-former-kataib-hezbollah-stronghold-jurf-al-sakhar"
+      },
+      {
+       "ad": "Anadolu (A News)",
+       "u": "https://www.anews.com.tr/world/2026/12/18/iraqi-premier-visits-jurf-al-nasr-area-as-federal-police-take-over-security"
+      },
+      {
+       "ad": "The National",
+       "u": "https://thenationalnews.com/news/mena/2026/12/18/al-zaidi-arrives-in-jurf-al-sakhar-on-first-visit-by-an-iraqi-pm-since-2014"
+      }
+     ]
+    },
+    {
+     "id": "g8",
+     "t": "2026-12-18",
+     "dal": "curf",
+     "adim": "Kontrol noktaları",
+     "adim_en": "Checkpoints",
+     "b": "Kurdistan24: ziyaretin ardından Ketaib Hizbullah savaşçıları giriş kontrol noktalarına döndü",
+     "be": "Kurdistan24: after the visit, Kataib Hezbollah fighters return to the entrance checkpoints",
+     "m": [
+      "Muhabire göre savaşçılar, kasabanın girişindeki Envar kontrol noktası dahil mevzilerinde yeniden denetim kurdu.",
+      "Yerinden edilmiş ailelerin dönüşü için açık bir düzenleme yok; hükümet sözcüsü bu ailelerin sayısını yaklaşık 60 bin olarak veriyor."
+     ],
+     "me": [
+      "According to the correspondent, fighters reasserted control at their positions, including the Anwar checkpoint at the town's entrance.",
+      "There is no clear arrangement for the return of displaced families; the government spokesman puts their number at about 60,000."
+     ],
+     "w": [
+      {
+       "ad": "Kurdistan24",
+       "u": "https://www.kurdistan24.net/en/story/961113"
+      }
+     ]
+    },
+    {
+     "id": "g9",
+     "t": "2026-12-21",
+     "dal": "saldiri",
+     "adim": "Zi Kar saldırısı",
+     "adim_en": "Dhi Qar strike",
+     "b": "ABD, Bağdat-Basra yolunda bir aracı vurdu: Ketaib Hizbullah komutanı ve İranlı danışmanlar şehit düştü",
+     "be": "The US strikes a car on the Baghdad-Basra road, killing a Kataib Hezbollah commander and Iranian advisers",
+     "m": [
+      "Zi Kar'ın Batha bölgesinde vurulan araçta dört kişi hayatını kaybetti. Al Arabiya'nın kaynakları hedefi Ketaib Hizbullah komutanı Ebu Salih el-Halfi olarak gösterdi; bazı kaynaklar onu örgütün Basra istihbarat sorumlusu olarak tanıtıyor.",
+      "Bir ABD'li yetkili saldırıyı ABD güçlerinin yaptığını Axios'a ve Al Arabiya'ya doğruladı; CENTCOM yorum yapmadı. İran'ın Basra başkonsolosu üç İran vatandaşının öldüğünü açıkladı."
+     ],
+     "me": [
+      "Four people were killed in the car hit in Dhi Qar's Batha area. Al Arabiya's sources named the target as Kataib Hezbollah commander Abu Saleh al-Halfi; some sources describe him as the group's intelligence chief in Basra.",
+      "A US official confirmed to Axios and Al Arabiya that US forces carried out the strike; CENTCOM declined to comment. Iran's consul general in Basra said three Iranian citizens were killed."
+     ],
+     "w": [
+      {
+       "ad": "Al Arabiya English",
+       "u": "https://english.alarabiya.net/News/middle-east/2026/12/21/kataib-hezbollah-commander-suspected-irgc-advisers-targeted-in-iraq-attack"
+      },
+      {
+       "ad": "Anadolu Ajansı",
+       "u": "https://www.aa.com.tr/en/middle-east/3-iranians-killed-in-vehicle-explosion-in-southern-iraq/4166482"
+      },
+      {
+       "ad": "The National",
+       "u": "https://thenationalnews.com/news/mena/2026/12/21/iraq-strike-kataib-hezbollah-us"
+      }
+     ]
+    },
+    {
+     "id": "g10",
+     "t": "2026-12-21",
+     "dal": "saldiri",
+     "adim": "Tahran'ın yalanlaması",
+     "adim_en": "Tehran's denial",
+     "b": "İran, Kaani'nin ve Ketaib Hizbullah lideri Hamidavi'nin öldüğü haberlerini yalanladı",
+     "be": "Iran denies reports that Qaani and Kataib Hezbollah leader Hamidawi were killed",
+     "m": [
+      "İran Yüksek Ulusal Güvenlik Konseyi'ne yakın Nour News, Kudüs Gücü komutanı İsmail Kaani ile Ketaib Hizbullah lideri Ebu Hüseyin el-Hamidavi'nin saldırıda öldüğü iddialarını reddetti.",
+      "İran Dışişleri sözcüsü aynı gün ABD'yi bölge ülkelerinin iç işlerine karışmakla suçladı. Savaş ilanı ya da resmî bir misilleme açıklaması yok."
+     ],
+     "me": [
+      "Nour News, close to Iran's Supreme National Security Council, dismissed claims that Quds Force commander Esmail Qaani and Kataib Hezbollah leader Abu Hussein al-Hamidawi were killed in the strike.",
+      "Iran's foreign ministry spokesman accused the US the same day of interfering in the internal affairs of regional countries. There has been no declaration of war or formal retaliation announcement."
+     ],
+     "w": [
+      {
+       "ad": "Iran International",
+       "u": "https://www.iranintl.com/en/liveblog/202612126297"
+      },
+      {
+       "ad": "Gulf News",
+       "u": "https://gulfnews.com/uae/middle-east-war-houthis-attack-saudi-port-as-two-ships-hit-in-strait-of-hormuz-1.500790905"
       }
      ]
     }

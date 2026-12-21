@@ -390,8 +390,41 @@
       d.appendChild(k);
     });
   }
+  // elle manşet (site/manset-sabit.json): süresi dolana kadar otomatik manşetin yerine; başlık dosyaya, satırlar kaynaklara gider
+  var SABIT = null;
+  function sabitGecerli(S) { return S && S.baslik && Date.parse(S.bitis) > Date.now(); }
+  function sabitCiz(kok, S) {
+    bankaBirak("manset"); kok.classList.remove("gorselsiz");
+    MANSET_K = { olay: null, haber: [] };
+    var f = S.gorsel ? kutu(S.gorsel, EN ? S.gorsel_atif_en || S.gorsel_atif : S.gorsel_atif, 1400, "", S.odak) : null;
+    if (f) kok.appendChild(f); else kok.classList.add("gorselsiz");
+    var m = el("div", "t4-manset-m"), ust = el("div", "t4-ust-et");
+    if (S.yer) ust.appendChild(el("span", "t4-yer", EN ? S.yer_en || S.yer : S.yer));
+    m.appendChild(ust);
+    var a = el("a"); a.href = S.adres || "#"; a.appendChild(el("h1", null, EN ? S.baslik_en || S.baslik : S.baslik)); m.appendChild(a);
+    var sp = EN ? S.spot_en || S.spot : S.spot; if (sp) m.appendChild(el("p", "t4-spot", sp));
+    var iki = el("div", "t4-iki");
+    (S.satirlar || []).forEach(function (h) {
+      var r = el("a", "t4-iki-s"); r.href = h.u; r.target = "_blank"; r.rel = "noopener";
+      r.append(el("span", "t4-iki-k", h.ad), el("span", "t4-iki-b", EN ? h.be || h.b : h.b), el("span", "t4-iki-z", saat(h.z)));
+      iki.appendChild(r);
+    });
+    if (iki.childNodes.length) m.appendChild(iki);
+    var alt = el("p", "t4-meta"); alt.textContent = "Alboroto · " + (S.satirlar || []).length + t(" kaynak", " sources");
+    if (S.adres) { var kn = el("a", "t4-kim", EN ? S.adres_ad_en || "Full file →" : S.adres_ad || "Dosya →"); kn.href = S.adres; alt.append(" · ", kn); }
+    m.appendChild(alt);
+    kok.appendChild(m);
+    var d = $("t4Dortlu"); d.textContent = "";
+    OL.slice(0, 4).forEach(function (x) {
+      KUL[x.id] = 1; var k = el("a"); k.href = olayAdres(x); var bx = bolgeO(x);
+      if (bx) k.appendChild(el("span", "t4-yer", bolgeAd(bx)));
+      k.append(el("span", "t4-baslik", obas(x)), el("span", "t4-meta", metaSatir(x.kaynaklar) + " · " + once(x.son)));
+      d.appendChild(k);
+    });
+  }
   function mansetCiz() {
     var kok = $("t4Manset"); if (!kok) return; kok.textContent = "";
+    if (sabitGecerli(SABIT)) return sabitCiz(kok, SABIT);
     if (MANSET && MANSET.aj && MANSET.jp) return ikiliCiz(kok, MANSET);
     kok.classList.remove("gorselsiz");
     var o = OL[0]; if (!o) { kok.appendChild(el("p", "t4-bos", t("Veri şu an okunamadı.", "Data could not be loaded."))); return; }
@@ -1406,8 +1439,8 @@
   al("data/logolar.json").then(function (d) { LOGO = d || {}; });
   al("kaynaklar.json").then(function (k) {
     (Array.isArray(k) ? k : (k && k.kaynaklar) || []).forEach(function (x) { K[x.id] = x; });
-    Promise.all([al("data/gundem.json"), al("data/dosyalar-site.json"), al("data/gorsel/dosya-foto/kapak.json"), al("site/takip.json"), al("data/dogrulama.json"), al("data/olay-spot.json"), al("data/analizler.json"), al("site/secki.json"), al("site/gorsel-yerler.json"), al("data/gorsel/banka/site.json"), al("data/manset.json")]).then(function (r) {
-      SECKI = r[7] || SECKI; bankaKur(r[8], r[9]); MANSET = r[10];
+    Promise.all([al("data/gundem.json"), al("data/dosyalar-site.json"), al("data/gorsel/dosya-foto/kapak.json"), al("site/takip.json"), al("data/dogrulama.json"), al("data/olay-spot.json"), al("data/analizler.json"), al("site/secki.json"), al("site/gorsel-yerler.json"), al("data/gorsel/banka/site.json"), al("data/manset.json"), al("site/manset-sabit.json")]).then(function (r) {
+      SECKI = r[7] || SECKI; bankaKur(r[8], r[9]); MANSET = r[10]; SABIT = r[11];
       (r[2] || []).forEach(function (x) { FOTO[x.ad] = x; });
       NOT_ONAY = (r[4] && r[4].not_onay) || {}; SPOT = r[5] || {};
       DOS_GUN = (r[1] && r[1].guncellendi) || "";
