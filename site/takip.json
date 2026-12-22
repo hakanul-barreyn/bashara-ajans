@@ -613,9 +613,9 @@
    "bolge_en": "Iraq",
    "ad": "Irak'ın ABD tarafından merkezîleştirilmesi",
    "ad_en": "Iraq's US-driven centralisation",
-   "ozet": "Irak'ın bugünkü dağınık yapısı, Bağdat'ın Kürtlerle yaşadığı anlaşma ve katliamların, sonra da 2003 işgalinin ürünü. İşgal devleti yıktı ve Washington'un öngörmediği biçimde İran'ın önünü açtı. Bugün aynı Washington, Irak'ı yeniden merkezde toplamaya zorluyor: Rubio'nun uyarılarının ardından Haşdi Şabi yasası yeniden yazıldı, dört Irak grubu ABD'nin terör listesine alındı. Başbakan Ali ez-Zeydi 15 Aralık'ta Ketaib Hizbullah'a bağlı üç tugayı feshetti, 18 Aralık'ta Curf es-Sahar'a girdi. 21 Aralık'ta ABD, Zi Kar'da bir aracı vurdu: Ketaib Hizbullah komutanı Ebu Salih el-Halfi ve İranlı danışmanlar şehit düştü.",
-   "ozet_en": "Iraq's fragmented structure is a product of Baghdad's deals and massacres in its dealings with the Kurds, and then of the 2003 invasion. The invasion broke the state and, in a way Washington did not foresee, opened the road for Iran. Today the same Washington is pushing Iraq back toward the centre: after Rubio's warnings the PMF law was rewritten, and four Iraqi groups were put on the US terrorism list. Prime Minister Ali al-Zaidi dissolved three Kataib Hezbollah-linked brigades on 15 December and entered Jurf al-Sakhar on 18 December. On 21 December the US struck a car in Dhi Qar, killing Kataib Hezbollah commander Abu Saleh al-Halfi and Iranian advisers.",
-   "ozet_tarih": "2026-12-21T21:00:00+00:00",
+   "ozet": "Irak'ın bugünkü dağınık yapısı, Bağdat'ın Kürtlerle yaşadığı anlaşma ve katliamların, sonra da 2003 işgalinin ürünü. İşgal devleti yıktı ve Washington'un öngörmediği biçimde İran'ın önünü açtı. Bugün aynı Washington, Irak'ı yeniden merkezde toplamaya zorluyor: Rubio'nun uyarılarının ardından Haşdi Şabi yasası yeniden yazıldı, dört Irak grubu ABD'nin terör listesine alındı. Başbakan Ali ez-Zeydi 15 Aralık'ta Ketaib Hizbullah'a bağlı üç tugayı feshetti, 18 Aralık'ta Curf es-Sahar'a girdi. 21 Aralık'ta ABD, Zi Kar'da bir aracı vurdu: Ketaib Hizbullah komutanı Ebu Salih el-Halfi ve üç İranlı şehit düştü. Tahran \"acı intikam\" sözü verdi, Devrim Muhafızları ertesi gün Kuveyt'teki ABD üssüne füze attı.",
+   "ozet_en": "Iraq's fragmented structure is a product of Baghdad's deals and massacres in its dealings with the Kurds, and then of the 2003 invasion. The invasion broke the state and, in a way Washington did not foresee, opened the road for Iran. Today the same Washington is pushing Iraq back toward the centre: after Rubio's warnings the PMF law was rewritten, and four Iraqi groups were put on the US terrorism list. Prime Minister Ali al-Zaidi dissolved three Kataib Hezbollah-linked brigades on 15 December and entered Jurf al-Sakhar on 18 December. On 21 December the US struck a car in Dhi Qar, killing Kataib Hezbollah commander Abu Saleh al-Halfi and three Iranians. Tehran vowed \"painful revenge\", and the next day the Revolutionary Guards fired missiles at a US base in Kuwait.",
+   "ozet_tarih": "2026-12-22T21:00:00+00:00",
    "dallar": [
     {
      "id": "silah",
@@ -648,7 +648,7 @@
      "ad_en": "Strikes and Iran"
     }
    ],
-   "ara": "Curf|Jurf|جرف الصخر|جرف النصر|Ketaib|Kataib|Kata'ib|Kataeb|كتائب حزب الله|Haşdi|Haşd-i|Haşd|Popular Mobili|الحشد الشعبي|Zeydi|Zaidi|al-Zaidi|الزيدي|silahların devlet|weapons under state|حصر السلاح|Halfi|Hilfi|Khalafi|Dhi Qar|Zi Kar|ذي قار|Nasiriyah|Nasıriye|Batha|Zilkan|Zilikan|Bashiqa",
+   "ara": "Curf|Jurf|جرف الصخر|جرف النصر|Ketaib|Kataib|Kata'ib|Kataeb|كتائب حزب الله|Haşdi|Haşd-i|Haşd|Popular Mobili|الحشد الشعبي|Zeydi|Zaidi|al-Zaidi|الزيدي|silahların devlet|weapons under state|حصر السلاح|Halfi|Hilfi|Khalafi|Dhi Qar|Zi Kar|ذي قار|Nasiriyah|Nasıriye|Batha|Zilkan|Zilikan|Bashiqa|Ali Al Salem|Ali es-Salim|Kuwait|Kuveyt",
    "dal_ara": [
     [
      "tugay",
@@ -1208,6 +1208,87 @@
       {
        "ad": "Gulf News",
        "u": "https://gulfnews.com/uae/middle-east-war-houthis-attack-saudi-port-as-two-ships-hit-in-strait-of-hormuz-1.500790905"
+      }
+     ]
+    },
+    {
+     "id": "g11",
+     "t": "2026-12-22",
+     "dal": "saldiri",
+     "adim": "Bağdat soruşturuyor",
+     "adim_en": "Baghdad investigates",
+     "b": "Ketaib Hizbullah dört savaşçısının şehit düştüğünü duyurdu, saldırıdan ABD ile İsrail'i sorumlu tuttu",
+     "be": "Kataib Hezbollah mourns four fighters and blames the US and Israel",
+     "m": [
+      "Örgüt saldırıyı \"hain\" diye niteledi ve Irak'ın egemenliğini koruma sorumluluğunu hatırlattı.",
+      "Bağdat saldırıyı kınadı ve soruşturma başlattı."
+     ],
+     "me": [
+      "The group called the attack \"treacherous\" and invoked the responsibility to protect Iraq's sovereignty.",
+      "Baghdad condemned the strike and ordered an investigation."
+     ],
+     "w": [
+      {
+       "ad": "Yeni Şafak",
+       "u": "https://en.yenisafak.com/world/kataib-hezbollah-blames-us-israel-for-iraq-drone-strike-3726982"
+      },
+      {
+       "ad": "Al-Monitor",
+       "u": "https://www.al-monitor.com/originals/2026/12/drone-strike-iraq-kills-kataeb-hezbollah-commander-3-iranians"
+      }
+     ]
+    },
+    {
+     "id": "g12",
+     "t": "2026-12-22",
+     "dal": "saldiri",
+     "adim": "Tahran'ın tepkisi",
+     "adim_en": "Tehran responds",
+     "b": "İran Dışişleri saldırıyı \"terör\" diye niteledi, Devrim Muhafızları \"acı intikam\" sözü verdi",
+     "be": "Iran's foreign ministry calls the strike \"terrorism\"; the Guards vow \"painful revenge\"",
+     "m": [
+      "Dışişleri, İran'ın vatandaşlarını ve çıkarlarını korumak için \"bütün imkânlarını\" kullanacağını açıkladı ve soruşturma istedi.",
+      "Muhafızlar ölenleri Kerbela ziyaretinden dönen dört İran vatandaşı olarak tanıttı ve Bağdat'tan failleri yargılamasını istedi."
+     ],
+     "me": [
+      "The ministry said Iran would use \"all its capabilities\" to defend its nationals and interests and called for an investigation.",
+      "The Guards described the dead as four Iranian citizens returning from a Karbala pilgrimage and urged Baghdad to prosecute those responsible."
+     ],
+     "w": [
+      {
+       "ad": "The Cradle",
+       "u": "https://thecradle.co/articles-id/41714"
+      },
+      {
+       "ad": "Arab Times",
+       "u": "https://www.arabtimesonline.com/news/iran-vows-harsh-response-to-us-over-deadly-iraq-strike-irgc-disputes-victims-identities/"
+      }
+     ]
+    },
+    {
+     "id": "g13",
+     "t": "2026-12-22",
+     "dal": "saldiri",
+     "adim": "Kuveyt",
+     "adim_en": "Kuwait",
+     "b": "Devrim Muhafızları, Kuveyt'teki Ali es-Salim üssünde ABD'nin Patriot sistemini füzelerle vurduğunu açıkladı",
+     "be": "The Revolutionary Guards say they hit a US Patriot system at Kuwait's Ali Al Salem base",
+     "m": [
+      "Muhafızlar saldırıyı Irak'la değil, ABD'nin Cask yakınında hava sahasını ihlal etmesine ve başarısız bir saldırısına verilen cevap olarak sundu.",
+      "Kuveyt ordusu füze ve İHA saldırılarına karşılık verdiğini açıkladı, ama kaynak ya da hasar bildirmedi. Sonuç hakkında bağımsız bir bilgi yok."
+     ],
+     "me": [
+      "The Guards framed the strike as a response to a US airspace violation and failed attack near Jask, not to the Iraq strike.",
+      "Kuwait's army said it was responding to missile and drone attacks but named no source and reported no damage. There is no independent account of the outcome."
+     ],
+     "w": [
+      {
+       "ad": "IranWire",
+       "u": "https://iranwire.com/en/news/161932-irgc-says-it-fired-missiles-at-ali-al-salem-air-base-in-kuwait/"
+      },
+      {
+       "ad": "The National",
+       "u": "https://www.thenationalnews.com/news/gulf/2026/12/22/kuwait-attack-iran-drones/"
       }
      ]
     }

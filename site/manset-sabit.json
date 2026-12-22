@@ -1,19 +1,46 @@
 {
  "not": "Elle manşet: bitis zamanına kadar ana sayfada otomatik manşetin yerine geçer. Süresi dolunca kendiliğinden kalkar.",
- "bitis": "2026-12-23T21:00:00Z",
- "yer": "Irak", "yer_en": "Iraq",
- "baslik": "Irak'ta ABD saldırısı: Ketaib Hizbullah komutanı ve İranlı danışmanlar şehit düştü",
- "baslik_en": "US strike in Iraq kills a Kataib Hezbollah commander and Iranian advisers",
- "spot": "Bağdat-Basra yolunda, Zi Kar'ın Batha bölgesinde vurulan araçta dört kişi hayatını kaybetti. Kaynaklar hedefi Ketaib Hizbullah komutanı Ebu Salih el-Halfi olarak gösteriyor. İran üç vatandaşının öldüğünü doğruladı. Bir ABD'li yetkili saldırıyı ABD'nin yaptığını açıkladı. Tahran, örgütün lideri Hamidavi'nin öldüğü haberini yalanladı.",
- "spot_en": "Four people were killed when a car was hit in Dhi Qar's Batha area on the Baghdad-Basra road. Sources name the target as Kataib Hezbollah commander Abu Saleh al-Halfi; Iran confirmed three of its citizens were killed. A US official said US forces carried out the strike. Tehran denied reports that the group's leader Hamidawi was killed.",
+ "bitis": "2026-12-25T21:00:00Z",
+ "yer": "Irak · Kuveyt",
+ "yer_en": "Iraq · Kuwait",
+ "baslik": "Tahran'dan Irak'taki suikast için \"acı intikam\" sözü, Kuveyt'teki ABD üssüne füze",
+ "baslik_en": "Tehran vows \"painful revenge\" for the Iraq assassination as missiles hit a US base in Kuwait",
+ "spot": "İran Dışişleri, Zi Kar'da bir Ketaib Hizbullah komutanını ve üç İranlıyı öldüren saldırıyı \"Amerikalı suçluların terör saldırısı\" diye niteledi. Devrim Muhafızları ise Kuveyt'teki Ali es-Salim üssündeki ABD Patriot sistemini füzelerle vurduğunu açıkladı. Muhafızlar bu saldırıyı Cask'ta hava sahası ihlaline verilen cevap olarak sundu. Ketaib Hizbullah dört savaşçısının şehit düştüğünü duyurdu, Bağdat soruşturma başlattı.",
+ "spot_en": "Iran's foreign ministry called the strike in Dhi Qar that killed a Kataib Hezbollah commander and three Iranians a \"terrorist attack by American criminals\". The Revolutionary Guards said they hit a US Patriot system at Kuwait's Ali Al Salem base, framing it as a response to an airspace violation near Jask. Kataib Hezbollah mourned four fighters and Baghdad ordered an investigation.",
  "adres": "d/irak-merkezilesme.html",
- "adres_ad": "Irak dosyası →", "adres_ad_en": "Iraq file →",
- "gorsel": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Ur-Nassiriyah.jpg/1280px-Ur-Nassiriyah.jpg",
- "gorsel_atif": "Zi Kar'da, Nasıriye yakınındaki Ur harabeleri, 2006 · M.Lubinski · CC BY-SA 2.0 · Wikimedia Commons",
- "gorsel_atif_en": "Ruins of Ur near Nasiriyah, Dhi Qar, 2006 · M.Lubinski · CC BY-SA 2.0 · Wikimedia Commons",
+ "adres_ad": "Irak dosyası →",
+ "adres_ad_en": "Iraq file →",
+ "gorsel": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Building_up_Bunkers_230207-F-IL807-1047.jpg/1280px-Building_up_Bunkers_230207-F-IL807-1047.jpg",
+ "gorsel_atif": "Kuveyt'teki Ali es-Salim Hava Üssü'nde sığınak inşaatı, Şubat 2023 · ABD Hava Kuvvetleri · Kamu malı · Wikimedia Commons",
+ "gorsel_atif_en": "Bunker construction at Ali Al Salem Air Base, Kuwait, February 2023 · US Air Force · Public domain · Wikimedia Commons",
  "satirlar": [
-  {"ad": "Al Arabiya", "b": "Saldırının hedefi Ketaib Hizbullah komutanı Ebu Salih el-Halfi", "be": "Kataib Hezbollah commander Abu Saleh al-Halfi was the target", "u": "https://english.alarabiya.net/News/middle-east/2026/12/21/kataib-hezbollah-commander-suspected-irgc-advisers-targeted-in-iraq-attack", "z": "2026-12-21T17:00:00Z"},
-  {"ad": "Anadolu Ajansı", "b": "İran'ın Basra başkonsolosu: üç İran vatandaşı öldü", "be": "Iran's consul in Basra: three Iranian citizens killed", "u": "https://www.aa.com.tr/en/middle-east/3-iranians-killed-in-vehicle-explosion-in-southern-iraq/4166482", "z": "2026-12-21T19:00:00Z"},
-  {"ad": "Iran International", "b": "Nour News, Kaani'nin ve Hamidavi'nin öldüğü haberlerini yalanladı", "be": "Nour News denies Qaani and Hamidawi were killed", "u": "https://www.iranintl.com/en/liveblog/202612126297", "z": "2026-12-21T18:51:00Z"}
+  {
+   "ad": "IranWire",
+   "b": "Devrim Muhafızları: Ali es-Salim üssündeki Patriot sistemini vurduk",
+   "be": "IRGC says it struck the Patriot system at Ali Al Salem",
+   "u": "https://iranwire.com/en/news/161932-irgc-says-it-fired-missiles-at-ali-al-salem-air-base-in-kuwait/",
+   "z": "2026-12-22T05:00:00Z"
+  },
+  {
+   "ad": "The Cradle",
+   "b": "İran Dışişleri: Saldırı \"Amerikalı suçluların terör eylemi\"",
+   "be": "Iran's foreign ministry: a \"terrorist attack by American criminals\"",
+   "u": "https://thecradle.co/articles-id/41714",
+   "z": "2026-12-22T10:00:00Z"
+  },
+  {
+   "ad": "Yeni Şafak",
+   "b": "Ketaib Hizbullah dört savaşçısını andı, Bağdat soruşturma başlattı",
+   "be": "Kataib Hezbollah mourns four fighters; Baghdad orders inquiry",
+   "u": "https://en.yenisafak.com/world/kataib-hezbollah-blames-us-israel-for-iraq-drone-strike-3726982",
+   "z": "2026-12-22T06:42:00Z"
+  },
+  {
+   "ad": "Arab Times",
+   "b": "Muhafızlar ölenlerin kimliklerine itiraz etti",
+   "be": "IRGC disputes the victims' identities",
+   "u": "https://www.arabtimesonline.com/news/iran-vows-harsh-response-to-us-over-deadly-iraq-strike-irgc-disputes-victims-identities/",
+   "z": "2026-12-22T12:00:00Z"
+  }
  ]
 }
