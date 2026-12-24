@@ -111,6 +111,19 @@ import urllib.parse as _up
 WAFA = _re.compile(r"\bWafa\b|Palestinian News (?:&|and) Info(?:rmation)? Agency|WikiPalestine|وفا", _re.I)
 
 
+
+def _red_listesi():
+    """toplayici/gorsel_red.json: elle reddedilen görseller (dosya adı parçası ya da banka kimliği)."""
+    try:
+        return [str(x) for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gorsel_red.json"), encoding="utf-8")).get("red", []) if x]
+    except (OSError, ValueError, AttributeError):
+        return []
+
+
+def reddedildi(url, red=None):
+    red = _red_listesi() if red is None else red
+    return any(r in (url or "") for r in red)
+
 def _commons(params):
     q = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1400, **params}
     istek = urllib.request.Request(COMMONS + "?" + _up.urlencode(q), headers={"User-Agent": UA})
@@ -254,6 +267,7 @@ def denetle(kok, anahtar, model, log=print, sayac=None):
     sinir = (_dt.date.today() - _dt.timedelta(days=30)).isoformat()
     kullan = {u: x for u, x in kullan.items() if x[1] >= sinir}
     simdi_kullan = set()
+    RED = _red_listesi()
     # yöneticinin seçtiği kişi fotoğrafları (dogrulama.py /foto): başlıkta adı geçen kişinin fotoğrafı önce denenir
     try:
         KF = json.load(open(os.path.join(kok, "data", "kisi-foto.json"), encoding="utf-8")).get("kisiler", [])
@@ -316,7 +330,7 @@ def denetle(kok, anahtar, model, log=print, sayac=None):
             for c in adaylar:
                 url = c["url"]
                 u = kullan.get(url)
-                if url in simdi_kullan or (u and u[0] != o["id"]):
+                if url in simdi_kullan or (u and u[0] != o["id"]) or reddedildi(url, RED):
                     continue
                 kk = url + "|" + o["id"]          # uygunluk habere göre değişir
                 k = onb.get(kk)
