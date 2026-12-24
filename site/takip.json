@@ -7,9 +7,9 @@
    "bolge_en": "Lebanon",
    "ad": "Dahr el-Baydar kamyonu ve Lübnan'daki kriz",
    "ad_en": "The Dahr al-Baidar truck and Lebanon's crisis",
-   "ozet": "5 Ekim'de Beyrut-Bekaa yolundaki Dahr el-Baydar kontrol noktasında yaklaşık yarım ton patlayıcı taşıyan bir kamyona el konuldu; Hizbullah yükün kendisine ait olduğunu ve İsrail'e karşı kullanılacağını açıkladı. Askeri yargı 13 kişi hakkında dava açtı. 1 Aralık'ta kabine davayı itiraz yolu kapalı bir özel mahkeme olan Adli Konsey'e sevk etti, Hizbullah'ın bakanları oturumdan çekildi. Hizbullah destekçileri Beyrut'ta yolları kapattı; havalimanı yolunda araç çarpan bir Lübnan askeri hayatını kaybetti, ordu sürücüyü tutukladı.",
-   "ozet_en": "On 5 October a truck carrying about half a tonne of explosives was seized at the Dahr al-Baidar checkpoint on the Beirut-Bekaa road; Hezbollah said the cargo was its own and meant for use against Israel. Military prosecutors charged 13 people. On 1 December the cabinet referred the case to the Judicial Council, a special court whose verdicts cannot be appealed, and Hezbollah's ministers walked out. Hezbollah supporters blocked roads across Beirut; a Lebanese soldier died after being struck by a vehicle on the airport road, and the army arrested the driver.",
-   "ozet_tarih": "2026-12-02T01:30:00+00:00",
+   "ozet": "5 Ekim'de Beyrut-Bekaa yolundaki Dahr el-Baydar kontrol noktasında yaklaşık yarım ton patlayıcı taşıyan bir kamyona el konuldu; Hizbullah yükün kendisine ait olduğunu ve İsrail'e karşı kullanılacağını açıkladı. Askeri yargı 13 kişi hakkında dava açtı. 1 Aralık'ta kabine davayı itiraz yolu kapalı bir özel mahkeme olan Adli Konsey'e sevk etti, Hizbullah'ın bakanları oturumdan çekildi. Hizbullah destekçileri Beyrut'ta yolları kapattı; havalimanı yolunda araç çarpan bir Lübnan askeri hayatını kaybetti, ordu sürücüyü tutukladı. 8 Aralık'ta Cumhurbaşkanı Avn sevk kararnamesini imzaladı, 10 Aralık'ta Yüksek Yargı Konseyi Kuzey Lübnan Birinci Sorgu Hâkimi Naci ed-Dahdah'ı dosyanın adli soruşturmacısı olarak oybirliğiyle atadı.",
+   "ozet_en": "On 5 October a truck carrying about half a tonne of explosives was seized at the Dahr al-Baidar checkpoint on the Beirut-Bekaa road; Hezbollah said the cargo was its own and meant for use against Israel. Military prosecutors charged 13 people. On 1 December the cabinet referred the case to the Judicial Council, a special court whose verdicts cannot be appealed, and Hezbollah's ministers walked out. Hezbollah supporters blocked roads across Beirut; a Lebanese soldier died after being struck by a vehicle on the airport road, and the army arrested the driver. On 8 December President Aoun signed the referral decree, and on 10 December the Higher Judicial Council unanimously appointed North Lebanon's First Investigative Judge Naji al-Dahdah as judicial investigator.",
+   "ozet_tarih": "2026-12-24T12:00:00+00:00",
    "dallar": [
     {
      "id": "kamyon",
@@ -538,6 +538,75 @@
        "u": "https://www.alaraby.com/news/%D9%82%D8%B6%D9%8A%D8%A9-%D9%85%D8%AA%D9%81%D8%AC%D8%B1%D8%A7%D8%AA-%D8%B6%D9%87%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%AF%D8%B1-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%84%D9%87-%D8%A7%D9%84%D8%A5%D8%AD%D8%A7%D9%84%D8%A9-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%B9%D8%AF%D9%84%D9%8A-%D9%82%D8%B1%D8%A7%D8%B1-%D9%81%D8%AA%D9%86%D8%A9"
       }
      ]
+    },
+    {
+     "id": "g13",
+     "t": "2026-12-08",
+     "dal": "kabine",
+     "adim": "Kararname",
+     "adim_en": "Decree",
+     "b": "Cumhurbaşkanı Avn, dosyayı Adli Konsey'e sevk eden 4492 sayılı kararnameyi imzaladı",
+     "be": "President Aoun signs Decree 4492 referring the case to the Judicial Council",
+     "m": [
+      "Kararname kabinenin 1 Aralık kararını yürürlüğe koydu. Adli Konsey'in kararlarına itiraz edilemiyor."
+     ],
+     "me": [
+      "The decree put the cabinet's 1 December decision into effect. Judicial Council rulings cannot be appealed."
+     ],
+     "w": [
+      {
+       "ad": "Levantine Ledger",
+       "u": "https://levantineledger.substack.com/p/lebanon-advances-hezbollah-explosives"
+      }
+     ]
+    },
+    {
+     "id": "g14",
+     "t": "2026-12-10",
+     "dal": "kamyon",
+     "adim": "Soruşturma hâkimi",
+     "adim_en": "Investigating judge",
+     "b": "Yüksek Yargı Konseyi, Naci ed-Dahdah'ı adli soruşturmacı olarak oybirliğiyle atadı",
+     "be": "The Higher Judicial Council unanimously names Naji al-Dahdah judicial investigator",
+     "m": [
+      "Dahdah, Kuzey Lübnan Birinci Sorgu Hâkimi. Atama Adalet Bakanı Adil Nassar'ın önerisiyle yapıldı.",
+      "Sırada Başsavcı Ahmed Rami el-Hac var: tutuklu ve firari Hizbullah üyeleri hakkında suçlama yöneltip dosyayı Dahdah'a gönderecek. Dosya böylece askerî yargıdan çıkıyor."
+     ],
+     "me": [
+      "Dahdah is North Lebanon's First Investigative Judge. The appointment followed a proposal by Justice Minister Adel Nassar.",
+      "Next, Prosecutor General Ahmad Rami al-Hajj is to charge detained and fugitive Hezbollah members and refer the file to Dahdah, taking it out of the military courts."
+     ],
+     "w": [
+      {
+       "ad": "Naharnet",
+       "u": "https://naharnet.com/stories/en/324338-naji-al-dahdah-officially-named-judicial-investigator-in-dahr-al-baidar-case"
+      },
+      {
+       "ad": "L'Orient Today",
+       "u": "https://today.lorientlejour.com/article/1557297/judge-naji-al-dahdah-appointed-judicial-investigator-in-dahr-al-baidar-explosives-case.html"
+      }
+     ]
+    },
+    {
+     "id": "g15",
+     "t": "2026-12-10",
+     "dal": "sokak",
+     "adim": "On gündür sokakta",
+     "adim_en": "Ten days of protests",
+     "b": "Hizbullah destekçileri sevk kararına karşı on gün üst üste sokaklara çıktı",
+     "be": "Hezbollah supporters protest the referral for ten consecutive days",
+     "m": [
+      "Naharnet'e göre partinin asıl kaygısı, itiraz yolu kapalı Adli Konsey kararının yalnızca kamyondakilerle sınırlı kalmaması."
+     ],
+     "me": [
+      "According to Naharnet, the party's main concern is that an unappealable Judicial Council ruling may reach beyond those directly involved."
+     ],
+     "w": [
+      {
+       "ad": "Naharnet",
+       "u": "https://naharnet.com/stories/en/324338-naji-al-dahdah-officially-named-judicial-investigator-in-dahr-al-baidar-case"
+      }
+     ]
     }
    ],
    "olcum": {
@@ -613,9 +682,9 @@
    "bolge_en": "Iraq",
    "ad": "Irak'ın ABD tarafından merkezîleştirilmesi",
    "ad_en": "Iraq's US-driven centralisation",
-   "ozet": "Irak'ın bugünkü dağınık yapısı, Bağdat'ın Kürtlerle yaşadığı anlaşma ve katliamların, sonra da 2003 işgalinin ürünü. İşgal devleti yıktı ve Washington'un öngörmediği biçimde İran'ın önünü açtı. Bugün aynı Washington, Irak'ı yeniden merkezde toplamaya zorluyor: Rubio'nun uyarılarının ardından Haşdi Şabi yasası yeniden yazıldı, dört Irak grubu ABD'nin terör listesine alındı. Başbakan Ali ez-Zeydi 15 Aralık'ta Ketaib Hizbullah'a bağlı üç tugayı feshetti, 18 Aralık'ta Curf es-Sahar'a girdi. 21 Aralık'ta ABD, Zi Kar'da bir aracı vurdu: Ketaib Hizbullah komutanı Ebu Salih el-Halfi ve üç İranlı şehit düştü. Tahran \"acı intikam\" sözü verdi, Devrim Muhafızları ertesi gün Kuveyt'teki ABD üssüne füze attı.",
-   "ozet_en": "Iraq's fragmented structure is a product of Baghdad's deals and massacres in its dealings with the Kurds, and then of the 2003 invasion. The invasion broke the state and, in a way Washington did not foresee, opened the road for Iran. Today the same Washington is pushing Iraq back toward the centre: after Rubio's warnings the PMF law was rewritten, and four Iraqi groups were put on the US terrorism list. Prime Minister Ali al-Zaidi dissolved three Kataib Hezbollah-linked brigades on 15 December and entered Jurf al-Sakhar on 18 December. On 21 December the US struck a car in Dhi Qar, killing Kataib Hezbollah commander Abu Saleh al-Halfi and three Iranians. Tehran vowed \"painful revenge\", and the next day the Revolutionary Guards fired missiles at a US base in Kuwait.",
-   "ozet_tarih": "2026-12-22T21:00:00+00:00",
+   "ozet": "Irak'ın bugünkü dağınık yapısı, Bağdat'ın Kürtlerle yaşadığı anlaşma ve katliamların, sonra da 2003 işgalinin ürünü. İşgal devleti yıktı ve Washington'un öngörmediği biçimde İran'ın önünü açtı. Bugün aynı Washington, Irak'ı yeniden merkezde toplamaya zorluyor: Rubio'nun uyarılarının ardından Haşdi Şabi yasası yeniden yazıldı, dört Irak grubu ABD'nin terör listesine alındı. Başbakan Ali ez-Zeydi 15 Aralık'ta Ketaib Hizbullah'a bağlı üç tugayı feshetti, 18 Aralık'ta Curf es-Sahar'a girdi. 21 Aralık'ta ABD, Zi Kar'da bir aracı vurdu: Ketaib Hizbullah komutanı Ebu Salih el-Halfi ve üç İranlı şehit düştü. Tahran \"acı intikam\" sözü verdi, Devrim Muhafızları ertesi gün Kuveyt'teki ABD üssüne füze attı. Saldırının ardından Ketaib Hizbullah Curf es-Sahar'a yeniden savaşçı gönderdi ve Bağdat'ta 2 bin araçlık bir konvoy hazırlığına girişti. Basra açıklarında bir haftada en az yedi tanker İHA'larla vuruldu.",
+   "ozet_en": "Iraq's fragmented structure is a product of Baghdad's deals and massacres in its dealings with the Kurds, and then of the 2003 invasion. The invasion broke the state and, in a way Washington did not foresee, opened the road for Iran. Today the same Washington is pushing Iraq back toward the centre: after Rubio's warnings the PMF law was rewritten, and four Iraqi groups were put on the US terrorism list. Prime Minister Ali al-Zaidi dissolved three Kataib Hezbollah-linked brigades on 15 December and entered Jurf al-Sakhar on 18 December. On 21 December the US struck a car in Dhi Qar, killing Kataib Hezbollah commander Abu Saleh al-Halfi and three Iranians. Tehran vowed \"painful revenge\", and the next day the Revolutionary Guards fired missiles at a US base in Kuwait. After the strike Kataib Hezbollah sent fighters back into Jurf al-Sakhar and began preparing a 2,000-vehicle convoy in Baghdad. At least seven tankers were hit by drones off Basra within a week.",
+   "ozet_tarih": "2026-12-24T12:00:00+00:00",
    "dallar": [
     {
      "id": "silah",
@@ -646,9 +715,14 @@
      "id": "saldiri",
      "ad": "Saldırılar ve İran",
      "ad_en": "Strikes and Iran"
+    },
+    {
+     "id": "tanker",
+     "ad": "Tanker saldırıları",
+     "ad_en": "Tanker attacks"
     }
    ],
-   "ara": "Curf|Jurf|جرف الصخر|جرف النصر|Ketaib|Kataib|Kata'ib|Kataeb|كتائب حزب الله|Haşdi|Haşd-i|Haşd|Popular Mobili|الحشد الشعبي|Zeydi|Zaidi|al-Zaidi|الزيدي|silahların devlet|weapons under state|حصر السلاح|Halfi|Hilfi|Khalafi|Dhi Qar|Zi Kar|ذي قار|Nasiriyah|Nasıriye|Batha|Zilkan|Zilikan|Bashiqa|Ali Al Salem|Ali es-Salim|Kuwait|Kuveyt",
+   "ara": "Curf|Jurf|جرف الصخر|جرف النصر|Ketaib|Kataib|Kata'ib|Kataeb|كتائب حزب الله|Haşdi|Haşd-i|Haşd|Popular Mobili|الحشد الشعبي|Zeydi|Zaidi|al-Zaidi|الزيدي|silahların devlet|weapons under state|حصر السلاح|Halfi|Hilfi|Khalafi|Dhi Qar|Zi Kar|ذي قار|Nasiriyah|Nasıriye|Batha|Zilkan|Zilikan|Bashiqa|Ali Al Salem|Ali es-Salim|Kuwait|Kuveyt|tanker|Trident|Basra port|Amiri|Amiri|konvoy|convoy",
    "dal_ara": [
     [
      "tugay",
@@ -1291,6 +1365,79 @@
        "u": "https://www.thenationalnews.com/news/gulf/2026/12/22/kuwait-attack-iran-drones/"
       }
      ]
+    },
+    {
+     "id": "g14",
+     "t": "2026-12-22",
+     "dal": "tanker",
+     "adim": "İki komisyon",
+     "adim_en": "Two committees",
+     "b": "Zeydi tanker saldırıları için iki komisyon kurdu: \"Irak halkının geçimi kırmızı çizgi\"",
+     "be": "Zaidi forms two committees on the tanker attacks: \"The livelihood of the Iraqi people is a red line\"",
+     "m": [
+      "Basra açıklarında geçen haftadan bu yana en az yedi tanker İHA'larla vuruldu; saldırıları üstlenen olmadı.",
+      "Hadi el-Amiri başkanlığındaki ilk komisyon saldırıların nedenlerini araştırmak için İran'a gidecek. Ulusal Güvenlik Danışmanı Kasım el-Abudi başkanlığındaki ikinci komisyon faillerini 24 saat içinde raporlayacak."
+     ],
+     "me": [
+      "At least seven tankers have been hit by drones off Basra since last week; no one has claimed the attacks.",
+      "The first committee, led by Hadi al-Amiri, will visit Iran to establish the motives. The second, led by National Security Adviser Qasim al-Aboudi, is to report on the perpetrators within 24 hours."
+     ],
+     "w": [
+      {
+       "ad": "The National",
+       "u": "https://www.thenationalnews.com/news/mena/2026/12/23/iraq-forms-two-committees-over-tanker-attacks-and-warns-armed-groups-to-obey-state/"
+      }
+     ]
+    },
+    {
+     "id": "g15",
+     "t": "2026-12-23",
+     "dal": "curf",
+     "adim": "Konvoy hazırlığı",
+     "adim_en": "Convoy plan",
+     "b": "Ketaib Hizbullah Curf'a yeniden savaşçı gönderdi, Bağdat'ta 2 bin araçlık konvoy hazırlıyor",
+     "be": "Kataib Hezbollah sends fighters back into Jurf and prepares a 2,000-vehicle convoy in Baghdad",
+     "m": [
+      "Güvenlik kaynaklarına göre Zeydi, saldırıdan önce örgüte Curf'taki belirli mevzileri boşaltması için çarşambaya kadar süre vermişti. Yetkililer saldırının bu planı sarstığını söylüyor.",
+      "Örgüte yakın bir kaynak konvoyun 25 Aralık cuma akşamı yola çıkacağını söyledi. Hükümet \"disiplinsiz\" üyelere karşı \"sert önlemler\" açıklamaya hazırlanıyor."
+     ],
+     "me": [
+      "Security sources say Zaidi had given the group until Wednesday to vacate designated sites in Jurf before the strike. Officials say the strike undermined that plan.",
+      "A source close to the group said the convoy would set off on Friday evening, 25 December. The government is preparing \"strict measures\" against \"undisciplined\" members."
+     ],
+     "w": [
+      {
+       "ad": "Asharq Al-Awsat",
+       "u": "https://english.aawsat.com/arab-world/5356124-iraq%E2%80%99s-kataib-hezbollah-plans-%E2%80%98paralyze-baghdad%E2%80%99-2000-vehicles"
+      }
+     ]
+    },
+    {
+     "id": "g16",
+     "t": "2026-12-23",
+     "dal": "saldiri",
+     "adim": "Tahran'ın baskısı",
+     "adim_en": "Tehran's pressure",
+     "b": "Critical Threats: İran, Zeydi geri adım atmazsa Irak petrolü taşıyan gemilere saldırıları sürdürmekle tehdit ediyor",
+     "be": "Critical Threats: Iran threatens to keep attacking ships carrying Iraqi oil unless Zaidi backs down",
+     "m": [
+      "Değerlendirmeye göre İran'ın saldırıları Zeydi'yi Curf'tan çıkarma ve İran sınır kapılarını kapatma kararlarından şimdilik döndüremedi.",
+      "Hamaney'in danışmanı Muhammed Muhbir, Irak'taki saldırının \"cevapsız kalmayacağını\" söyledi."
+     ],
+     "me": [
+      "The assessment says Iranian attacks have so far failed to make Zaidi reverse the Jurf expulsion or the closure of Iran-Iraq border crossings.",
+      "Mohammad Mokhber, an adviser to the supreme leader, said the strike in Iraq \"will not go unanswered\"."
+     ],
+     "w": [
+      {
+       "ad": "Critical Threats",
+       "u": "https://www.criticalthreats.org/analysis/iran-update-december-23-2026"
+      },
+      {
+       "ad": "Long War Journal",
+       "u": "https://www.longwarjournal.org/archives/2026/12/iraq-condemns-reported-us-drone-strike-as-baghdad-increases-pressure-on-kataib-hezbollah.php"
+      }
+     ]
     }
    ],
    "arka_plan": [
@@ -1425,9 +1572,9 @@
    "bolge_en": "Syria",
    "ad": "İsrail'in hedefi: Şam",
    "ad_en": "Israel's target: Damascus",
-   "ozet": "Esed rejimi 8 Aralık 2024'te düşünce İsrail ordusu, 1974'ten beri BM barış gücünün (UNDOF) gözettiği tampon bölgeye girdi ve Hermon Dağı'nın Suriye tarafındaki zirveyi aldı. Şubat 2025'te Netanyahu, Kuneytra, Dera ve Süveyda'nın yeni Suriye ordusundan tamamen arındırılmasını istedi. Temmuz 2025'te İsrail uçakları Şam'ın ortasındaki Savunma Bakanlığı'nı vurdu. Bakan Smotriç'in sözleriyle hedef tampon bölgede bitmiyor: \"Kudüs'ün geleceği Şam'a kadar genişlemektir.\" 16 Aralık 2026'da İsrail topçusu Hermon yakınındaki bir UNDOF tesisini vurdu, dört Nepalli barış gücü askeri öldü.",
-   "ozet_en": "When the Assad government fell on 8 December 2024, the Israeli army entered the buffer zone monitored since 1974 by UN peacekeepers (UNDOF) and took the Syrian summit of Mount Hermon. In February 2025 Netanyahu demanded the full demilitarisation of Quneitra, Daraa and Suwayda. In July 2025 Israeli jets struck the Defence Ministry in central Damascus. In minister Smotrich's words the goal does not end at the buffer zone: \"the future of Jerusalem is to expand to Damascus.\" On 16 December 2026 Israeli artillery hit a UNDOF facility near Hermon, killing four Nepalese peacekeepers.",
-   "ozet_tarih": "2026-12-17T12:00:00+00:00",
+   "ozet": "Esed rejimi 8 Aralık 2024'te düşünce İsrail ordusu, 1974'ten beri BM barış gücünün (UNDOF) gözettiği tampon bölgeye girdi ve Hermon Dağı'nın Suriye tarafındaki zirveyi aldı. Şubat 2025'te Netanyahu, Kuneytra, Dera ve Süveyda'nın yeni Suriye ordusundan tamamen arındırılmasını istedi. Temmuz 2025'te İsrail uçakları Şam'ın ortasındaki Savunma Bakanlığı'nı vurdu. Bakan Smotriç'in sözleriyle hedef tampon bölgede bitmiyor: \"Kudüs'ün geleceği Şam'a kadar genişlemektir.\" 16 Aralık 2026'da İsrail topçusu Hermon yakınındaki bir UNDOF tesisini vurdu, dört Nepalli barış gücü askeri öldü. 23 Aralık'ta askerlerin naaşları Katmandu'da karşılandı. Aynı gün İsrail askerleri Kuneytra'nın Ruveyhine köyünde tarlalarına gitmeye çalışan beş kişiyi dövüp kaçırdı.",
+   "ozet_en": "When the Assad government fell on 8 December 2024, the Israeli army entered the buffer zone monitored since 1974 by UN peacekeepers (UNDOF) and took the Syrian summit of Mount Hermon. In February 2025 Netanyahu demanded the full demilitarisation of Quneitra, Daraa and Suwayda. In July 2025 Israeli jets struck the Defence Ministry in central Damascus. In minister Smotrich's words the goal does not end at the buffer zone: \"the future of Jerusalem is to expand to Damascus.\" On 16 December 2026 Israeli artillery hit a UNDOF facility near Hermon, killing four Nepalese peacekeepers. On 23 December the soldiers' remains were received in Kathmandu. The same day Israeli troops beat and abducted five men trying to reach their farms in Ruwayhina, Quneitra.",
+   "ozet_tarih": "2026-12-24T12:00:00+00:00",
    "dallar": [
     {
      "id": "tampon",
@@ -1631,6 +1778,75 @@
        "u": "https://www.cbsnews.com/news/israel-strikes-syria-damascus-amid-clashes-with-druze-us-concern"
       }
      ]
+    },
+    {
+     "id": "g7",
+     "t": "2026-12-17",
+     "dal": "bm",
+     "adim": "Kurtarıcılar engellendi",
+     "adim_en": "Rescuers blocked",
+     "b": "SANA: İsrail askerleri Suriyeli ambulans ve sivil savunma ekiplerinin vurulan BM mevzisine ulaşmasını engelledi",
+     "be": "SANA: Israeli troops blocked Syrian ambulance and civil defence crews from reaching the struck UN post",
+     "m": [
+      "Yaralı barış gücü askerlerinin dördü İsrail'deki hastanelere, yedisi UNDOF'un Suriye'deki sağlık tesisine götürüldü.",
+      "Suriyeli siyasetçiler ve analistler, saldırının kaza olduğu yönündeki İsrail açıklamasına itiraz etti."
+     ],
+     "me": [
+      "Four of the wounded peacekeepers were flown to hospitals in Israel and seven treated at UNDOF's medical facility in Syria.",
+      "Syrian politicians and analysts disputed Israel's account that the strike was accidental."
+     ],
+     "w": [
+      {
+       "ad": "Xinhua",
+       "u": "https://english.news.cn/20261217/9c1f3b2f0ec64662a470655ee9b6e819/c.html"
+      },
+      {
+       "ad": "Asharq Al-Awsat",
+       "u": "https://english.aawsat.com/arab-world/5354391-syrian-politicians-and-analysts-tell-asharq-al-awsat-israeli-strike-undof-was"
+      }
+     ]
+    },
+    {
+     "id": "g8",
+     "t": "2026-12-23",
+     "dal": "bm",
+     "adim": "Katmandu'da tören",
+     "adim_en": "Kathmandu ceremony",
+     "b": "Nepal, İsrail saldırısında öldürülen dört barış gücü askerini askerî törenle karşıladı",
+     "be": "Nepal receives four peacekeepers killed in the Israeli strike with military honours",
+     "m": [
+      "Onbaşılar Bikram Singh Karki, Dhan Bahadur Chhetri, Sita Ram Thapa ve Ranju Ale Magar'ın naaşları Tribhuvan Havalimanı'nda karşılandı. BM'ye göre 11 yaralının durumu iyi."
+     ],
+     "me": [
+      "The remains of Corporals Bikram Singh Karki, Dhan Bahadur Chhetri, Sita Ram Thapa and Ranju Ale Magar were received at Tribhuvan Airport. The UN says all 11 wounded are stable."
+     ],
+     "w": [
+      {
+       "ad": "Anadolu Ajansı",
+       "u": "https://aa.com.tr/en/middle-east/nepal-honors-4-fallen-un-peacekeepers-killed-in-israeli-strike-in-syria/4169193"
+      }
+     ]
+    },
+    {
+     "id": "g9",
+     "t": "2026-12-23",
+     "dal": "tampon",
+     "adim": "Ruveyhine baskını",
+     "adim_en": "Ruwayhina raid",
+     "b": "İsrail askerleri Kuneytra'nın Ruveyhine köyünde beş kişiyi dövüp kaçırdı",
+     "be": "Israeli troops beat and abduct five men in Ruwayhina, Quneitra",
+     "m": [
+      "Kuneytralı gazeteci Nur el-Hasan'a göre askerler tarlalarına gitmeye çalışan beş kişiyi dövdü, korkutmak için ateş açtı ve gözaltına aldı."
+     ],
+     "me": [
+      "According to Quneitra journalist Nour al-Hassan, troops beat five men trying to reach their farms, fired to intimidate them and detained them."
+     ],
+     "w": [
+      {
+       "ad": "The New Arab",
+       "u": "https://newarab.com/news/israeli-forces-abduct-five-men-southwestern-syria"
+      }
+     ]
     }
    ],
    "arka_plan": [
@@ -1706,9 +1922,9 @@
    "bolge_en": "West Bank",
    "ad": "3. İntifadayı beklerken",
    "ad_en": "Waiting for the third intifada",
-   "ozet": "Ocak 2025'te başlayan Demir Duvar operasyonu Cenin, Tulkerim ve Nur Şems kamplarını boşalttı; 1967'den bu yana tek operasyonda yaşanan en büyük yerinden edilme oldu. Ağustos 2025'te onaylanan E1 planı Doğu Kudüs'ü Batı Şeria'dan koparıyor. 2026'da yerleşimci saldırıları en yüksek düzeyine çıktı: Filistinli gözlemcilere göre yılın ilk on ayında 4.871 saldırı kaydedildi. Kasım'da İsrail muhalefeti bile Batı Şeria'nın üçüncü intifadanın eşiğinde olduğunu söyledi. Bu dosya, o eşiğe giden adımları izliyor.",
-   "ozet_en": "Operation Iron Wall, launched in January 2025, emptied the Jenin, Tulkarm and Nur Shams camps, the largest displacement of Palestinians in a single operation since 1967. The E1 plan approved in August 2025 cuts East Jerusalem off from the West Bank. Settler attacks reached record levels in 2026: Palestinian monitors counted 4,871 in the first ten months. In November even Israel's opposition said the West Bank was on the brink of a third intifada. This file follows the steps toward that brink.",
-   "ozet_tarih": "2026-12-17T18:00:00+00:00",
+   "ozet": "Ocak 2025'te başlayan Demir Duvar operasyonu Cenin, Tulkerim ve Nur Şems kamplarını boşalttı; 1967'den bu yana tek operasyonda yaşanan en büyük yerinden edilme oldu. Ağustos 2025'te onaylanan E1 planı Doğu Kudüs'ü Batı Şeria'dan koparıyor. 2026'da yerleşimci saldırıları en yüksek düzeyine çıktı: BM İnsani İşler Ofisi (OCHA) yıl içinde 2.650'den fazla saldırı kaydetti. Bu, ofisin 20 yıllık kayıtlarındaki en yüksek rakam ve geçen yıla göre yüzde 79 artış. Kasım'da İsrail muhalefeti bile Batı Şeria'nın üçüncü intifadanın eşiğinde olduğunu söyledi. Bu dosya, o eşiğe giden adımları izliyor.",
+   "ozet_en": "Operation Iron Wall, launched in January 2025, emptied the Jenin, Tulkarm and Nur Shams camps, the largest displacement of Palestinians in a single operation since 1967. The E1 plan approved in August 2025 cuts East Jerusalem off from the West Bank. Settler attacks reached record levels in 2026: OCHA recorded more than 2,650, the most in its 20 years of records and a 79% rise on the previous year. In November even Israel's opposition said the West Bank was on the brink of a third intifada. This file follows the steps toward that brink.",
+   "ozet_tarih": "2026-12-24T12:00:00+00:00",
    "dallar": [
     {
      "id": "yerlesimci",
@@ -1918,6 +2134,94 @@
       {
        "ad": "Haaretz",
        "u": "https://www.haaretz.com/west-bank/2026-12-13/ty-article/.premium/settlers-attack-palestinians-in-several-west-bank-communities-over-weekend/000001a2-6bdf-d121-abae-ebdf86ac0000"
+      }
+     ]
+    },
+    {
+     "id": "g7",
+     "t": "2026-12-15",
+     "dal": "kamp",
+     "adim": "Balata",
+     "adim_en": "Balata",
+     "b": "Balata kampında gözaltına alınan Abdulkerim Sakka şehit düştü",
+     "be": "Abdul Karim Saqqa dies after being detained in Balata camp",
+     "m": [
+      "41 yaşındaki Sakka, Nablus'taki evinde gözaltına alındıktan sonra hayatını kaybetti. Eşi askerlerin onu dövdüğünü söyledi."
+     ],
+     "me": [
+      "Saqqa, 41, died after being detained at his home in Nablus. His wife said soldiers beat him."
+     ],
+     "w": [
+      {
+       "ad": "Al Jazeera",
+       "u": "https://aljazeera.com/news/2026/12/22/palestine-weekly-new-israeli-government-talks-change-continue-attacks"
+      }
+     ]
+    },
+    {
+     "id": "g8",
+     "t": "2026-12-17",
+     "dal": "ilhak",
+     "adim": "3.028 konut",
+     "adim_en": "3,028 units",
+     "b": "Liberman 30 karakolun boşaltılmasını emretti; aynı gün 3.028 yerleşim konutu onaylandı",
+     "be": "Lieberman orders 30 outposts cleared as 3,028 settlement units advance the same day",
+     "m": [
+      "Boşaltma emri yalnızca A ve B bölgelerindeki yaklaşık 30 karakolu kapsıyor; C bölgesindeki 100'den fazla karakol kapsam dışında.",
+      "Yüksek Planlama Konseyi 3.028 konutu ilerletti. E1'deki 2.167 konutluk ihale iptal edilmedi, gelecek yıla ertelendi."
+     ],
+     "me": [
+      "The order covers only about 30 outposts in Areas A and B; the 100-plus outposts in Area C are excluded.",
+      "The Higher Planning Council advanced 3,028 units. The tender for 2,167 units in E1 was postponed to next year, not cancelled."
+     ],
+     "w": [
+      {
+       "ad": "Al Jazeera",
+       "u": "https://aljazeera.com/news/2026/12/22/palestine-weekly-new-israeli-government-talks-change-continue-attacks"
+      }
+     ]
+    },
+    {
+     "id": "g9",
+     "t": "2026-12-17",
+     "dal": "yerlesimci",
+     "adim": "Kur camisi",
+     "adim_en": "Kur mosque",
+     "b": "Yerleşimciler Tulkerim yakınındaki Kur köyünde camiyi ateşe vermeye çalıştı",
+     "be": "Settlers try to set fire to a mosque in Kur near Tulkarm",
+     "m": [
+      "Yerleşimciler caminin duvarlarına da sloganlar yazdı. Hafta boyunca Burin'de bir eve yapılan saldırıda aralarında 11 yaşında bir çocuğun da olduğu beş kişi yaralandı."
+     ],
+     "me": [
+      "The settlers also sprayed slogans on the mosque's walls. Later that week an attack on a home in Burin wounded five people, including an 11-year-old."
+     ],
+     "w": [
+      {
+       "ad": "Al Jazeera",
+       "u": "https://aljazeera.com/news/2026/12/22/palestine-weekly-new-israeli-government-talks-change-continue-attacks"
+      }
+     ]
+    },
+    {
+     "id": "g10",
+     "t": "2026-12-23",
+     "dal": "yerlesimci",
+     "adim": "OCHA: 20 yılın zirvesi",
+     "adim_en": "OCHA: 20-year high",
+     "b": "OCHA: Yerleşimci saldırıları 20 yılın en yüksek düzeyinde",
+     "be": "OCHA: settler attacks at their highest level in 20 years",
+     "m": [
+      "OCHA 2026'da 2.650'den fazla saldırı kaydetti; artış geçen yıla göre yüzde 79. Yerleşimci şiddeti ve erişim kısıtlamaları yaklaşık 3 bin Filistinliyi yerinden etti, 15 topluluk tamamen boşaldı.",
+      "Yıl içinde 1.600'den fazla yapı yıkıldı ya da sahiplerine yıktırıldı; yaklaşık 2.200 kişi yerinden edildi."
+     ],
+     "me": [
+      "OCHA recorded more than 2,650 attacks in 2026, up 79% on the previous year. Settler violence and access restrictions displaced about 3,000 Palestinians and emptied 15 communities entirely.",
+      "More than 1,600 structures were demolished or owners forced to demolish them, displacing about 2,200 people."
+     ],
+     "w": [
+      {
+       "ad": "WAFA",
+       "u": "https://english.wafa.ps/Pages/Details/178083"
       }
      ]
     }
