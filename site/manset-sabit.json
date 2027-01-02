@@ -1,46 +1,46 @@
 {
  "not": "Elle manşet: bitis zamanına kadar ana sayfada otomatik manşetin yerine geçer. Süresi dolunca kendiliğinden kalkar.",
- "bitis": "2026-12-23T00:00:00Z",
- "yer": "Irak · Kuveyt",
- "yer_en": "Iraq · Kuwait",
- "baslik": "Tahran'dan Irak'taki suikast için \"acı intikam\" sözü, Kuveyt'teki ABD üssüne füze",
- "baslik_en": "Tehran vows \"painful revenge\" for the Iraq assassination as missiles hit a US base in Kuwait",
- "spot": "İran Dışişleri, Zi Kar'da bir Ketaib Hizbullah komutanını ve üç İranlıyı öldüren saldırıyı \"Amerikalı suçluların terör saldırısı\" diye niteledi. Devrim Muhafızları ise Kuveyt'teki Ali es-Salim üssündeki ABD Patriot sistemini füzelerle vurduğunu açıkladı. Muhafızlar bu saldırıyı Cask'ta hava sahası ihlaline verilen cevap olarak sundu. Ketaib Hizbullah dört savaşçısının şehit düştüğünü duyurdu, Bağdat soruşturma başlattı.",
- "spot_en": "Iran's foreign ministry called the strike in Dhi Qar that killed a Kataib Hezbollah commander and three Iranians a \"terrorist attack by American criminals\". The Revolutionary Guards said they hit a US Patriot system at Kuwait's Ali Al Salem base, framing it as a response to an airspace violation near Jask. Kataib Hezbollah mourned four fighters and Baghdad ordered an investigation.",
- "adres": "d/irak-merkezilesme.html",
- "adres_ad": "Irak dosyası →",
- "adres_ad_en": "Iraq file →",
- "gorsel": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Building_up_Bunkers_230207-F-IL807-1047.jpg/1280px-Building_up_Bunkers_230207-F-IL807-1047.jpg",
- "gorsel_atif": "Kuveyt'teki Ali es-Salim Hava Üssü'nde sığınak inşaatı, Şubat 2023 · ABD Hava Kuvvetleri · Kamu malı · Wikimedia Commons",
- "gorsel_atif_en": "Bunker construction at Ali Al Salem Air Base, Kuwait, February 2023 · US Air Force · Public domain · Wikimedia Commons",
+ "bitis": "2027-01-03T21:00:00Z",
+ "yer": "İran",
+ "yer_en": "Iran",
+ "baslik": "ABD ve İsrail İran'a yeniden saldırdı, Tahran füzeyle karşılık verdi",
+ "baslik_en": "US and Israel attack Iran again, Tehran responds with missiles",
+ "spot": "Tahran, Meşhed, Kum, İsfahan ve Kerec'de patlamalar duyuldu. Trump saldırının füze, uçak ve İHA'larla yapıldığını duyurdu, İsrail ordusu ABD ile ortak bir harekât yürüttüğünü açıkladı. İran devlet televizyonu misilleme füzelerinin fırlatıldığını bildirdi; İsrail genelinde sirenler çaldı, hava sahası kapatıldı. Axios, kaynaklarına dayanarak İsrail'in Meşhed'de İran'ın dini lideri Mücteba Hamenei'yi hedef aldığını yazdı. Bu iddia doğrulanmadı.",
+ "spot_en": "Explosions were heard in Tehran, Mashhad, Qom, Isfahan and Karaj. Trump said the attack involved missiles, aircraft and drones, and the Israeli army said it was conducting a joint campaign with the US. Iranian state television reported that retaliatory missiles had been launched; sirens sounded across Israel and its airspace was closed. Axios, citing its sources, reported that Israel targeted Iran's supreme leader Mojtaba Khamenei in Mashhad. The claim has not been confirmed.",
+ "adres": "d/iran-abd-savasi.html",
+ "adres_ad": "İran-ABD savaşı dosyası →",
+ "adres_ad_en": "Iran-US war file →",
+ "gorsel": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Azadi_Tower_at_night_III.jpg/1920px-Azadi_Tower_at_night_III.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+ "gorsel_atif": "Arşiv: Tahran'da Azadi Kulesi, 2017 · بهادر های زاده · CC BY-SA 4.0 · Wikimedia Commons",
+ "gorsel_atif_en": "File photo: Azadi Tower, Tehran, 2017 · بهادر های زاده · CC BY-SA 4.0 · Wikimedia Commons",
  "satirlar": [
   {
-   "ad": "IranWire",
-   "b": "Devrim Muhafızları: Ali es-Salim üssündeki Patriot sistemini vurduk",
-   "be": "IRGC says it struck the Patriot system at Ali Al Salem",
-   "u": "https://iranwire.com/en/news/161932-irgc-says-it-fired-missiles-at-ali-al-salem-air-base-in-kuwait/",
-   "z": "2026-12-22T05:00:00Z"
+   "ad": "Axios",
+   "b": "ABD ve İsrail, İran'a karşı büyük saldırılar başlattı",
+   "be": "U.S. and Israel launch major strikes against Iran",
+   "u": "https://www.axios.com/2027/01/01/us-strikes-iran-major-combat",
+   "z": "2027-01-01T23:27:37Z"
   },
   {
-   "ad": "The Cradle",
-   "b": "İran Dışişleri: Saldırı \"Amerikalı suçluların terör eylemi\"",
-   "be": "Iran's foreign ministry: a \"terrorist attack by American criminals\"",
-   "u": "https://thecradle.co/articles-id/41714",
-   "z": "2026-12-22T10:00:00Z"
+   "ad": "Al Jazeera",
+   "b": "Tahran, Meşhed ve diğer İran şehirlerinde patlamalar duyuldu",
+   "be": "Blasts heard in Tehran, Mashhad and other Iranian cities",
+   "u": "https://www.aljazeera.com/news/2027/1/1/explosions-heard-in-tehran-mashhad-and-other-iranian-cities",
+   "z": "2027-01-01T23:25:48Z"
   },
   {
    "ad": "Yeni Şafak",
-   "b": "Ketaib Hizbullah dört savaşçısını andı, Bağdat soruşturma başlattı",
-   "be": "Kataib Hezbollah mourns four fighters; Baghdad orders inquiry",
-   "u": "https://en.yenisafak.com/world/kataib-hezbollah-blames-us-israel-for-iraq-drone-strike-3726982",
-   "z": "2026-12-22T06:42:00Z"
+   "b": "ABD ve İsrail İran'a geniş çaplı saldırı başlattı: 6 kentte patlama sesleri duyuldu",
+   "be": "US and Israel launch wide-scale attack on Iran: explosions heard in six cities",
+   "u": "https://www.yenisafak.com/dunya/abd-ve-israil-irana-genis-capli-saldiri-baslatti-6-kentte-patlama-sesleri-duyuldu-4887840",
+   "z": "2027-01-01T23:21:33Z"
   },
   {
-   "ad": "Arab Times",
-   "b": "Muhafızlar ölenlerin kimliklerine itiraz etti",
-   "be": "IRGC disputes the victims' identities",
-   "u": "https://www.arabtimesonline.com/news/iran-vows-harsh-response-to-us-over-deadly-iraq-strike-irgc-disputes-victims-identities/",
-   "z": "2026-12-22T12:00:00Z"
+   "ad": "The Times of Israel",
+   "b": "İsrail ordusu: İran'dan balistik füze fırlatıldığını tespit ettik",
+   "be": "IDF says it identified ballistic missile launch from Iran; sirens expected in central Israel",
+   "u": "https://www.timesofisrael.com/liveblog_entry/idf-says-it-identified-ballistic-missile-launch-from-iran-sirens-expected-in-central-israel/",
+   "z": "2027-01-01T23:21:02Z"
   }
  ]
 }
